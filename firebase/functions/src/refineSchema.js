@@ -11,7 +11,7 @@ const refineSchema = {
   properties: {
     confirmed: {
       type: "boolean",
-      description: "True only when the athlete's latest message is a plain yes to your latest restatement",
+      description: "True when the athlete's latest message is a clear instruction with nothing open in it, or a plain yes to your latest restatement; false while you still ask",
     },
     reply: {
       type: "string",
