@@ -806,12 +806,27 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
         return nil
     }
 
+    /// Words that mark a row as the ergometer ("cal row", "2 km row"), unlike "DB row" or "ring row".
+    private nonisolated static let ergometerRowWords: Set<String> = [
+        "cal", "cals", "calorie", "calories", "m", "meter", "meters", "metre", "metres", "km", "kilometer", "kilometers",
+        "k", "min", "mins", "minute", "minutes",
+    ]
+
+    /// Whether a normalized "... row" name carries a distance/calorie/time word, bare or glued to a number ("500m").
+    private static func isErgometerRow(_ name: String) -> Bool {
+        name.split(separator: " ").contains { token in
+            if ergometerRowWords.contains(String(token)) { return true }
+            guard token.first?.isNumber == true else { return false }
+            return ergometerRowWords.contains(String(token.drop { $0.isNumber || $0 == "." || $0 == "," }))
+        }
+    }
+
     /// Distance-based entries ("1,600-meter run", "5km row") — the movement is in the suffix.
     private static func distanceHeuristic(_ name: String) -> ExerciseType? {
         if name.hasSuffix("run") || name.contains("meter run") || name.contains("km run") || name.contains("mile run") {
             return .running
         }
-        if name.hasSuffix("row") || name.contains("meter row") || name.contains("km row") {
+        if name == "row" || (name.hasSuffix("row") && isErgometerRow(name)) {
             return .rowing
         }
         if name.hasSuffix("bike") || name.contains("meter bike") || name.contains("km bike") {
@@ -840,8 +855,10 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
             return (exerciseType, nil)
         }
 
+        // The exact "row" alias must not turn "single dumbbell row" into the rower once the implement is gone.
         if let stripped = strippingEquipment(from: target),
-           let exerciseType = indexed(stripped.name) {
+           let exerciseType = indexed(stripped.name),
+           exerciseType != .rowing || !["row", "rows"].contains(stripped.name) {
             return (exerciseType, stripped.equipment)
         }
 
