@@ -173,7 +173,7 @@ exports.refinePlan = onCall(options, async (request) => {
         spent
       );
     }
-    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(proposed)), input.formVersion) : null;
+    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(proposed))), input.formVersion) : null;
     logRefineTranscript(input, reply, proposed, requests);
     await stats.recordCall(uid, "refine", spent, now);
     return {

@@ -23,12 +23,13 @@ const withoutOrder = ({ sideBlockFirst, ...section }) => section;
 
 const notSide = (section) => !SIDE_KINDS.includes(section?.kind);
 
-/** A section that only carries a title: no movements, and no text beyond its own name. */
+/** A section that only carries a title: no movements, no notes, and no text beyond its own name. */
 function isPlaceholder(section) {
   const movements = Array.isArray(section?.movements) ? section.movements : [];
   const text = String(section?.text ?? "").trim().toLowerCase();
   const name = String(section?.name ?? "").trim().toLowerCase();
-  return movements.length === 0 && (text === "" || text === name);
+  const notes = String(section?.notes ?? "").trim();
+  return movements.length === 0 && notes === "" && (text === "" || text === name);
 }
 
 const workoutKey = (section) => `${section?.kind}|${String(section?.name ?? "").trim().toLowerCase()}`;
