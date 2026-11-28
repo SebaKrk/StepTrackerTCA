@@ -19,6 +19,12 @@ extension PlanChatFeature {
     /// Longest message the server reads in full.
     static let maxMessageLength = 1_000
 
+    /// Dictation stops on its own after this long, so a forgotten microphone does not stay open.
+    static let maxDictationDuration: Duration = .seconds(60)
+
+    /// How long Send waits for the final dictated words before it lets go of the session.
+    static let dictationFinishGrace: Duration = .seconds(3)
+
     @ObservableState
     struct State: Equatable {
 
@@ -28,7 +34,7 @@ extension PlanChatFeature {
         @Shared(.inMemory(.readinessLevelColor))
         var color: Color = .gray
 
-        /// The board as scanned; every turn sends it unchanged, the correction comes back whole.
+        /// The board as scanned, before any correction.
         let board: ScannedBoard
 
         /// Doubts the scan review raised, as the user reads them.
@@ -46,13 +52,35 @@ extension PlanChatFeature {
         /// True while the model is answering.
         var isSending = false
 
-        /// The corrected board waiting for "Apply"; `nil` while the model still asks.
+        /// The latest corrected board, waiting for "Apply"; it stays while the chat goes on, `nil` until the first one.
         var proposal: PlanRefinement?
+
+        /// The newest board the chat proposed; outlives a proposal the plan review rejects, so the chat keeps its edits.
+        var latestBoard: ScannedBoard?
 
         /// Why the last turn failed; shown under the chat.
         var failure: ScanFailure?
 
+        /// Where dictation stands; anything but idle means the microphone owns the field's text.
+        var dictationPhase: DictationPhase = .idle
+
+        /// The field's text from before dictation; the transcript is appended to it.
+        var textBeforeDictation = ""
+
+        /// True once "Send" was tapped while dictating; the message goes out after the last words arrive.
+        var sendsAfterDictation = false
+
         // MARK: - Derived
+
+        /// The board the next turn sends: the latest proposal once there is one, so the chat builds on its own changes.
+        var workingBoard: ScannedBoard {
+            latestBoard ?? board
+        }
+
+        /// The proposal card, hidden while a new message is on its way.
+        var visibleProposal: PlanRefinement? {
+            isSending ? nil : proposal
+        }
 
         /// Messages the user has sent in this chat.
         var userMessageCount: Int {
@@ -62,6 +90,16 @@ extension PlanChatFeature {
         /// True once the chat used up its messages.
         var isMessageLimitReached: Bool {
             userMessageCount >= PlanChatFeature.maxUserMessages
+        }
+
+        /// True while the microphone is preparing or listening.
+        var isDictating: Bool {
+            dictationPhase == .preparing || dictationPhase == .recording
+        }
+
+        /// True when the field is empty and idle, so the microphone takes the send button's place.
+        var canDictate: Bool {
+            dictationPhase == .idle && inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
 
         /// Whether the send button can fire.

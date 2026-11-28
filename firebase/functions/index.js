@@ -9,9 +9,10 @@ const { sendMessage, SCAN_MODEL, NOTES_MODEL, ALLOWED_MODELS } = require("./src/
 const boardPrompt = require("./src/boardPrompt");
 const notesPrompt = require("./src/notesPrompt");
 const refinePrompt = require("./src/refinePrompt");
+const { guardedProposal } = require("./src/refineGuard");
 const { refineSchema } = require("./src/refineSchema");
 const { boardSchema } = require("./src/boardSchema");
-const { boardForForm, withLadderInItsField, withSideBlocksComplete } = require("./src/boardCompat");
+const { boardForForm, withLadderInItsField, withLoadsOutOfReps, withSideBlocksComplete } = require("./src/boardCompat");
 const { notesSchema, BOUNDS } = require("./src/notesSchema");
 const quota = require("./src/quota");
 const stats = require("./src/stats");
@@ -82,7 +83,7 @@ exports.scanBoard = onCall(options, async (request) => {
     });
 
     const parsed = JSON.parse(text);
-    const board = boardForForm(withSideBlocksComplete(withLadderInItsField(parsed)), formVersion);
+    const board = boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(parsed))), formVersion);
     logScanTranscript(parsed);
     await stats.recordCall(uid, "scan", usage, now);
     return { board, quota: taken };
@@ -95,7 +96,7 @@ exports.scanBoard = onCall(options, async (request) => {
 /** Writes the warm-up or cool-down cue for a planned session. */
 exports.trainingNote = onCall(options, async (request) => {
   const uid = requireUid(request);
-  const { kind, workouts, durationMinutes, language } = parseNoteInput(request.data ?? {});
+  const { kind, workouts, durationMinutes, sideBlock, sideBlockFirst, language } = parseNoteInput(request.data ?? {});
 
   const now = new Date();
   const taken = await reserve(uid, "note", now);
@@ -104,7 +105,7 @@ exports.trainingNote = onCall(options, async (request) => {
       apiKey: anthropicKey.value(),
       model: NOTES_MODEL,
       system: notesPrompt.systemPrompt(kind, language),
-      content: [{ type: "text", text: notesPrompt.userPrompt(kind, workouts, durationMinutes) }],
+      content: [{ type: "text", text: notesPrompt.userPrompt(kind, workouts, durationMinutes, sideBlock, sideBlockFirst) }],
       cacheSystem: false,
       effort: "medium",
       // No length from the caller means the model picks one, and a schema is the
@@ -144,7 +145,15 @@ exports.refinePlan = onCall(options, async (request) => {
     let proposed = Array.isArray(reply.proposal) ? reply.proposal[0] : undefined;
     let spent = usage;
     let changes = Array.isArray(reply.changes) ? reply.changes.filter((change) => typeof change === "string") : [];
-    const requests = proposed ? sideRequestsOf(reply) : [];
+    // Without a board, only the yes turn may start a build; a restatement can carry requests too early.
+    let requests = proposed || reply.confirmed === true ? sideRequestsOf(reply) : [];
+    // A warm-up or cool-down alone comes without a board: the chat copying it is where blocks got lost.
+    if (!proposed && requests.length > 0) proposed = input.board;
+    const proposedByChat = Boolean(proposed);
+    ({ proposed, requests } = guardedProposal({ before: input.board, proposed, requests, changes }));
+    if (!proposed) changes = [];
+    // The chat's own words may claim a change the guard found empty; the athlete gets a plain line instead.
+    const replyText = proposedByChat && !proposed ? nothingChangedReply(input.language) : asString(reply.reply, "");
     if (requests.length > 0) {
       const built = await withBuiltSides({
         apiKey: anthropicKey.value(),
@@ -164,11 +173,11 @@ exports.refinePlan = onCall(options, async (request) => {
         spent
       );
     }
-    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(proposed)), input.formVersion) : null;
+    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(proposed))), input.formVersion) : null;
     logRefineTranscript(input, reply, proposed, requests);
     await stats.recordCall(uid, "refine", spent, now);
     return {
-      reply: asString(reply.reply, ""),
+      reply: replyText,
       board,
       changes: board ? changes : [],
       quota: taken,
@@ -178,6 +187,18 @@ exports.refinePlan = onCall(options, async (request) => {
     throw asHttpsError(error);
   }
 });
+
+/** Said when a proposal changed nothing, in the app's languages; English for any other. */
+function nothingChangedReply(language) {
+  const lines = {
+    Polish: "Ta zmiana nic nie zmieniła w planie. Napisz dokładniej, co mam poprawić.",
+    German: "Diese Änderung hat am Plan nichts geändert. Schreib genauer, was ich korrigieren soll.",
+    Spanish: "Este cambio no modificó nada del plan. Dime con más detalle qué debo corregir.",
+    French: "Ce changement n’a rien modifié dans le plan. Dis-moi plus précisément ce que je dois corriger.",
+    Italian: "Questa modifica non ha cambiato nulla nel piano. Dimmi con più precisione cosa correggere.",
+  };
+  return lines[language] ?? "That change left the plan as it was. Tell me more precisely what to correct.";
+}
 
 /** The value as JSON with object keys sorted, so two boards compare by content, not key order. */
 const canonical = (value) =>
@@ -327,13 +348,13 @@ function parseNoteInput(data) {
   const rawWorkouts = Array.isArray(data.workouts) ? data.workouts.slice(0, MAX_WORKOUTS) : [];
   if (rawWorkouts.length === 0) throw new HttpsError("invalid-argument", "missing-workouts");
 
-  const workouts = rawWorkouts.map((workout) => ({
-    name: clamp(asString(workout?.name, ""), MAX_NAME_CHARS),
-    type: clamp(asString(workout?.type, ""), MAX_NAME_CHARS),
-    exercises: (Array.isArray(workout?.exercises) ? workout.exercises : [])
-      .slice(0, MAX_EXERCISES)
-      .map((exercise) => clamp(asString(exercise, ""), MAX_NAME_CHARS)),
-  }));
+  const workouts = rawWorkouts.map(noteWorkout);
+
+  // The warm-up's or cool-down's own block (an activation, a finisher): only a single cue can sit around it.
+  const hasSideBlock =
+    kind !== "both" && data.sideBlock && typeof data.sideBlock === "object" && !Array.isArray(data.sideBlock);
+  const sideBlock = hasSideBlock ? noteWorkout(data.sideBlock) : null;
+  const sideBlockFirst = sideBlock !== null && data.sideBlockFirst === true;
 
   // Asked for both cues, the model decides each length: one number cannot serve two.
   const duration = Number(data.durationMinutes);
@@ -344,7 +365,20 @@ function parseNoteInput(data) {
     kind,
     workouts,
     durationMinutes,
+    sideBlock,
+    sideBlockFirst,
     language: clamp(asString(data.language, "English"), MAX_LANGUAGE_CHARS),
+  };
+}
+
+/** One workout reduced to clamped names — the only shape a note request may carry. */
+function noteWorkout(workout) {
+  return {
+    name: clamp(asString(workout?.name, ""), MAX_NAME_CHARS),
+    type: clamp(asString(workout?.type, ""), MAX_NAME_CHARS),
+    exercises: (Array.isArray(workout?.exercises) ? workout.exercises : [])
+      .slice(0, MAX_EXERCISES)
+      .map((exercise) => clamp(asString(exercise, ""), MAX_NAME_CHARS)),
   };
 }
 

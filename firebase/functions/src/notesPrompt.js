@@ -1,16 +1,20 @@
 "use strict";
 
 const { BOUNDS } = require("./notesSchema");
+const { coachPersona } = require("./coachPersona");
 
 // A cue the athlete glances at on the gym floor, not an article: the length is the whole point.
 const warmUpSystem =
-  "You are a fitness coach. Write a warm-up cue for the given workout: at most 3 short lines, about 40 words in total. Line 1 names what to prime (joints, muscles, movement pattern) for these blocks. Lines 2–3 list 2–3 movements, each with a time or rep count. No introduction, no explanations, plain text only, no markdown, no bullets.";
+  `${coachPersona} ` +
+  "Write a warm-up cue for the given workout: at most 3 short lines, about 40 words in total. Line 1 names what to prime (joints, muscles, movement pattern) for these blocks. Lines 2–3 list 2–3 movements, each with a time or rep count. No introduction, no explanations, plain text only, no markdown, no bullets.";
 
 const coolDownSystem =
-  "You are a fitness coach. Write a cool-down cue for the given workout: at most 3 short lines, about 40 words in total. Line 1 names what to release after these blocks. Lines 2–3 list 2–3 stretches or breathing drills, each with a time. No introduction, no explanations, plain text only, no markdown, no bullets.";
+  `${coachPersona} ` +
+  "Write a cool-down cue for the given workout: at most 3 short lines, about 40 words in total. Line 1 names what to release after these blocks. Lines 2–3 list 2–3 stretches or breathing drills, each with a time. No introduction, no explanations, plain text only, no markdown, no bullets.";
 
 const bothSystem =
-  "You are a fitness coach. Write both a warm-up cue and a cool-down cue for the given workout. Each is at most 3 short lines, about 40 words in total. The warm-up names what to prime (joints, muscles, movement pattern) for these blocks, then 2–3 movements with a time or rep count. The cool-down names what to release after these blocks, then 2–3 stretches or breathing drills, each with a time. No introduction, no explanations, plain text only, no markdown, no bullets.";
+  `${coachPersona} ` +
+  "Write both a warm-up cue and a cool-down cue for the given workout. Each is at most 3 short lines, about 40 words in total. The warm-up names what to prime (joints, muscles, movement pattern) for these blocks, then 2–3 movements with a time or rep count. The cool-down names what to release after these blocks, then 2–3 stretches or breathing drills, each with a time. No introduction, no explanations, plain text only, no markdown, no bullets.";
 
 const baseSystem = (kind) => {
   if (kind === "warmUp") return warmUpSystem;
@@ -47,12 +51,20 @@ const chooseLength = (kind) => {
  * The client sends names only, never prose: the shape of the prompt stays here
  * so the request cannot be rewritten into something this key should not answer.
  */
-const userPrompt = (kind, workouts, durationMinutes) => {
+const userPrompt = (kind, workouts, durationMinutes, sideBlock = null, sideBlockFirst = false) => {
   const lines = ["Workout:"];
   for (const workout of workouts) {
-    lines.push(`- ${workout.name} (${workout.type})`);
-    for (const exercise of workout.exercises) {
-      lines.push(`  • ${exercise}`);
+    pushWorkout(lines, workout);
+  }
+  if (sideBlock && kind !== "both") {
+    const section = kind === "warmUp" ? "warm-up" : "cool-down";
+    const when = sideBlockFirst ? "before" : "after";
+    const rest = sideBlockFirst ? "after" : "before";
+    lines.push(`The ${section} already contains this block, done ${when} your cue:`);
+    pushWorkout(lines, sideBlock);
+    lines.push(`Your cue complements it: do not repeat its movements, and cover what comes ${rest} it.`);
+    if (typeof durationMinutes === "number") {
+      lines.push(`The duration below includes this block, so keep your part shorter.`);
     }
   }
   if (typeof durationMinutes === "number") {
@@ -68,6 +80,14 @@ const userPrompt = (kind, workouts, durationMinutes) => {
     lines.push(`\nWrite the ${verb} cue for this workout.`);
   }
   return lines.join("\n");
+};
+
+/** One workout as a name line followed by its exercises. */
+const pushWorkout = (lines, workout) => {
+  lines.push(`- ${workout.name} (${workout.type})`);
+  for (const exercise of workout.exercises) {
+    lines.push(`  • ${exercise}`);
+  }
 };
 
 module.exports = { systemPrompt, userPrompt };
