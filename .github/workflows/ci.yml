@@ -39,6 +39,32 @@ jobs:
       - name: Run tests
         run: swift test --package-path "${{ matrix.package }}"
 
+  # Server proxy behind scan, plan chat and training notes: guards, prompt and schema
+  # contracts, and the check that server enums still match the app's. Pure Node, no
+  # network, no secrets — seconds. No path filter: the enum contract reads Swift files.
+  # Pinned image, same reason as the macOS ones; Node 22 follows engines in package.json.
+  functions-tests:
+    name: functions-tests
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: firebase/functions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firebase/functions/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The glob, not the folder: `node --test test/` is read as a module path.
+      - name: Run tests
+        run: node --test test/*.test.js
+
   # Suites that need a simulator: the app target's reducer tests, and AppDatabase,
   # whose bundle cannot link on macOS (Sharing references a SwiftUICore symbol the
   # macOS build never emits). Minutes rather than seconds — a full build each.
