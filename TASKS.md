@@ -2233,3 +2233,28 @@
     - reviewers read each step; tried on a device, camera and crop work
     - later, to check: light colour enhancement (background division, mild gamma) only together with a test on 10–20 board photos; it may wash out faint marker
     - not done: a live board outline in the camera, a four-corner crop with perspective correction, several photos in one scan
+
+### IOS-00221 Heart-rate path logs that show, from the files alone, which hop lost a reading and for how long
+    - branch: `dev/IOS-00221/IOS-00221` (from develop)
+    - a test with several people could not say whether a heart-rate gap came from the sensor, the Watch send, the iPhone, the Bluetooth link or the iPad; the iPad logged in debug only and several error paths wrote to OSLog alone
+    - errors now reach the log files: a failed `start()` on the Watch, a failed delegate callback on the iPhone, a mirrored send that failed or timed out with how long the link had been down, a skipped or failed Bluetooth write, a rejected or undecodable write on the iPad host
+    - state changes are logged as edges: the Watch's sensor going silent and returning, the iPhone-to-iPad link connected, lost or timed out on joining, and on the iPad advertising, subscriptions and rejected writes (the first and every 50th; all of them in verbose mode)
+    - every log file opens with the app version, the OS and the UTC offset
+    - the iPad logger takes the time of the event and writes milliseconds; `PeerMirror` reaches it through `HostDiagnosticsSink`, so the package stays free of app code
+    - `AppLifecycleLog` writes the app going inactive, to the background and back, the device locking and unlocking, memory warnings, the thermal state and Low Power Mode
+    - verbose logs are a second switch under "Record workout logs" in Diagnostics: on in debug, off in release, sent to the Watch together with the recording switch
+    - `HeartRateTrace` is the only entry point of the trace and does nothing while the switch is off, so the normal path pays nothing
+    - with the switch on, every reading carries a number: `seq` and `sentAt` in `WorkoutMetrics`, `seq` in `HRSamplePayload`; a reading that arrives without one gets a negative number on the iPhone; empty fields are left out of the JSON, so the normal payload does not change
+    - the trace has the stages sensor, sent, rx batch, rx, tx and ui on the Watch, the iPhone and the iPad, with millisecond times, written to the same files as the normal log
+    - checked with the compiler in release and in debug, Swift 6: all of `SharedModels` and the Bluetooth files of `PeerMirror`
+    - each part (errors, state changes, trace) was read by independent reviewers before it was called done; the fixes after the last review were not read again
+    - built and run on the iPhone, the Watch and the iPad: one run with one athlete let every reading be followed by its number across the three devices, and each gap was placed on its hop
+    - not done: a run with several people
+    - not done: a line per retry of a send, a per-minute summary of the smallest delay per hop, a line telling whether a reading carried a trace
+    - not done: translations of the two new texts in Diagnostics ("Verbose logs" and its footer)
+    - not done: the iPad's heart-rate characteristic takes only writes without response, so the iPhone's goodbye (with response) is refused with "Writing is not permitted" and never reaches the iPad; the log shows "goodbye NOT confirmed" after every Leave
+    - the run showed the Watch app going silent ten seconds after the link returned and being started again by the system a minute later with no crash report; its recovery then ended the workout, so readings stopped for about a minute
+    - the Watch now writes lifecycle lines (active, inactive, background, foreground and the system's relaunch to recover a workout, each stamped with the time of the event, not of the write), and its 30-second heart-rate line, like the iPhone's, carries the memory the app may still use, so the next silence can be read as a sleep, a memory kill or a hang
+    - the Watch no longer prints a console line for every one-second clock tick from the iPhone; other events are still printed
+    - not done: the cause of that silence is unknown; it needs another run with these lines
+    - not done: a debug iPhone with a release Watch makes the Watch trace too, because the iPhone publishes its verbose switch
