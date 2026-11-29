@@ -73,6 +73,9 @@ extension JoinLiveClassFeature {
         /// Last metrics sample sent to the host — re-sent when the pause state changes between samples.
         var lastSentMetrics: WorkoutMetrics?
 
+        /// Number of the last reading this iPhone numbered itself, counting down from zero; used only while verbose logs are on.
+        var localTraceSeq = 0
+
         /// Zdekodowany QR payload po scan'ie. `nil` = jeszcze nie scanned.
         /// Ephemeral — NIE persistujemy. Reset na `.leaveTapped` wymusza ponowny scan
         /// przy następnym Join. `sessionToken` z payload'u wysyłany w `HRSamplePayload`.

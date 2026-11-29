@@ -238,10 +238,13 @@ private final class WatchSession: NSObject, WCSessionDelegate, @unchecked Sendab
         }
     }
 
-    /// Stores the iPhone's choice; switching off cancels queued logs and deletes the ones on the Watch.
+    /// Stores the iPhone's choices; switching off cancels queued logs and deletes the ones on the Watch.
     private func applyLogRecording(from context: [String: Any]) {
         guard let isEnabled = context[WatchContextKey.workoutLogRecording] as? Bool else { return }
         UserDefaults.standard.set(isEnabled, forKey: AppStorageKeys.workoutLogRecording)
+        if let isVerbose = context[WatchContextKey.workoutLogVerbose] as? Bool {
+            UserDefaults.standard.set(isVerbose, forKey: AppStorageKeys.workoutLogVerbose)
+        }
         // Debug builds always record, so this never deletes a developer's logs.
         guard !WorkoutLogStore.isRecordingEnabled else { return }
         for transfer in WCSession.default.outstandingFileTransfers

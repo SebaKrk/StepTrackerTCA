@@ -16,7 +16,7 @@ import OSLog
 /// app launches cannot push real workout logs out of the retention limit.
 ///
 /// HR readings are throttled to one entry per 30 seconds to keep the file readable;
-/// debug builds add a `[HR <stage>]` trace line for every reading at every stage.
+/// verbose logs add a `[HR <stage>]` trace line for every reading at every stage.
 public actor WorkoutFileLogger {
 
     public static let shared = WorkoutFileLogger()
@@ -44,6 +44,21 @@ public actor WorkoutFileLogger {
         "watch"
         #else
         "iphone"
+        #endif
+    }
+
+    /// App version, OS and power state for the file header.
+    private static var environmentLine: String {
+        let process = ProcessInfo.processInfo
+        return "app \(WorkoutLogStore.appVersionText) · \(devicePrefix) · OS \(process.operatingSystemVersionString) · lowPower=\(process.isLowPowerModeEnabled) · verbose=\(WorkoutLogStore.isVerboseEnabled) · lines local time, utc offset \(WorkoutLogStore.utcOffsetText)"
+    }
+
+    /// What the app may still allocate before the system ends it; empty where the call does not exist.
+    private static var freeMemoryText: String {
+        #if os(iOS) || os(watchOS)
+        return " · free memory \(os_proc_available_memory() / 1_048_576) MB"
+        #else
+        return ""
         #endif
     }
 
@@ -86,7 +101,7 @@ public actor WorkoutFileLogger {
         guard WorkoutLogStore.isRecordingEnabled else { return }
         startDate = Date()
         isWorkoutFile = true
-        let header = "=== Workout Log \(startDate) ===\n"
+        let header = "=== Workout Log \(startDate) ===\n\(Self.environmentLine)\n"
         try? header.write(to: fileURL, atomically: true, encoding: .utf8)
         lastHRLogDate = .distantPast
         hrReadingsSinceLastLine = 0
@@ -94,8 +109,8 @@ public actor WorkoutFileLogger {
         prune(now: startDate)
     }
 
-    /// Appends a timestamped line to the log file.
-    public func log(_ message: String) {
+    /// Appends a timestamped line to the log file; `date` is when the event happened.
+    public func log(_ message: String, at date: Date = Date()) {
         guard WorkoutLogStore.isRecordingEnabled else { return }
         let now = Date()
         rotateFileIfNeeded(at: now)
@@ -103,7 +118,7 @@ public actor WorkoutFileLogger {
             didPruneOnFirstWrite = true
             prune(now: now)
         }
-        let time = timeFormatter.string(from: now)
+        let time = timeFormatter.string(from: date)
         let line = "[\(time)] \(message)\n"
         append(line)
     }
@@ -115,19 +130,17 @@ public actor WorkoutFileLogger {
         hrReadingsSinceLastLine += 1
         guard now.timeIntervalSince(lastHRLogDate) >= hrLogInterval else { return }
         lastHRLogDate = now
-        log("HR: \(Int(bpm)) bpm (\(hrReadingsSinceLastLine) readings)")
+        log("HR: \(Int(bpm)) bpm (\(hrReadingsSinceLastLine) readings)\(Self.freeMemoryText)")
         hrReadingsSinceLastLine = 0
     }
 
-    /// Writes one heart-rate reading at one stage of its way from the sensor to a screen.
-    ///
-    /// Debug builds only: every reading at every stage is too much for a user's log.
-    /// `date` is taken by the caller, so the line shows when the stage happened, not when it was written.
-    public func logHRTrace(stage: String, bpm: Double, at date: Date) {
-        #if DEBUG
-        guard WorkoutLogStore.isRecordingEnabled else { return }
-        append("[\(traceTimeFormatter.string(from: date))] [HR \(stage)] \(Int(bpm)) bpm\n")
-        #endif
+    /// Writes one trace line for a reading at one hop; `date` is when the hop happened, and verbose logs must be on.
+    public func logHRTrace(stage: String, bpm: Double? = nil, at date: Date, seq: Int? = nil, detail: String? = nil) {
+        guard WorkoutLogStore.isVerboseEnabled else { return }
+        let number = seq.map { " #\($0)" } ?? ""
+        let reading = bpm.map { " \(Int($0)) bpm" } ?? ""
+        let extra = detail.map { " — \($0)" } ?? ""
+        append("[\(traceTimeFormatter.string(from: date))] [HR \(stage)\(number)]\(reading)\(extra)\n")
     }
 
     /// Returns the URL of the current log file.

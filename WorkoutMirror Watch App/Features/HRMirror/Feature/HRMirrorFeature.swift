@@ -60,10 +60,21 @@ struct HRMirrorFeature {
                     )
                 }
                 state.lastEffortSampleDate = sampleDate
+                var sensorResumedLog: Effect<Action> = .none
                 if bpm > 0 {
+                    if state.isHeartRateStale, let lastReading = state.lastSensorReadingDate {
+                        let silentSeconds = Int(sampleDate.timeIntervalSince(lastReading))
+                        sensorResumedLog = .run { _ in
+                            await WorkoutFileLogger.shared.log("[Sensor] resumed after \(silentSeconds)s of silence")
+                        }
+                    }
                     state.lastSensorReadingDate = sampleDate
                     state.isHeartRateStale = false
                 }
+                // The state above is what the screen renders, so this is the wrist's "shown" moment.
+                let shownTrace: Effect<Action> = WorkoutLogStore.isVerboseEnabled
+                    ? .run { [bpm, sampleDate] _ in HeartRateTrace.record(stage: "ui", bpm: bpm, at: sampleDate) }
+                    : .none
                 let zone = state.heartRateZone
                 // A zero is a sensor artifact, not a heart at rest; it must not answer the question.
                 let pauseReminder: Effect<Action> = bpm > 0 ? judgePause(&state, at: sampleDate) : .none
@@ -74,11 +85,9 @@ struct HRMirrorFeature {
                 // iPhone receives it in DefaultTrainingManager.didReceiveDataFromRemoteWorkoutSession.
                 return .merge(
                     pauseReminder,
+                    sensorResumedLog,
                     // Apart from the send, so tracing never delays the reading it measures.
-                    .run { [bpm, sampleDate] _ in
-                        // The state above is what the screen renders, so this is the wrist's "shown" moment.
-                        await WorkoutFileLogger.shared.logHRTrace(stage: "ui", bpm: bpm, at: sampleDate)
-                    },
+                    shownTrace,
                     .run { [watchWorkoutSessionClient = watchWorkoutSessionClient, bpm, zone, effortSecondsByZone] send in
                         let isDelivered = await watchWorkoutSessionClient.sendHRToRemote(bpm, Date(), effortSecondsByZone)
                         await WorkoutFileLogger.shared.logHRIfNeeded(bpm: bpm)
@@ -96,14 +105,19 @@ struct HRMirrorFeature {
 
             case .subSecondTick:
                 // The sensor reports every 5 s; this tick is the only clock that notices it went silent.
+                var sensorSilentLog: Effect<Action> = .none
                 if !state.isHeartRateStale,
                    let lastReading = state.lastSensorReadingDate,
                    now.timeIntervalSince(lastReading) > Self.heartRateStaleSeconds {
                     state.isHeartRateStale = true
+                    let thresholdSeconds = Int(Self.heartRateStaleSeconds)
+                    sensorSilentLog = .run { _ in
+                        await WorkoutFileLogger.shared.log("[Sensor] silent >\(thresholdSeconds)s — no reading from the wrist sensor")
+                    }
                 }
-                guard !state.isPaused else { return .none }
+                guard !state.isPaused else { return sensorSilentLog }
                 state.elapsedSeconds += 0.1
-                return .none
+                return sensorSilentLog
 
             case .view(.pauseReminderResumeTapped):
                 state.isPauseReminderPresented = false

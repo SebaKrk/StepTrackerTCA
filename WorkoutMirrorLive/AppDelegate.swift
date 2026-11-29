@@ -45,6 +45,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         // Before anything async: the system requires every task identifier to be
         // registered by the time this method returns, or it traps on submit.
         registerReadinessRefresh()
+        // Background, lock, thermal and power edges explain a gap by the app itself.
+        AppLifecycleLog.start { message in
+            Task { await WorkoutFileLogger.shared.log(message) }
+        }
 
         Task {
             await startBackgroundDelivery()

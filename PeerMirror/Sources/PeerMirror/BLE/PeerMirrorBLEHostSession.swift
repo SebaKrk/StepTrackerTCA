@@ -101,6 +101,9 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
     /// re-sent oldest-first from `peripheralManagerIsReady(toUpdateSubscribers:)`.
     var pendingRecapNotifies: [(data: Data, central: CBCentral)] = []
 
+    /// Rejected writes per reason since the host started; unless verbose logs are on, only the first and every 50th is written.
+    private var rejectedWriteCounts: [String: Int] = [:]
+
     /// Callback dla `.connected(deviceID:nick:)` i `.disconnected(deviceID:)` eventów.
     /// Wywoływane z main thread (CBPeripheralManager delegate queue = nil).
     let onPeerEvent: @Sendable (PeerEvent) -> Void
@@ -160,6 +163,7 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         // Wyślij "class ended" notify do wszystkich subskrybowanych peers PRZED teardown.
         // Sentinel byte 0xFF (1 byte, distinct od JSON HR payloads ~150 bytes). Peer-side
         // reagent na to żeby reset state + zniknąć z toolbar icon, NIE schodzić do .searching.
+        HostDiagnosticsSink.write("host stopping — \(connectedCentrals.count) peer(s) connected")
         broadcastClassEnded()
 
         peripheralManager.stopAdvertising()
@@ -190,6 +194,36 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
             onSubscribedCentrals: nil
         )
         Self.logger.info("Class ended broadcast — success=\(success)")
+        HostDiagnosticsSink.write("class ended broadcast — success=\(success)")
+    }
+
+    /// Counts a rejected write by reason, so a peer that keeps writing cannot flood the diagnostics; verbose logs keep every one.
+    private func noteRejectedWrite(kind: String, detail: @autoclosure () -> String) {
+        let count = (rejectedWriteCounts[kind] ?? 0) + 1
+        rejectedWriteCounts[kind] = count
+        guard WorkoutLogStore.isVerboseEnabled || count == 1 || count % 50 == 0 else { return }
+        HostDiagnosticsSink.write("write rejected — \(kind) (\(count) so far): \(detail())")
+    }
+
+    /// `domain#code: text` for a diagnostic line; the CoreBluetooth code names the cause.
+    private static func reasonText(for error: any Error) -> String {
+        let nsError = error as NSError
+        return "\(nsError.domain)#\(nsError.code): \(nsError.localizedDescription)"
+    }
+
+    /// Short text for a payload that failed to decode; a write cut short shows up as `dataCorrupted`.
+    private static func decodeFailureText(for error: any Error) -> String {
+        guard let decodingError = error as? DecodingError else { return "\(error)" }
+        switch decodingError {
+        case .dataCorrupted(let context):
+            return "dataCorrupted (\(context.debugDescription))"
+        case .keyNotFound(let key, _):
+            return "keyNotFound (\(key.stringValue))"
+        case .typeMismatch(_, let context), .valueNotFound(_, let context):
+            return "type or value problem at \(context.codingPath.map(\.stringValue).joined(separator: "."))"
+        @unknown default:
+            return "unknown decoding error"
+        }
     }
 }
 
@@ -207,21 +241,26 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             ]
             peripheral.startAdvertising(advertisementData)
             Self.logger.info("Advertising started as \(self.displayName, privacy: .public)")
+            HostDiagnosticsSink.write("state: poweredOn — service added, advertising requested as \(displayName)")
 
         case .poweredOff:
             Self.logger.error("Bluetooth powered off")
+            HostDiagnosticsSink.write("state: poweredOff")
 
         case .unauthorized:
             Self.logger.error("Bluetooth permission denied")
+            HostDiagnosticsSink.write("state: unauthorized — Bluetooth permission denied")
 
         case .unsupported:
             Self.logger.error("Bluetooth LE unsupported on this device")
+            HostDiagnosticsSink.write("state: unsupported — no Bluetooth LE on this device")
 
         case .resetting:
             // Transient state — system rebuilds BLE stack. Recovery jest implicit:
             // po .resetting → .poweredOn Apple, `peripheral.add(service)` + `startAdvertising`
             // odpalą się ponownie z gałęzi `.poweredOn`.
             Self.logger.warning("BLE stack resetting — peripheral connections will re-establish after .poweredOn")
+            HostDiagnosticsSink.write("state: resetting — BLE stack rebuild")
 
         case .unknown:
             Self.logger.debug("Peripheral state .unknown (initial transient state)")
@@ -238,6 +277,20 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
     ) {
         if let error {
             Self.logger.error("Failed to add service: \(error.localizedDescription, privacy: .public)")
+            HostDiagnosticsSink.write("add service FAILED: \(Self.reasonText(for: error))")
+        }
+    }
+
+    /// Logs whether advertising really began; the system reports a failure only here.
+    public func peripheralManagerDidStartAdvertising(
+        _ peripheral: CBPeripheralManager,
+        error: Error?
+    ) {
+        if let error {
+            Self.logger.error("Advertising failed: \(error.localizedDescription, privacy: .public)")
+            HostDiagnosticsSink.write("advertising FAILED: \(Self.reasonText(for: error))")
+        } else {
+            HostDiagnosticsSink.write("advertising started")
         }
     }
 
@@ -251,6 +304,7 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
         // peer'a po stabilnym identifierze (subscribe sam daje tylko BLE-level `central.identifier`).
         // Tile w UI pojawi się przy pierwszym sample (latency typowo <2s).
         Self.logger.info("Central subscribed: \(central.identifier.uuidString, privacy: .public)")
+        HostDiagnosticsSink.write("central subscribed: id=\(central.identifier.uuidString.prefix(8)) maxUpdate=\(central.maximumUpdateValueLength) B")
     }
 
     public func peripheralManager(
@@ -266,11 +320,13 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
               let info = connectedCentrals.removeValue(forKey: deviceID) else {
             // Subscribe bez żadnego write — nic nie emit'owaliśmy, nie ma czego cofać.
             Self.logger.info("Central unsubscribed without registered deviceID: \(identifier.uuidString, privacy: .public)")
+            HostDiagnosticsSink.write("central unsubscribed without a registered deviceID: id=\(identifier.uuidString.prefix(8))")
             return
         }
         // Emit `.suspended` (NIE `.disconnected`) — service buforuje 10s grace period,
         // peer może wrócić w tym oknie i wtedy emit'ujemy `.reconnected` zamiast `.disconnected`.
         onPeerEvent(.suspended(deviceID: deviceID, nick: info.nick))
+        HostDiagnosticsSink.write("central unsubscribed: id=\(identifier.uuidString.prefix(8)) deviceID=\(deviceID.uuidString.prefix(8)) nick=\(info.nick)")
         Self.logger.info(
             "Peer suspended deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(info.nick, privacy: .public) — entering grace period"
         )
@@ -281,12 +337,22 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
         didReceiveWrite requests: [CBATTRequest]
     ) {
         for request in requests {
-            guard request.characteristic.uuid == BLEServiceConstants.hrStreamCharacteristicUUID,
-                  let data = request.value,
-                  let payload = try? JSONDecoder().decode(HRSamplePayload.self, from: data)
-            else {
+            guard request.characteristic.uuid == BLEServiceConstants.hrStreamCharacteristicUUID else { continue }
+            guard let data = request.value else {
+                noteRejectedWrite(kind: "no value", detail: "central=\(request.central.identifier.uuidString.prefix(8))")
                 continue
             }
+            let payload: HRSamplePayload
+            do {
+                payload = try JSONDecoder().decode(HRSamplePayload.self, from: data)
+            } catch {
+                noteRejectedWrite(kind: "not decodable", detail: "\(data.count) B, \(Self.decodeFailureText(for: error)), central=\(request.central.identifier.uuidString.prefix(8))")
+                continue
+            }
+
+            HostDiagnosticsSink.trace(
+                "[HR rx\(payload.seq.map { " #\($0)" } ?? "")] \(payload.bpm) bpm — dev=\(payload.deviceID.uuidString.prefix(8)) size=\(data.count) B \(payload.traceFlags) phone to iPad \(Int(Date().timeIntervalSince(payload.timestamp) * 1000)) ms, includes the clock offset"
+            )
 
             let identifier = request.central.identifier
             let deviceID = payload.deviceID
@@ -300,12 +366,14 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
                     centralToDevice.removeValue(forKey: info.centralIdentifier)
                     centralObjects.removeValue(forKey: deviceID)
                     onPeerEvent(.disconnected(deviceID: deviceID, reason: .goodbye))
+                    HostDiagnosticsSink.write("goodbye: deviceID=\(deviceID.uuidString.prefix(8)) nick=\(info.nick)")
                     Self.logger.info(
                         "Peer ended class gracefully — deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(info.nick, privacy: .public)"
                     )
                 } else {
                     // Edge case: goodbye payload przyszedł od peer'a który nie był w connectedCentrals
                     // (np. host już cancel'ował go w stop()). Log + skip.
+                    HostDiagnosticsSink.write("goodbye from an unknown peer: deviceID=\(deviceID.uuidString.prefix(8))")
                     Self.logger.info(
                         "Goodbye from unknown peer deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) — skipping"
                     )
@@ -322,6 +390,7 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
                     Self.logger.warning(
                         "Rejected peer with invalid sessionToken — deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(payload.nick, privacy: .public) token=\(payload.sessionToken.uuidString.prefix(8), privacy: .public)"
                     )
+                    noteRejectedWrite(kind: "invalid session token", detail: "deviceID=\(deviceID.uuidString.prefix(8)) token=\(payload.sessionToken.uuidString.prefix(8))")
                     // NIE forward'ujemy onSample dla odrzuconych peer'ów — żaden tile
                     // ani %HR update'ów dla nieautoryzowanego connection.
                     continue

@@ -82,6 +82,14 @@ public struct WorkoutMetrics: Equatable, Sendable, Codable {
     /// `nil` from the iPhone's own session or an older Watch — optional keeps the payload backward-compatible.
     public var isLowPowerModeEnabled: Bool?
 
+    // MARK: - Tracing
+
+    /// Running number of this reading on the Watch, for matching log lines across devices; `nil` unless verbose logs are on.
+    public var seq: Int?
+
+    /// Watch clock at send time; `nil` unless verbose logs are on.
+    public var sentAt: Date?
+
     // MARK: - Lifecycle
 
     public init(
@@ -96,7 +104,9 @@ public struct WorkoutMetrics: Equatable, Sendable, Codable {
         recentAverageSpeed: Double? = nil,
         lastKilometerSpeed: Double? = nil,
         effortSecondsByZone: [String: TimeInterval]? = nil,
-        isLowPowerModeEnabled: Bool? = nil
+        isLowPowerModeEnabled: Bool? = nil,
+        seq: Int? = nil,
+        sentAt: Date? = nil
     ) {
         self.averageHeartRate = averageHeartRate
         self.heartRate = heartRate
@@ -110,6 +120,8 @@ public struct WorkoutMetrics: Equatable, Sendable, Codable {
         self.lastKilometerSpeed = lastKilometerSpeed
         self.effortSecondsByZone = effortSecondsByZone
         self.isLowPowerModeEnabled = isLowPowerModeEnabled
+        self.seq = seq
+        self.sentAt = sentAt
     }
 
 }

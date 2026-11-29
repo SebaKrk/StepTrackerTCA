@@ -24,9 +24,11 @@ extension PeerMirrorBLEPeerSession: CBCentralManagerDelegate {
 
         case .unauthorized:
             Self.logger.error("Bluetooth permission denied")
+            fileLog("central state: unauthorized — Bluetooth permission denied")
 
         case .unsupported:
             Self.logger.error("Bluetooth LE unsupported on this device")
+            fileLog("central state: unsupported — no Bluetooth LE on this device")
 
         case .resetting:
             // Transient state — the system rebuilds the BLE stack. Recovery is implicit:
@@ -52,7 +54,7 @@ extension PeerMirrorBLEPeerSession: CBCentralManagerDelegate {
         let rssi = RSSI.intValue
         guard rssi >= Self.rssiThreshold else {
             // Weak signal — the user is probably not in the room. Ignored.
-            fileLog("discovered RSSI=\(rssi)dBm — REJECTED (gate \(Self.rssiThreshold))")
+            debugLog("discovered RSSI=\(rssi)dBm — REJECTED (gate \(Self.rssiThreshold))")
             return
         }
 
@@ -91,7 +93,7 @@ extension PeerMirrorBLEPeerSession: CBCentralManagerDelegate {
         Self.logger.error(
             "Connect failed: \(error?.localizedDescription ?? "unknown", privacy: .public)"
         )
-        fileLog("connect FAILED: \(error?.localizedDescription ?? "unknown")")
+        fileLog("connect FAILED: \(reasonText(for: error, fallback: "unknown"))")
         hostPeripheral = nil
         hrCharacteristic = nil
         scheduleReconnect()
@@ -105,7 +107,8 @@ extension PeerMirrorBLEPeerSession: CBCentralManagerDelegate {
         Self.logger.info(
             "Disconnected: \(peripheral.identifier.uuidString, privacy: .public) error=\(error?.localizedDescription ?? "clean", privacy: .public)"
         )
-        fileLog("disconnected: \(error?.localizedDescription ?? "clean")")
+        fileLog("disconnected: \(reasonText(for: error, fallback: "clean"))")
+        resetWriteQueueNote()
         onPeerEvent(.disconnected(deviceID: peripheral.identifier, reason: .connectionLost))
         hostPeripheral = nil
         hrCharacteristic = nil

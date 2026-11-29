@@ -36,17 +36,37 @@ public actor MirroringSendHealth {
 
     private var consecutiveFailures = 0
 
+    /// When the first failure of the current outage was recorded; `nil` while the link works.
+    private var downSince: Date?
+
     func recordFailure(_ error: any Error) async {
         consecutiveFailures += 1
         if consecutiveFailures == 1 {
-            await WorkoutFileLogger.shared.log("[Send] link DOWN — first failure: \(error)")
+            downSince = Date()
+            await WorkoutFileLogger.shared.log("[Send] link DOWN — first failure: \(Self.describe(error))")
         }
     }
 
     func recordSuccess() async {
         guard consecutiveFailures > 0 else { return }
-        await WorkoutFileLogger.shared.log("[Send] link RESTORED — after \(consecutiveFailures) failed send(s)")
+        let downSeconds = downSince.map { Int(Date().timeIntervalSince($0)) } ?? 0
+        await WorkoutFileLogger.shared.log("[Send] link RESTORED — after >\(downSeconds)s, \(consecutiveFailures) failed send(s)")
         consecutiveFailures = 0
+        downSince = nil
+    }
+
+    /// One short text per failure: a timeout, or `domain#code` of the HealthKit error.
+    private static func describe(_ error: any Error) -> String {
+        if let sendError = error as? MirroringSendError {
+            switch sendError {
+            case .timedOut(let seconds):
+                return "timed out after \(Int(seconds))s"
+            case .failed(let underlying):
+                guard let nsError = underlying as NSError? else { return "failed, no error info" }
+                return "\(nsError.domain)#\(nsError.code): \(nsError.localizedDescription)"
+            }
+        }
+        return "\(error)"
     }
 }
 

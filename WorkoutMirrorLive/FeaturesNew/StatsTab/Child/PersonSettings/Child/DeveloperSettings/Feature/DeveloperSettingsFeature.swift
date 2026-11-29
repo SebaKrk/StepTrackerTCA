@@ -8,6 +8,7 @@
 import ComposableArchitecture
 import Foundation
 import IssueReporting
+import SharedModels
 
 @Reducer
 struct DeveloperSettingsFeature {
@@ -59,6 +60,16 @@ struct DeveloperSettingsFeature {
                         diagnosticsClient.discardBundles()
                     }
                     await watchConnectivityClient.publishWorkoutLogRecording(isRecording)
+                }
+
+            case .view(.verboseWorkoutLogsToggled):
+                guard state.attachesWorkoutLogs else { return .none }
+                let isVerbose = !state.isVerboseWorkoutLogs
+                state.$isVerboseWorkoutLogs.withLock { $0 = isVerbose }
+
+                // The same publish carries both choices to the Watch.
+                return .run { [watchConnectivityClient] _ in
+                    await watchConnectivityClient.publishWorkoutLogRecording(WorkoutLogStore.isRecordingEnabled)
                 }
 
             case .view(.sendDiagnosticsTapped):

@@ -9,6 +9,7 @@ import CoreBluetooth
 import Foundation
 import OSLog
 import SharedModels
+import os
 
 /// Peer role in Bluetooth Low Energy — used by the iPhone (the athlete joining a class).
 ///
@@ -72,6 +73,17 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
     /// Without it a stale `connect()` can hang ~30s before Apple's `didFailToConnect`.
     var connectTimeoutTask: Task<Void, Never>?
 
+    // MARK: - Send health
+
+    /// Payloads skipped since the link last carried one; the first skip is logged, the rest are counted.
+    private let skippedSends = OSAllocatedUnfairLock(initialState: 0)
+
+    /// Writes handed over while the BLE write queue was full; the first one is logged, the rest are counted.
+    private let writesWhileQueueFull = OSAllocatedUnfairLock(initialState: 0)
+
+    /// Largest payload written so far, in bytes; each new maximum is logged.
+    private let largestPayloadBytes = OSAllocatedUnfairLock(initialState: 0)
+
     // MARK: - Callbacks
 
     let onPeerEvent: @Sendable (PeerEvent) -> Void
@@ -113,14 +125,90 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
         guard let peripheral = hostPeripheral,
               let characteristic = hrCharacteristic,
               peripheral.state == .connected
-        else { return }
+        else {
+            noteSkippedSend(reason: "no link to the iPad")
+            return
+        }
 
         do {
             let data = try JSONEncoder().encode(payload)
+            noteSendAfterSkips()
+            let isQueueFull = !peripheral.canSendWriteWithoutResponse
+            noteWriteQueue(isFull: isQueueFull)
+            noteLargestPayload(data.count)
             // writeWithoutResponse: idempotent stream, no ACK overhead, a lost sample is fine.
             peripheral.writeValue(data, for: characteristic, type: .withoutResponse)
+            HeartRateTrace.record(
+                stage: "tx",
+                bpm: Double(payload.bpm),
+                seq: payload.seq,
+                detail: "dev=\(payload.deviceID.uuidString.prefix(8)) size=\(data.count) B queueFull=\(isQueueFull) \(payload.traceFlags)"
+            )
         } catch {
             Self.logger.error("Encode failed: \(error.localizedDescription, privacy: .public)")
+            noteSkippedSend(reason: "encode failed — \(error.localizedDescription)")
+        }
+    }
+
+    /// Counts a payload that could not be sent; only the first one of a streak is written to the file.
+    private func noteSkippedSend(reason: String) {
+        let skipped = skippedSends.withLock { count -> Int in
+            count += 1
+            return count
+        }
+        if skipped == 1 {
+            fileLog("send DROPPED — \(reason)")
+        }
+    }
+
+    /// Closes a streak of skipped payloads with one line saying how many there were.
+    private func noteSendAfterSkips() {
+        let skipped = skippedSends.withLock { count -> Int in
+            let skipped = count
+            count = 0
+            return skipped
+        }
+        if skipped > 0 {
+            fileLog("send RESUMED — \(skipped) payload(s) were skipped")
+        }
+    }
+
+    /// Logs the edges of a full BLE write queue, where a write without response is only best-effort.
+    private func noteWriteQueue(isFull: Bool) {
+        if isFull {
+            let count = writesWhileQueueFull.withLock { count -> Int in
+                count += 1
+                return count
+            }
+            if count == 1 {
+                fileLog("write queue FULL — payloads are best-effort")
+            }
+        } else {
+            let count = writesWhileQueueFull.withLock { count -> Int in
+                let previous = count
+                count = 0
+                return previous
+            }
+            if count > 0 {
+                fileLog("write queue OK again — \(count) payload(s) were best-effort")
+            }
+        }
+    }
+
+    /// Forgets a streak of full-queue writes that belonged to a link that is gone.
+    func resetWriteQueueNote() {
+        writesWhileQueueFull.withLock { $0 = 0 }
+    }
+
+    /// Logs each new maximum payload size, to compare with the write limit logged at connect.
+    private func noteLargestPayload(_ bytes: Int) {
+        let isNewMaximum = largestPayloadBytes.withLock { largest -> Bool in
+            guard bytes > largest else { return false }
+            largest = bytes
+            return true
+        }
+        if isNewMaximum {
+            fileLog("largest payload so far: \(bytes) B")
         }
     }
 
@@ -179,7 +267,7 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
 
     func startScanning() {
         guard centralManager.state == .poweredOn, !centralManager.isScanning else {
-            fileLog("scan SKIPPED (state=\(centralManager.state.rawValue) scanning=\(centralManager.isScanning))")
+            debugLog("scan SKIPPED (state=\(centralManager.state.rawValue) scanning=\(centralManager.isScanning))")
             return
         }
         centralManager.scanForPeripherals(
@@ -187,7 +275,7 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
         )
         Self.logger.info("Scanning started")
-        fileLog("scan started")
+        debugLog("scan started")
     }
 
     /// Pending connect to the known host. iOS completes the connection once the host is back
@@ -248,17 +336,24 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
         }
     }
 
-    // MARK: - Diagnostics (DEBUG only)
+    // MARK: - Diagnostics
 
-    /// Mirrors key BLE lifecycle events into the shared workout file log so they
-    /// interleave with HR readings — making reconnect failures visible without a Mac.
-    /// No-op in release. Fire-and-forget Task: sub-second ordering not guaranteed,
-    /// but every line carries an `HH:mm:ss` timestamp.
-    #if DEBUG
+    /// Writes a link edge to the workout file log in every build; the logger honours the user's toggle.
     func fileLog(_ message: String) {
         Task { await WorkoutFileLogger.shared.log("[BLE-Peer] \(message)") }
     }
-    #else
-    func fileLog(_ message: String) {}
-    #endif
+
+    /// `domain#code: text` for a log line; the CoreBluetooth code names the cause.
+    func reasonText(for error: (any Error)?, fallback: String) -> String {
+        guard let nsError = error as NSError? else { return fallback }
+        return "\(nsError.domain)#\(nsError.code): \(nsError.localizedDescription)"
+    }
+
+    /// Per-discovery and per-cycle noise; Debug builds only, and the text is not built in Release.
+    func debugLog(_ message: @autoclosure () -> String) {
+        #if DEBUG
+        let text = message()
+        Task { await WorkoutFileLogger.shared.log("[BLE-Peer] \(text)") }
+        #endif
+    }
 }
