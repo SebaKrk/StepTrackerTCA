@@ -8,6 +8,7 @@
 import AppDatabase
 import ComposableArchitecture
 import PeerMirror
+import SharedModels
 import SwiftUI
 
 @main
@@ -22,6 +23,13 @@ struct GymRoomApp: App {
     private let databaseFailure: String?
 
     init() {
+        // The package cannot reach the iPad's log file, so the host's BLE lines are routed here.
+        HostDiagnosticsSink.install { message, date in
+            Task { await GymRoomFileLogger.shared.log(message, at: date) }
+        }
+        AppLifecycleLog.start { message in
+            Task { await GymRoomFileLogger.shared.log(message) }
+        }
         // Bootstrap SQLiteData PRZED init store — `@Dependency(\.defaultDatabase)`
         // w children reducers (gymClassClient → database.read/write) wymaga aktywnej
         // bazy. Migration v7_gymRoom wykonuje się tu po raz pierwszy: tworzy 3 tabele

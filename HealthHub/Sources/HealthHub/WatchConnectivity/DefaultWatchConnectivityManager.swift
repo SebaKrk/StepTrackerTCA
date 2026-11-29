@@ -345,7 +345,7 @@ public final class DefaultWatchConnectivityManager: NSObject, WatchConnectivityM
         Logger.wc.info("publishReadinessLocked")
     }
 
-    /// Tells the paired Watch whether workout logs are to be recorded.
+    /// Tells the paired Watch whether workout logs are to be recorded, and whether they trace every reading.
     ///
     /// - Throws: `WatchConnectivityError.sessionNotActivated` if the session is not active.
     public func publishWorkoutLogRecording(_ isEnabled: Bool) async throws {
@@ -357,8 +357,9 @@ public final class DefaultWatchConnectivityManager: NSObject, WatchConnectivityM
 
         try updateContext(of: session) { context in
             context[WatchContextKey.workoutLogRecording] = isEnabled
+            context[WatchContextKey.workoutLogVerbose] = WorkoutLogStore.isVerboseEnabled
         }
-        Logger.wc.info("publishWorkoutLogRecording → \(isEnabled)")
+        Logger.wc.info("publishWorkoutLogRecording → \(isEnabled), verbose \(WorkoutLogStore.isVerboseEnabled)")
     }
 
     /// Changes keys in the context already sent; a bare update would drop every other key.

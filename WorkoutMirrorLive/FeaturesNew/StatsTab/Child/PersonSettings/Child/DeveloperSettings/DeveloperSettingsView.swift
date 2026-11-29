@@ -42,10 +42,19 @@ struct DeveloperSettingsView: View {
     private var workoutLogsSection: some View {
         Section {
             recordWorkoutLogsToggle
+            verboseWorkoutLogsToggle
         } header: {
             Text(String(localized: "Workout logs"))
         } footer: {
+            workoutLogsFooter
+        }
+    }
+
+    /// What is recorded, then what verbose logs add on top.
+    private var workoutLogsFooter: some View {
+        VStack(alignment: .leading, spacing: 8) {
             Text(workoutLogsFooterText)
+            Text(verboseWorkoutLogsFooterText)
         }
     }
 
@@ -78,6 +87,15 @@ struct DeveloperSettingsView: View {
         .tint(.green)
         // Switching off sweeps the temporary folder, which would pull a bundle being built from under it.
         .disabled(store.isWorkoutLogRecordingForced || store.isBuildingDiagnostics)
+    }
+
+    /// Switch for tracing every reading; it works only while recording is on.
+    private var verboseWorkoutLogsToggle: some View {
+        Toggle(isOn: verboseWorkoutLogs) {
+            Text(String(localized: "Verbose logs"))
+        }
+        .tint(.green)
+        .disabled(!store.attachesWorkoutLogs || store.isBuildingDiagnostics)
     }
 
     private var attachDatabaseToggle: some View {
@@ -136,6 +154,14 @@ struct DeveloperSettingsView: View {
         )
     }
 
+    /// On only while recording is on too, because nothing is traced otherwise.
+    private var verboseWorkoutLogs: Binding<Bool> {
+        Binding(
+            get: { store.attachesWorkoutLogs && store.isVerboseWorkoutLogs },
+            set: { _ in send(.verboseWorkoutLogsToggled) }
+        )
+    }
+
     private var attachesDatabase: Binding<Bool> {
         Binding(
             get: { store.includesDatabaseInDiagnostics },
@@ -165,6 +191,11 @@ struct DeveloperSettingsView: View {
     }
 
     // MARK: - Text
+
+    /// Says that verbose logs trace every reading, which makes the file much larger.
+    private var verboseWorkoutLogsFooterText: String {
+        String(localized: "Verbose logs add a line for every heart rate reading on its way from the Watch to the iPhone and the iPad, and make the logs much larger. Use them for a test.")
+    }
 
     /// Says what is recorded, for how long, and that switching off deletes it.
     private var workoutLogsFooterText: String {

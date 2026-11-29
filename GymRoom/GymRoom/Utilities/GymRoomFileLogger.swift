@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SharedModels
 
 /// File-based logger dla iPad GymRoom — analog `WorkoutFileLogger` z SharedModels
 /// (używany w WorkoutMirrorLive iPhone). Zapisuje timestamped events do plików
@@ -20,6 +21,8 @@ import Foundation
 /// - `[Class]` — session lifecycle (start, end, ERROR)
 /// - `[Session]` — DB persistence events
 /// - `[Peer]` — peer connect/suspend/reconnect/disconnect
+/// - `[BLE-Host]` — iPad BLE host: state, advertising, subscriptions, rejected writes
+/// - `[Lifecycle]` — app in background, device lock, thermal state, low power mode
 ///
 /// **Debug-only** — wszystkie metody są no-op w release builds.
 public actor GymRoomFileLogger {
@@ -39,9 +42,12 @@ public actor GymRoomFileLogger {
             .appendingPathComponent("ipad_gymroom_log_\(timestamp).txt")
     }
 
+    /// `false` until the first `reset()`, so lines before any class started do not create stray files.
+    private var isFileStarted = false
+
     private let timeFormatter: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "HH:mm:ss"
+        f.dateFormat = "HH:mm:ss.SSS"
         return f
     }()
 
@@ -52,15 +58,17 @@ public actor GymRoomFileLogger {
     public func reset() {
         #if DEBUG
         startDate = Date()
-        let header = "=== GymRoom Class Log \(startDate) ===\n"
+        isFileStarted = true
+        let header = "=== GymRoom Class Log \(startDate) ===\napp \(WorkoutLogStore.appVersionText) · OS \(ProcessInfo.processInfo.operatingSystemVersionString) · verbose=\(WorkoutLogStore.isVerboseEnabled) · lines local time with milliseconds, utc offset \(WorkoutLogStore.utcOffsetText)\n"
         try? header.write(to: fileURL, atomically: true, encoding: .utf8)
         #endif
     }
 
-    /// Append timestamped line do bieżącego pliku log'u. Debug-only.
-    public func log(_ message: String) {
+    /// Appends a timestamped line to the current log file; `date` is when the event happened. Debug-only.
+    public func log(_ message: String, at date: Date = Date()) {
         #if DEBUG
-        let time = timeFormatter.string(from: Date())
+        guard isFileStarted else { return }
+        let time = timeFormatter.string(from: date)
         let line = "[\(time)] \(message)\n"
         append(line)
         #endif
@@ -74,8 +82,10 @@ public actor GymRoomFileLogger {
     private func append(_ line: String) {
         guard let data = line.data(using: .utf8) else { return }
         if let handle = try? FileHandle(forWritingTo: fileURL) {
-            handle.seekToEndOfFile()
-            handle.write(data)
+            // Throwing calls only (the others crash on a full disk); a failed seek must not write at offset 0.
+            if (try? handle.seekToEnd()) != nil {
+                try? handle.write(contentsOf: data)
+            }
             try? handle.close()
         } else {
             try? data.write(to: fileURL)

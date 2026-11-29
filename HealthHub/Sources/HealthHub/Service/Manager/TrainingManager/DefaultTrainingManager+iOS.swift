@@ -143,8 +143,8 @@ extension DefaultTrainingManager {
 // MARK: - iOS-specific Data Handling
 extension DefaultTrainingManager {
     
-    /// Process various types of data received from Apple Watch
-    internal func processReceivedWatchData(_ data: Data) throws {
+    /// Process various types of data received from Apple Watch; `receivedAt` is when the system delivered it.
+    internal func processReceivedWatchData(_ data: Data, receivedAt: Date = Date()) throws {
         // Try different data formats in order of likelihood
 
         // 1. Try WorkoutElapsedTime (for time synchronization)
@@ -155,10 +155,19 @@ extension DefaultTrainingManager {
         }
 
         // 2. Try custom WorkoutMetrics (JSON format)
-        if let receivedMetrics = try? JSONDecoder().decode(WorkoutMetrics.self, from: data) {
+        if var receivedMetrics = try? JSONDecoder().decode(WorkoutMetrics.self, from: data) {
             Logger.trainingManager.info("processReceivedWatchData → WorkoutMetrics: HR=\(receivedMetrics.heartRate, format: .fixed(precision: 0)) energy=\(receivedMetrics.activeEnergy, format: .fixed(precision: 1))")
-            let receivedAt = Date()
-            Task { await WorkoutFileLogger.shared.logHRTrace(stage: "rx", bpm: receivedMetrics.heartRate, at: receivedAt) }
+            // An older Watch sends no number, so the iPhone numbers the reading here and every later hop shares it.
+            if receivedMetrics.seq == nil, WorkoutLogStore.isVerboseEnabled {
+                receivedMetrics.seq = Self.nextLocalTraceSeq()
+            }
+            HeartRateTrace.record(
+                stage: "rx",
+                bpm: receivedMetrics.heartRate,
+                at: receivedAt,
+                seq: receivedMetrics.seq,
+                detail: receivedMetrics.sentAt.map { "watch to iPhone \(Int(receivedAt.timeIntervalSince($0) * 1000)) ms, includes the clock offset" }
+            )
             handleWorkoutMetricsUpdate(receivedMetrics)
             return
         }
@@ -180,8 +189,19 @@ extension DefaultTrainingManager {
         Logger.trainingManager.notice("processReceivedWatchData: unrecognized data format (\(data.count) bytes)")
     }
     
+    /// Counts down from zero, so a negative number marks a reading this iPhone numbered itself.
+    private static let localTraceSeq = OSAllocatedUnfairLock(initialState: 0)
+
+    /// Returns the next number for a reading that came without one.
+    private static func nextLocalTraceSeq() -> Int {
+        localTraceSeq.withLock { count -> Int in
+            count -= 1
+            return count
+        }
+    }
+
     // MARK: - Private Data Processing Methods
-    
+
     private func handleElapsedTimeUpdate(_ elapsedTime: WorkoutElapsedTime) {
         // Elapsed time from Watch — currently unused (iPhone uses its own ElapsedTracker).
     }

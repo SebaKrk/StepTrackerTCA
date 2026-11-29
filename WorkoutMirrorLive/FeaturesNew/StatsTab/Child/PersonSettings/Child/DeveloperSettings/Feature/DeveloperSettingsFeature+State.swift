@@ -27,6 +27,10 @@ extension DeveloperSettingsFeature {
         @Shared(.appStorage(.workoutLogRecording))
         var isRecordingWorkoutLogs = false
 
+        /// The user's choice to trace every heart-rate reading; it counts only while recording is on.
+        @Shared(.appStorage(.workoutLogVerbose))
+        var isVerboseWorkoutLogs = WorkoutLogStore.isVerboseOnByDefault
+
         /// Debug builds always record, so there the switch is shown on and cannot be changed.
         var isWorkoutLogRecordingForced: Bool {
             #if DEBUG

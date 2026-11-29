@@ -22,4 +22,7 @@ public enum WatchContextKey {
 
     /// Holds a `Bool`: whether the iPhone's user wants workout logs recorded.
     public static let workoutLogRecording = "workoutLogRecording"
+
+    /// Holds a `Bool`: whether the iPhone's user wants every heart-rate reading traced in the logs.
+    public static let workoutLogVerbose = "workoutLogVerbose"
 }
