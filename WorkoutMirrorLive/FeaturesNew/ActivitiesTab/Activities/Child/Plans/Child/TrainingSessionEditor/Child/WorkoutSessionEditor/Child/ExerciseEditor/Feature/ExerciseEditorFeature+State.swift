@@ -59,6 +59,24 @@ extension ExerciseEditorFeature {
             mode == .create ? "New Exercise" : "Edit Exercise"
         }
 
+        /// Whether the Target section holds anything: a value, a set scheme or a "max".
+        var isTargetEnabled: Bool {
+            draft.target != nil || draft.plannedSets != nil || draft.isMaxEffort
+        }
+
+        /// The type the picker shows; a "max" exercise shows the unit it counts.
+        var selectedTargetType: ExerciseTargetType {
+            if draft.isMaxEffort {
+                return ExerciseTargetType(unit: draft.maxEffortUnit ?? draft.type.defaultMaxEffortUnit)
+            }
+            return draft.target?.targetType ?? .reps
+        }
+
+        /// The types the picker offers; a "max" has no value, so only units that can count one.
+        var targetTypeChoices: [ExerciseTargetType] {
+            draft.isMaxEffort ? [.reps, .calories, .meters, .seconds] : ExerciseTargetType.allCases
+        }
+
         var equipmentSelectionForPicker: ExerciseEquipmentSelection {
             draft.equipmentSelection ?? .automatic
         }
@@ -110,6 +128,27 @@ enum ExerciseTargetType: CaseIterable {
         case .seconds:  return "Seconds"
         case .minutes:  return "Minutes"
         case .sets:     return "Sets"
+        }
+    }
+
+    /// The type that shows the unit a "max" exercise counts.
+    init(unit: SetUnit) {
+        switch unit {
+        case .reps:     self = .reps
+        case .calories: self = .calories
+        case .meters:   self = .meters
+        case .seconds:  self = .seconds
+        }
+    }
+
+    /// The unit a "max" exercise counts; `nil` for the types a "max" cannot use.
+    var maxEffortUnit: SetUnit? {
+        switch self {
+        case .reps:     return .reps
+        case .calories: return .calories
+        case .meters:   return .meters
+        case .seconds:  return .seconds
+        case .minutes, .sets: return nil
         }
     }
 

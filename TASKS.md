@@ -2258,3 +2258,21 @@
     - the Watch no longer prints a console line for every one-second clock tick from the iPhone; other events are still printed
     - not done: the cause of that silence is unknown; it needs another run with these lines
     - not done: a debug iPhone with a release Watch makes the Watch trace too, because the iPhone publishes its verbose switch
+
+### IOS-00222 A "max" block asks for one total in its own unit, so a rower's calories can be entered
+    - branch: `dev/IOS-00222/IOS-00222` (from develop)
+    - seen after a class: the block "Row, max calories" was scored like any AMRAP, with completed rounds and reps in the round, and its field read "reps" under "Rowing"
+    - an AMRAP whose movements are all "max" now asks for one total, the mode EMOM and Tabata already use, and the headline reads "267 cal" instead of "267 reps"
+    - the field names its unit and stores the number with it ("267 cal"), the way a calorie target always did, so history and analytics see an ordinary calorie result
+    - the unit a "max" exercise counts is kept with it: from the scan when the board names calories, metres or seconds, or from the exercise editor; the movement's usual unit (rowing, ski erg, assault bike, bike and any machine count calories) is only the fallback for plans saved before this change
+    - the exercise editor has a "Max effort" switch under Target: it hides the value and keeps the unit picker, so "max cal" and "max m" can be set by hand
+    - the plan shows "max cal" or "max m" instead of a bare "max"
+    - a history card of such a block reads its type as AMRAP instead of Tabata
+    - only an AMRAP of nothing but "max" machine work changes: max reps, a block that mixes "max" with a fixed target or with other movements, a For Time block and every other format are unchanged
+    - a "max" block with nothing typed stays empty, and its empty slot no longer says "rounds + reps"
+    - `ExerciseLogInput` gets an optional `maxEffortUnit`, so older saved results decode as before
+    - tests in SharedModels: the scan mapper keeps the unit, it resolves from the stored value or the movement, a plan saved without it decodes, and the editor draft, a shared copy and the catalog repair carry it; the entry field and the history type follow it
+    - not done: tests for the exercise editor reducer, the result form's one-total mode and `freshResults`; they need the app test target
+    - not done: the saved score is still a reps total, so the team board shows "267 reps", its block kind stays rounds, and a build from before this change ranks the same block by rounds; a calorie-aware score would need a new `WodScoreResult` case that older builds cannot read
+    - not done: built and tried on a device; the new texts ("Max effort", "max cal", "max m", "max s", "N cal") are not translated in the strings catalog
+    - not done: an exercise that was already flagged "max" and also holds a target or a set scheme (older scans) shows "Max effort" on with no value row; switching Target off and on clears it

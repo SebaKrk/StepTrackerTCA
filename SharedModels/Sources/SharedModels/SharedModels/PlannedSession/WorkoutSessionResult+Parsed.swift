@@ -46,7 +46,8 @@ public extension WorkoutSessionResult {
         case .forTime, .timeCap: return .forTime
         case .amrap:             return .amrap
         case .forLoad:           return .strength
-        case .forReps:           return .tabata
+        // A total counted in a machine's unit is a "max" block, not a Tabata.
+        case .forReps:           return exercises.isEmpty || exercises.contains { $0.maxEffortUnit == nil } ? .tabata : .amrap
         case .completed, .custom: return .forTime
         }
     }

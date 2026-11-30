@@ -32,6 +32,7 @@ extension ExerciseSession {
         plannedSets: [PlannedSet]?,
         perSide: Bool,
         isMaxEffort: Bool,
+        maxEffortUnit: SetUnit?,
         segment: MovementSegment?,
         loadTiers: [LoadTier]?
     ) {
@@ -46,6 +47,7 @@ extension ExerciseSession {
         self.plannedSets = plannedSets
         self.perSide = perSide
         self.isMaxEffort = isMaxEffort
+        self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
     }
@@ -69,6 +71,7 @@ extension ExerciseSession {
             plannedSets: plannedSets,
             perSide: perSide,
             isMaxEffort: isMaxEffort,
+            maxEffortUnit: maxEffortUnit,
             segment: segment,
             loadTiers: loadTiers
         )

@@ -328,7 +328,7 @@ struct SetInputView: View {
     // MARK: - Unit Placeholder
 
     private func unitPlaceholder(_ exercise: ExerciseLogInput) -> String {
-        switch exercise.target {
+        switch exercise.entryTarget {
         case .reps:     return String(localized: "Reps")
         case .calories: return String(localized: "Calories")
         case .meters:   return String(localized: "Meters")

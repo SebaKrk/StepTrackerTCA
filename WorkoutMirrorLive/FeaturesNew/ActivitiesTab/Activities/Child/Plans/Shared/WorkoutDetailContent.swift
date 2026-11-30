@@ -315,7 +315,7 @@ struct WorkoutDetailContent: View {
                     if let target = exercise.target {
                         targetLabel(target, perSide: exercise.perSide)
                     } else if exercise.isMaxEffort {
-                        maxEffortLabel
+                        maxEffortLabel(for: exercise)
                     }
                 }
 
@@ -530,10 +530,21 @@ struct WorkoutDetailContent: View {
         }
     }
 
-    private var maxEffortLabel: some View {
-        Text("max")
+    /// The "max" tag of an exercise row, with the unit when it counts one.
+    private func maxEffortLabel(for exercise: ExerciseSession) -> some View {
+        Text(maxEffortText(for: exercise))
             .font(.subheadline)
             .foregroundStyle(.secondary)
+    }
+
+    /// "max", with the unit it counts when that is not reps: "max cal", "max m".
+    private func maxEffortText(for exercise: ExerciseSession) -> String {
+        switch exercise.maxEffortCountUnit {
+        case .calories: String(localized: "max cal")
+        case .meters: String(localized: "max m")
+        case .seconds: String(localized: "max s")
+        case .reps, nil: String(localized: "max")
+        }
     }
 
     private func segmentBadge(_ segment: MovementSegment) -> some View {

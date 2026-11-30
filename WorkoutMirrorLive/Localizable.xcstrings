@@ -1132,6 +1132,9 @@
     "%lld BPM" : {
       "shouldTranslate" : false
     },
+    "%lld cal" : {
+
+    },
     "%lld days free, then %@ per month" : {
       "localizations" : {
         "de" : {
@@ -17501,6 +17504,12 @@
         }
       }
     },
+    "max cal" : {
+
+    },
+    "Max effort" : {
+
+    },
     "Max heart rate" : {
       "localizations" : {
         "de" : {
@@ -17602,6 +17611,12 @@
           }
         }
       }
+    },
+    "max m" : {
+
+    },
+    "max s" : {
+
     },
     "Max weight (kg)" : {
       "extractionState" : "stale",
