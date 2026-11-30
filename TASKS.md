@@ -2276,3 +2276,14 @@
     - not done: the saved score is still a reps total, so the team board shows "267 reps", its block kind stays rounds, and a build from before this change ranks the same block by rounds; a calorie-aware score would need a new `WodScoreResult` case that older builds cannot read
     - not done: built and tried on a device; the new texts ("Max effort", "max cal", "max m", "max s", "N cal") are not translated in the strings catalog
     - not done: an exercise that was already flagged "max" and also holds a target or a set scheme (older scans) shows "Max effort" on with no value row; switching Target off and on clears it
+
+### IOS-00223 The simulator suites run for a release and on demand, so a develop pull request is checked in about two minutes
+    - branch: `dev/IOS-00223/IOS-00223` (from develop)
+    - seen: every pull request into develop waited about 16 minutes for the two simulator suites, and the merge into develop ran them a second time on the same code
+    - the simulator suites (`WorkoutMirrorLiveTests` and `AppDatabase`) now run for a pull request or a push on release, and on demand through "Run workflow" in the Actions tab
+    - a pull request or a push on develop runs only the package suite and the server suite
+    - a skipped job shows as skipped; neither branch has required checks, so nothing blocks a merge
+    - not done: tried on GitHub; the first pull request into develop should run two jobs, the first into release four
+    - not done: the app and AppDatabase tests are only checked when a release is prepared, so run Cmd+U or the on-demand run before a risky change; a break then surfaces with every commit since the last release
+    - not done: `context/foundation/infrastructure.md` still lists the trigger as push and pull request on develop and release
+    - not done: a single simulator run is still about 16 minutes (packages, a full compile, the simulator start) and has no cache
