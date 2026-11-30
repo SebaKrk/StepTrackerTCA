@@ -2316,3 +2316,12 @@
     - not done: a delete during a workout lets the next line recreate the file without its header
     - not done: the new texts have a Polish translation only
     - not done: verbose logs have no size limit; a measured log grows about 0.2 MB per hour
+
+### IOS-00226 Two packages nothing imports leave the project: Textual and LNPopupUI
+    - branch: `dev/IOS-00226/IOS-00226` (from develop)
+    - seen: both packages were linked into the app target while no source file imports or uses either, and LNPopupUI was even embedded in the app bundle as a framework
+    - both leave `project.pbxproj`: their package references, build files, product dependencies and the embed entry; the Embed Frameworks phase stays, empty
+    - the lock file loses five pins (`textual`, `swiftui-math`, `lnpopupui`, `lnpopupcontroller`, `lnswiftuiutils`) and no other pin changes
+    - a comment that named Textual now says "any markdown renderer"
+    - not done: built; the project file parses and Xcode reads its targets and resolves the packages, but nothing has been compiled
+    - not done: Factory and swift-algorithms stay, as the two legacy targets still use them
