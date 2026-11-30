@@ -324,13 +324,6 @@ struct HRMirrorView: View {
             .overlay(alignment: .top) {
                 effortPointsLabel
             }
-            .overlay(alignment: .topTrailing) {
-                if store.isPhoneUnreachable {
-                    phoneUnreachableMark
-                        .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                }
-            }
-            .animation(.easeInOut(duration: 0.25), value: store.isPhoneUnreachable)
             .overlay {
                 zoneBorderOverlay(cornerRadius: geometry.size.width * 0.24)
             }
@@ -395,6 +388,15 @@ struct HRMirrorView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 8)
+                // The system clock covers the top-trailing corner, so the mark sits above the unit instead.
+                .overlay(alignment: .top) {
+                    if store.isPhoneUnreachable {
+                        phoneUnreachableMark
+                            .offset(y: -14)
+                            .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                    }
+                }
+                .animation(.easeInOut(duration: 0.25), value: store.isPhoneUnreachable)
         }
         .animation(.easeInOut(duration: 0.25), value: store.isHeartRateStale)
     }
@@ -404,9 +406,6 @@ struct HRMirrorView: View {
         Image(systemName: "iphone.slash")
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.orange)
-            .padding(.trailing, 24)
-            .padding(.top, 16)
-            .ignoresSafeArea()
             .accessibilityLabel(Text(String(localized: "iPhone out of range")))
     }
 
@@ -540,6 +539,17 @@ private struct LowBatteryWarningView: View {
         state.isCountingDown = false
         state.heartRate = 98
         state.heartRateZone = .recovery
+        return state
+    }()) { HRMirrorFeature() })
+}
+
+#Preview("iPhone out of range") {
+    HRMirrorView(store: Store(initialState: {
+        var state = HRMirrorFeature.State(elapsedSeconds: 623, maxHeartRate: 185)
+        state.isCountingDown = false
+        state.heartRate = 132
+        state.heartRateZone = .aerobic
+        state.failedPhoneSendCount = 2
         return state
     }()) { HRMirrorFeature() })
 }
