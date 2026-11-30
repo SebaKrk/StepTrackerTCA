@@ -57,7 +57,11 @@ public actor GymRoomFileLogger {
     /// action). Debug-only.
     public func reset() {
         #if DEBUG
-        guard GymRoomLogSettings.isRecordingEnabled else { return }
+        guard GymRoomLogSettings.isRecordingEnabled else {
+            // A class started with recording off must not append to the previous class's file.
+            isFileStarted = false
+            return
+        }
         startDate = Date()
         isFileStarted = true
         let header = "=== GymRoom Class Log \(startDate) ===\napp \(WorkoutLogStore.appVersionText) · OS \(ProcessInfo.processInfo.operatingSystemVersionString) · verbose=\(WorkoutLogStore.isVerboseEnabled) · lines local time with milliseconds, utc offset \(WorkoutLogStore.utcOffsetText)\n"
