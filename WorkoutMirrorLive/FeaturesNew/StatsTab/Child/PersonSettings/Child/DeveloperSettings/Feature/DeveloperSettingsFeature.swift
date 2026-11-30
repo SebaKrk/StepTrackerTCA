@@ -30,6 +30,7 @@ struct DeveloperSettingsFeature {
                 // MARK: - Action
             case let .diagnosticsBundleReady(url):
                 state.isBuildingDiagnostics = false
+                state.isBuildingPlanScans = false
 
                 guard let url else { return .none }
 
@@ -41,6 +42,10 @@ struct DeveloperSettingsFeature {
                     state.diagnosticsShareURL = url
                 }
 
+                return .none
+
+            case let .planScanCountLoaded(count):
+                state.planScanCount = count
                 return .none
 
                 // MARK: - View Action
@@ -80,6 +85,40 @@ struct DeveloperSettingsFeature {
 
                 return .run { [diagnosticsClient] send in
                     let url = try await diagnosticsClient.makeBundle(includesDatabase)
+                    await send(.diagnosticsBundleReady(url))
+                } catch: { error, send in
+                    reportIssue(error)
+                    await send(.diagnosticsBundleReady(nil))
+                }
+
+            case .view(.task):
+                // Off the main actor: the first read creates the scans folder.
+                return .run { [diagnosticsClient] send in
+                    await send(.planScanCountLoaded(diagnosticsClient.scanRunCount()))
+                }
+
+            case .view(.recordPlanScansToggled):
+                guard !state.isPlanScanRecordingForced, !state.isBuildingDiagnostics else { return .none }
+                let isRecording = !state.isRecordingPlanScans
+                state.$isRecordingPlanScans.withLock { $0 = isRecording }
+
+                // Switching off is a promise that no board photo stays behind.
+                guard !isRecording else { return .none }
+                state.planScanCount = 0
+
+                return .run { [diagnosticsClient] _ in
+                    diagnosticsClient.removeScanRuns()
+                    diagnosticsClient.discardBundles()
+                }
+
+            case .view(.sendPlanScansTapped):
+                guard !state.isBuildingDiagnostics, state.planScanCount > 0 else { return .none }
+                state.isBuildingDiagnostics = true
+                state.isBuildingPlanScans = true
+
+                // The archive goes through the same composer and share sheet as the diagnostics.
+                return .run { [diagnosticsClient] send in
+                    let url = try await diagnosticsClient.makeScansBundle()
                     await send(.diagnosticsBundleReady(url))
                 } catch: { error, send in
                     reportIssue(error)

@@ -44,4 +44,9 @@ extension String {
         AppStorageKeys.workoutLogVerbose
     }
 
+    /// Choice to keep plan scans in release builds
+    public static var planScanRecording: String {
+        AppStorageKeys.planScanRecording
+    }
+
 }
