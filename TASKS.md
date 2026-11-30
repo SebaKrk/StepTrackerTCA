@@ -2325,3 +2325,15 @@
     - a comment that named Textual now says "any markdown renderer"
     - not done: built; the project file parses and Xcode reads its targets and resolves the packages, but nothing has been compiled
     - not done: Factory and swift-algorithms stay, as the two legacy targets still use them
+
+### IPAD-00100 GymRoom no longer crashes after about 10 580 diagnostic lines
+    - branch: `dev/IPAD-00100/IPAD-00100` (from develop)
+    - seen: the iPad app crashed twice during classes with "Thread stack size exceeded due to excessive recursion" on the main thread, each time after about 10 580 lines handed to the log file since launch
+    - cause: the receiver of host diagnostics was a bare function kept in an `OSAllocatedUnfairLock`; every read wrapped the stored function once more, so calling it went one level deeper per line
+    - the receiver is now kept inside `HostDiagnosticsReceiver`, a struct with the function as its one field, so a read hands back the same value
+    - `install`, `write` and `trace` keep their signatures; `GymRoomApp` and the host session are unchanged
+    - measured on a Mac with a script of the same shape: the old form dies between 86 000 and 88 000 reads in a debug build and between 104 000 and 106 000 in a release build (8 MB stack); the new form passes 200 000 in both
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on the iPad past 10 600 lines (about 40 minutes with four phones and verbose logs on)
+    - not done: after the iPad app restarts, phones reconnect with the previous class's session token and the host rejects their writes until they rejoin by hand
+    - not done: `GymRoomApp` starts one `Task` per log line, so the order of lines in the file is not guaranteed
