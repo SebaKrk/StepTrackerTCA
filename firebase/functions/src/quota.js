@@ -12,7 +12,8 @@ const GLOBAL_DOC = "_global";
 const TIME_ZONE = "Europe/Warsaw";
 
 /** What one free account gets per day, per feature. Raising a tier raises these. */
-const LIMITS = { scan: 2, note: 6 };
+// A refine unit is one AI reply in the plan chat: ten corrections of about three replies each.
+const LIMITS = { scan: 2, note: 6, refine: 30 };
 
 /**
  * Calls the whole app may make in one day, across every user.
@@ -27,6 +28,9 @@ const GLOBAL_DAILY_CALLS = Number(process.env.GLOBAL_DAILY_CALLS) || 2000;
 /** Today in `TIME_ZONE` as `YYYY-MM-DD`; `sv-SE` formats dates ISO-style. */
 const dayKey = (date) =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+
+/** A new day's row with every counter written out; the merged write would keep yesterday's otherwise. */
+const freshDay = (day) => ({ day, ...Object.fromEntries(Object.keys(LIMITS).map((feature) => [feature, 0])) });
 
 /** Epoch millis of the next local midnight, walked hour by hour so DST needs no special case. */
 function nextResetAt(now) {
@@ -59,7 +63,7 @@ async function reserve(uid, feature, now = new Date()) {
   return db.runTransaction(async (transaction) => {
     const [userSnapshot, globalSnapshot] = await transaction.getAll(userRef, globalRef);
 
-    const user = userSnapshot.exists && userSnapshot.data().day === today ? userSnapshot.data() : { day: today };
+    const user = userSnapshot.exists && userSnapshot.data().day === today ? userSnapshot.data() : freshDay(today);
     const global = globalSnapshot.exists && globalSnapshot.data().day === today ? globalSnapshot.data() : { day: today, calls: 0 };
 
     if ((global.calls ?? 0) >= GLOBAL_DAILY_CALLS) {
@@ -108,4 +112,4 @@ async function release(uid, feature, now = new Date()) {
   }
 }
 
-module.exports = { reserve, release };
+module.exports = { reserve, release, dayKey, COLLECTION };

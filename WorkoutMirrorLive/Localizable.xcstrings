@@ -328,6 +328,12 @@
             "state" : "translated",
             "value" : "% peso corporeo"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "% masy ciała"
+          }
         }
       }
     },
@@ -785,6 +791,47 @@
         }
       }
     },
+    "%@–%@%%" : {
+      "comment" : "Selected minute's heart rate range as a percent of the user's maximum heart rate, e.g. 74–79%.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@ %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@–%2$@%%"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@ %%"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@ %%"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@%%"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@%%"
+          }
+        }
+      }
+    },
     "%@, the longest-standing member, becomes the owner. You can come back only with a new invite." : {
       "localizations" : {
         "de" : {
@@ -968,6 +1015,17 @@
         }
       }
     },
+    "%lld / %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
     "%lld + %lld from round %lld" : {
       "localizations" : {
         "de" : {
@@ -1007,17 +1065,6 @@
           }
         }
       }
-    },
-    "%lld / %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld / %2$lld"
-          }
-        }
-      },
-      "shouldTranslate" : false
     },
     "%lld athletes" : {
       "extractionState" : "stale",
@@ -1084,6 +1131,9 @@
     },
     "%lld BPM" : {
       "shouldTranslate" : false
+    },
+    "%lld cal" : {
+
     },
     "%lld days free, then %@ per month" : {
       "localizations" : {
@@ -1747,6 +1797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld pt/min"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pkt/min"
           }
         }
       }
@@ -2665,6 +2721,40 @@
         }
       }
     },
+    "A diagnostics bundle you can send when something goes wrong." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Diagnosepaket, das du senden kannst, wenn etwas schiefgeht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un paquete de diagnóstico que puedes enviar cuando algo va mal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ensemble de diagnostics que vous pouvez envoyer en cas de problème."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pacchetto di diagnostica che puoi inviare quando qualcosa va storto."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pakiet diagnostyczny, który możesz wysłać, gdy coś pójdzie nie tak."
+          }
+        }
+      }
+    },
     "A group plan lasts at least 60 minutes — everyone is measured over the same window." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2997,6 +3087,12 @@
             "state" : "translated",
             "value" : "Tipo di attività"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodzaj aktywności"
+          }
         }
       }
     },
@@ -3204,6 +3300,41 @@
         }
       }
     },
+    "Add activation" : {
+      "comment" : "Row in the plan editor's warm-up that opens the editor for an activation block, e.g. a Tabata.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivierung hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir activación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une activation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi attivazione"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj aktywację"
+          }
+        }
+      }
+    },
     "Add data" : {
       "localizations" : {
         "de" : {
@@ -3302,6 +3433,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "dodaj ćwiczenie"
+          }
+        }
+      }
+    },
+    "Add finisher" : {
+      "comment" : "Row in the plan editor's cool-down that opens the editor for a finisher block, e.g. an abs Tabata.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finisher hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir finisher"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un finisher"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi finisher"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj finisher"
           }
         }
       }
@@ -3550,7 +3716,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najpierw dodaj treningi, aby wygenerować cooldown"
+            "value" : "Najpierw dodaj treningi, aby wygenerować schłodzenie"
           }
         }
       }
@@ -3600,6 +3766,40 @@
         }
       }
     },
+    "Adjust your Apple Watch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch richtig anlegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta tu Apple Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustez votre Apple Watch"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema l’Apple Watch"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popraw zegarek"
+          }
+        }
+      }
+    },
     "Adjusted for women — the classic formula overestimated their max heart rate. From the St. James Women Take Heart Project (2010, 5,437 women). Gives lower, more realistic values for most women." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3635,6 +3835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dopo il round"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po rundzie"
           }
         }
       }
@@ -3737,6 +3943,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trener AI (Przetłumaczone)"
+          }
+        }
+      }
+    },
+    "AI features" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Funktionen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciones de IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctions d’IA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funzioni di IA"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkcje AI"
+          }
+        }
+      }
+    },
+    "AI is writing…" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI pisze…"
+          }
+        }
+      }
+    },
+    "AI, diagnostics and your data in the cloud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI, Diagnose und deine Daten in der Cloud."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA, diagnóstico y tus datos en la nube."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA, diagnostics et vos données dans le cloud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA, diagnostica e i tuoi dati nel cloud."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI, diagnostyka i Twoje dane w chmurze."
           }
         }
       }
@@ -3871,6 +4155,46 @@
             "state" : "translated",
             "value" : "Tutti"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie"
+          }
+        }
+      }
+    },
+    "Allow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól"
+          }
         }
       }
     },
@@ -3881,6 +4205,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zezwól na dostęp do Bluetooth w Ustawieniach, aby połączyć się z monitorem tętna"
+          }
+        }
+      }
+    },
+    "Allow the microphone in Settings to dictate messages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube das Mikrofon in den Einstellungen, um Nachrichten zu diktieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el micrófono en Ajustes para dictar mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez le micro dans Réglages pour dicter des messages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti il microfono in Impostazioni per dettare i messaggi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na mikrofon w Ustawieniach, aby dyktować wiadomości."
           }
         }
       }
@@ -3909,6 +4267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Altitudine"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysokość"
           }
         }
       }
@@ -4143,6 +4507,7 @@
       }
     },
     "API keys for plan scanning, and diagnostics you can send when something goes wrong." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4240,6 +4605,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Watch"
+          }
+        }
+      }
+    },
+    "Apple Watch in Low Power Mode — heart rate readings may be delayed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek w trybie oszczędzania energii — odczyty tętna mogą się opóźniać"
+          }
+        }
+      }
+    },
+    "Apply" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zastosuj"
           }
         }
       }
@@ -5039,6 +5424,12 @@
             "state" : "translated",
             "value" : "Base"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baza"
+          }
         }
       }
     },
@@ -5365,6 +5756,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tablica"
+          }
+        }
+      }
+    },
+    "Board scan and warm-ups with AI" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tafel-Scan und Warm-ups mit KI"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneo y calentamientos con IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan et échauffements par IA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansione e riscaldamenti con IA"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skan i rozgrzewki przez AI"
           }
         }
       }
@@ -6298,6 +6723,16 @@
         }
       }
     },
+    "Changes" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiany"
+          }
+        }
+      }
+    },
     "Changing the formula won't affect saved workouts — each workout keeps the formula from the moment it was saved." : {
       "localizations" : {
         "de" : {
@@ -6362,6 +6797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutaj pojawią się wykresy porównujące wybrane treningi."
+          }
+        }
+      }
+    },
+    "Chat limit reached" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit rozmowy wyczerpany"
           }
         }
       }
@@ -6659,6 +7104,40 @@
         }
       }
     },
+    "Cloud data deleted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud-Daten gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de la nube borrados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données du cloud supprimées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati cloud eliminati"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane z chmury usunięte"
+          }
+        }
+      }
+    },
     "Coaching cues, scaling options..." : {
       "localizations" : {
         "de" : {
@@ -6826,6 +7305,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukończony"
+          }
+        }
+      }
+    },
+    "Completed movements" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeschlossene Übungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejercicios completados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercices terminés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizi completati"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukończone ćwiczenia"
           }
         }
       }
@@ -7233,7 +7746,17 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cooldown"
+            "value" : "Schłodzenie"
+          }
+        }
+      }
+    },
+    "Correct with AI" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popraw z AI"
           }
         }
       }
@@ -7471,6 +7994,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie udało się usunąć planu"
+          }
+        }
+      }
+    },
+    "Couldn't delete your cloud data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud-Daten konnten nicht gelöscht werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron borrar tus datos de la nube"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de supprimer vos données du cloud"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile eliminare i tuoi dati dal cloud"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się usunąć danych z chmury"
           }
         }
       }
@@ -9101,6 +9658,40 @@
         }
       }
     },
+    "Delete my cloud data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Cloud-Daten löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar mis datos de la nube"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer mes données du cloud"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina i miei dati dal cloud"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń moje dane z chmury"
+          }
+        }
+      }
+    },
     "Delete Today's Plan" : {
       "localizations" : {
         "de" : {
@@ -9237,6 +9828,16 @@
         }
       }
     },
+    "Delete workout logs" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń logi treningu"
+          }
+        }
+      }
+    },
     "Delete workout?" : {
       "localizations" : {
         "de" : {
@@ -9267,6 +9868,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usuń trening?"
+          }
+        }
+      }
+    },
+    "Delete your cloud data?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Cloud-Daten löschen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar tus datos de la nube?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer vos données du cloud ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare i tuoi dati dal cloud?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć Twoje dane z chmury?"
+          }
+        }
+      }
+    },
+    "Deletes the workout logs on this iPhone, those received from the Watch included. Recording stays on." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa logi treningu na tym iPhonie, także te odebrane z zegarka. Zapisywanie zostaje włączone."
           }
         }
       }
@@ -9442,6 +10087,7 @@
       }
     },
     "Developer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9476,6 +10122,7 @@
       }
     },
     "Developer tools" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9550,6 +10197,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diagnostyka"
+          }
+        }
+      }
+    },
+    "Dictate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diktieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detta"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyktuj"
+          }
+        }
+      }
+    },
+    "Dictation does not support your language on this iPhone yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Diktat unterstützt deine Sprache auf diesem iPhone noch nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dictado aún no admite tu idioma en este iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dictée ne prend pas encore en charge votre langue sur cet iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dettatura non supporta ancora la tua lingua su questo iPhone."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyktowanie nie obsługuje jeszcze Twojego języka na tym iPhonie."
+          }
+        }
+      }
+    },
+    "Dictation stopped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diktat beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictado detenido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictée interrompue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettatura interrotta"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyktowanie przerwane"
+          }
+        }
+      }
+    },
+    "Dictation unavailable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diktat nicht verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictado no disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dictée indisponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettatura non disponibile"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyktowanie niedostępne"
           }
         }
       }
@@ -9997,6 +10780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spadek"
           }
         }
       }
@@ -11307,6 +12096,40 @@
         }
       }
     },
+    "Erases your results, group memberships and account from our server. Workouts in the Health app and plans on this iPhone stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht deine Ergebnisse, Gruppenmitgliedschaften und dein Konto von unserem Server. Trainings in der Health-App und Pläne auf diesem iPhone bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borra tus resultados, tus grupos y tu cuenta de nuestro servidor. Los entrenamientos de la app Salud y los planes de este iPhone se conservan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efface vos résultats, vos appartenances aux groupes et votre compte de notre serveur. Les entraînements de l’app Santé et les plans de cet iPhone sont conservés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina i tuoi risultati, le iscrizioni ai gruppi e l’account dal nostro server. Gli allenamenti nell’app Salute e i piani su questo iPhone restano."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa Twoje wyniki, członkostwa w grupach i konto z naszego serwera. Treningi w aplikacji Zdrowie i plany na tym iPhonie zostają."
+          }
+        }
+      }
+    },
     "Error: %@" : {
       "localizations" : {
         "de" : {
@@ -11998,6 +12821,16 @@
         }
       }
     },
+    "Fill the frame with the board, no flash" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wypełnij kadr tablicą, bez lampy błyskowej"
+          }
+        }
+      }
+    },
     "Find a Club" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12526,7 +13359,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generowanie cooldownu..."
+            "value" : "Generowanie schłodzenia..."
           }
         }
       }
@@ -13743,6 +14576,27 @@
         }
       }
     },
+    "Hi! What should I correct in this workout?" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hej! Co mam poprawić w treningu?"
+          }
+        }
+      }
+    },
+    "Hi! What should I correct in this workout? For example: “WOD 2 is a descending ladder 15-12-9”." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hej! Co mam poprawić w treningu? Na przykład: „WOD 2 to drabinka w dół 15-12-9”."
+          }
+        }
+      }
+    },
     "Hide bottom bar buttons" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14130,6 +14984,12 @@
             "state" : "translated",
             "value" : "FC"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tętno"
+          }
         }
       }
     },
@@ -14191,6 +15051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FC media"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Śr. tętno"
           }
         }
       }
@@ -15090,6 +15956,16 @@
         }
       }
     },
+    "iPhone in Low Power Mode — heart rate readings may be delayed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone w trybie oszczędzania energii — odczyty tętna mogą się opóźniać"
+          }
+        }
+      }
+    },
     "It disappears for everyone with its plans and results. Plan copies in members' Plans stay." : {
       "localizations" : {
         "de" : {
@@ -15474,6 +16350,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zostaw tablicę, wytnij nazwiska i twarze. Wysyłany jest tylko kadr."
+          }
+        }
+      }
+    },
+    "Keeps the photo of each scanned board and what was read from it, for the last %lld scans. They leave the device only when you send them. Turning this off deletes them." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowuje zdjęcie każdej zeskanowanej tablicy i to, co z niej odczytano, dla ostatnich %lld skanów. Opuszczają urządzenie tylko wtedy, gdy je wyślesz. Wyłączenie usuwa je."
           }
         }
       }
@@ -16021,6 +16907,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit czasu"
+          }
+        }
+      }
+    },
+    "Listening…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich höre zu…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuchando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In ascolto…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Słucham…"
           }
         }
       }
@@ -16614,6 +17534,12 @@
         }
       }
     },
+    "max cal" : {
+
+    },
+    "Max effort" : {
+
+    },
     "Max heart rate" : {
       "localizations" : {
         "de" : {
@@ -16715,6 +17641,12 @@
           }
         }
       }
+    },
+    "max m" : {
+
+    },
+    "max s" : {
+
     },
     "Max weight (kg)" : {
       "extractionState" : "stale",
@@ -18011,7 +18943,42 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tablicy nie ma cool-downu"
+            "value" : "Na tablicy nie ma schłodzenia"
+          }
+        }
+      }
+    },
+    "No cooldown" : {
+      "comment" : "Plan editor placeholder when the cool-down is switched off.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Cool-down"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin vuelta a la calma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de retour au calme"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun defaticamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak schłodzenia"
           }
         }
       }
@@ -18729,6 +19696,40 @@
         }
       }
     },
+    "No microphone access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Mikrofonzugriff"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin acceso al micrófono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’accès au micro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun accesso al microfono"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak dostępu do mikrofonu"
+          }
+        }
+      }
+    },
     "No one has scanned this code yet." : {
       "localizations" : {
         "de" : {
@@ -18781,6 +19782,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak planu na dziś"
+          }
+        }
+      }
+    },
+    "No plan scans are saved yet." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie zapisano jeszcze żadnych skanów planów."
           }
         }
       }
@@ -19254,7 +20265,42 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tablicy nie ma rozgrzewki ani cool-downu"
+            "value" : "Na tablicy nie ma rozgrzewki ani schłodzenia"
+          }
+        }
+      }
+    },
+    "No warmup" : {
+      "comment" : "Plan editor placeholder when the warm-up is switched off.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Warm-up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin calentamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’échauffement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun riscaldamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak rozgrzewki"
           }
         }
       }
@@ -19447,6 +20493,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak planów treningowych"
+          }
+        }
+      }
+    },
+    "No workouts" : {
+      "comment" : "Plan editor placeholder before any workout is added.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Trainings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin entrenamientos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun entraînement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun allenamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak treningów"
           }
         }
       }
@@ -19689,6 +20770,40 @@
         }
       }
     },
+    "Not now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas maintenant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ora"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie teraz"
+          }
+        }
+      }
+    },
     "Note" : {
       "localizations" : {
         "de" : {
@@ -19753,6 +20868,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notatka:"
+          }
+        }
+      }
+    },
+    "Nothing of yours is left on our server. A new, empty account is created when the app next needs one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf unserem Server ist nichts mehr von dir gespeichert. Ein neues, leeres Konto wird erstellt, sobald die App wieder eines braucht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En nuestro servidor no queda nada tuyo. Se creará una cuenta nueva y vacía cuando la app vuelva a necesitarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il ne reste rien de vous sur notre serveur. Un nouveau compte vide sera créé lorsque l’app en aura de nouveau besoin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sul nostro server non resta nulla di tuo. Un nuovo account vuoto verrà creato quando l’app ne avrà di nuovo bisogno."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na naszym serwerze nie zostało nic Twojego. Nowe, puste konto powstanie, gdy aplikacja będzie go znów potrzebować."
           }
         }
       }
@@ -21092,6 +22241,51 @@
         }
       }
     },
+    "Plan photos and exercise names go through our server to Anthropic, which reads boards and writes warm-ups. We keep no copy. Turn this off and we ask again before anything is sent." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos von Plänen und Übungsnamen gehen über unseren Server an Anthropic, das Tafeln liest und Warm-ups schreibt. Wir behalten keine Kopie. Schalte dies aus, und wir fragen erneut, bevor etwas gesendet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos de los planes y los nombres de los ejercicios pasan por nuestro servidor hasta Anthropic, que lee las pizarras y escribe los calentamientos. No guardamos ninguna copia. Desactívalo y volveremos a preguntar antes de enviar nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos des plans et les noms des exercices passent par notre serveur jusqu’à Anthropic, qui lit les tableaux et rédige les échauffements. Nous n’en gardons aucune copie. Désactivez cette option et nous redemanderons avant tout envoi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le foto dei piani e i nomi degli esercizi passano dal nostro server ad Anthropic, che legge le lavagne e scrive i riscaldamenti. Non ne conserviamo alcuna copia. Disattiva questa opzione e chiederemo di nuovo prima di inviare qualcosa."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcia planów i nazwy ćwiczeń trafiają przez nasz serwer do Anthropic, który odczytuje tablice i pisze rozgrzewki. Nie zachowujemy kopii. Wyłącz, a zapytamy ponownie, zanim cokolwiek wyślemy."
+          }
+        }
+      }
+    },
+    "Plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skany planów"
+          }
+        }
+      }
+    },
     "Plan today" : {
       "localizations" : {
         "de" : {
@@ -21612,6 +22806,40 @@
         }
       }
     },
+    "Preparing…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird vorbereitet…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przygotowuję…"
+          }
+        }
+      }
+    },
     "Present Workout Preview" : {
       "localizations" : {
         "de" : {
@@ -21812,6 +23040,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strefa główna:"
+          }
+        }
+      }
+    },
+    "Privacy & data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz & Daten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad y datos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité et données"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy e dati"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatność i dane"
           }
         }
       }
@@ -22321,6 +23583,40 @@
         }
       }
     },
+    "Record workout logs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainingsprotokolle aufzeichnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar registros de entrenamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer les journaux d’entraînement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra i log di allenamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuj logi treningu"
+          }
+        }
+      }
+    },
     "records" : {
       "localizations" : {
         "de" : {
@@ -22386,6 +23682,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rekordy"
+          }
+        }
+      }
+    },
+    "Records workout and connection events on this iPhone and on Apple Watch, with heart rate every 30 seconds. Logs are kept for 7 days and leave the device only with diagnostics. Turning this off deletes them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichnet Trainings- und Verbindungsereignisse auf diesem iPhone und der Apple Watch auf, mit der Herzfrequenz alle 30 Sekunden. Protokolle werden 7 Tage aufbewahrt und verlassen das Gerät nur mit der Diagnose. Beim Ausschalten werden sie gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda eventos de entrenamiento y de conexión en este iPhone y en el Apple Watch, con la frecuencia cardiaca cada 30 segundos. Los registros se conservan 7 días y solo salen del dispositivo con el diagnóstico. Al desactivarlo se eliminan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre les événements d’entraînement et de connexion sur cet iPhone et sur l’Apple Watch, avec la fréquence cardiaque toutes les 30 secondes. Les journaux sont conservés 7 jours et ne quittent l’appareil qu’avec le diagnostic. Les désactiver les supprime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra gli eventi di allenamento e di connessione su questo iPhone e su Apple Watch, con la frequenza cardiaca ogni 30 secondi. I log restano 7 giorni e lasciano il dispositivo solo con la diagnostica. Disattivando l’opzione vengono eliminati."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje zdarzenia treningu i połączeń na tym iPhonie i na Apple Watch, z tętnem co 30 sekund. Logi są trzymane 7 dni i opuszczają urządzenie tylko razem z diagnostyką. Wyłączenie je usuwa."
           }
         }
       }
@@ -22702,7 +24032,75 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usunąć cooldown?"
+            "value" : "Usunąć schłodzenie?"
+          }
+        }
+      }
+    },
+    "Remove the cool-down block?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool-down-Block entfernen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quitar el bloque de la vuelta a la calma?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le bloc de retour au calme ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovere il blocco del defaticamento?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć blok ze schłodzenia?"
+          }
+        }
+      }
+    },
+    "Remove the warm-up block?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm-up-Block entfernen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quitar el bloque del calentamiento?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le bloc d'échauffement ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovere il blocco del riscaldamento?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunąć blok z rozgrzewki?"
           }
         }
       }
@@ -22948,6 +24346,23 @@
         }
       }
     },
+    "Reps field placeholder" : {
+      "comment" : "Short hint inside a narrow set-table reps field; the column header already says Reps.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reps"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "powt."
+          }
+        }
+      }
+    },
     "Reps in round" : {
       "localizations" : {
         "de" : {
@@ -23091,6 +24506,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wyzeruj"
+          }
+        }
+      }
+    },
+    "Reset the crop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resetuj"
           }
         }
       }
@@ -23584,6 +25033,12 @@
             "state" : "translated",
             "value" : "Fine round"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koniec rundy"
+          }
         }
       }
     },
@@ -23611,6 +25066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inizio round"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start rundy"
           }
         }
       }
@@ -23980,6 +25441,12 @@
             "state" : "translated",
             "value" : "round"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rund"
+          }
         }
       }
     },
@@ -24265,6 +25732,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zapisz klucz"
+          }
+        }
+      }
+    },
+    "Save plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuj skany planów"
           }
         }
       }
@@ -24627,6 +26104,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeskanowali"
+          }
+        }
+      }
+    },
+    "Scanning a board and generating a warm-up send the plan to Anthropic. We keep no copy. When this is off, the app asks before anything is sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Scannen einer Tafel und das Erstellen eines Warm-ups senden den Plan an Anthropic. Wir behalten keine Kopie. Ist dies aus, fragt die App vor jedem Senden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear una pizarra y generar un calentamiento envían el plan a Anthropic. No guardamos ninguna copia. Si está desactivado, la app pregunta antes de enviar nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner un tableau et générer un échauffement envoient le plan à Anthropic. Nous n’en gardons aucune copie. Si l’option est désactivée, l’app demande avant tout envoi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La scansione di una lavagna e la generazione di un riscaldamento inviano il piano ad Anthropic. Non ne conserviamo alcuna copia. Se è disattivato, l’app chiede prima di inviare qualcosa."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skan tablicy i generowanie rozgrzewki wysyłają plan do Anthropic. Nie zachowujemy kopii. Gdy wyłączone, aplikacja zapyta przed wysłaniem."
+          }
+        }
+      }
+    },
+    "Scanning a board and generating a warm-up will ask for your permission the next time you use them. Nothing is sent until then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Scannen einer Tafel und das Erstellen eines Warm-ups fragen bei der nächsten Nutzung nach deiner Erlaubnis. Bis dahin wird nichts gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear una pizarra y generar un calentamiento te pedirán permiso la próxima vez que los uses. Hasta entonces no se envía nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner un tableau et générer un échauffement vous demanderont votre autorisation à la prochaine utilisation. Rien n’est envoyé d’ici là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La scansione di una lavagna e la generazione di un riscaldamento chiederanno il tuo permesso al prossimo utilizzo. Fino ad allora non viene inviato nulla."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skan tablicy i generowanie rozgrzewki zapytają Cię o zgodę przy następnym użyciu. Do tego czasu nic nie zostanie wysłane."
           }
         }
       }
@@ -25096,6 +26641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerca"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szukaj"
           }
         }
       }
@@ -25674,6 +27225,85 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wyślij diagnostykę"
+          }
+        }
+      }
+    },
+    "Send plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyślij skany planów"
+          }
+        }
+      }
+    },
+    "Send plans to Anthropic" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pläne an Anthropic senden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar planes a Anthropic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer les plans à Anthropic"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia i piani ad Anthropic"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyłaj plany do Anthropic"
+          }
+        }
+      }
+    },
+    "Send the plan to an AI service?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan an einen KI-Dienst senden?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Enviar el plan a un servicio de IA?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer le plan à un service d’IA ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviare il piano a un servizio di IA?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłać plan do usługi AI?"
           }
         }
       }
@@ -26563,6 +28193,40 @@
         }
       }
     },
+    "Something went wrong with the microphone. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem Mikrofon ist etwas schiefgelaufen. Versuche es noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algo salió mal con el micrófono. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un problème est survenu avec le micro. Réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si è verificato un problema con il microfono. Riprova."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coś poszło nie tak z mikrofonem. Spróbuj ponownie."
+          }
+        }
+      }
+    },
     "Sort by" : {
       "localizations" : {
         "de" : {
@@ -26734,6 +28398,7 @@
       }
     },
     "START" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27624,6 +29289,40 @@
         }
       }
     },
+    "Support" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporto"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wsparcie"
+          }
+        }
+      }
+    },
     "Surname" : {
       "localizations" : {
         "de" : {
@@ -28270,6 +29969,108 @@
         }
       }
     },
+    "The block and its movements will be removed from the cool-down." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Block und seine Übungen werden aus dem Cool-down entfernt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El bloque y sus ejercicios se quitarán de la vuelta a la calma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bloc et ses mouvements seront retirés du retour au calme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il blocco e i suoi esercizi verranno rimossi dal defaticamento."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blok i jego ćwiczenia znikną ze schłodzenia."
+          }
+        }
+      }
+    },
+    "The block and its movements will be removed from the warm-up." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Block und seine Übungen werden aus dem Warm-up entfernt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El bloque y sus ejercicios se quitarán del calentamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bloc et ses mouvements seront retirés de l'échauffement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il blocco e i suoi esercizi verranno rimossi dal riscaldamento."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blok i jego ćwiczenia znikną z rozgrzewki."
+          }
+        }
+      }
+    },
+    "The bundle describes the app — versions, migrations and row counts — and carries your workout logs, heart rate included." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Paket beschreibt die App – Versionen, Migrationen und Zeilenanzahlen – und enthält deine Trainingsprotokolle einschließlich Herzfrequenz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El paquete describe la app (versiones, migraciones y número de filas) e incluye tus registros de entrenamiento, con la frecuencia cardiaca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paquet décrit l’app — versions, migrations et nombres de lignes — et contient vos journaux d’entraînement, fréquence cardiaque comprise."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il pacchetto descrive l’app — versioni, migrazioni e numero di righe — e contiene i tuoi log di allenamento, frequenza cardiaca inclusa."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paczka opisuje aplikację — wersje, migracje i liczby wierszy — oraz zawiera Twoje logi treningu, razem z tętnem."
+          }
+        }
+      }
+    },
     "The bundle describes the app only — versions, migrations and row counts. No training data leaves the device." : {
       "localizations" : {
         "de" : {
@@ -28338,6 +30139,16 @@
         }
       }
     },
+    "The camera could not start. Check camera access in Settings, or pick a photo." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparat się nie uruchomił. Sprawdź dostęp do aparatu w Ustawieniach albo wybierz zdjęcie."
+          }
+        }
+      }
+    },
     "The cap is not a whole number of %lld s intervals." : {
       "localizations" : {
         "de" : {
@@ -28402,6 +30213,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod wygasł albo został unieważniony. Poproś o nowy."
+          }
+        }
+      }
+    },
+    "The corrected plan could not be used" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poprawionego planu nie da się użyć"
           }
         }
       }
@@ -28711,6 +30532,40 @@
         }
       }
     },
+    "The names of the blocks and exercises go through our server to Anthropic, which writes the warm-up and cool-down. We keep no copy, and Anthropic gets no name or account with them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Namen der Blöcke und Übungen gehen über unseren Server an Anthropic, das Warm-up und Cool-down schreibt. Wir behalten keine Kopie, und Anthropic erhält dazu weder Namen noch Konto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nombres de los bloques y ejercicios pasan por nuestro servidor hasta Anthropic, que escribe el calentamiento y la vuelta a la calma. No guardamos ninguna copia y Anthropic no recibe ningún nombre ni cuenta con ellos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les noms des blocs et des exercices passent par notre serveur jusqu’à Anthropic, qui rédige l’échauffement et le retour au calme. Nous n’en gardons aucune copie et Anthropic ne reçoit ni nom ni compte avec eux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I nomi dei blocchi e degli esercizi passano dal nostro server ad Anthropic, che scrive il riscaldamento e il defaticamento. Non ne conserviamo alcuna copia e Anthropic non riceve né nome né account insieme a essi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazwy bloków i ćwiczeń trafiają przez nasz serwer do Anthropic, który pisze rozgrzewkę i schłodzenie. Nie zachowujemy kopii, a Anthropic nie dostaje z nimi imienia ani konta."
+          }
+        }
+      }
+    },
     "the notes" : {
       "localizations" : {
         "de" : {
@@ -28786,6 +30641,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie udało się zamienić zdjęcia w plan"
+          }
+        }
+      }
+    },
+    "The photo of your plan goes through our server to Anthropic, which reads it and returns the plan. We keep no copy, and Anthropic gets no name or account with it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Foto deines Plans geht über unseren Server an Anthropic, das es liest und den Plan zurückgibt. Wir behalten keine Kopie, und Anthropic erhält dazu weder Namen noch Konto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto de tu plan pasa por nuestro servidor hasta Anthropic, que la lee y devuelve el plan. No guardamos ninguna copia y Anthropic no recibe ningún nombre ni cuenta con ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La photo de votre plan passe par notre serveur jusqu’à Anthropic, qui la lit et renvoie le plan. Nous n’en gardons aucune copie et Anthropic ne reçoit ni nom ni compte avec elle."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto del tuo piano passa dal nostro server ad Anthropic, che la legge e restituisce il piano. Non ne conserviamo alcuna copia e Anthropic non riceve né nome né account insieme a essa."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcie Twojego planu trafia przez nasz serwer do Anthropic, który je odczytuje i odsyła plan. Nie zachowujemy kopii, a Anthropic nie dostaje z nim imienia ani konta."
           }
         }
       }
@@ -28972,6 +30861,7 @@
       }
     },
     "The scanner could not capture the page. Try again." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29039,6 +30929,40 @@
         }
       }
     },
+    "The server did not finish the erase. Nothing is assumed gone — try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat das Löschen nicht abgeschlossen. Nichts gilt als gelöscht — versuche es gleich noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor no terminó el borrado. No damos nada por borrado: inténtalo de nuevo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n’a pas terminé la suppression. Rien n’est considéré comme supprimé — réessayez dans un instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server non ha completato l’eliminazione. Nulla è considerato eliminato: riprova tra un momento."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serwer nie dokończył usuwania. Nic nie uznajemy za skasowane — spróbuj ponownie za chwilę."
+          }
+        }
+      }
+    },
     "The service is not responding right now. Try again in a few minutes." : {
       "localizations" : {
         "de" : {
@@ -29069,6 +30993,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usługa chwilowo nie odpowiada. Spróbuj za kilka minut."
+          }
+        }
+      }
+    },
+    "The speech model is still downloading. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Sprachmodell wird noch geladen. Versuche es gleich noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo de voz aún se está descargando. Inténtalo de nuevo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle vocal est encore en cours de téléchargement. Réessayez dans un instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello vocale è ancora in download. Riprova tra poco."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model mowy wciąż się pobiera. Spróbuj za chwilę."
           }
         }
       }
@@ -29307,6 +31265,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ten blok nie ma żadnych ćwiczeń."
+          }
+        }
+      }
+    },
+    "This chat has used up its messages. Correct the rest of the plan in the editor." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta rozmowa wykorzystała wszystkie wiadomości. Resztę planu popraw w edytorze."
           }
         }
       }
@@ -30480,6 +32448,12 @@
             "state" : "translated",
             "value" : "Trasferisci"
           }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przekaż"
+          }
         }
       }
     },
@@ -30671,6 +32645,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tu coś będzie"
+          }
+        }
+      }
+    },
+    "Turn off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausschalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłącz"
+          }
+        }
+      }
+    },
+    "Turn off AI features?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Funktionen ausschalten?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Desactivar las funciones de IA?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver les fonctions d’IA ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivare le funzioni di IA?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłączyć funkcje AI?"
           }
         }
       }
@@ -31229,40 +33271,6 @@
         }
       }
     },
-    "Use the whole photo" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ganzes Foto verwenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar la foto completa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser toute la photo"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa tutta la foto"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Użyj całego zdjęcia"
-          }
-        }
-      }
-    },
     "Usuwa z watcha" : {
       "localizations" : {
         "de" : {
@@ -31361,6 +33369,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wartość"
+          }
+        }
+      }
+    },
+    "Verbose logs" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegółowe logi"
+          }
+        }
+      }
+    },
+    "Verbose logs add a line for every heart rate reading on its way from the Watch to the iPhone and the iPad, and make the logs much larger. Use them for a test." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegółowe logi dodają linię dla każdego odczytu tętna w drodze z Apple Watch na iPhone i iPad, przez co logi są dużo większe. Używaj ich na czas testu."
           }
         }
       }
@@ -32248,6 +34276,16 @@
         }
       }
     },
+    "What should change?" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co poprawić?"
+          }
+        }
+      }
+    },
     "What the number means" : {
       "localizations" : {
         "de" : {
@@ -32724,6 +34762,40 @@
         }
       }
     },
+    "Workout logs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainingsprotokolle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros de entrenamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journaux d’entraînement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registri di allenamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logi treningu"
+          }
+        }
+      }
+    },
     "Workout Mirroring" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -33131,6 +35203,40 @@
         }
       }
     },
+    "Workouts in the Health app are safe. Close the app and open it again. If that does not help, contact us and include the code below." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings in der Health-App sind sicher. Schließe die App und öffne sie erneut. Hilft das nicht, schreib uns und gib den Code unten an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los entrenamientos de la app Salud están a salvo. Cierra la app y vuelve a abrirla. Si no ayuda, escríbenos e incluye el código de abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les entraînements de l’app Santé sont en sécurité. Fermez l’app et rouvrez-la. Si cela ne suffit pas, écrivez-nous en indiquant le code ci-dessous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli allenamenti nell’app Salute sono al sicuro. Chiudi l’app e riaprila. Se non basta, scrivici indicando il codice qui sotto."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treningi w aplikacji Zdrowie są bezpieczne. Zamknij aplikację i otwórz ją ponownie. Jeśli to nie pomoże, napisz do nas i podaj kod poniżej."
+          }
+        }
+      }
+    },
     "WorkoutUnit" : {
       "localizations" : {
         "de" : {
@@ -33161,6 +35267,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jednostka treningu"
+          }
+        }
+      }
+    },
+    "Write what to correct, e.g. “WOD 2 is a descending ladder 15-12-9”. I will ask before I change anything." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napisz, co poprawić, np. „WOD 2 to drabinka w dół 15-12-9”. Zanim coś zmienię, dopytam."
           }
         }
       }
@@ -33686,6 +35803,16 @@
         }
       }
     },
+    "You have used today's AI corrections. Correct the plan in the editor or try tomorrow." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejsze poprawki z AI są wykorzystane. Popraw plan w edytorze albo spróbuj jutro."
+          }
+        }
+      }
+    },
     "You haven’t scheduled any workouts yet." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -33844,36 +35971,104 @@
         }
       }
     },
-    "Your cooldown notes will be lost." : {
+    "Your cool-down and everything in it will be lost." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Cool-down-Notizen gehen verloren."
+            "value" : "Dein Cool-down und alles darin gehen verloren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se perderán tus notas de la vuelta a la calma."
+            "value" : "Se perderá la vuelta a la calma con todo su contenido."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos notes de retour au calme seront perdues."
+            "value" : "Le retour au calme et tout son contenu seront perdus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le note del defaticamento andranno perse."
+            "value" : "Il defaticamento e tutto il suo contenuto andranno persi."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notatki cooldownu zostaną utracone."
+            "value" : "Schłodzenie zniknie razem z całą zawartością."
+          }
+        }
+      }
+    },
+    "Your data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos données"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi dati"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje dane"
+          }
+        }
+      }
+    },
+    "Your data could not be opened" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten konnten nicht geöffnet werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron abrir tus datos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir vos données"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire i tuoi dati"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się otworzyć Twoich danych"
           }
         }
       }
@@ -34274,6 +36469,40 @@
         }
       }
     },
+    "Your results, group memberships and account are erased from our server. Workouts in the Health app and plans on this iPhone stay. This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Ergebnisse, Gruppenmitgliedschaften und dein Konto werden von unserem Server gelöscht. Trainings in der Health-App und Pläne auf diesem iPhone bleiben erhalten. Das kann nicht rückgängig gemacht werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus resultados, tus grupos y tu cuenta se borran de nuestro servidor. Los entrenamientos de la app Salud y los planes de este iPhone se conservan. Esta acción no se puede deshacer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos résultats, vos appartenances aux groupes et votre compte sont effacés de notre serveur. Les entraînements de l’app Santé et les plans de cet iPhone sont conservés. Cette action est irréversible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi risultati, le iscrizioni ai gruppi e l’account vengono eliminati dal nostro server. Gli allenamenti nell’app Salute e i piani su questo iPhone restano. L’operazione non può essere annullata."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje wyniki, członkostwa w grupach i konto zostaną usunięte z naszego serwera. Treningi w aplikacji Zdrowie i plany na tym iPhonie zostają. Tego nie da się cofnąć."
+          }
+        }
+      }
+    },
     "Your Score" : {
       "localizations" : {
         "de" : {
@@ -34376,36 +36605,36 @@
         }
       }
     },
-    "Your warmup notes will be lost." : {
+    "Your warm-up and everything in it will be lost." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Warm-up-Notizen gehen verloren."
+            "value" : "Dein Warm-up und alles darin gehen verloren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se perderán tus notas del calentamiento."
+            "value" : "Se perderá el calentamiento con todo su contenido."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos notes d'échauffement seront perdues."
+            "value" : "L'échauffement et tout son contenu seront perdus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le note del riscaldamento andranno perse."
+            "value" : "Il riscaldamento e tutto il suo contenuto andranno persi."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notatki rozgrzewki zostaną utracone."
+            "value" : "Rozgrzewka zniknie razem z całą zawartością."
           }
         }
       }

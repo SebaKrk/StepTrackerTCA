@@ -537,6 +537,11 @@ extension iPhoneWorkoutSession: HKWorkoutSessionDelegate {
         didFailWithError error: Error
     ) {
         Logger.iPhoneWorkoutSession.error("session didFailWithError: \(error.localizedDescription, privacy: .public)")
+        let nsError = error as NSError
+        let state = workoutSession.state.description
+        Task {
+            await WorkoutFileLogger.shared.log("[Delegate] FAILED — domain=\(nsError.domain), code=\(nsError.code), state=\(state), error=\(nsError.localizedDescription)")
+        }
     }
 }
 

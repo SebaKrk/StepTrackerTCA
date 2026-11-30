@@ -13,6 +13,7 @@ struct PhotoCropView: View {
 
     // MARK: - Properties
 
+    /// The photo, its crop rectangle and the detected board.
     @Bindable var store: StoreOf<PhotoCropFeature>
 
     // MARK: - Body
@@ -22,23 +23,24 @@ struct PhotoCropView: View {
             VStack(spacing: 16) {
                 cropCanvas
                 hint
-                useFullPhotoButton
+                confirmButton
             }
             .padding()
             .navigationTitle("Crop to the board")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { cancelButton }
-                ToolbarItem(placement: .confirmationAction) { confirmButton }
+                ToolbarItem(placement: .primaryAction) { resetCropButton }
             }
         }
+        .task { send(.task) }
     }
 
     // MARK: - Structure
 
     private var cropCanvas: some View {
         GeometryReader { geometry in
-            if let image = UIImage(data: store.imageData) {
+            if let image = store.previewImage {
                 let frame = fittedFrame(for: image.size, in: geometry.size)
                 ZStack(alignment: .topLeading) {
                     Image(uiImage: image)
@@ -101,14 +103,13 @@ struct PhotoCropView: View {
             )
     }
 
-    private var useFullPhotoButton: some View {
+    private var resetCropButton: some View {
         Button {
-            send(.useFullPhotoTapped)
+            send(.useFullPhotoTapped, animation: .default)
         } label: {
-            Text("Use the whole photo")
+            Text("Reset the crop")
         }
-        .buttonStyle(.glass)
-        .controlSize(.large)
+        .disabled(store.isCropping)
     }
 
     private var cancelButton: some View {
@@ -125,11 +126,16 @@ struct PhotoCropView: View {
         } label: {
             if store.isCropping {
                 ProgressView()
+                    .frame(maxWidth: .infinity)
             } else {
                 Text("Use")
                     .fontWeight(.semibold)
+                    .frame(maxWidth: .infinity)
             }
         }
+        // Plain glass: the app accent is white, so a prominent fill hides the label.
+        .buttonStyle(.glass)
+        .controlSize(.large)
         .disabled(store.isCropping)
     }
 

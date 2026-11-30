@@ -60,9 +60,32 @@ struct ExerciseEditorFeature {
             case .view(.targetToggled(let enabled)):
                 state.draft.target = enabled ? .reps(10) : nil
                 state.draft.plannedSets = nil
+                state.draft.isMaxEffort = false
+                state.draft.maxEffortUnit = nil
+                return .none
+
+            case .view(.maxEffortToggled(let enabled)):
+                if enabled {
+                    // Only a unit the user picked is kept; otherwise it follows the movement.
+                    state.draft.maxEffortUnit = state.draft.target?.targetType.maxEffortUnit
+                        ?? state.draft.maxEffortUnit
+                    state.draft.isMaxEffort = true
+                    state.draft.target = nil
+                    state.draft.plannedSets = nil
+                } else {
+                    let unit = state.draft.maxEffortUnit ?? state.draft.type.defaultMaxEffortUnit
+                    state.draft.isMaxEffort = false
+                    state.draft.maxEffortUnit = nil
+                    state.draft.target = ExerciseTargetType(unit: unit).makeTarget(value: 10)
+                }
                 return .none
 
             case .view(.targetTypeChanged(let type)):
+                // A "max" keeps no value, so the type only picks the unit it counts.
+                if state.draft.isMaxEffort {
+                    if let unit = type.maxEffortUnit { state.draft.maxEffortUnit = unit }
+                    return .none
+                }
                 // The value survives mode switches: reps ⇄ sets carry it over.
                 let currentValue = state.draft.target?.value
                     ?? state.draft.plannedSets?.first?.reps

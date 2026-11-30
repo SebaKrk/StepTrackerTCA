@@ -15,10 +15,10 @@ extension ScannedBoard {
     /// the user adjusts it in the editor when the plan is for another day.
     public func toTrainingSession(scanDate: Date = Date()) -> TrainingSession {
         let warmUp = sections.first { $0.kind == .warmup }.map { section in
-            WarmUpSession(goal: .timeLimit, time: section.writtenMinutes, description: section.boardText)
+            WarmUpSession(goal: .timeLimit, time: section.writtenMinutes, description: section.boardText, block: section.sideBlock, order: section.sideOrder)
         }
         let coolDown = sections.first { $0.kind == .cooldown }.map { section in
-            CoolDownSession(goal: .timeLimit, time: section.writtenMinutes, description: section.boardText)
+            CoolDownSession(goal: .timeLimit, time: section.writtenMinutes, description: section.boardText, block: section.sideBlock, order: section.sideOrder)
         }
         var workouts = workoutSections.map { $0.toWorkoutSessionNew() }
         if classTimeCapMin > 0, let first = workouts.first {
@@ -37,7 +37,7 @@ extension ScannedBoard {
     }
 
     fileprivate static func minutes(_ value: Double) -> Int {
-        Int(value.rounded(.up))
+        value.rounded(.up).safeInt
     }
 }
 
@@ -51,6 +51,16 @@ extension ScannedSection {
 
     fileprivate var boardText: String {
         text.isEmpty ? name : text
+    }
+
+    /// The board's block-or-routine order; `nil` keeps the plan's default layout.
+    fileprivate var sideOrder: SideBlockOrder? {
+        sideBlockFirst.map { $0 ? .blockFirst : .notesFirst }
+    }
+
+    /// The warm-up or cool-down block, built like a workout block; nil unless the board names a format and movements.
+    fileprivate var sideBlock: WorkoutSessionNew? {
+        format == .none || movements.isEmpty ? nil : toWorkoutSessionNew()
     }
 
     fileprivate func toWorkoutSessionNew() -> WorkoutSessionNew {
@@ -94,7 +104,11 @@ extension ScannedSection {
         case .intervals: return .intervals
         case .roundsUntimed: return .strength
         case .none:
-            if kind == .conditioning { return .amrap }
+            // A set table the board wrote out is set work, whatever kind the model picked.
+            let writesSets = movements.contains { movement in
+                movement.sets.contains { [.reps, .seconds, .meters, .calories].contains($0.unit) }
+            }
+            if kind == .conditioning, !writesSets { return .amrap }
             return firstExercise?.type.category == .olympicLifting ? .olympicWeightlifting : .strength
         }
     }
@@ -151,20 +165,32 @@ extension ScannedMovement {
             plannedSets: plannedSets,
             perSide: perSide,
             isMaxEffort: maxEffort,
+            maxEffortUnit: maxEffortUnit,
             segment: segment == .round ? nil : segment,
             loadTiers: loads.isEmpty ? nil : loads.map { $0.loadTier }
         )
     }
 
+    /// What "max" counts here; reps stay unknown, as the scan fills them by default, so the movement decides.
+    private var maxEffortUnit: SetUnit? {
+        guard maxEffort else { return nil }
+        switch targetUnit {
+        case .calories: return .calories
+        case .meters, .km: return .meters
+        case .seconds: return .seconds
+        case .reps, .minutes, .laps: return nil
+        }
+    }
+
     private var target: ExerciseTarget? {
         guard !maxEffort, targetValue > 0 else { return nil }
-        let value = Int(targetValue.rounded())
+        let value = targetValue.safeInt
         switch targetUnit {
         case .reps: return .reps(value)
         case .seconds: return .seconds(value)
         case .minutes: return .minutes(value)
         case .meters: return .meters(value)
-        case .km: return .meters(Int((targetValue * 1000).rounded()))
+        case .km: return .meters((targetValue * 1000).safeInt)
         case .calories: return .calories(value)
         case .laps: return .laps(value)
         }
@@ -175,7 +201,7 @@ extension ScannedMovement {
         if !sets.isEmpty {
             return sets.map { set in
                 PlannedSet(
-                    reps: Int(set.value.rounded()),
+                    reps: set.value.safeInt,
                     suggestedWeight: set.loadUnit.kilograms(set.load),
                     unit: set.unit == .reps ? nil : set.unit,
                     percentOfMax: set.loadUnit == .percentOfMax && set.load > 0 ? set.load : nil,
@@ -184,7 +210,9 @@ extension ScannedMovement {
             }
         }
         if !repScheme.isEmpty, segment == .round {
-            return repScheme.map { PlannedSet(reps: $0) }
+            // A fixed amount in metres, seconds or calories is the per-round work; the ladder must not replace it.
+            if targetUnit.ladderUnit != nil, targetValue > 0 { return nil }
+            return repScheme.map { PlannedSet(reps: $0, unit: targetUnit.ladderUnit) }
         }
         return nil
     }
@@ -193,8 +221,8 @@ extension ScannedMovement {
     private var weightConfiguration: WeightConfiguration? {
         let chosen = loads.first { $0.tier == .rx } ?? loads.first { $0.tier == .single } ?? loads.first
         guard let chosen, chosen.unit != .percentOfMax, chosen.unit != .percentOfBodyWeight else { return nil }
-        let men = chosen.unit.kilograms(chosen.men).map { Int($0.rounded()) }
-        let women = chosen.unit.kilograms(chosen.women).map { Int($0.rounded()) }
+        let men = chosen.unit.kilograms(chosen.men).map { $0.safeInt }
+        let women = chosen.unit.kilograms(chosen.women).map { $0.safeInt }
         guard men != nil || women != nil else { return nil }
         return WeightConfiguration(men: men, women: women ?? men)
     }
@@ -203,9 +231,9 @@ extension ScannedMovement {
     private var info: String? {
         var parts: [String] = []
         if !sets.isEmpty { parts.append(setsSummary) }
-        if repRangeMax > 0, targetValue > 0 { parts.append("\(Int(targetValue))-\(repRangeMax) reps") }
+        if repRangeMax > 0, targetValue > 0 { parts.append("\(targetValue.safeInt)-\(repRangeMax) reps") }
         if targetValueWomen > 0, targetValueWomen != targetValue {
-            parts.append("\(Int(targetValue))/\(Int(targetValueWomen)) \(targetUnit.rawValue)")
+            parts.append("\(targetValue.safeInt)/\(targetValueWomen.safeInt) \(targetUnit.rawValue)")
         }
         if maxEffort { parts.append("max effort") }
         if restAfterSetSec > 0 { parts.append("Rest: \(restAfterSetSec) s") }
@@ -218,7 +246,10 @@ extension ScannedMovement {
         let labels = sets.map { $0.summary }
         let values = Set(labels)
         if values.count == labels.count, labels.count > 1, sets.allSatisfy({ $0.load == 0 }) {
-            return sets.map { $0.maxEffort ? "max" : "\(Int($0.value))" }.joined(separator: "-")
+            let ladder = sets.map { $0.maxEffort ? "max" : "\($0.value.safeInt)" }.joined(separator: "-")
+            let units = Set(sets.map(\.unit))
+            if units.count == 1, let unit = units.first, let suffix = unit.ladderSuffix { return "\(ladder) \(suffix)" }
+            return ladder
         }
         var groups: [(label: String, count: Int)] = []
         for label in labels {
@@ -234,9 +265,33 @@ extension ScannedMovement {
 
 // MARK: - Set / load helpers
 
+extension SetUnit {
+    /// Short unit label after a ladder's numbers; reps stay bare.
+    fileprivate var ladderSuffix: String? {
+        switch self {
+        case .reps: nil
+        case .meters: "m"
+        case .seconds: "s"
+        case .calories: "cal"
+        }
+    }
+}
+
+extension ScannedTargetUnit {
+    /// The set unit a ladder rung carries; reps, km, minutes and laps have no matching set unit.
+    fileprivate var ladderUnit: SetUnit? {
+        switch self {
+        case .calories: .calories
+        case .meters: .meters
+        case .seconds: .seconds
+        case .reps, .km, .minutes, .laps: nil
+        }
+    }
+}
+
 extension ScannedSet {
     fileprivate var summary: String {
-        let base = maxEffort ? "max" : (unit == .reps ? "\(Int(value))" : "\(Int(value)) \(unit.rawValue)")
+        let base = maxEffort ? "max" : (unit == .reps ? "\(value.safeInt)" : "\(value.safeInt) \(unit.rawValue)")
         switch loadUnit {
         case .none: return base
         case .kg: return "\(base) @ \(Self.number(load)) kg"
@@ -247,7 +302,7 @@ extension ScannedSet {
     }
 
     fileprivate static func number(_ value: Double) -> String {
-        value.rounded() == value ? "\(Int(value))" : "\(value)"
+        value.rounded() == value ? "\(value.safeInt)" : "\(value)"
     }
 }
 

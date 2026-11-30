@@ -7,8 +7,6 @@
 
 import Foundation
 
-#if DEBUG
-
 /// `meta.json` of a recorded scan — what it takes to tell one run from another.
 public struct ScanRunMetadata: Encodable, Sendable {
 
@@ -40,5 +38,3 @@ public struct ScanRunMetadata: Encodable, Sendable {
     /// Movements across all sections; `nil` on failure.
     public let movementCount: Int?
 }
-
-#endif

@@ -159,7 +159,7 @@ struct ResultCardView: View {
                     kind: String(localized: "Heaviest set", bundle: .main),
                     variant: .filled(
                         value: "\(top.weight.roundedWeightText) kg",
-                        detail: isMultiExerciseStrength ? "× \(top.reps) · \(top.exercise.displayName)" : "× \(top.reps)",
+                        detail: heaviestSetDetail(top),
                         isPR: top.exercise.isPR
                     )
                 )
@@ -172,7 +172,7 @@ struct ResultCardView: View {
             ScoreLine(
                 kind: store.wodType.scoreLabel,
                 variant: .filled(
-                    value: String(localized: "\(reps) reps", bundle: .main),
+                    value: totalText(reps),
                     detail: String(localized: "total", bundle: .main),
                     isPR: false
                 )
@@ -181,6 +181,16 @@ struct ResultCardView: View {
         case .completed, .timeCap:
             // EMOM: the ✓ pill in the header is the whole story.
             EmptyView()
+        }
+    }
+
+    /// The total with the unit its block counts in: calories for a "max cal" row, reps otherwise.
+    private func totalText(_ total: Int) -> String {
+        switch store.maxEffortTotalUnit {
+        case .calories: String(localized: "\(total) cal", bundle: .main)
+        case .meters: String(localized: "\(total) m", bundle: .main)
+        case .seconds: String(localized: "\(total) s", bundle: .main)
+        case .reps, nil: String(localized: "\(total) reps", bundle: .main)
         }
     }
 
@@ -358,7 +368,7 @@ struct ResultCardView: View {
         case .forTime:
             return "mm:ss"
         case .amrap:
-            return String(localized: "rounds + reps", bundle: .main)
+            return store.scoreEntry == .totalPerMovement ? nil : String(localized: "rounds + reps", bundle: .main)
         case .emom, .tabata, .mobility, .intervals:
             return nil
         }
@@ -378,6 +388,13 @@ struct ResultCardView: View {
         }
         guard let top = candidates.map(\.weight).max() else { return nil }
         return candidates.first { $0.weight == top }
+    }
+
+    /// "× reps" under the heaviest set; a set with no reps entered drops the count.
+    private func heaviestSetDetail(_ top: (weight: Double, reps: Int, exercise: ExerciseLogInput)) -> String? {
+        let reps = top.reps > 0 ? "× \(top.reps)" : nil
+        guard isMultiExerciseStrength else { return reps }
+        return [reps, top.exercise.displayName].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func timeText(_ seconds: Int) -> String {

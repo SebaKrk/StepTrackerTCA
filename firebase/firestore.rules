@@ -72,10 +72,6 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/groups/$(groupId)/members/$(me()));
     }
 
-    match /users/{uid} {
-      allow read, write: if signedIn() && uid == me();
-    }
-
     match /groups/{groupId} {
       allow read: if isMember(groupId);
       allow create: if signedIn()
@@ -186,6 +182,12 @@ service cloud.firestore {
     match /scanQuota/{uid} {
       allow read: if signedIn() && uid == me();
       allow write: if false;
+    }
+
+    // Daily totals of scans and training notes. Written by the functions, read from
+    // the console only: no screen shows them.
+    match /scanStats/{day} {
+      allow read, write: if false;
     }
 
     // Collection-group reads for "my groups" and "my invitations": only your own documents.

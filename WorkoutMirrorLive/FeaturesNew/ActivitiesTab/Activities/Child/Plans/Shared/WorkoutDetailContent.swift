@@ -91,14 +91,11 @@ struct WorkoutDetailContent: View {
     private func warmupCard(_ warmUp: WarmUpSession) -> some View {
         GroupBox {
             DisclosureGroup(isExpanded: isWarmupExpanded) {
-                VStack(alignment: .leading, spacing: 8) {
-                    if !warmUp.description.isEmpty {
-                        Text(warmUp.description)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                sideSectionContent(
+                    description: warmUp.description,
+                    block: warmUp.block,
+                    order: warmUp.resolvedOrder
+                )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 4)
             } label: {
@@ -122,61 +119,7 @@ struct WorkoutDetailContent: View {
 
     private func wodCard(_ workout: WorkoutSessionNew) -> some View {
         GroupBox {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 8) {
-                    Text(workout.type.displayName.uppercased())
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(workout.type.color.opacity(0.8))
-                        .cornerRadius(6)
-
-                    if let timeCap = workout.timeCap {
-                        Text("\(timeCap) min")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-
-                    if let ladder = workout.repScheme, !ladder.isEmpty {
-                        Label(ladderDescription(ladder), systemImage: "arrow.clockwise")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    } else if let fitnessRun = workout.fitnessRun {
-                        fitnessRunLabel(fitnessRun)
-                    } else if let openLadder = workout.openLadder {
-                        openLadderLabel(openLadder)
-                    } else if let rounds = workout.rounds {
-                        Label("\(rounds) rounds", systemImage: "arrow.clockwise")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-
-                    if let everySeconds = workout.everySeconds {
-                        Label(cadenceDescription(everySeconds), systemImage: "timer")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Divider()
-
-                if let fitnessRun = workout.fitnessRun {
-                    ForEach(Array(workout.exercises.enumerated()), id: \.element.id) { index, exercise in
-                        exerciseRow(exercise, type: workout.type, stationNumber: index + 1)
-                    }
-                    fitnessRunTotals(fitnessRun, stationCount: workout.exercises.count)
-                } else {
-                    ForEach(workout.exercises) { exercise in
-                        exerciseRow(exercise, type: workout.type)
-                    }
-                }
-
-                if let notes = workout.notes, !notes.isEmpty {
-                    workoutNotes(notes)
-                }
-            }
+            blockContent(workout)
             .padding(4)
         } label: {
             VStack {
@@ -193,6 +136,105 @@ struct WorkoutDetailContent: View {
             }
         }
         .styledGroupBox()
+    }
+
+    // MARK: - Side Section Content
+
+    /// Warm-up or cool-down body: notes and block in the order the plan chose.
+    private func sideSectionContent(
+        description: String,
+        block: WorkoutSessionNew?,
+        order: SideBlockOrder
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if order == .blockFirst {
+                sideBlock(block)
+                if block != nil && !description.isEmpty { Divider() }
+                sideNotes(description)
+            } else {
+                sideNotes(description)
+                if block != nil && !description.isEmpty { Divider() }
+                sideBlock(block)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func sideNotes(_ description: String) -> some View {
+        if !description.isEmpty {
+            Text(description)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder
+    private func sideBlock(_ block: WorkoutSessionNew?) -> some View {
+        if let block {
+            blockContent(block)
+        }
+    }
+
+    // MARK: - Block Content
+
+    /// A block's format row, movements and notes; shared by workout cards and the warm-up and cool-down block.
+    private func blockContent(_ workout: WorkoutSessionNew) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Text(workout.type.displayName.uppercased())
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(workout.type.color.opacity(0.8))
+                    .cornerRadius(6)
+
+                if let timeCap = workout.timeCap {
+                    Text("\(timeCap) min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if let ladder = workout.repScheme, !ladder.isEmpty {
+                    Label(ladderDescription(ladder), systemImage: "arrow.clockwise")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else if let fitnessRun = workout.fitnessRun {
+                    fitnessRunLabel(fitnessRun)
+                } else if let openLadder = workout.openLadder {
+                    openLadderLabel(openLadder)
+                } else if let rounds = workout.rounds {
+                    Label("\(rounds) rounds", systemImage: "arrow.clockwise")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if let everySeconds = workout.everySeconds {
+                    Label(cadenceDescription(everySeconds), systemImage: "timer")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Divider()
+
+            if let fitnessRun = workout.fitnessRun {
+                ForEach(Array(workout.exercises.enumerated()), id: \.element.id) { index, exercise in
+                    exerciseRow(exercise, type: workout.type, stationNumber: index + 1)
+                }
+                fitnessRunTotals(fitnessRun, stationCount: workout.exercises.count)
+            } else {
+                ForEach(workout.exercises) { exercise in
+                    exerciseRow(exercise, type: workout.type)
+                }
+            }
+
+            if let notes = workout.notes, !notes.isEmpty {
+                workoutNotes(notes)
+            }
+        }
     }
 
     // MARK: - Open Ladder
@@ -273,7 +315,7 @@ struct WorkoutDetailContent: View {
                     if let target = exercise.target {
                         targetLabel(target, perSide: exercise.perSide)
                     } else if exercise.isMaxEffort {
-                        maxEffortLabel
+                        maxEffortLabel(for: exercise)
                     }
                 }
 
@@ -289,7 +331,11 @@ struct WorkoutDetailContent: View {
 
                 if exercise.type.supportsEquipmentSelection {
                     if let equipment = exercise.effectiveEquipment {
-                        Label(equipment.displayName, systemImage: "dumbbell")
+                        Label {
+                            Text(equipment.displayName)
+                        } icon: {
+                            EquipmentSymbolImage(name: equipment.symbolName)
+                        }
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else if exercise.equipmentSelection == .some(.none) {
@@ -379,14 +425,11 @@ struct WorkoutDetailContent: View {
     private func cooldownCard(_ coolDown: CoolDownSession) -> some View {
         GroupBox {
             DisclosureGroup(isExpanded: isCooldownExpanded) {
-                VStack(alignment: .leading, spacing: 8) {
-                    if !coolDown.description.isEmpty {
-                        Text(coolDown.description)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                sideSectionContent(
+                    description: coolDown.description,
+                    block: coolDown.block,
+                    order: coolDown.resolvedOrder
+                )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 4)
             } label: {
@@ -487,10 +530,21 @@ struct WorkoutDetailContent: View {
         }
     }
 
-    private var maxEffortLabel: some View {
-        Text("max")
+    /// The "max" tag of an exercise row, with the unit when it counts one.
+    private func maxEffortLabel(for exercise: ExerciseSession) -> some View {
+        Text(maxEffortText(for: exercise))
             .font(.subheadline)
             .foregroundStyle(.secondary)
+    }
+
+    /// "max", with the unit it counts when that is not reps: "max cal", "max m".
+    private func maxEffortText(for exercise: ExerciseSession) -> String {
+        switch exercise.maxEffortCountUnit {
+        case .calories: String(localized: "max cal")
+        case .meters: String(localized: "max m")
+        case .seconds: String(localized: "max s")
+        case .reps, nil: String(localized: "max")
+        }
     }
 
     private func segmentBadge(_ segment: MovementSegment) -> some View {

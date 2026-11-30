@@ -71,6 +71,12 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
     /// channel — HR can keep flowing over HK mirroring while this is `true`.
     public let watchLinkLost: Bool?
 
+    /// `true` while the peer's workout is paused; `nil` = no pause info (legacy peer build), the host keeps its last known flag.
+    public let isPaused: Bool?
+
+    /// Number of this reading in the verbose trace; `nil` outside verbose logs, negative when the iPhone numbered it itself.
+    public let seq: Int?
+
     public init(
         deviceID: UUID,
         sessionToken: UUID,
@@ -83,7 +89,9 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         effortPoints: Int? = nil,
         isSensorStale: Bool? = nil,
         disconnectReason: SensorDisconnectReason? = nil,
-        watchLinkLost: Bool? = nil
+        watchLinkLost: Bool? = nil,
+        isPaused: Bool? = nil,
+        seq: Int? = nil
     ) {
         self.deviceID = deviceID
         self.sessionToken = sessionToken
@@ -97,11 +105,21 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         self.isSensorStale = isSensorStale
         self.disconnectReason = disconnectReason
         self.watchLinkLost = watchLinkLost
+        self.isPaused = isPaused
+        self.seq = seq
     }
 
     /// %HR obliczone z bpm / maxHR. Bezpieczne na maxHR = 0.
     public var percentHR: Int {
         guard maxHR > 0 else { return 0 }
         return Int((Double(bpm) / Double(maxHR)) * 100)
+    }
+}
+
+extension HRSamplePayload {
+
+    /// The stale, pause and Watch-link flags as one fragment of a trace line; an absent flag counts as off.
+    public var traceFlags: String {
+        "stale=\(isSensorStale ?? false) paused=\(isPaused ?? false) watchLinkLost=\(watchLinkLost ?? false)"
     }
 }

@@ -36,4 +36,16 @@ public enum AppStorageKeys {
     /// Storage key for the user's manual order of Team groups, as `[String]` of group ids top to bottom.
     public static let teamGroupOrder = "teamGroupOrder"
 
+    /// Storage key for the user's consent to send plans to the AI service.
+    public static let aiProcessingConsent = "aiProcessingConsent"
+
+    /// Storage key for the user's choice to record workout logs in release builds.
+    public static let workoutLogRecording = "workoutLogRecording"
+
+    /// Storage key for the user's choice to trace every heart-rate reading in the workout logs.
+    public static let workoutLogVerbose = "workoutLogVerbose"
+
+    /// Storage key for the user's choice to keep plan scans in release builds.
+    public static let planScanRecording = "planScanRecording"
+
 }

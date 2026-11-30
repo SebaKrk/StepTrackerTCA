@@ -68,6 +68,9 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
     /// Read-only — used to determine input field type and placeholder on Summary screen.
     public var target: ExerciseTarget?
 
+    /// Unit a "max" exercise (max reps, max cal) is entered in, as the plan holds no target; `nil` otherwise.
+    public var maxEffortUnit: SetUnit?
+
     /// Reps/scheme from the training plan. Read-only — displayed as context on Summary screen.
     /// Examples: "21-15-9", "5-5-5-5-5", "15 cal".
     public var plannedReps: String?
@@ -117,6 +120,7 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
         unmatchedName: String? = nil,
         category: MovementCategory? = nil,
         target: ExerciseTarget? = nil,
+        maxEffortUnit: SetUnit? = nil,
         plannedReps: String? = nil,
         plannedWeight: Double? = nil,
         actualWeight: Double? = nil,
@@ -133,6 +137,7 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
         self.unmatchedName = unmatchedName
         self.category = category
         self.target = target
+        self.maxEffortUnit = maxEffortUnit
         self.plannedReps = plannedReps
         self.plannedWeight = plannedWeight
         self.actualWeight = actualWeight
@@ -163,6 +168,22 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
             isPR: log.isPR,
             note: log.note ?? ""
         )
+    }
+}
+
+// MARK: - Max effort
+
+extension ExerciseLogInput {
+
+    /// What the value field counts: the plan's target, else the unit of a "max" row; reps give none and store bare.
+    public var entryTarget: ExerciseTarget? {
+        if let target { return target }
+        switch maxEffortUnit {
+        case .calories: return .calories(0)
+        case .meters: return .meters(0)
+        case .seconds: return .seconds(0)
+        case .reps, nil: return nil
+        }
     }
 }
 

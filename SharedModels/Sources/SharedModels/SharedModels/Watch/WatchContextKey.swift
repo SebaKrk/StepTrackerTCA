@@ -19,4 +19,10 @@ public enum WatchContextKey {
 
     /// Holds `true` when readiness needs Pro; sent instead of a snapshot.
     public static let readinessLocked = "readinessLocked"
+
+    /// Holds a `Bool`: whether the iPhone's user wants workout logs recorded.
+    public static let workoutLogRecording = "workoutLogRecording"
+
+    /// Holds a `Bool`: whether the iPhone's user wants every heart-rate reading traced in the logs.
+    public static let workoutLogVerbose = "workoutLogVerbose"
 }

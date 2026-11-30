@@ -24,6 +24,12 @@ public actor ScanProxyClient {
     /// Callable that writes a warm-up or cool-down cue.
     private static let noteFunction = "trainingNote"
 
+    /// Callable that erases the caller's account and everything stored under it.
+    private static let deleteFunction = "deleteMyData"
+
+    /// Callable that corrects a scanned board through a short chat.
+    private static let refineFunction = "refinePlan"
+
     /// Wire value asking the proxy for both cues in one reply.
     private static let bothKinds = "both"
 
@@ -71,16 +77,54 @@ public actor ScanProxyClient {
         return response.board
     }
 
+    // MARK: - Plan Chat
+
+    /// Sends the plan chat so far and returns the model's reply, with a corrected board once confirmed.
+    ///
+    /// - Parameters:
+    ///   - board: The board as the app holds it, before this chat's correction.
+    ///   - findings: Doubts the scan review raised, as the user reads them.
+    ///   - messages: The whole chat, oldest first, ending with the user's latest message.
+    ///   - language: English name of the device language, for the reply and the change list.
+    public func refinePlan(
+        board: ScannedBoard,
+        findings: [String],
+        messages: [PlanChatMessage],
+        language: String
+    ) async throws -> PlanRefinement {
+        let request = RefineRequest(
+            board: board,
+            findings: findings,
+            messages: messages,
+            language: language,
+            formVersion: ScannedBoard.formVersion
+        )
+        let response: RefineResponse = try await call(Self.refineFunction, body: request)
+        return PlanRefinement(reply: response.reply, board: response.board, changes: response.changes)
+    }
+
     // MARK: - Training Notes
 
     /// Asks for the warm-up or cool-down cue of a planned session.
+    ///
+    /// `sideBlock` is the section's own activation or finisher block; the cue is written around it,
+    /// before or after depending on `sideBlockFirst`.
     public func trainingNote(
         kind: TrainingNoteKind,
         workouts: [TrainingNoteWorkout],
         durationMinutes: Int?,
+        sideBlock: TrainingNoteWorkout? = nil,
+        sideBlockFirst: Bool? = nil,
         language: String
     ) async throws -> String {
-        let notes = try await notes(kind: kind.rawValue, workouts: workouts, durationMinutes: durationMinutes, language: language)
+        let notes = try await notes(
+            kind: kind.rawValue,
+            workouts: workouts,
+            durationMinutes: durationMinutes,
+            sideBlock: sideBlock,
+            sideBlockFirst: sideBlockFirst,
+            language: language
+        )
         guard let text = kind == .warmUp ? notes.warmUp : notes.coolDown else {
             throw ScanProxyError.invalidResponse
         }
@@ -111,12 +155,16 @@ public actor ScanProxyClient {
         kind: String,
         workouts: [TrainingNoteWorkout],
         durationMinutes: Int?,
+        sideBlock: TrainingNoteWorkout? = nil,
+        sideBlockFirst: Bool? = nil,
         language: String
     ) async throws -> TrainingNotes {
         let request = NoteRequest(
             kind: kind,
             workouts: workouts,
             durationMinutes: durationMinutes,
+            sideBlock: sideBlock,
+            sideBlockFirst: sideBlockFirst,
             language: language
         )
         let response: NoteResponse = try await call(Self.noteFunction, body: request)
@@ -126,6 +174,13 @@ public actor ScanProxyClient {
             coolDown: response.coolDown,
             coolDownMinutes: response.coolDownMinutes
         )
+    }
+
+    // MARK: - Account
+
+    /// Erases everything the server holds under the caller's account, and the account itself.
+    public func deleteAccountData() async throws {
+        let _: DeleteResponse = try await call(Self.deleteFunction, body: DeleteRequest())
     }
 
     // MARK: - Private
@@ -190,6 +245,7 @@ public actor ScanProxyClient {
         case "UNAUTHENTICATED":
             return .notSignedIn
         case "RESOURCE_EXHAUSTED":
+            if failure.message == "conversation-limit-reached" { return .conversationLimitReached }
             guard failure.message == "daily-limit-reached" else { return .rateLimited }
             let millis = failure.details?.resetsAt
             return .dailyLimitReached(resetsAt: millis.map { Date(timeIntervalSince1970: $0 / 1000) })
@@ -257,6 +313,10 @@ public actor ScanProxyClient {
         let kind: String
         let workouts: [TrainingNoteWorkout]
         let durationMinutes: Int?
+        /// The warm-up's or cool-down's own block; omitted from the JSON when `nil`, so older servers see the same request.
+        let sideBlock: TrainingNoteWorkout?
+        /// Whether that block is done before the cue.
+        let sideBlockFirst: Bool?
         let language: String
     }
 
@@ -267,4 +327,26 @@ public actor ScanProxyClient {
         let coolDown: String?
         let coolDownMinutes: Int?
     }
+
+    /// Payload of a plan chat turn.
+    private struct RefineRequest: Encodable {
+        let board: ScannedBoard
+        let findings: [String]
+        let messages: [PlanChatMessage]
+        let language: String
+        let formVersion: Int
+    }
+
+    /// Reply of a plan chat turn; the board is null while the model still asks.
+    private struct RefineResponse: Decodable {
+        let reply: String
+        let board: ScannedBoard?
+        let changes: [String]
+    }
+
+    /// Payload of an account erase; the identity token alone says whose.
+    private struct DeleteRequest: Encodable {}
+
+    /// Reply of an account erase; the counts in it are for the server log, not the phone.
+    private struct DeleteResponse: Decodable {}
 }

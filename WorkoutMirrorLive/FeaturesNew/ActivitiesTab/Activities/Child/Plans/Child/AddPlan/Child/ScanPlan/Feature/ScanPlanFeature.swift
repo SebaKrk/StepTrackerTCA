@@ -56,13 +56,20 @@ struct ScanPlanFeature {
                 state.isCameraPresented = true
                 return .none
 
-            case let .view(.documentScanned(data)):
+            case let .view(.cameraPhotoTaken(data)):
                 state.isCameraPresented = false
-                // User cancelled the scanner — stay where they were.
-                guard let data else { return .none }
-                return .send(.internal(.imageLoaded(data)))
+                // nil when the user closed the camera — then nothing opens afterwards.
+                state.pendingCameraPhoto = data
+                return .none
 
-            case .view(.documentScanFailed):
+            case .view(.cameraDismissed):
+                guard let data = state.pendingCameraPhoto else { return .none }
+                state.pendingCameraPhoto = nil
+                // A camera photo is uncropped, so it takes the same crop step as a library photo.
+                state.photoCrop = PhotoCropFeature.State(imageData: data)
+                return .none
+
+            case .view(.cameraFailed):
                 state.isCameraPresented = false
                 state.failedStage = .photoLoad
                 state.viewState = .failed(Self.cameraFailure)
@@ -132,7 +139,6 @@ struct ScanPlanFeature {
                     state.viewState = .failed(Self.photoLoadFailure)
                     return .none
                 }
-                // The document camera crops on its own; a library photo gets the same step here.
                 state.photoCrop = PhotoCropFeature.State(imageData: data)
                 return .none
 
@@ -177,6 +183,7 @@ struct ScanPlanFeature {
                 // Preview opens right away; the review card and a disabled Save carry the doubts.
                 var preview = WorkoutPreviewFeature.State(trainingSession: session)
                 preview.scannedSession = session
+                preview.scannedBoard = board
                 preview.boardFindings = IdentifiedArray(
                     uniqueElements: ScanReviewValidator.boardFindings(board: board, fixes: fixes, plan: session)
                 )
@@ -198,6 +205,20 @@ struct ScanPlanFeature {
                 return resetToIdle(&state)
 
             case .photoCrop:
+                return .none
+
+                // MARK: - Alert
+
+            case .alert(.presented(.aiProcessingAllowed)):
+                state.$isAIProcessingAllowed.withLock { $0 = true }
+                return startParsing(&state)
+
+            case .alert(.dismiss):
+                // Declined with the photo already in hand: nothing may sit on "analyzing".
+                guard !state.isAIProcessingAllowed, case .analyzing = state.viewState else { return .none }
+                return resetToIdle(&state)
+
+            case .alert:
                 return .none
 
                 // MARK: - Workout Preview
@@ -233,14 +254,15 @@ struct ScanPlanFeature {
         .ifLet(\.$photoCrop, action: \.photoCrop) {
             PhotoCropFeature()
         }
+        .ifLet(\.$alert, action: \.alert)
     }
 
     // MARK: - Failures
 
-    /// The document scanner itself failed — a different photo usually works.
+    /// The camera could not run — most often camera access is off for the app.
     nonisolated static let cameraFailure = ScanFailure(
         title: String(localized: "Scanning failed"),
-        message: String(localized: "The scanner could not capture the page. Try again."),
+        message: String(localized: "The camera could not start. Check camera access in Settings, or pick a photo."),
         canRetry: true
     )
 
@@ -269,6 +291,11 @@ struct ScanPlanFeature {
     /// Sends the photo and text to the chosen backend through the proxy; the daily
     /// allowance is checked server-side, so every entry point behaves the same.
     private func startParsing(_ state: inout State) -> Effect<Action> {
+        // The one gate every upload passes: camera, library, Continue and Retry.
+        guard state.isAIProcessingAllowed else {
+            state.alert = .confirmAIProcessing
+            return .none
+        }
         state.viewState = .analyzing
         state.failedStage = nil
         let input = WorkoutScanInput(

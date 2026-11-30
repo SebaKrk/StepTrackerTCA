@@ -59,8 +59,7 @@ struct SessionView: View {
                         connectionLostBanner
                             .transition(.move(edge: .top).combined(with: .opacity))
                     } else if store.live.isSensorStale && store.sessionState == .session {
-                        // BLE strap out of range (IOS-00100-B) — standalone only,
-                        // never coincides with the Watch banner (other mode).
+                        // No fresh reading from the strap or the Watch; a lost Watch link has its own banner above.
                         sensorStaleBanner
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
@@ -93,11 +92,11 @@ struct SessionView: View {
 
     // MARK: - Sensor Stale Banner (IOS-00100-B)
 
-    /// Shown while the BLE heart-rate strap has not delivered a real sample for
-    /// longer than `sensorStaleThreshold`. The message is coloured by the last CB
-    /// disconnect reason (see `sensorStaleMessage`). The workout keeps running —
-    /// only HR-derived data (zones, effort points, session stats) pauses until
-    /// samples resume.
+    /// Shown while the heart-rate source — the BLE strap, or a Watch still in reach —
+    /// has delivered no real reading for longer than its threshold (see
+    /// `sensorStaleMessage` for the copy). The workout keeps running — only
+    /// HR-derived data (zones, effort points, session stats) pauses until
+    /// readings resume.
     private var sensorStaleBanner: some View {
         HStack(spacing: 8) {
             Image(systemName: "heart.slash")
@@ -114,11 +113,14 @@ struct SessionView: View {
         .padding(.top, 4)
     }
 
-    /// Stale-banner copy, coloured by the strap's last BLE disconnect reason
-    /// (forwarded from `SessionFeature`). `nil` = strap CB-connected but no fresh
-    /// reading → most likely poor skin contact.
+    /// Stale-banner copy. For the Watch see `watchStaleMessage`; for the strap it is
+    /// coloured by the last BLE disconnect reason (forwarded from `SessionFeature`),
+    /// where `nil` = strap CB-connected but no fresh reading → most likely poor skin contact.
     private var sensorStaleMessage: String {
-        switch store.live.lastSensorDisconnectReason {
+        if store.live.isWatchPrimary {
+            return watchStaleMessage
+        }
+        return switch store.live.lastSensorDisconnectReason {
         case .outOfRange:
             String(localized: "HR sensor out of range — workout continues, measuring paused")
         case .deviceOff:
@@ -128,6 +130,17 @@ struct SessionView: View {
         case nil:
             String(localized: "No heart rate reading — check the strap fit")
         }
+    }
+
+    /// The Watch is in reach here (a lost link shows its own banner): a known power cause first, the fit last.
+    private var watchStaleMessage: String {
+        if store.live.isWatchLowPowerMode {
+            return String(localized: "Apple Watch in Low Power Mode — heart rate readings may be delayed")
+        }
+        if store.live.isPhoneLowPowerMode {
+            return String(localized: "iPhone in Low Power Mode — heart rate readings may be delayed")
+        }
+        return String(localized: "Adjust your Apple Watch")
     }
 
 
@@ -514,7 +527,8 @@ private let previewWatchClient = WatchConnectivityClient(
     checkWatchStatus: { .unknown },
     stopWatchConnectivity: {},
     sendWorkoutEvent: { _ in },
-    incomingEventStream: { AsyncStream { $0.finish() } }
+    incomingEventStream: { AsyncStream { $0.finish() } },
+    publishWorkoutLogRecording: { _ in }
 )
 
 // PersonalDataClient defensively — `makeCalculationForSession` uses it, but in the preview

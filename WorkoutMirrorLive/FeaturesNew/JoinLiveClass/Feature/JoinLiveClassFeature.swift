@@ -221,10 +221,14 @@ struct JoinLiveClassFeature {
                 // Token ze scanned QR — bez niego peer nie powinien tu wejść
                 // (joinTapped wymusza scan first). Defensive log + skip dla scenariusza
                 // gdyby parent feature wymusił joinTapped pomijając scan flow.
+                let deviceShort = String(deviceID.uuidString.prefix(8))
                 guard let sessionToken = state.scannedQRPayload?.token else {
                     Logger.gymRoom.error("[Peer] No scannedQRPayload — cannot broadcast without token")
-                    return .none
+                    return .run { _ in
+                        await WorkoutFileLogger.shared.log("[Join] connected WITHOUT a token — nothing will be forwarded: deviceID=\(deviceShort)")
+                    }
                 }
+                let tokenShort = String(sessionToken.uuidString.prefix(8))
                 // Initial registration payload (bpm=0) — iPad creates tile immediately
                 // even before HR sensor connects. Subsequent payloads update HR/kcal
                 // when workoutMetricsStream yields values > 0.
@@ -234,11 +238,15 @@ struct JoinLiveClassFeature {
                     nick: nick,
                     bpm: 0,
                     maxHR: maxHR,
-                    activeEnergy: 0
+                    activeEnergy: 0,
+                    isPaused: state.isWorkoutPaused
                 )
                 Logger.gymRoom.info("[Peer] sending initial registration — nick=\(nick), bpm=0")
                 return .merge(
                     .cancel(id: JoinLiveClassCancelID.searchTimeout),
+                    .run { _ in
+                        await WorkoutFileLogger.shared.log("[Join] connected: deviceID=\(deviceShort) token=\(tokenShort)")
+                    },
                     // Tell the parent we're in the class so it can snapshot the effort
                     // origin. Fires on reconnect too — the parent guards against reset.
                     .send(.delegate(.joinedClass)),
@@ -247,9 +255,22 @@ struct JoinLiveClassFeature {
                     // Payload construction happens in the reducer (.workoutMetricsReceived)
                     // so each send reads CURRENT state — notably `currentEffortPoints`
                     // synced by the parent from the LiveSession counter.
+                    var zeroReadings = 0
                     for await metrics in await sessionClient.workoutMetricsStream() {
                         Logger.gymRoom.debug("[Peer] metrics received HR=\(Int(metrics.heartRate))")
-                        guard metrics.heartRate > 0 else { continue }
+                        guard metrics.heartRate > 0 else {
+                            zeroReadings += 1
+                            if zeroReadings == 1 {
+                                // Not awaited, so logging never delays the next reading.
+                                Task { await WorkoutFileLogger.shared.log("[Join] metrics with 0 bpm are not forwarded (energy-only update or no sensor reading)") }
+                            }
+                            continue
+                        }
+                        if zeroReadings > 0 {
+                            let skippedUpdates = zeroReadings
+                            Task { await WorkoutFileLogger.shared.log("[Join] forwarding resumed after \(skippedUpdates) update(s) with 0 bpm") }
+                            zeroReadings = 0
+                        }
                         await send(.workoutMetricsReceived(metrics))
                     }
                     // Stream zakończył się naturalnie (workout end z HK — np. user kończy
@@ -267,7 +288,19 @@ struct JoinLiveClassFeature {
                 // Defensive: stream cancellation races with phase changes — never
                 // broadcast after leave/disconnect, and never without a token.
                 guard state.phase == .connected,
-                      let sessionToken = state.scannedQRPayload?.token else { return .none }
+                      let sessionToken = state.scannedQRPayload?.token else {
+                    let skipReason = "phase=\(state.phase), token=\(state.scannedQRPayload == nil ? "missing" : "present")"
+                    return .run { _ in
+                        await WorkoutFileLogger.shared.log("[Join] forward SKIPPED — \(skipReason)")
+                    }
+                }
+                state.lastSentMetrics = metrics
+                // Verbose logs number every reading; one without a Watch number (strap, older Watch, a resend) gets a negative one here.
+                var seq = metrics.seq
+                if seq == nil, WorkoutLogStore.isVerboseEnabled {
+                    state.localTraceSeq -= 1
+                    seq = state.localTraceSeq
+                }
                 let payload = HRSamplePayload(
                     deviceID: state.deviceID,
                     sessionToken: sessionToken,
@@ -278,12 +311,22 @@ struct JoinLiveClassFeature {
                     effortPoints: state.currentEffortPoints,
                     isSensorStale: state.isSensorStale,
                     disconnectReason: state.lastDisconnectReason,
-                    watchLinkLost: state.watchLinkLost
+                    watchLinkLost: state.watchLinkLost,
+                    isPaused: state.isWorkoutPaused,
+                    seq: seq
                 )
                 Logger.gymRoom.debug("[Peer] forwarding to iPad: \(Int(metrics.heartRate)) bpm, \(metrics.activeEnergy) kcal, \(payload.effortPoints ?? 0) pts")
                 return .run { [peerMirrorClient] _ in
                     await peerMirrorClient.send(payload)
                 }
+
+            case let .workoutPauseChanged(isPaused):
+                state.isWorkoutPaused = isPaused
+                guard var resentMetrics = state.lastSentMetrics else { return .none }
+                // A resend is a new payload, not the same reading again, so it must not repeat the Watch's number.
+                resentMetrics.seq = nil
+                resentMetrics.sentAt = nil
+                return .send(.workoutMetricsReceived(resentMetrics))
 
             case let .recapReceived(payload):
                 // Host przysłał wynik zajęć — oddaj parentowi (SessionFeature parkuje
@@ -293,8 +336,12 @@ struct JoinLiveClassFeature {
             case .peerDisconnected:
                 Logger.gymRoom.info("[Peer] disconnected — searching + start 5min reconnect timeout")
                 state.phase = .searching
+                state.lastSentMetrics = nil
                 return .merge(
                     .cancel(id: JoinLiveClassCancelID.hrStream),
+                    .run { _ in
+                        await WorkoutFileLogger.shared.log("[Join] peer disconnected — searching, readings are not forwarded until reconnect")
+                    },
                     startSearchTimeout
                 )
 
@@ -305,7 +352,10 @@ struct JoinLiveClassFeature {
                 Logger.gymRoom.info("[Peer] reconnect timeout (5 min) — connection lost, stopping browse")
                 state.phase = .connectionLost
                 state.scannedQRPayload = nil
-                return .run { _ in await peerMirrorClient.stopBrowsing() }
+                return .run { _ in
+                    await peerMirrorClient.stopBrowsing()
+                    await WorkoutFileLogger.shared.log("[Join] reconnect timeout (5 min) — connection lost")
+                }
 
             case .classEndedReceived, .workoutEnded:
                 // Klasa się zakończyła z dowolnej strony:

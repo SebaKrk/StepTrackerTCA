@@ -8,44 +8,25 @@
 import Foundation
 import SharedModels
 
-#if DEBUG
-
-/// Dumps every scan to `Documents/Diagnostics/ScanRuns/<timestamp>/` so a bad
+/// Saves every scan to `ScanRunStore.directory/<timestamp>/` while saving is on, so a bad
 /// parse can still be inspected once the app has moved on.
 ///
-/// `UIFileSharingEnabled` already exposes `Documents`, so the folders are
-/// reachable from the Files app without a cable. An actor, so the write never
-/// lands on the main thread.
+/// An actor, so the write never lands on the main thread.
 public actor ScanRunRecorder {
 
     // MARK: - Constants
 
-    /// Keeps the dumps apart from the loose diagnostic files sitting in `Documents`.
-    private static let diagnosticsFolder = "Diagnostics"
-
-    /// Holds one subfolder per recorded scan.
-    private static let scanRunsFolder = "ScanRuns"
-
     /// Colons are not safe in a folder name, so the ISO time separator is a dash.
     private static let folderFormat = "yyyy-MM-dd'T'HH-mm-ss"
 
-    // MARK: - Properties
-
-    /// Directory the per-scan folders are created in.
-    private let root: URL
-
     // MARK: - Initialization
 
-    public init(root: URL? = nil) {
-        self.root = root ?? FileManager.default
-            .urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appending(component: Self.diagnosticsFolder)
-            .appending(component: Self.scanRunsFolder)
-    }
+    /// Creates a recorder that writes into `ScanRunStore.directory`.
+    public init() {}
 
     // MARK: - Recording
 
-    /// Writes the scan input next to what the model made of it.
+    /// Writes the scan input next to what the model made of it; does nothing while saving is off.
     ///
     /// Never throws: a failed dump must not take down the user's scan.
     public func record(
@@ -55,8 +36,11 @@ public actor ScanRunRecorder {
         startedAt: Date,
         finishedAt: Date
     ) {
+        guard ScanRunStore.isRecordingEnabled else { return }
+
+        let folder = ScanRunStore.directory.appending(component: Self.folderName(for: startedAt))
+
         do {
-            let folder = root.appending(component: Self.folderName(for: startedAt))
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 
             // Re-run the downscaler so the dump holds the exact bytes the model was sent.
@@ -86,9 +70,24 @@ public actor ScanRunRecorder {
             )
             try encoder.encode(metadata).write(to: folder.appending(component: "meta.json"))
 
-            print("🗂️ [ScanRunRecorder] saved \(Self.diagnosticsFolder)/\(Self.scanRunsFolder)/\(folder.lastPathComponent)")
+            // Saving may have been switched off while the files were written; nothing may stay behind.
+            guard ScanRunStore.isRecordingEnabled else {
+                try? FileManager.default.removeItem(at: folder)
+                return
+            }
+
+            ScanRunStore.prune(keeping: folder)
+
+            #if DEBUG
+            print("🗂️ [ScanRunRecorder] saved \(folder.lastPathComponent)")
+            #endif
         } catch {
+            // A half-written dump would take one of the slots and be sent as it is.
+            try? FileManager.default.removeItem(at: folder)
+
+            #if DEBUG
             print("⚠️ [ScanRunRecorder] dump failed: \(error)")
+            #endif
         }
     }
 
@@ -130,5 +129,3 @@ public actor ScanRunRecorder {
         )
     }
 }
-
-#endif

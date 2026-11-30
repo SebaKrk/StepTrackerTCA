@@ -339,7 +339,13 @@ struct LiveClassFeature {
                 }
 
             case let .sampleReceived(payload):
-                guard var tile = state.athletes[id: payload.deviceID] else { return .none }
+                guard var tile = state.athletes[id: payload.deviceID] else {
+                    let deviceShort = String(payload.deviceID.uuidString.prefix(8))
+                    let droppedBpm = payload.bpm
+                    return .run { _ in
+                        await GymRoomFileLogger.shared.log("[Peer] sample dropped — no tile: deviceID=\(deviceShort) bpm=\(droppedBpm)")
+                    }
+                }
                 // HR strap dropout detection — the peer keeps sending keepalive payloads
                 // with the frozen value while `isSensorStale` flips. Log only the
                 // transition (not every 1 Hz sample) so the class log shows WHEN a strap
@@ -364,9 +370,24 @@ struct LiveClassFeature {
                 // Sensor freshness (IOS-00100-C) — `nil` from a legacy peer build
                 // means "no staleness info", treated as fresh.
                 tile.isSensorStale = payload.isSensorStale ?? false
+                // `nil` = a payload without pause info — keep the last known flag.
+                if let isPaused = payload.isPaused {
+                    tile.isPaused = isPaused
+                }
                 // Watchdog input — any arriving payload proves the peer is alive,
                 // which also self-heals a watchdog-set stale flag (line above).
                 state.lastSampleAt[payload.deviceID] = date.now
+                // The tile state set below is what the iPad shows, so this is the iPad's "shown" moment.
+                let shownAt = date.now
+                let shownTrace: Effect<Action> = WorkoutLogStore.isVerboseEnabled
+                    ? .run { [payload] _ in
+                        let number = payload.seq.map { " #\($0)" } ?? ""
+                        await GymRoomFileLogger.shared.log(
+                            "[HR ui\(number)] \(payload.bpm) bpm — dev=\(payload.deviceID.uuidString.prefix(8)) \(payload.traceFlags)",
+                            at: shownAt
+                        )
+                    }
+                    : .none
 
                 /// Buffer HRSample dla batch persistence (flush co 30s przez persistenceTimer).
                 /// Stale payloads (IOS-00100-C) are presence keepalives carrying the
@@ -392,7 +413,7 @@ struct LiveClassFeature {
                    !state.athleteCreationInFlight.contains(payload.deviceID) {
                     tile.state = .live
                     state.athletes[id: payload.deviceID] = tile
-                    guard let sessionId = state.activeSessionId else { return .none }
+                    guard let sessionId = state.activeSessionId else { return shownTrace }
                     // Claim BEFORE dispatching the async create — a second sample
                     // arriving before `.athleteAdded` lands must not spawn a second
                     // create (duplicate athlete record in the class results).
@@ -401,7 +422,7 @@ struct LiveClassFeature {
                     let deviceShort = deviceID.uuidString.prefix(8)
                     let nick = tile.nick
                     let realMaxHR = payload.maxHR
-                    return .merge(staleLogEffect, watchLinkLogEffect, .run { send in
+                    return .merge(staleLogEffect, watchLinkLogEffect, shownTrace, .run { send in
                         if let existingId = try? await gymClassClient.findAthlete(sessionId, deviceID) {
                             try? await gymClassClient.resumeAthlete(existingId)
                             await send(.athleteAdded(deviceID: deviceID, athleteId: existingId))
@@ -422,7 +443,7 @@ struct LiveClassFeature {
                 }
 
                 state.athletes[id: payload.deviceID] = tile
-                return .merge(staleLogEffect, watchLinkLogEffect)
+                return .merge(staleLogEffect, watchLinkLogEffect, shownTrace)
 
             case .flushBufferedSamples:
                 /// Snapshot buffer + clear (next batch zaczyna od pustego). Async write
@@ -446,13 +467,15 @@ struct LiveClassFeature {
                 /// leaves `state.athletes` untouched, so SwiftUI has no grid diff to do.
                 /// `.loading` / `.reconnecting` tiles are skipped (own, stronger visuals).
                 let now = date.now
-                var newlyStale: [(nick: String, deviceShort: String)] = []
+                var newlyStale: [(nick: String, deviceShort: String, silentSeconds: Int, isPaused: Bool, watchLinkLost: Bool)] = []
                 for tile in state.athletes
                 where tile.state == .live
                     && !tile.isSensorStale
                     && (state.lastSampleAt[tile.id].map { now.timeIntervalSince($0) > Self.sampleStaleThreshold } ?? false) {
                     state.athletes[id: tile.id]?.isSensorStale = true
-                    newlyStale.append((tile.nick, String(tile.id.uuidString.prefix(8))))
+                    let silentSeconds = state.lastSampleAt[tile.id].map { Int(now.timeIntervalSince($0)) } ?? 0
+                    let watchLinkLost = state.watchLinkLostByDevice[tile.id] ?? false
+                    newlyStale.append((tile.nick, String(tile.id.uuidString.prefix(8)), silentSeconds, tile.isPaused, watchLinkLost))
                     #if DEBUG
                     Logger.gymRoom.info("⌛️ Watchdog: \(tile.nick) marked stale — no payload for >\(Int(Self.sampleStaleThreshold))s")
                     #endif
@@ -465,7 +488,7 @@ struct LiveClassFeature {
                 guard !newlyStale.isEmpty else { return .none }
                 return .run { [newlyStale] _ in
                     for peer in newlyStale {
-                        await GymRoomFileLogger.shared.log("[Peer] sensor stale (no payload for >\(Int(Self.sampleStaleThreshold))s — peer silent): nick=\(peer.nick) deviceID=\(peer.deviceShort)")
+                        await GymRoomFileLogger.shared.log("[Peer] sensor stale (no payload for \(peer.silentSeconds)s, threshold \(Int(Self.sampleStaleThreshold))s — peer silent; last flags: paused=\(peer.isPaused) watchLinkLost=\(peer.watchLinkLost)): nick=\(peer.nick) deviceID=\(peer.deviceShort)")
                     }
                 }
 
@@ -515,7 +538,7 @@ struct LiveClassFeature {
     /// Fire-and-forget file-log for an HR strap freshness transition. `.none` when
     /// nothing changed, so the 1 Hz sample path allocates an effect only on the edge.
     /// `reason` (from the peer's BLE layer) names WHY the strap dropped; `nil` while
-    /// stale means it went silent without a BLE disconnect (likely skin contact).
+    /// stale means it went silent without a BLE disconnect (strap contact or a silent Watch).
     private func staleTransitionLog(was: Bool, now: Bool, reason: SensorDisconnectReason?, nick: String, deviceID: UUID) -> Effect<Action> {
         guard was != now else { return .none }
         let deviceShort = deviceID.uuidString.prefix(8)
@@ -526,7 +549,7 @@ struct LiveClassFeature {
                 case .outOfRange: cause = "out of range"
                 case .deviceOff: cause = "device off / battery"
                 case .other: cause = "other BLE error"
-                case nil: cause = "no BLE disconnect — likely contact"
+                case nil: cause = "no BLE disconnect reported"
                 }
                 await GymRoomFileLogger.shared.log("[Peer] sensor stale (\(cause)): nick=\(nick) deviceID=\(deviceShort)")
             } else {
