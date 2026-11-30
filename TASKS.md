@@ -2337,3 +2337,16 @@
     - not done: run on the iPad past 10 600 lines (about 40 minutes with four phones and verbose logs on)
     - not done: after the iPad app restarts, phones reconnect with the previous class's session token and the host rejects their writes until they rejoin by hand
     - not done: `GymRoomApp` starts one `Task` per log line, so the order of lines in the file is not guaranteed
+
+### IPAD-00101 GymRoom gets Settings, with a switch that stops class logs
+    - branch: `dev/IPAD-00101/IPAD-00101` (from develop)
+    - the sidebar gets a third section, Settings, after Classes and History
+    - it holds one switch, "Collect logs", on until the trainer switches it off; the choice is kept on the iPad
+    - off: the log file gets no line and no new file is started, and the lines from the BLE host and the app lifecycle are dropped before a task is started for them
+    - a class started with the switch off writes nothing even if the switch is turned on during it; the next class logs again
+    - the switch is in debug builds only, as a release build of the iPad app records nothing
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on a device or in the simulator; the switch was not tapped
+    - not done: a release build shows Settings as an empty form until the next ticket adds the default location
+    - not done: the new texts have a Polish translation only
+    - not done: the log line is still built by the BLE host before it is dropped
