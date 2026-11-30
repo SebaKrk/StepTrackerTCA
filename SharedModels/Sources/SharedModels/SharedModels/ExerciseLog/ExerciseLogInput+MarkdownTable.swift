@@ -9,7 +9,7 @@ import Foundation
 
 public extension Array where Element == ExerciseLogInput {
 
-    /// Renders the exercises as a markdown table for display via Textual or any
+    /// Renders the exercises as a markdown table for display in any
     /// markdown renderer. Two formats are produced based on per-set presence:
     ///
     /// - **WOD (simple):** `Exercise | Result | kg` — one row per exercise.

@@ -15,7 +15,6 @@
 		934045BD2DF561F0005A00C8 /* HealthHub in Frameworks */ = {isa = PBXBuildFile; productRef = 934045BC2DF561F0005A00C8 /* HealthHub */; };
 		934A03C82DD9CD8C0089D27C /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 934A03C72DD9CD8C0089D27C /* ComposableArchitecture */; };
 		934A03CA2DD9CD9A0089D27C /* Factory in Frameworks */ = {isa = PBXBuildFile; productRef = 934A03C92DD9CD9A0089D27C /* Factory */; };
-		935095362FA139A10041C7B9 /* Textual in Frameworks */ = {isa = PBXBuildFile; productRef = 935095352FA139A10041C7B9 /* Textual */; };
 		93622F162D2C81B000E9863B /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 93622F152D2C81B000E9863B /* Algorithms */; };
 		936D5E372DF6228200E10214 /* SharedModels in Frameworks */ = {isa = PBXBuildFile; productRef = 936D5E362DF6228200E10214 /* SharedModels */; };
 		9371982E2F18D58A009C583D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9371982D2F18D58A009C583D /* WidgetKit.framework */; };
@@ -37,8 +36,6 @@
 		93CE767D2D16A13F006D5A4A /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 93CE767C2D16A13F006D5A4A /* ComposableArchitecture */; };
 		93D02EF02DF4D14F00F08849 /* Commons in Frameworks */ = {isa = PBXBuildFile; productRef = 93D02EEF2DF4D14F00F08849 /* Commons */; };
 		93D199972E50C57800697D06 /* Commons in Frameworks */ = {isa = PBXBuildFile; productRef = 93D199962E50C57800697D06 /* Commons */; };
-		93FA1B1F2EAA991A001809ED /* LNPopupUI in Frameworks */ = {isa = PBXBuildFile; productRef = 93FA1B1E2EAA991A001809ED /* LNPopupUI */; };
-		93FA1B242EAA9D5A001809ED /* LNPopupUI in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 93FA1B1E2EAA991A001809ED /* LNPopupUI */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		93FE94822F74532F00A77CCA /* WorkoutMirror Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 93FE94782F74532E00A77CCA /* WorkoutMirror Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		93FE949F2F748EE700A77CCA /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 93FE949E2F748EE700A77CCA /* ComposableArchitecture */; };
 		93FE94A52F75D80000A77CCA /* SharedModels in Frameworks */ = {isa = PBXBuildFile; productRef = 93FE94A42F75D80000A77CCA /* SharedModels */; };
@@ -86,7 +83,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				93FA1B242EAA9D5A001809ED /* LNPopupUI in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -264,7 +260,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				93FA1B1F2EAA991A001809ED /* LNPopupUI in Frameworks */,
 				9395F32A308D41C000EBDE5C /* FirebaseAuth in Frameworks */,
 				938BF2C62FD9C1B1008F75CC /* PeerMirror in Frameworks */,
 				93A6AA412E48735100495CD1 /* HealthHub in Frameworks */,
@@ -272,7 +267,6 @@
 				93A6AA3F2E48727C00495CD1 /* SharedModels in Frameworks */,
 				93D199972E50C57800697D06 /* Commons in Frameworks */,
 				937BBD14300E15CF00E38F02 /* FirebaseCrashlytics in Frameworks */,
-				935095362FA139A10041C7B9 /* Textual in Frameworks */,
 				9395F32C308D41CE00EBDE5C /* FirebaseFirestore in Frameworks */,
 				93779D862F6E8FF4008EFEF1 /* AppDatabase in Frameworks */,
 			);
@@ -463,9 +457,7 @@
 				93A6AA3E2E48727C00495CD1 /* SharedModels */,
 				93A6AA402E48735100495CD1 /* HealthHub */,
 				93D199962E50C57800697D06 /* Commons */,
-				93FA1B1E2EAA991A001809ED /* LNPopupUI */,
 				93779D852F6E8FF4008EFEF1 /* AppDatabase */,
-				935095352FA139A10041C7B9 /* Textual */,
 				938BF2C52FD9C1B1008F75CC /* PeerMirror */,
 				937BBD13300E15CF00E38F02 /* FirebaseCrashlytics */,
 				9395F329308D41C000EBDE5C /* FirebaseAuth */,
@@ -601,8 +593,6 @@
 				93CE767B2D16A13F006D5A4A /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
 				930DCF3F2D16A3D900F1A5E4 /* XCRemoteSwiftPackageReference "Factory" */,
 				93622F142D2C81B000E9863B /* XCRemoteSwiftPackageReference "swift-algorithms" */,
-				93FA1B1D2EAA991A001809ED /* XCRemoteSwiftPackageReference "LNPopupUI" */,
-				935095342FA139A10041C7B9 /* XCRemoteSwiftPackageReference "textual" */,
 				937BBD12300E15CF00E38F02 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -1492,14 +1482,6 @@
 				minimumVersion = 2.4.3;
 			};
 		};
-		935095342FA139A10041C7B9 /* XCRemoteSwiftPackageReference "textual" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/gonzalezreal/textual";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.3.1;
-			};
-		};
 		93622F142D2C81B000E9863B /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/apple/swift-algorithms.git";
@@ -1525,14 +1507,6 @@
 			};
 			traits = (
 			);
-		};
-		93FA1B1D2EAA991A001809ED /* XCRemoteSwiftPackageReference "LNPopupUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/LeoNatan/LNPopupUI";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.5.7;
-			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
@@ -1568,11 +1542,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 930DCF3F2D16A3D900F1A5E4 /* XCRemoteSwiftPackageReference "Factory" */;
 			productName = Factory;
-		};
-		935095352FA139A10041C7B9 /* Textual */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 935095342FA139A10041C7B9 /* XCRemoteSwiftPackageReference "textual" */;
-			productName = Textual;
 		};
 		93622F152D2C81B000E9863B /* Algorithms */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1647,11 +1616,6 @@
 		93D199962E50C57800697D06 /* Commons */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Commons;
-		};
-		93FA1B1E2EAA991A001809ED /* LNPopupUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 93FA1B1D2EAA991A001809ED /* XCRemoteSwiftPackageReference "LNPopupUI" */;
-			productName = LNPopupUI;
 		};
 		93FE949E2F748EE700A77CCA /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
