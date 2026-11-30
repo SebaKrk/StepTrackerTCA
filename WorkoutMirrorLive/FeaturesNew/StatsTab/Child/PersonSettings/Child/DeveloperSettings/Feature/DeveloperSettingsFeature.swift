@@ -48,6 +48,10 @@ struct DeveloperSettingsFeature {
                 state.planScanCount = count
                 return .none
 
+            case let .workoutLogCountLoaded(count):
+                state.workoutLogCount = count
+                return .none
+
                 // MARK: - View Action
             case .view(.includeDatabaseToggled):
                 state.includesDatabaseInDiagnostics.toggle()
@@ -57,6 +61,9 @@ struct DeveloperSettingsFeature {
                 guard !state.isWorkoutLogRecordingForced, !state.isBuildingDiagnostics else { return .none }
                 let isRecording = !state.isRecordingWorkoutLogs
                 state.$isRecordingWorkoutLogs.withLock { $0 = isRecording }
+
+                // Switching off deletes every log, so the delete button has nothing left to offer.
+                if !isRecording { state.workoutLogCount = 0 }
 
                 return .run { [diagnosticsClient, workoutLogClient, watchConnectivityClient] _ in
                     // Switching off is a promise that nothing stays behind, on either device.
@@ -77,6 +84,18 @@ struct DeveloperSettingsFeature {
                     await watchConnectivityClient.publishWorkoutLogRecording(WorkoutLogStore.isRecordingEnabled)
                 }
 
+            case .view(.deleteWorkoutLogsTapped):
+                guard !state.isBuildingDiagnostics, state.workoutLogCount > 0 else { return .none }
+                state.workoutLogCount = 0
+
+                // The same sweep as switching recording off, so no archive keeps a copy of what was just deleted.
+                return .run { [diagnosticsClient, workoutLogClient] send in
+                    await workoutLogClient.removeAll()
+                    diagnosticsClient.discardBundles()
+                    // Recording stays on, so a line written right after the sweep brings a file back.
+                    await send(.workoutLogCountLoaded(workoutLogClient.logFiles().count))
+                }
+
             case .view(.sendDiagnosticsTapped):
                 guard !state.isBuildingDiagnostics else { return .none }
                 state.isBuildingDiagnostics = true
@@ -93,8 +112,9 @@ struct DeveloperSettingsFeature {
 
             case .view(.task):
                 // Off the main actor: the first read creates the scans folder.
-                return .run { [diagnosticsClient] send in
+                return .run { [diagnosticsClient, workoutLogClient] send in
                     await send(.planScanCountLoaded(diagnosticsClient.scanRunCount()))
+                    await send(.workoutLogCountLoaded(workoutLogClient.logFiles().count))
                 }
 
             case .view(.recordPlanScansToggled):

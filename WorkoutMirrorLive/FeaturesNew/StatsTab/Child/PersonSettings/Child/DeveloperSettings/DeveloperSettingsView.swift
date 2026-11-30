@@ -37,6 +37,7 @@ struct DeveloperSettingsView: View {
         List {
             workoutLogsSection
             verboseWorkoutLogsSection
+            deleteWorkoutLogsSection
             diagnosticsSection
             sendDiagnosticsSection
             planScansSection
@@ -60,6 +61,15 @@ struct DeveloperSettingsView: View {
             verboseWorkoutLogsToggle
         } footer: {
             Text(verboseWorkoutLogsFooterText)
+        }
+    }
+
+    /// An action apart from the switches, with its text right under it, like the send rows.
+    private var deleteWorkoutLogsSection: some View {
+        Section {
+            deleteWorkoutLogsRow
+        } footer: {
+            Text(deleteWorkoutLogsFooterText)
         }
     }
 
@@ -122,6 +132,21 @@ struct DeveloperSettingsView: View {
         }
         .tint(.green)
         .disabled(!store.attachesWorkoutLogs || store.isBuildingDiagnostics)
+    }
+
+    /// Deletes without asking, as switching recording off does; off while no log exists.
+    private var deleteWorkoutLogsRow: some View {
+        Button(role: .destructive) {
+            send(.deleteWorkoutLogsTapped)
+        } label: {
+            HStack {
+                Spacer()
+                Text(String(localized: "Delete workout logs"))
+                Spacer()
+            }
+        }
+        // Deleting sweeps the temporary folder, which would pull a bundle being built from under it.
+        .disabled(store.isBuildingDiagnostics || store.workoutLogCount == 0)
     }
 
     private var attachDatabaseToggle: some View {
@@ -260,6 +285,11 @@ struct DeveloperSettingsView: View {
     /// Says that verbose logs trace every reading, which makes the file much larger.
     private var verboseWorkoutLogsFooterText: String {
         String(localized: "Verbose logs add a line for every heart rate reading on its way from the Watch to the iPhone and the iPad, and make the logs much larger. Use them for a test.")
+    }
+
+    /// Says what the button deletes and that recording stays on.
+    private var deleteWorkoutLogsFooterText: String {
+        String(localized: "Deletes the workout logs on this iPhone, those received from the Watch included. Recording stays on.")
     }
 
     /// Says what is recorded, for how long, and that switching off deletes it.
