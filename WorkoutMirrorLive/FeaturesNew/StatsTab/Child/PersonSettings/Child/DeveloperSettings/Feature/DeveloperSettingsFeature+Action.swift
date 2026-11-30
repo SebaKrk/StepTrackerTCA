@@ -19,6 +19,9 @@ extension DeveloperSettingsFeature {
         /// Called when the diagnostics bundle finished building — `nil` on failure
         case diagnosticsBundleReady(URL?)
 
+        /// Called when the saved plan scans were counted
+        case planScanCountLoaded(Int)
+
         // MARK: - View Actions
 
         case view(View)
@@ -39,6 +42,15 @@ extension DeveloperSettingsFeature {
 
             /// Action triggered when the composer or share sheet closes, sent or not.
             case diagnosticsDeliveryDismissed
+
+            /// Action triggered when the screen appears — reads how many plan scans are saved.
+            case task
+
+            /// Action triggered when the "save plan scans" switch is flipped.
+            case recordPlanScansToggled
+
+            /// Action triggered when the plan scans row is tapped — builds the scans bundle.
+            case sendPlanScansTapped
         }
     }
 }

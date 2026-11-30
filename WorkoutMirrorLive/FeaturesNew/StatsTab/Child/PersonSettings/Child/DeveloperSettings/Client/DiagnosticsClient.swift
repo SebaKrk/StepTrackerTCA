@@ -9,6 +9,7 @@ import Dependencies
 import Foundation
 import MessageUI
 import OSLog
+import SharedModels
 import SQLiteData
 
 struct DiagnosticsClient: Sendable {
@@ -28,6 +29,17 @@ struct DiagnosticsClient: Sendable {
     ///
     /// Main-actor bound because `MFMailComposeViewController` is.
     var canSendMail: @MainActor @Sendable () -> Bool
+
+    /// Builds a zip holding only the saved plan scans and returns its URL.
+    ///
+    /// The scans carry photos of boards, so nothing else rides along.
+    var makeScansBundle: @Sendable () async throws -> URL
+
+    /// How many plan scans are saved on this device.
+    var scanRunCount: @Sendable () -> Int
+
+    /// Deletes every saved plan scan.
+    var removeScanRuns: @Sendable () -> Void
 }
 
 extension DependencyValues {
@@ -100,14 +112,36 @@ private enum DiagnosticsClientKey: DependencyKey {
         discardBundles: {
             DiagnosticsBundleBuilder.removeLeftovers()
         },
-        canSendMail: { MFMailComposeViewController.canSendMail() }
+        canSendMail: { MFMailComposeViewController.canSendMail() },
+        makeScansBundle: {
+            @Dependency(\.date.now) var now
+
+            // Earlier archives can hold board photos; none may outlive the next one.
+            DiagnosticsBundleBuilder.removeLeftovers()
+
+            let scans = ScanRunStore.runFolders()
+            guard !scans.isEmpty else { throw DiagnosticsBundleError.noScans }
+
+            let folder = try DiagnosticsBundleBuilder.makeFolder(stampedWith: now)
+            // Only the zip leaves this call; the unzipped copy would otherwise stay behind.
+            defer { try? FileManager.default.removeItem(at: folder) }
+
+            try DiagnosticsBundleBuilder.copy(scans, into: folder.appending(path: "scans"))
+
+            return try DiagnosticsBundleBuilder.zip(folder)
+        },
+        scanRunCount: { ScanRunStore.runFolders().count },
+        removeScanRuns: { ScanRunStore.removeAll() }
     )
 
     static var previewValue: DiagnosticsClient {
         DiagnosticsClient(
             makeBundle: { _ in URL(fileURLWithPath: "/tmp/diagnostics-preview.zip") },
             discardBundles: {},
-            canSendMail: { false }
+            canSendMail: { false },
+            makeScansBundle: { URL(fileURLWithPath: "/tmp/scans-preview.zip") },
+            scanRunCount: { 3 },
+            removeScanRuns: {}
         )
     }
 
@@ -115,7 +149,10 @@ private enum DiagnosticsClientKey: DependencyKey {
         DiagnosticsClient(
             makeBundle: unimplemented("DiagnosticsClient.makeBundle"),
             discardBundles: unimplemented("DiagnosticsClient.discardBundles"),
-            canSendMail: unimplemented("DiagnosticsClient.canSendMail", placeholder: false)
+            canSendMail: unimplemented("DiagnosticsClient.canSendMail", placeholder: false),
+            makeScansBundle: unimplemented("DiagnosticsClient.makeScansBundle"),
+            scanRunCount: unimplemented("DiagnosticsClient.scanRunCount", placeholder: 0),
+            removeScanRuns: unimplemented("DiagnosticsClient.removeScanRuns")
         )
     }
 }

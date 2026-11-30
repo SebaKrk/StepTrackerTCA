@@ -62,7 +62,6 @@ extension WorkoutExtractionClient: DependencyKey {
                 print("🧭 [WorkoutExtractionClient] backend=\(backend.rawValue) image=\(input.imageData?.count ?? 0) bytes text=\(input.ocrText.count) chars")
                 #endif
                 let strategy = WorkoutParsingStrategyFactory.make(backend, proxy: ScanProxy.shared)
-                #if DEBUG
                 let recorder = ScanRunRecorder()
                 let startedAt = date.now
                 do {
@@ -85,9 +84,6 @@ extension WorkoutExtractionClient: DependencyKey {
                     )
                     throw error
                 }
-                #else
-                return try await strategy.parseWorkout(input)
-                #endif
             },
             refinePlan: { board, findings, messages in
                 try await ScanProxy.shared.refinePlan(

@@ -45,6 +45,30 @@ extension DeveloperSettingsFeature {
             isRecordingWorkoutLogs || isWorkoutLogRecordingForced
         }
 
+        /// The user's choice to save plan scans; release builds save nothing without it.
+        @Shared(.appStorage(.planScanRecording))
+        var isRecordingPlanScans = false
+
+        /// Debug builds always save scans, so there the switch is shown on and cannot be changed.
+        var isPlanScanRecordingForced: Bool {
+            #if DEBUG
+            true
+            #else
+            false
+            #endif
+        }
+
+        /// Whether plan scans are being saved.
+        var recordsPlanScans: Bool {
+            isRecordingPlanScans || isPlanScanRecordingForced
+        }
+
+        /// How many plan scans are saved, read when the screen appears.
+        var planScanCount = 0
+
+        /// Whether the bundle being built holds the plan scans, which decides the row that shows the spinner.
+        var isBuildingPlanScans = false
+
         /// Whether a diagnostics bundle is being built right now.
         var isBuildingDiagnostics = false
 

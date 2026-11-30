@@ -16334,6 +16334,16 @@
         }
       }
     },
+    "Keeps the photo of each scanned board and what was read from it, for the last %lld scans. They leave the device only when you send them. Turning this off deletes them." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowuje zdjęcie każdej zeskanowanej tablicy i to, co z niej odczytano, dla ostatnich %lld skanów. Opuszczają urządzenie tylko wtedy, gdy je wyślesz. Wyłączenie usuwa je."
+          }
+        }
+      }
+    },
     "kg" : {
       "localizations" : {
         "de" : {
@@ -19756,6 +19766,16 @@
         }
       }
     },
+    "No plan scans are saved yet." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie zapisano jeszcze żadnych skanów planów."
+          }
+        }
+      }
+    },
     "No plan that day" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -22232,6 +22252,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zdjęcia planów i nazwy ćwiczeń trafiają przez nasz serwer do Anthropic, który odczytuje tablice i pisze rozgrzewki. Nie zachowujemy kopii. Wyłącz, a zapytamy ponownie, zanim cokolwiek wyślemy."
+          }
+        }
+      }
+    },
+    "Plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skany planów"
           }
         }
       }
@@ -25686,6 +25716,16 @@
         }
       }
     },
+    "Save plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuj skany planów"
+          }
+        }
+      }
+    },
     "Save workout" : {
       "localizations" : {
         "de" : {
@@ -27165,6 +27205,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wyślij diagnostykę"
+          }
+        }
+      }
+    },
+    "Send plan scans" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyślij skany planów"
           }
         }
       }
@@ -33304,10 +33354,24 @@
       }
     },
     "Verbose logs" : {
-
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegółowe logi"
+          }
+        }
+      }
     },
     "Verbose logs add a line for every heart rate reading on its way from the Watch to the iPhone and the iPad, and make the logs much larger. Use them for a test." : {
-
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szczegółowe logi dodają linię dla każdego odczytu tętna w drodze z Apple Watch na iPhone i iPad, przez co logi są dużo większe. Używaj ich na czas testu."
+          }
+        }
+      }
     },
     "Vertical oscillation" : {
       "localizations" : {
