@@ -65,6 +65,10 @@ struct GymRoomRootView: View {
             ClassHistoryView(
                 store: store.scope(state: \.history, action: \.history)
             )
+        case .settings:
+            GymRoomSettingsView(
+                store: store.scope(state: \.settings, action: \.settings)
+            )
         }
     }
 

@@ -528,6 +528,16 @@
         }
       }
     },
+    "Class logs are saved on this iPad. When off, nothing is recorded." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logi zajęć są zapisywane na tym iPadzie. Po wyłączeniu nic nie jest zapisywane."
+          }
+        }
+      }
+    },
     "Class name" : {
       "localizations" : {
         "de" : {
@@ -626,6 +636,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zamknij aplikację i otwórz ją ponownie. Jeśli to nie pomoże, napisz do nas i podaj kod poniżej."
+          }
+        }
+      }
+    },
+    "Collect logs" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zbieraj logi"
           }
         }
       }
@@ -909,6 +929,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Szczegóły"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostyka"
           }
         }
       }
@@ -2597,6 +2627,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ustaw datę zajęć"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
           }
         }
       }
