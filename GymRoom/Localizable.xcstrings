@@ -797,6 +797,16 @@
         }
       }
     },
+    "Default location" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domyślna lokalizacja"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "de" : {
@@ -1800,6 +1810,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nowa klasa"
+          }
+        }
+      }
+    },
+    "New classes start with this location. You can still change it for a single class." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe zajęcia zaczynają z tą lokalizacją. Dla pojedynczych zajęć nadal możesz ją zmienić."
           }
         }
       }

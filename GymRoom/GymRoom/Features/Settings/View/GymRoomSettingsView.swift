@@ -22,16 +22,65 @@ struct GymRoomSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                defaultLocationSection
                 #if DEBUG
                 diagnosticsSection
                 #endif
             }
+            .animation(.default, value: store.locationSuggestions)
             .navigationTitle(navigationTitle)
+            .onDisappear { send(.viewDidDisappear) }
         }
         .preferredColorScheme(.dark)
     }
 
     // MARK: - Private views (structure)
+
+    /// The section with the location a new class starts with.
+    private var defaultLocationSection: some View {
+        Section {
+            defaultLocationField
+            ForEach(store.locationSuggestions) { suggestion in
+                addressSuggestionRow(suggestion)
+            }
+        } header: {
+            Text(defaultLocationHeader)
+        } footer: {
+            Text(defaultLocationFooter)
+        }
+    }
+
+    /// The field for the default address or room, with live address suggestions.
+    private var defaultLocationField: some View {
+        TextField(
+            defaultLocationPlaceholder,
+            text: Binding(
+                get: { store.defaultLocation },
+                set: { send(.defaultLocationChanged($0)) }
+            )
+        )
+        .textInputAutocapitalization(.words)
+        .submitLabel(.done)
+    }
+
+    /// One tappable address suggestion: the place name over its address.
+    private func addressSuggestionRow(_ suggestion: AddressSuggestion) -> some View {
+        Button {
+            send(.addressSuggestionTapped(suggestion))
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(suggestion.title)
+                    .font(.body)
+                    .foregroundStyle(.primary)
+                if !suggestion.subtitle.isEmpty {
+                    Text(suggestion.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
 
     /// The section with the log switch; debug builds only, as a release build records nothing.
     private var diagnosticsSection: some View {
@@ -61,6 +110,21 @@ struct GymRoomSettingsView: View {
     /// The title of the screen.
     private var navigationTitle: String {
         String(localized: "Settings", bundle: .main)
+    }
+
+    /// The header of the default location section.
+    private var defaultLocationHeader: String {
+        String(localized: "Default location", bundle: .main)
+    }
+
+    /// The text under the default location field.
+    private var defaultLocationFooter: String {
+        String(localized: "New classes start with this location. You can still change it for a single class.", bundle: .main)
+    }
+
+    /// The placeholder of the default location field, the same as in class creation.
+    private var defaultLocationPlaceholder: String {
+        String(localized: "Address or room (e.g. Iron Den)", bundle: .main)
     }
 
     /// The header of the diagnostics section.
