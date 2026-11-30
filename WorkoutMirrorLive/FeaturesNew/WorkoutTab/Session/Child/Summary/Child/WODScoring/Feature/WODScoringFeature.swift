@@ -285,9 +285,25 @@ struct WODScoringFeature {
         }
 
         /// What this card asks for right now; a capped For Time turns into rounds and
-        /// reps the moment it is marked unfinished.
+        /// reps the moment it is marked unfinished, and a block of nothing but "max"
+        /// movements asks for one total instead of rounds.
         var scoreEntry: ScoreEntryKind {
-            capturesUnfinished ? .roundsAndReps : wodType.scoreEntryKind
+            if capturesUnfinished { return .roundsAndReps }
+            return isMaxEffortBlock ? .totalPerMovement : wodType.scoreEntryKind
+        }
+
+        /// An AMRAP whose movements are all "max": there are no rounds to count.
+        var isMaxEffortBlock: Bool {
+            wodType == .amrap
+                && !result.exercises.isEmpty
+                && result.exercises.allSatisfy { $0.maxEffortUnit != nil }
+        }
+
+        /// The unit a "max" block's total is counted in, read from its movements; `nil` when they disagree.
+        var maxEffortTotalUnit: SetUnit? {
+            guard !result.exercises.isEmpty, result.exercises.allSatisfy({ $0.maxEffortUnit != nil }) else { return nil }
+            let units = Set(result.exercises.compactMap(\.maxEffortUnit))
+            return units.count == 1 ? units.first : nil
         }
 
         /// The status control the header carries, per the entry matrix.
@@ -585,7 +601,8 @@ struct WODScoringFeature {
                         sum + (Int((exercise.actualReps ?? "").prefix(while: \.isNumber)) ?? 0)
                     }
                     state.result.scoreResult = total > 0 ? .forReps(reps: total) : .completed
-                    state.phase = .entered
+                    // A "max" block with nothing typed has no score to confirm, like an empty AMRAP.
+                    state.phase = state.isMaxEffortBlock && total == 0 ? .empty : .entered
 
                 case .confirmation:
                     // Mobility and intervals carry no load and no clock — done means done.

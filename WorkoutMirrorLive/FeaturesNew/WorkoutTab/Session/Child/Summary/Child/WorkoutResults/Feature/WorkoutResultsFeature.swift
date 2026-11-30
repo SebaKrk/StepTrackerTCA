@@ -212,6 +212,12 @@ extension WorkoutResultsFeature.State {
     /// Fresh, empty results mapped from the plan (moved from SummaryFeature.setTrainingSession).
     private static func freshResults(from workouts: [WorkoutSessionNew]) -> [WorkoutSessionResult] {
         return workouts.map { workout -> WorkoutSessionResult in
+            // A block of nothing but "max" work counted in one unit: one total, no rounds.
+            let maxEffortUnits = workout.exercises.compactMap(\.maxEffortCountUnit)
+            let isMaxEffortBlock = workout.type == .amrap
+                && !workout.exercises.isEmpty
+                && maxEffortUnits.count == workout.exercises.count
+                && Set(maxEffortUnits).count == 1
             let exercises = workout.exercises.map { exercise in
                 // Strength → structured plannedSets (reps×weight). Mobility → per-set
                 // rows too, but reps-only and never round-derived. Everything else
@@ -267,6 +273,7 @@ extension WorkoutResultsFeature.State {
                     unmatchedName: exercise.customName,
                     category: exercise.type.category,
                     target: exercise.target,
+                    maxEffortUnit: isMaxEffortBlock ? exercise.maxEffortCountUnit : nil,
                     plannedReps: repsLabel,
                     plannedWeight: weight,
                     actualWeight: sets == nil ? weight : nil,

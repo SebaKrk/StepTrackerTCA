@@ -182,25 +182,52 @@ struct ExerciseEditorView: View {
     private var targetGroupBox: some View {
         GroupBox {
             VStack(spacing: 0) {
+                if showsMaxEffortRow {
+                    maxEffortRow
+                    Divider().padding(.leading)
+                }
                 targetTypeRow
-                Divider().padding(.leading)
                 if let sets = store.draft.plannedSets {
+                    Divider().padding(.leading)
                     setsCountRow(count: sets.count)
                     ForEach(Array(sets.enumerated()), id: \.offset) { index, set in
                         Divider().padding(.leading)
                         setRow(number: index + 1, reps: set.reps, index: index)
                     }
-                } else {
+                } else if !store.draft.isMaxEffort {
+                    Divider().padding(.leading)
                     targetValueRow
                 }
             }
+            .animation(.default, value: store.draft.isMaxEffort)
+            .animation(.default, value: store.isTargetEnabled)
         } label: {
             groupBoxHeader("Target", isOn: Binding(
-                get: { store.draft.target != nil || store.draft.plannedSets != nil },
+                get: { store.isTargetEnabled },
                 set: { send(.targetToggled($0)) }
             ))
         }
         .styledGroupBox()
+    }
+
+    /// The "Max effort" switch comes first, since it decides whether a value follows the unit.
+    private var showsMaxEffortRow: Bool {
+        store.isTargetEnabled && store.draft.plannedSets == nil
+    }
+
+    /// Switch that turns the exercise into a "max": no value, only the unit it counts.
+    private var maxEffortRow: some View {
+        editorRow {
+            Text("Max effort").foregroundStyle(.secondary)
+            Spacer()
+            Toggle("", isOn: Binding(
+                get: { store.draft.isMaxEffort },
+                set: { send(.maxEffortToggled($0)) }
+            ))
+            .labelsHidden()
+            .tint(store.color)
+            .fixedSize()
+        }
     }
 
     private var targetTypeRow: some View {
@@ -209,19 +236,19 @@ struct ExerciseEditorView: View {
             Spacer()
             Picker("", selection: Binding(
                 get: {
-                    store.draft.plannedSets != nil
+                    store.draft.plannedSets != nil && !store.draft.isMaxEffort
                         ? .sets
-                        : store.draft.target?.targetType ?? .reps
+                        : store.selectedTargetType
                 },
                 set: { send(.targetTypeChanged($0)) }
             )) {
-                ForEach(ExerciseTargetType.allCases, id: \.self) { type in
+                ForEach(store.targetTypeChoices, id: \.self) { type in
                     Text(type.displayName).tag(type)
                 }
             }
             .labelsHidden()
             .pickerStyle(.menu)
-            .disabled(store.draft.target == nil && store.draft.plannedSets == nil)
+            .disabled(!store.isTargetEnabled)
         }
     }
 

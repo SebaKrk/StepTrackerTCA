@@ -42,6 +42,9 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
     /// "max reps": there is no target.
     public var isMaxEffort: Bool
 
+    /// What a "max" exercise counts; `nil` leaves it to the movement.
+    public var maxEffortUnit: SetUnit?
+
     /// Buy-in / cash-out of a WOD; nil means every round.
     public var segment: MovementSegment?
 
@@ -61,6 +64,7 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         plannedSets: [PlannedSet]? = nil,
         perSide: Bool = false,
         isMaxEffort: Bool = false,
+        maxEffortUnit: SetUnit? = nil,
         segment: MovementSegment? = nil,
         loadTiers: [LoadTier]? = nil
     ) {
@@ -74,6 +78,7 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         self.plannedSets = plannedSets
         self.perSide = perSide
         self.isMaxEffort = isMaxEffort
+        self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
     }
@@ -91,6 +96,7 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         self.plannedSets = exercise.plannedSets
         self.perSide = exercise.perSide
         self.isMaxEffort = exercise.isMaxEffort
+        self.maxEffortUnit = exercise.maxEffortUnit
         self.segment = exercise.segment
         self.loadTiers = exercise.loadTiers
     }

@@ -482,10 +482,10 @@ struct InlineResultEditor: View {
     /// analytics stay unaffected.
     private func actualValueField(index: Int, exercise: ExerciseLogInput) -> some View {
         fieldWithUnit(
-            unit: ExerciseTarget.unitLabel(for: exercise.target),
+            unit: ExerciseTarget.unitLabel(for: exercise.entryTarget),
             text: EnteredValue.numericPrefix(exercise.actualReps)
         ) { typed in
-            repsTyped(typed, index: index, target: exercise.target)
+            repsTyped(typed, index: index, target: exercise.entryTarget)
         }
     }
 

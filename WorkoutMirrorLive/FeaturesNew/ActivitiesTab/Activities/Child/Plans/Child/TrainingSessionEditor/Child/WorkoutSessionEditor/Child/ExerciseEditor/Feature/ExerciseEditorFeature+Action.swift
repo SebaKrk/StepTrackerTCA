@@ -32,13 +32,15 @@ extension ExerciseEditorFeature {
             case pickExerciseTapped
             /// User selected how the exercise's equipment should be resolved.
             case equipmentSelectionChanged(ExerciseEquipmentSelection)
-            /// User toggled the whole Target section — clears both the single
-            /// target and the per-set scheme when disabled.
+            /// User toggled the whole Target section — clears the single target,
+            /// the per-set scheme and any max effort when disabled.
             case targetToggled(Bool)
             /// User changed the target type (reps → meters → sets, etc.) preserving the current value.
             case targetTypeChanged(ExerciseTargetType)
             /// User changed the target value via stepper.
             case targetValueChanged(Int)
+            /// User switched "Max effort": the exercise keeps a unit and loses its value.
+            case maxEffortToggled(Bool)
             /// User changed the number of sets via stepper (target type = sets).
             case setsCountChanged(Int)
             /// User changed the reps of a single set (target type = sets).

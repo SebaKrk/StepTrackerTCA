@@ -44,6 +44,7 @@ extension TrainingSession {
                             plannedSets: exercise.plannedSets,
                             perSide: exercise.perSide,
                             isMaxEffort: exercise.isMaxEffort,
+                            maxEffortUnit: exercise.maxEffortUnit,
                             segment: exercise.segment,
                             loadTiers: exercise.loadTiers
                         )
