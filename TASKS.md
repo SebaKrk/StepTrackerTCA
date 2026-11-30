@@ -2276,3 +2276,19 @@
     - not done: the saved score is still a reps total, so the team board shows "267 reps", its block kind stays rounds, and a build from before this change ranks the same block by rounds; a calorie-aware score would need a new `WodScoreResult` case that older builds cannot read
     - not done: built and tried on a device; the new texts ("Max effort", "max cal", "max m", "max s", "N cal") are not translated in the strings catalog
     - not done: an exercise that was already flagged "max" and also holds a target or a set scheme (older scans) shows "Max effort" on with no value row; switching Target off and on clears it
+
+### IOS-00224 Plan scans can be saved in a release build and sent apart from the diagnostics
+    - branch: `dev/IOS-00224/IOS-00224` (from develop)
+    - seen: a scan was dumped only in a debug build, so a bad parse on the release install left nothing to look at
+    - Developer settings gets a "Plan scans" section with its own switch, off by default in release and always on in debug, and a "Send plan scans" button of its own
+    - a saved scan holds the downscaled board photo, the OCR transcript when the backend uses one, the board the model returned and a metadata file
+    - the newest 3 scans are kept, with no age limit, so a scan cannot expire before it is sent
+    - the scans live in Application Support, outside Files.app and the iCloud backup, like the workout logs; the folders a debug build wrote into Documents are left alone
+    - "Send plan scans" zips only the scans and goes through the same composer and share sheet as the diagnostics; the button is off while no scan is saved
+    - switching the switch off deletes every saved scan
+    - the verbose logs switch moves into a section of its own, so each switch has its text right under it instead of both texts stacking below the second one
+    - the verbose logs switch and its text get a Polish translation; they had none
+    - not done: built and tried on a device; the scans switch and the send button have not been tried, and nothing has been saved to send yet
+    - not done: no tests for the store, the pruning or the bundle
+    - not done: the new texts have a Polish translation only; the other four languages need approval first, as the project rules say
+    - not done: both bundles share the subject and the file name pattern of the diagnostics mail, so a scans bundle is told apart only by its content
