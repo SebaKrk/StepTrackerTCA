@@ -9828,6 +9828,16 @@
         }
       }
     },
+    "Delete workout logs" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń logi treningu"
+          }
+        }
+      }
+    },
     "Delete workout?" : {
       "localizations" : {
         "de" : {
@@ -9892,6 +9902,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usunąć Twoje dane z chmury?"
+          }
+        }
+      }
+    },
+    "Deletes the workout logs on this iPhone, those received from the Watch included. Recording stays on." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa logi treningu na tym iPhonie, także te odebrane z zegarka. Zapisywanie zostaje włączone."
           }
         }
       }

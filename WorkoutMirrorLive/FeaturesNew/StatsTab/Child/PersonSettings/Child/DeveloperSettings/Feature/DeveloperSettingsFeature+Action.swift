@@ -22,6 +22,9 @@ extension DeveloperSettingsFeature {
         /// Called when the saved plan scans were counted
         case planScanCountLoaded(Int)
 
+        /// Called when the workout logs on this iPhone were counted
+        case workoutLogCountLoaded(Int)
+
         // MARK: - View Actions
 
         case view(View)
@@ -37,13 +40,16 @@ extension DeveloperSettingsFeature {
             /// Action triggered when the "verbose logs" switch is flipped.
             case verboseWorkoutLogsToggled
 
+            /// Action triggered when the "delete workout logs" row is tapped — removes every workout log.
+            case deleteWorkoutLogsTapped
+
             /// Action triggered when the diagnostics row is tapped — builds the bundle.
             case sendDiagnosticsTapped
 
             /// Action triggered when the composer or share sheet closes, sent or not.
             case diagnosticsDeliveryDismissed
 
-            /// Action triggered when the screen appears — reads how many plan scans are saved.
+            /// Action triggered when the screen appears — reads how many plan scans and workout logs are saved.
             case task
 
             /// Action triggered when the "save plan scans" switch is flipped.

@@ -2303,3 +2303,16 @@
     - not done: no tests for the store, the pruning or the bundle
     - not done: the new texts have a Polish translation only; the other four languages need approval first, as the project rules say
     - not done: both bundles share the subject and the file name pattern of the diagnostics mail, so a scans bundle is told apart only by its content
+
+### IOS-00225 Workout logs can be deleted from Developer settings without switching recording off
+    - branch: `dev/IOS-00225/IOS-00225` (from develop)
+    - seen: the only way to empty the logs was to switch recording off, which stopped the recording too
+    - Developer settings gets a "Delete workout logs" button in a section of its own, with its text right under it
+    - it deletes every workout log on this iPhone, the Watch's delivered ones included, and the temporary diagnostics archives; recording and the verbose switch stay as they are
+    - it deletes without asking, as switching recording off does; it is off while no log exists or a bundle is being built
+    - the count is read when the screen appears and again after a delete, and switching recording off sets it to zero
+    - not done: built and tried on a device
+    - not done: logs still waiting on the Watch to be transferred are not deleted; that needs a new message to the Watch
+    - not done: a delete during a workout lets the next line recreate the file without its header
+    - not done: the new texts have a Polish translation only
+    - not done: verbose logs have no size limit; a measured log grows about 0.2 MB per hour

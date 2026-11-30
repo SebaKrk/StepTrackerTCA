@@ -45,6 +45,9 @@ extension DeveloperSettingsFeature {
             isRecordingWorkoutLogs || isWorkoutLogRecordingForced
         }
 
+        /// How many workout logs are on this iPhone, read when the screen appears.
+        var workoutLogCount = 0
+
         /// The user's choice to save plan scans; release builds save nothing without it.
         @Shared(.appStorage(.planScanRecording))
         var isRecordingPlanScans = false
