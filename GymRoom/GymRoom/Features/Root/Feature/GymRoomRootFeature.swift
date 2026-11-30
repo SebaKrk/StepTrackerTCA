@@ -24,6 +24,9 @@ struct GymRoomRootFeature {
         Scope(state: \.history, action: \.history) {
             ClassHistoryFeature()
         }
+        Scope(state: \.settings, action: \.settings) {
+            GymRoomSettingsFeature()
+        }
         Reduce<State, Action> { state, action in
             switch action {
 
@@ -31,7 +34,7 @@ struct GymRoomRootFeature {
                 state.selectedItem = item
                 return .none
 
-            case .classesList, .history, .view:
+            case .classesList, .history, .settings, .view:
                 return .none
             }
         }

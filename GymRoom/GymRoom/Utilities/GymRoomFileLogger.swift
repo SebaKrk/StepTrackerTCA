@@ -57,6 +57,7 @@ public actor GymRoomFileLogger {
     /// action). Debug-only.
     public func reset() {
         #if DEBUG
+        guard GymRoomLogSettings.isRecordingEnabled else { return }
         startDate = Date()
         isFileStarted = true
         let header = "=== GymRoom Class Log \(startDate) ===\napp \(WorkoutLogStore.appVersionText) · OS \(ProcessInfo.processInfo.operatingSystemVersionString) · verbose=\(WorkoutLogStore.isVerboseEnabled) · lines local time with milliseconds, utc offset \(WorkoutLogStore.utcOffsetText)\n"
@@ -67,7 +68,7 @@ public actor GymRoomFileLogger {
     /// Appends a timestamped line to the current log file; `date` is when the event happened. Debug-only.
     public func log(_ message: String, at date: Date = Date()) {
         #if DEBUG
-        guard isFileStarted else { return }
+        guard isFileStarted, GymRoomLogSettings.isRecordingEnabled else { return }
         let time = timeFormatter.string(from: date)
         let line = "[\(time)] \(message)\n"
         append(line)

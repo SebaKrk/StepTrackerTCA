@@ -18,6 +18,9 @@ extension GymRoomRootFeature {
         case classesList(ClassesListFeature.Action)
         case history(ClassHistoryFeature.Action)
 
+        /// Actions of the Settings section.
+        case settings(GymRoomSettingsFeature.Action)
+
         // MARK: - View Actions
 
         case view(View)
