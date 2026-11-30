@@ -2350,3 +2350,18 @@
     - not done: a release build shows Settings as an empty form until the next ticket adds the default location
     - not done: the new texts have a Polish translation only
     - not done: the log line is still built by the BLE host before it is dropped
+
+### IPAD-00102 GymRoom keeps the box's default location, and a new class starts with it
+    - branch: `dev/IPAD-00102/IPAD-00102` (from develop)
+    - Settings gets a "Default location" section above Diagnostics: one field for an address or a room, with the same live address suggestions as class creation
+    - a tapped suggestion keeps its coordinates; an address typed by hand has none, as in class creation
+    - the choice is kept on the iPad: the name, and the latitude and longitude when there are any
+    - the sheet for a new class opens with that location and its coordinates already filled in; the trainer can still change it for one class
+    - editing an existing class is unchanged, and an empty default leaves the field empty as before
+    - typing or tapping again cancels the coordinate lookup of an earlier tap, so its result cannot land on the new text
+    - leaving Settings stops a running address search and hides its suggestions
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on a device or in the simulator; nothing was typed or tapped
+    - not done: class creation itself can still attach the coordinates of an earlier tap to newer text; that was there before
+    - not done: the address field logic now exists twice, in class creation and in Settings
+    - not done: the new texts have a Polish translation only
