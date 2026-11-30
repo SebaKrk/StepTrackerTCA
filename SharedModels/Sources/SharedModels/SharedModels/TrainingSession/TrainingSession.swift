@@ -273,6 +273,9 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
     /// "max reps" / "max cal": there is no target, the athlete records what they did.
     public let isMaxEffort: Bool
 
+    /// What a "max" exercise counts (calories, metres, seconds); `nil` leaves it to the movement.
+    public let maxEffortUnit: SetUnit?
+
     /// Buy-in / cash-out of a WOD; nil means part of every round.
     public let segment: MovementSegment?
 
@@ -290,6 +293,7 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         plannedSets: [PlannedSet]? = nil,
         perSide: Bool = false,
         isMaxEffort: Bool = false,
+        maxEffortUnit: SetUnit? = nil,
         segment: MovementSegment? = nil,
         loadTiers: [LoadTier]? = nil
     ) {
@@ -304,6 +308,7 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.plannedSets = plannedSets
         self.perSide = perSide
         self.isMaxEffort = isMaxEffort
+        self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
     }
@@ -320,13 +325,14 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.plannedSets = draft.plannedSets
         self.perSide = draft.perSide
         self.isMaxEffort = draft.isMaxEffort
+        self.maxEffortUnit = draft.maxEffortUnit
         self.segment = draft.segment
         self.loadTiers = draft.loadTiers
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, type, equipment, equipmentSelection, customName, target, weight, info, plannedSets
-        case perSide, isMaxEffort, segment, loadTiers
+        case perSide, isMaxEffort, maxEffortUnit, segment, loadTiers
     }
 
     // Plans saved before the flags existed lack the keys — read them as false / absent.
@@ -343,6 +349,7 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.plannedSets = try container.decodeIfPresent([PlannedSet].self, forKey: .plannedSets)
         self.perSide = try container.decodeIfPresent(Bool.self, forKey: .perSide) ?? false
         self.isMaxEffort = try container.decodeIfPresent(Bool.self, forKey: .isMaxEffort) ?? false
+        self.maxEffortUnit = try container.decodeIfPresent(SetUnit.self, forKey: .maxEffortUnit)
         self.segment = try container.decodeIfPresent(MovementSegment.self, forKey: .segment)
         self.loadTiers = try container.decodeIfPresent([LoadTier].self, forKey: .loadTiers)
     }

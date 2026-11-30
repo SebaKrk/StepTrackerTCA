@@ -8,6 +8,7 @@
 import ComposableArchitecture
 import Foundation
 import IssueReporting
+import SharedModels
 
 @Reducer
 struct DeveloperSettingsFeature {
@@ -29,6 +30,7 @@ struct DeveloperSettingsFeature {
                 // MARK: - Action
             case let .diagnosticsBundleReady(url):
                 state.isBuildingDiagnostics = false
+                state.isBuildingPlanScans = false
 
                 guard let url else { return .none }
 
@@ -42,6 +44,14 @@ struct DeveloperSettingsFeature {
 
                 return .none
 
+            case let .planScanCountLoaded(count):
+                state.planScanCount = count
+                return .none
+
+            case let .workoutLogCountLoaded(count):
+                state.workoutLogCount = count
+                return .none
+
                 // MARK: - View Action
             case .view(.includeDatabaseToggled):
                 state.includesDatabaseInDiagnostics.toggle()
@@ -52,6 +62,9 @@ struct DeveloperSettingsFeature {
                 let isRecording = !state.isRecordingWorkoutLogs
                 state.$isRecordingWorkoutLogs.withLock { $0 = isRecording }
 
+                // Switching off deletes every log, so the delete button has nothing left to offer.
+                if !isRecording { state.workoutLogCount = 0 }
+
                 return .run { [diagnosticsClient, workoutLogClient, watchConnectivityClient] _ in
                     // Switching off is a promise that nothing stays behind, on either device.
                     if !isRecording {
@@ -59,6 +72,28 @@ struct DeveloperSettingsFeature {
                         diagnosticsClient.discardBundles()
                     }
                     await watchConnectivityClient.publishWorkoutLogRecording(isRecording)
+                }
+
+            case .view(.verboseWorkoutLogsToggled):
+                guard state.attachesWorkoutLogs else { return .none }
+                let isVerbose = !state.isVerboseWorkoutLogs
+                state.$isVerboseWorkoutLogs.withLock { $0 = isVerbose }
+
+                // The same publish carries both choices to the Watch.
+                return .run { [watchConnectivityClient] _ in
+                    await watchConnectivityClient.publishWorkoutLogRecording(WorkoutLogStore.isRecordingEnabled)
+                }
+
+            case .view(.deleteWorkoutLogsTapped):
+                guard !state.isBuildingDiagnostics, state.workoutLogCount > 0 else { return .none }
+                state.workoutLogCount = 0
+
+                // The same sweep as switching recording off, so no archive keeps a copy of what was just deleted.
+                return .run { [diagnosticsClient, workoutLogClient] send in
+                    await workoutLogClient.removeAll()
+                    diagnosticsClient.discardBundles()
+                    // Recording stays on, so a line written right after the sweep brings a file back.
+                    await send(.workoutLogCountLoaded(workoutLogClient.logFiles().count))
                 }
 
             case .view(.sendDiagnosticsTapped):
@@ -69,6 +104,41 @@ struct DeveloperSettingsFeature {
 
                 return .run { [diagnosticsClient] send in
                     let url = try await diagnosticsClient.makeBundle(includesDatabase)
+                    await send(.diagnosticsBundleReady(url))
+                } catch: { error, send in
+                    reportIssue(error)
+                    await send(.diagnosticsBundleReady(nil))
+                }
+
+            case .view(.task):
+                // Off the main actor: the first read creates the scans folder.
+                return .run { [diagnosticsClient, workoutLogClient] send in
+                    await send(.planScanCountLoaded(diagnosticsClient.scanRunCount()))
+                    await send(.workoutLogCountLoaded(workoutLogClient.logFiles().count))
+                }
+
+            case .view(.recordPlanScansToggled):
+                guard !state.isPlanScanRecordingForced, !state.isBuildingDiagnostics else { return .none }
+                let isRecording = !state.isRecordingPlanScans
+                state.$isRecordingPlanScans.withLock { $0 = isRecording }
+
+                // Switching off is a promise that no board photo stays behind.
+                guard !isRecording else { return .none }
+                state.planScanCount = 0
+
+                return .run { [diagnosticsClient] _ in
+                    diagnosticsClient.removeScanRuns()
+                    diagnosticsClient.discardBundles()
+                }
+
+            case .view(.sendPlanScansTapped):
+                guard !state.isBuildingDiagnostics, state.planScanCount > 0 else { return .none }
+                state.isBuildingDiagnostics = true
+                state.isBuildingPlanScans = true
+
+                // The archive goes through the same composer and share sheet as the diagnostics.
+                return .run { [diagnosticsClient] send in
+                    let url = try await diagnosticsClient.makeScansBundle()
                     await send(.diagnosticsBundleReady(url))
                 } catch: { error, send in
                     reportIssue(error)

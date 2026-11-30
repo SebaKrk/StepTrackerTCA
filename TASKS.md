@@ -2233,3 +2233,95 @@
     - reviewers read each step; tried on a device, camera and crop work
     - later, to check: light colour enhancement (background division, mild gamma) only together with a test on 10–20 board photos; it may wash out faint marker
     - not done: a live board outline in the camera, a four-corner crop with perspective correction, several photos in one scan
+
+### IOS-00221 Heart-rate path logs that show, from the files alone, which hop lost a reading and for how long
+    - branch: `dev/IOS-00221/IOS-00221` (from develop)
+    - a test with several people could not say whether a heart-rate gap came from the sensor, the Watch send, the iPhone, the Bluetooth link or the iPad; the iPad logged in debug only and several error paths wrote to OSLog alone
+    - errors now reach the log files: a failed `start()` on the Watch, a failed delegate callback on the iPhone, a mirrored send that failed or timed out with how long the link had been down, a skipped or failed Bluetooth write, a rejected or undecodable write on the iPad host
+    - state changes are logged as edges: the Watch's sensor going silent and returning, the iPhone-to-iPad link connected, lost or timed out on joining, and on the iPad advertising, subscriptions and rejected writes (the first and every 50th; all of them in verbose mode)
+    - every log file opens with the app version, the OS and the UTC offset
+    - the iPad logger takes the time of the event and writes milliseconds; `PeerMirror` reaches it through `HostDiagnosticsSink`, so the package stays free of app code
+    - `AppLifecycleLog` writes the app going inactive, to the background and back, the device locking and unlocking, memory warnings, the thermal state and Low Power Mode
+    - verbose logs are a second switch under "Record workout logs" in Diagnostics: on in debug, off in release, sent to the Watch together with the recording switch
+    - `HeartRateTrace` is the only entry point of the trace and does nothing while the switch is off, so the normal path pays nothing
+    - with the switch on, every reading carries a number: `seq` and `sentAt` in `WorkoutMetrics`, `seq` in `HRSamplePayload`; a reading that arrives without one gets a negative number on the iPhone; empty fields are left out of the JSON, so the normal payload does not change
+    - the trace has the stages sensor, sent, rx batch, rx, tx and ui on the Watch, the iPhone and the iPad, with millisecond times, written to the same files as the normal log
+    - checked with the compiler in release and in debug, Swift 6: all of `SharedModels` and the Bluetooth files of `PeerMirror`
+    - each part (errors, state changes, trace) was read by independent reviewers before it was called done; the fixes after the last review were not read again
+    - built and run on the iPhone, the Watch and the iPad: one run with one athlete let every reading be followed by its number across the three devices, and each gap was placed on its hop
+    - not done: a run with several people
+    - not done: a line per retry of a send, a per-minute summary of the smallest delay per hop, a line telling whether a reading carried a trace
+    - not done: translations of the two new texts in Diagnostics ("Verbose logs" and its footer)
+    - not done: the iPad's heart-rate characteristic takes only writes without response, so the iPhone's goodbye (with response) is refused with "Writing is not permitted" and never reaches the iPad; the log shows "goodbye NOT confirmed" after every Leave
+    - the run showed the Watch app going silent ten seconds after the link returned and being started again by the system a minute later with no crash report; its recovery then ended the workout, so readings stopped for about a minute
+    - the Watch now writes lifecycle lines (active, inactive, background, foreground and the system's relaunch to recover a workout, each stamped with the time of the event, not of the write), and its 30-second heart-rate line, like the iPhone's, carries the memory the app may still use, so the next silence can be read as a sleep, a memory kill or a hang
+    - the Watch no longer prints a console line for every one-second clock tick from the iPhone; other events are still printed
+    - not done: the cause of that silence is unknown; it needs another run with these lines
+    - not done: a debug iPhone with a release Watch makes the Watch trace too, because the iPhone publishes its verbose switch
+
+### IOS-00222 A "max" block asks for one total in its own unit, so a rower's calories can be entered
+    - branch: `dev/IOS-00222/IOS-00222` (from develop)
+    - seen after a class: the block "Row, max calories" was scored like any AMRAP, with completed rounds and reps in the round, and its field read "reps" under "Rowing"
+    - an AMRAP whose movements are all "max" now asks for one total, the mode EMOM and Tabata already use, and the headline reads "267 cal" instead of "267 reps"
+    - the field names its unit and stores the number with it ("267 cal"), the way a calorie target always did, so history and analytics see an ordinary calorie result
+    - the unit a "max" exercise counts is kept with it: from the scan when the board names calories, metres or seconds, or from the exercise editor; the movement's usual unit (rowing, ski erg, assault bike, bike and any machine count calories) is only the fallback for plans saved before this change
+    - the exercise editor has a "Max effort" switch under Target: it hides the value and keeps the unit picker, so "max cal" and "max m" can be set by hand
+    - the plan shows "max cal" or "max m" instead of a bare "max"
+    - a history card of such a block reads its type as AMRAP instead of Tabata
+    - only an AMRAP of nothing but "max" machine work changes: max reps, a block that mixes "max" with a fixed target or with other movements, a For Time block and every other format are unchanged
+    - a "max" block with nothing typed stays empty, and its empty slot no longer says "rounds + reps"
+    - `ExerciseLogInput` gets an optional `maxEffortUnit`, so older saved results decode as before
+    - tests in SharedModels: the scan mapper keeps the unit, it resolves from the stored value or the movement, a plan saved without it decodes, and the editor draft, a shared copy and the catalog repair carry it; the entry field and the history type follow it
+    - not done: tests for the exercise editor reducer, the result form's one-total mode and `freshResults`; they need the app test target
+    - not done: the saved score is still a reps total, so the team board shows "267 reps", its block kind stays rounds, and a build from before this change ranks the same block by rounds; a calorie-aware score would need a new `WodScoreResult` case that older builds cannot read
+    - not done: built and tried on a device; the new texts ("Max effort", "max cal", "max m", "max s", "N cal") are not translated in the strings catalog
+    - not done: an exercise that was already flagged "max" and also holds a target or a set scheme (older scans) shows "Max effort" on with no value row; switching Target off and on clears it
+
+### IOS-00223 The simulator suites run for a release and on demand, so a develop pull request is checked in about two minutes
+    - branch: `dev/IOS-00223/IOS-00223` (from develop)
+    - seen: every pull request into develop waited about 16 minutes for the two simulator suites, and the merge into develop ran them a second time on the same code
+    - the simulator suites (`WorkoutMirrorLiveTests` and `AppDatabase`) now run for a pull request or a push on release, and on demand through "Run workflow" in the Actions tab
+    - a pull request or a push on develop runs only the package suite and the server suite
+    - a skipped job shows as skipped; neither branch has required checks, so nothing blocks a merge
+    - not done: tried on GitHub; the first pull request into develop should run two jobs, the first into release four
+    - not done: the app and AppDatabase tests are only checked when a release is prepared, so run Cmd+U or the on-demand run before a risky change; a break then surfaces with every commit since the last release
+    - not done: `context/foundation/infrastructure.md` still lists the trigger as push and pull request on develop and release
+    - not done: a single simulator run is still about 16 minutes (packages, a full compile, the simulator start) and has no cache
+
+### IOS-00224 Plan scans can be saved in a release build and sent apart from the diagnostics
+    - branch: `dev/IOS-00224/IOS-00224` (from develop)
+    - seen: a scan was dumped only in a debug build, so a bad parse on the release install left nothing to look at
+    - Developer settings gets a "Plan scans" section with its own switch, off by default in release and always on in debug, and a "Send plan scans" button of its own
+    - a saved scan holds the downscaled board photo, the OCR transcript when the backend uses one, the board the model returned and a metadata file
+    - the newest 3 scans are kept, with no age limit, so a scan cannot expire before it is sent
+    - the scans live in Application Support, outside Files.app and the iCloud backup, like the workout logs; the folders a debug build wrote into Documents are left alone
+    - "Send plan scans" zips only the scans and goes through the same composer and share sheet as the diagnostics; the button is off while no scan is saved
+    - switching the switch off deletes every saved scan
+    - the verbose logs switch moves into a section of its own, so each switch has its text right under it instead of both texts stacking below the second one
+    - the verbose logs switch and its text get a Polish translation; they had none
+    - not done: built and tried on a device; the scans switch and the send button have not been tried, and nothing has been saved to send yet
+    - not done: no tests for the store, the pruning or the bundle
+    - not done: the new texts have a Polish translation only; the other four languages need approval first, as the project rules say
+    - not done: both bundles share the subject and the file name pattern of the diagnostics mail, so a scans bundle is told apart only by its content
+
+### IOS-00225 Workout logs can be deleted from Developer settings without switching recording off
+    - branch: `dev/IOS-00225/IOS-00225` (from develop)
+    - seen: the only way to empty the logs was to switch recording off, which stopped the recording too
+    - Developer settings gets a "Delete workout logs" button in a section of its own, with its text right under it
+    - it deletes every workout log on this iPhone, the Watch's delivered ones included, and the temporary diagnostics archives; recording and the verbose switch stay as they are
+    - it deletes without asking, as switching recording off does; it is off while no log exists or a bundle is being built
+    - the count is read when the screen appears and again after a delete, and switching recording off sets it to zero
+    - not done: built and tried on a device
+    - not done: logs still waiting on the Watch to be transferred are not deleted; that needs a new message to the Watch
+    - not done: a delete during a workout lets the next line recreate the file without its header
+    - not done: the new texts have a Polish translation only
+    - not done: verbose logs have no size limit; a measured log grows about 0.2 MB per hour
+
+### IOS-00226 Two packages nothing imports leave the project: Textual and LNPopupUI
+    - branch: `dev/IOS-00226/IOS-00226` (from develop)
+    - seen: both packages were linked into the app target while no source file imports or uses either, and LNPopupUI was even embedded in the app bundle as a framework
+    - both leave `project.pbxproj`: their package references, build files, product dependencies and the embed entry; the Embed Frameworks phase stays, empty
+    - the lock file loses five pins (`textual`, `swiftui-math`, `lnpopupui`, `lnpopupcontroller`, `lnswiftuiutils`) and no other pin changes
+    - a comment that named Textual now says "any markdown renderer"
+    - not done: built; the project file parses and Xcode reads its targets and resolves the packages, but nothing has been compiled
+    - not done: Factory and swift-algorithms stay, as the two legacy targets still use them

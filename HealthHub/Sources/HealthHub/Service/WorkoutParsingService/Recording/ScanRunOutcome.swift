@@ -8,8 +8,6 @@
 import Foundation
 import SharedModels
 
-#if DEBUG
-
 /// How a recorded scan ended.
 public enum ScanRunOutcome: Sendable {
 
@@ -19,5 +17,3 @@ public enum ScanRunOutcome: Sendable {
     /// The parse threw; the error is carried as text because `any Error` is not `Sendable`.
     case failure(String)
 }
-
-#endif

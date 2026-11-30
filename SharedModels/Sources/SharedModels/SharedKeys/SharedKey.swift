@@ -39,4 +39,14 @@ extension String {
         AppStorageKeys.workoutLogRecording
     }
 
+    /// Choice to trace every heart-rate reading in the workout logs
+    public static var workoutLogVerbose: String {
+        AppStorageKeys.workoutLogVerbose
+    }
+
+    /// Choice to keep plan scans in release builds
+    public static var planScanRecording: String {
+        AppStorageKeys.planScanRecording
+    }
+
 }

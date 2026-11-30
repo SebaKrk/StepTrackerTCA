@@ -8,6 +8,8 @@ on:
     branches: [develop, release]
   pull_request:
     branches: [develop, release]
+  # Manual run from the Actions tab; the way to get the simulator suites on a develop branch.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -67,9 +69,14 @@ jobs:
 
   # Suites that need a simulator: the app target's reducer tests, and AppDatabase,
   # whose bundle cannot link on macOS (Sharing references a SwiftUICore symbol the
-  # macOS build never emits). Minutes rather than seconds — a full build each.
+  # macOS build never emits). Minutes rather than seconds — a full build each, so they
+  # gate the release and run on demand instead of on every develop push.
   simulator-tests:
     name: simulator-tests (${{ matrix.name }})
+    if: >-
+      github.base_ref == 'release' ||
+      github.ref == 'refs/heads/release' ||
+      github.event_name == 'workflow_dispatch'
     # Not macos-26: that image carries only 26.x toolchains, and the app reaches iOS 27
     # API. GitHub exposes Xcode 27 under its own label rather than a macos-NN one, so
     # this stays a pinned image — `macos-latest` is still not Xcode 27.

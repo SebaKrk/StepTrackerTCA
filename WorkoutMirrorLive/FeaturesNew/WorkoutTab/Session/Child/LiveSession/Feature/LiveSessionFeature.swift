@@ -143,11 +143,9 @@ struct LiveSessionFeature {
                 state.workoutMetrics = updatedMetrics
                 if effectiveHR > 0 {
                     let shownAt = now
-                    Task {
-                        await WorkoutFileLogger.shared.logHRIfNeeded(bpm: effectiveHR)
-                        // The state above is what the screen renders, so this is the phone's "shown" moment.
-                        await WorkoutFileLogger.shared.logHRTrace(stage: "ui", bpm: effectiveHR, at: shownAt)
-                    }
+                    // The state above is what the screen renders, so this is the phone's "shown" moment.
+                    HeartRateTrace.record(stage: "ui", bpm: effectiveHR, at: shownAt, seq: data.seq)
+                    Task { await WorkoutFileLogger.shared.logHRIfNeeded(bpm: effectiveHR) }
                 }
                 // state.workoutMetrics updated above — the computed property assembles
                 // ContentState from a single source (no manual duplication of the field list).

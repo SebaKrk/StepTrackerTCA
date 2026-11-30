@@ -163,6 +163,17 @@ private final class WatchWorkoutSessionManager: NSObject, @unchecked Sendable {
     private var rideMetrics = RideMetricsAccumulator()
     private let rideLock = NSLock()
 
+    /// Running number of the last heart-rate reading handed to the send, for matching log lines across devices; restarts with each workout.
+    private let traceSeqLock = OSAllocatedUnfairLock(initialState: 0)
+
+    /// Returns the number of the next reading.
+    private func nextTraceSeq() -> Int {
+        traceSeqLock.withLock { count -> Int in
+            count += 1
+            return count
+        }
+    }
+
     /// Gates ride fields in the outgoing payload — non-distance workouts keep
     /// sending the legacy HR-only shape (old iPhones decode it unchanged).
     private var isDistanceActivity = false
@@ -269,6 +280,7 @@ private final class WatchWorkoutSessionManager: NSObject, @unchecked Sendable {
         lastSavedWorkoutSummary = nil
         isDistanceActivity = activityType.collectsDistance
         rideLock.withLock { rideMetrics = RideMetricsAccumulator() }
+        traceSeqLock.withLock { $0 = 0 }
 
         let config = HKWorkoutConfiguration()
         config.activityType = activityType
@@ -334,6 +346,8 @@ private final class WatchWorkoutSessionManager: NSObject, @unchecked Sendable {
             }
         } catch {
             Logger.watchSession.error("start() failed to create HKWorkoutSession: \(error)")
+            let nsError = error as NSError
+            await WorkoutFileLogger.shared.log("[Start] FAILED — no HR stream: \(nsError.domain)#\(nsError.code) \(nsError.localizedDescription)")
             continuation.finish()
         }
 
@@ -436,9 +450,11 @@ private final class WatchWorkoutSessionManager: NSObject, @unchecked Sendable {
         date: Date,
         effortSecondsByZone: [HeartRateZone: TimeInterval]?
     ) async -> Bool {
+        // Verbose logs number every reading, so the files of the three devices can be matched.
+        let seq = WorkoutLogStore.isVerboseEnabled ? nextTraceSeq() : nil
         guard let session else {
             // Traced, or a reading shown on the wrist but never sent would leave no reason behind.
-            await WorkoutFileLogger.shared.logHRTrace(stage: "send SKIPPED (no session)", bpm: bpm, at: Date())
+            HeartRateTrace.record(stage: "send SKIPPED (no session)", bpm: bpm, seq: seq)
             return false
         }
 
@@ -474,20 +490,25 @@ private final class WatchWorkoutSessionManager: NSObject, @unchecked Sendable {
             )
         }
         metrics.isLowPowerModeEnabled = ProcessInfo.processInfo.isLowPowerModeEnabled
+        if let seq {
+            metrics.seq = seq
+            metrics.sentAt = Date()
+        }
         guard let data = try? JSONEncoder().encode(metrics) else {
             Logger.watchSession.error("sendHRToRemote — failed to encode WorkoutMetrics")
-            await WorkoutFileLogger.shared.logHRTrace(stage: "send SKIPPED (encode)", bpm: bpm, at: Date())
+            HeartRateTrace.record(stage: "send SKIPPED (encode)", bpm: bpm, seq: seq)
             return false
         }
+        let sendStartedAt = Date()
         do {
             // Guarded variant (SharedModels) — hard timeout against Apple bug #769355
             // where the native async send never resumes.
             try await session.sendToRemoteWorkoutSession(data: data, timeout: 3)
-            await WorkoutFileLogger.shared.logHRTrace(stage: "sent", bpm: bpm, at: Date())
+            HeartRateTrace.record(stage: "sent", bpm: bpm, seq: seq, detail: "bytes=\(data.count), took \(Int(Date().timeIntervalSince(sendStartedAt) * 1000)) ms")
             return true
         } catch {
             Logger.watchSession.error("sendToRemoteWorkoutSession failed: \(error.localizedDescription)")
-            await WorkoutFileLogger.shared.logHRTrace(stage: "send FAILED", bpm: bpm, at: Date())
+            HeartRateTrace.record(stage: "send FAILED", bpm: bpm, seq: seq, detail: "took \(Int(Date().timeIntervalSince(sendStartedAt) * 1000)) ms, \(error)")
             return false
         }
     }
@@ -732,7 +753,13 @@ extension WatchWorkoutSessionManager: HKWorkoutSessionDelegate {
                 Logger.watchSession.debug("didReceiveDataFromRemoteWorkoutSession — payload not a WatchWorkoutEvent (\(payload.count) bytes), ignored")
                 continue
             }
-            Logger.watchSession.info("didReceiveDataFromRemoteWorkoutSession — decoded \(String(describing: event))")
+            // The clock tick arrives every second; a line each would bury the rest.
+            switch event {
+            case .workoutTick:
+                break
+            default:
+                Logger.watchSession.info("didReceiveDataFromRemoteWorkoutSession — decoded \(String(describing: event))")
+            }
             // Rounds-timer segment relayed from the iPhone timer: this manager
             // owns the builder, so it persists the HKWorkoutEvent(.segment)
             // itself — features never see this event.
@@ -803,7 +830,12 @@ extension WatchWorkoutSessionManager: HKLiveWorkoutBuilderDelegate {
                 let bpmUnit = HKUnit.count().unitDivided(by: .minute())
                 if let bpm = stats.mostRecentQuantity()?.doubleValue(for: bpmUnit) {
                     let receivedAt = Date()
-                    Task { await WorkoutFileLogger.shared.logHRTrace(stage: "sensor", bpm: bpm, at: receivedAt) }
+                    HeartRateTrace.record(
+                        stage: "sensor",
+                        bpm: bpm,
+                        at: receivedAt,
+                        detail: stats.mostRecentQuantityDateInterval().map { "sample age \(Int(receivedAt.timeIntervalSince($0.end) * 1000)) ms" }
+                    )
                     hrContinuation?.yield(bpm)
                 }
 

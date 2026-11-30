@@ -165,9 +165,21 @@ extension ScannedMovement {
             plannedSets: plannedSets,
             perSide: perSide,
             isMaxEffort: maxEffort,
+            maxEffortUnit: maxEffortUnit,
             segment: segment == .round ? nil : segment,
             loadTiers: loads.isEmpty ? nil : loads.map { $0.loadTier }
         )
+    }
+
+    /// What "max" counts here; reps stay unknown, as the scan fills them by default, so the movement decides.
+    private var maxEffortUnit: SetUnit? {
+        guard maxEffort else { return nil }
+        switch targetUnit {
+        case .calories: return .calories
+        case .meters, .km: return .meters
+        case .seconds: return .seconds
+        case .reps, .minutes, .laps: return nil
+        }
     }
 
     private var target: ExerciseTarget? {

@@ -32,6 +32,38 @@ public enum WorkoutLogStore {
         #endif
     }
 
+    /// Whether the verbose switch counts as on when the user never touched it: on in debug builds, off in release.
+    public static var isVerboseOnByDefault: Bool {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }
+
+    /// Whether every reading is traced hop by hop: needs recording, then the user's switch.
+    public static var isVerboseEnabled: Bool {
+        guard isRecordingEnabled else { return false }
+        return UserDefaults.standard.object(forKey: AppStorageKeys.workoutLogVerbose) as? Bool ?? isVerboseOnByDefault
+    }
+
+    // MARK: - Environment
+
+    /// App version and build as `0.9.7 (2)`, for a log header.
+    public static var appVersionText: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(version) (\(build))"
+    }
+
+    /// The device's offset from UTC as `+01:00`; a header date is UTC while the lines are local time.
+    public static var utcOffsetText: String {
+        let seconds = TimeZone.current.secondsFromGMT()
+        let minutes = abs(seconds) / 60
+        return (seconds < 0 ? "-" : "+") + String(format: "%02d:%02d", minutes / 60, minutes % 60)
+    }
+
     // MARK: - Location
 
     /// Folder holding the logs — outside Documents, so Files.app and iCloud backup never see them.
