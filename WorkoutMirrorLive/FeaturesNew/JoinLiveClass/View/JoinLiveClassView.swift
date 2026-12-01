@@ -80,133 +80,72 @@ struct JoinLiveClassView: View {
 
     // MARK: - Private views (struktura)
 
-    /// The cards for the current phase.
-    @ViewBuilder
+    /// Icon, headline, message and the nick for the current phase, directly on the sheet.
     private var content: some View {
+        VStack(spacing: 16) {
+            statusIcon
+            Text(headline)
+                .font(.title2)
+                .multilineTextAlignment(.center)
+            messageText
+            details
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    /// A spinner while searching, otherwise a plain symbol.
+    @ViewBuilder
+    private var statusIcon: some View {
         switch store.phase {
         case .idle:
-            idleContent
+            symbolImage("qrcode", color: .blue)
         case .searching:
-            searchingContent
+            ProgressView()
+                .controlSize(.large)
         case .connected:
-            connectedContent
+            symbolImage("checkmark.circle.fill", color: .green)
         case .connectionLost:
-            connectionLostContent
+            symbolImage("qrcode", color: .orange)
         }
     }
 
-    /// Invitation to scan the iPad's code, with the nick the athlete will appear under.
-    private var idleContent: some View {
-        VStack(spacing: 12) {
-            invitationCard(symbol: "qrcode", color: .blue, title: idleTitle, subtitle: idleSubtitle)
-            detailsCard
+    /// The symbol shown above the headline.
+    private func symbolImage(_ symbol: String, color: Color) -> some View {
+        Image(systemName: symbol)
+            .symbolRenderingMode(.hierarchical)
+            .font(.system(size: 56))
+            .foregroundStyle(color)
+    }
+
+    /// The explanation under the headline; none while searching.
+    @ViewBuilder
+    private var messageText: some View {
+        if let message {
+            Text(message)
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
 
-    /// Spinner while the phone looks for the class, with the details known so far.
-    private var searchingContent: some View {
-        VStack(spacing: 12) {
-            searchingCard
-            detailsCard
-        }
-    }
-
-    /// The class, the nick and the live status, with a line on what the display shows.
-    private var connectedContent: some View {
-        VStack(spacing: 12) {
-            detailsCard
-            connectedFootnote
-        }
-    }
-
-    /// Asks for a new scan; the wording tells a refused code from a lost link.
-    private var connectionLostContent: some View {
-        invitationCard(
-            symbol: "qrcode",
-            color: .orange,
-            title: store.isSessionRejected ? newCodeTitle : connectionLostTitle,
-            subtitle: store.isSessionRejected ? sessionRejectedSubtitle : connectionLostSubtitle
-        )
-    }
-
-    /// A native empty-state view with an icon and a description, set on the app's card.
-    private func invitationCard(symbol: String, color: Color, title: String, subtitle: String) -> some View {
-        ContentUnavailableView {
-            Label {
-                Text(title)
-            } icon: {
-                Image(systemName: symbol)
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(color)
-            }
-        } description: {
-            Text(subtitle)
-        }
-        .styledGroupBox()
-    }
-
-    /// The native progress view on the app's card.
-    private var searchingCard: some View {
-        ProgressView(searchingTitle)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
-            .styledGroupBox()
-    }
-
-    /// Rows: the class when its code was scanned, the nick, and the status once connected.
-    private var detailsCard: some View {
-        VStack(spacing: 0) {
+    /// The class, when its code was scanned, and the nick, as plain lines.
+    private var details: some View {
+        VStack(spacing: 4) {
             if let gymName = store.scannedQRPayload?.gymName {
-                detailRow(title: classLabel, value: gymName)
-                Divider()
+                detailLine(title: classLabel, value: gymName)
             }
-            detailRow(title: nickLabel, value: store.nick)
-            if store.phase == .connected {
-                Divider()
-                statusRow
-            }
+            detailLine(title: nickLabel, value: store.nick)
         }
-        .padding(.horizontal)
-        .styledGroupBox()
+        .font(.callout)
     }
 
-    /// One label and its value on a single line.
-    private func detailRow(title: String, value: String) -> some View {
-        HStack {
+    /// One label and its value side by side.
+    private func detailLine(title: String, value: String) -> some View {
+        HStack(spacing: 6) {
             Text(title)
                 .foregroundStyle(.secondary)
-                .layoutPriority(1)
-            Spacer()
             Text(value)
-                .foregroundStyle(.primary)
-                .multilineTextAlignment(.trailing)
         }
-        .padding(.vertical, 12)
-    }
-
-    /// The status row: a green dot and the line that the heart rate is being sent.
-    private var statusRow: some View {
-        HStack {
-            Text(statusLabel)
-                .foregroundStyle(.secondary)
-            Spacer()
-            Label {
-                Text(sendingTitle)
-            } icon: {
-                Image(systemName: "circle.fill")
-                    .font(.system(size: 8))
-            }
-            .foregroundStyle(.green)
-        }
-        .padding(.vertical, 12)
-    }
-
-    /// The small print under the card while connected.
-    private var connectedFootnote: some View {
-        Text(connectedSubtitle)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
     }
 
     /// The buttons for the current phase.
@@ -264,6 +203,26 @@ struct JoinLiveClassView: View {
 
     // MARK: - Private content (implementacja)
 
+    /// The headline for the current phase.
+    private var headline: String {
+        switch store.phase {
+        case .idle: idleTitle
+        case .searching: searchingTitle
+        case .connected: sendingTitle
+        case .connectionLost: store.isSessionRejected ? newCodeTitle : connectionLostTitle
+        }
+    }
+
+    /// The explanation for the current phase; `nil` while searching.
+    private var message: String? {
+        switch store.phase {
+        case .idle: idleSubtitle
+        case .searching: nil
+        case .connected: connectedSubtitle
+        case .connectionLost: store.isSessionRejected ? sessionRejectedSubtitle : connectionLostSubtitle
+        }
+    }
+
     /// Title of the sheet.
     private var navigationTitle: String { String(localized: "Join a class", bundle: .main) }
 
@@ -276,7 +235,7 @@ struct JoinLiveClassView: View {
     /// Label of the spinner while looking for the class.
     private var searchingTitle: String { String(localized: "Looking for class...", bundle: .main) }
 
-    /// The small print while connected.
+    /// The message while connected.
     private var connectedSubtitle: String { String(localized: "Your heart rate is visible on the Gym Room display.", bundle: .main) }
 
     /// Title after the link was lost for five minutes.
@@ -297,10 +256,7 @@ struct JoinLiveClassView: View {
     /// Label of the nick row.
     private var nickLabel: String { String(localized: "Nick", bundle: .main) }
 
-    /// Label of the status row.
-    private var statusLabel: String { String(localized: "Status", bundle: .main) }
-
-    /// Value of the status row while connected.
+    /// Headline while connected.
     private var sendingTitle: String { String(localized: "Sending heart rate", bundle: .main) }
 
     /// Title of the button that opens the scanner.
