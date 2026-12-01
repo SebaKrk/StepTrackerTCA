@@ -23,7 +23,12 @@ public protocol AuthorizationManager: Sendable {
     ///
     /// - Returns: A result of type `Result<Bool, Error>` indicating success or an authorization error.
     func requestAuthorization() async -> Result<Bool, Error>
-    
+
+    /// Tells whether the permission sheet would still appear for the app's types.
+    ///
+    /// - Returns: `true` only when HealthKit reports the sheet has not been answered
+    func needsAuthorizationRequest() async -> Bool
+
     /// Retrieves the current authorization statuses for all sample types.
     ///
     /// This method returns a dictionary mapping each `HKSampleType` to its corresponding `HKAuthorizationStatus`.

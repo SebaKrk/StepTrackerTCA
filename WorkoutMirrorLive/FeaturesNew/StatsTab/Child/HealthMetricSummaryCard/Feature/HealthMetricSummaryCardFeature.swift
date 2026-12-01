@@ -84,7 +84,10 @@ struct HealthMetricSummaryCardFeature {
 
             case .view(.unlockButtonTapped):
                 return .send(.delegate(.unlockRequested))
-                
+
+            case .view(.grantAccessButtonTapped):
+                return .send(.delegate(.healthAccessRequested))
+
             case .view(.viewDidAppear):
                 guard state.components == nil else { return .none }
                 return .concatenate(

@@ -178,6 +178,9 @@ struct TrainingReadinessFeature {
             case .view(.unlockButtonTapped):
                 return .send(.delegate(.unlockRequested))
 
+            case .view(.grantAccessButtonTapped):
+                return .send(.delegate(.healthAccessRequested))
+
             case .view(.infoButtonTapped):
                 state.destination = .explanation(
                     ReadinessExplanationFeature.State(level: state.readinessLevel)
@@ -191,7 +194,8 @@ struct TrainingReadinessFeature {
                 
             case .delegate(.refreshRequested),
                  .delegate(.refreshDidComplete),
-                 .delegate(.unlockRequested):
+                 .delegate(.unlockRequested),
+                 .delegate(.healthAccessRequested):
                 return .none
             }
         }

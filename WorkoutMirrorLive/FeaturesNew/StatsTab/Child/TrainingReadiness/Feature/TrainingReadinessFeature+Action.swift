@@ -69,6 +69,9 @@ extension TrainingReadinessFeature {
 
             /// Action triggered when the unlock button on the locked card is tapped
             case unlockButtonTapped
+
+            /// Action triggered when the grant access button on the overlay is tapped
+            case grantAccessButtonTapped
         }
         
         // MARK: - Destination Action
@@ -86,6 +89,9 @@ extension TrainingReadinessFeature {
 
             /// Asks the parent to present the offer of Pro.
             case unlockRequested
+
+            /// Asks the parent to request Health access.
+            case healthAccessRequested
 
             /// Signals to parent that this feature has finished its refresh cycle
             /// (entered a terminal state — `.ready`, `.noData`, or `.unauthorized`).

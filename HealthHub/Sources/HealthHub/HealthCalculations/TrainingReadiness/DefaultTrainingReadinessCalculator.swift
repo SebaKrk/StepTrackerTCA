@@ -20,6 +20,7 @@ public struct DefaultTrainingReadinessCalculator: TrainingReadinessCalculator {
     @Dependency(\.personalDataManager) var personalDataManager
     @Dependency(\.sleepDataManager) var sleepDataManager
     @Dependency(\.readinessHistoryClient) var readinessHistoryClient
+    @Dependency(\.authorizationManager) var authorizationManager
     @Dependency(\.date) var date
     @Dependency(\.calendar) var calendar
 
@@ -80,7 +81,9 @@ public struct DefaultTrainingReadinessCalculator: TrainingReadinessCalculator {
 
         let result = try await calculateTrainingReadiness(for: day)
 
-        if result.healthKitAccessDenied {
+        // Four missing components alone cannot tell a refusal from an empty phone.
+        if result.healthKitAccessDenied,
+           await authorizationManager.needsAuthorizationRequest() {
             return .accessDenied
         }
 

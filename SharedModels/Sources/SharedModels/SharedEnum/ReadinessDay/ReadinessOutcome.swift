@@ -30,7 +30,7 @@ public enum ReadinessOutcome: Sendable, Equatable {
     /// Too few components were available to score the day.
     case insufficientData
 
-    /// HealthKit returned nothing at all, which points at missing permissions.
+    /// HealthKit returned nothing and the permission sheet has not been answered.
     case accessDenied
 
     /// The calculated result, or `nil` when the day could not be scored.

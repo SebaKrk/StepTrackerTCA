@@ -2381,3 +2381,12 @@
     - not done: a refusal the BLE stack could not queue is sent again only on the phone's next write
     - not done: the refused state keeps the "Connection lost" title and icon
     - not done: the new text has a Polish translation only
+
+### IOS-00228 The Health access overlay shows only while the permission sheet is unanswered, and its button asks for access
+    - branch: `dev/IOS-00228/IOS-00228` (from develop)
+    - seen: a phone with no Health data at all was told access is missing, and the "grant access" button on the overlay did nothing
+    - `AuthorizationManager` gets `needsAuthorizationRequest()`: true only while HealthKit says the permission sheet has not been answered
+    - Training Readiness reports missing access only when all four components are empty and the sheet is still unanswered; an empty phone that already answered is no longer treated as a refusal
+    - the overlay button on Training Readiness and on the Health summary card now sends an action; Stats asks for Health access and refreshes
+    - not done: built or run; the change was moved here from a working folder as it was
+    - not done: reviewed
