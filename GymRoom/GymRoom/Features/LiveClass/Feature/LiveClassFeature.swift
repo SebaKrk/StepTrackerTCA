@@ -510,6 +510,9 @@ struct LiveClassFeature {
                             /// (via PeerMirrorBLEHostSession.broadcastClassEnded), własny event
                             /// nie wymaga reakcji w reducerze (host już wie że robi END).
                             break
+                        case .sessionRejected:
+                            // Host-side no-op: only a phone receives this.
+                            break
                         case .recapReceived:
                             /// Host-side no-op: recap płynie iPad→uczestnik (host wysyła,
                             /// nie odbiera). Ten event pojawia się tylko peer-side.

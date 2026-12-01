@@ -391,6 +391,7 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
                         "Rejected peer with invalid sessionToken — deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(payload.nick, privacy: .public) token=\(payload.sessionToken.uuidString.prefix(8), privacy: .public)"
                     )
                     noteRejectedWrite(kind: "invalid session token", detail: "deviceID=\(deviceID.uuidString.prefix(8)) token=\(payload.sessionToken.uuidString.prefix(8))")
+                    notifySessionRejected(to: request.central)
                     // NIE forward'ujemy onSample dla odrzuconych peer'ów — żaden tile
                     // ani %HR update'ów dla nieautoryzowanego connection.
                     continue
@@ -415,6 +416,12 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             onSample(payload)
         }
         // writeWithoutResponse nie wymaga `respond(to:withResult:)`.
+    }
+
+    /// Tells one phone its session token was refused: a single `0xFD` byte on `hrCharacteristic`, so it stops writing and asks for a new scan.
+    private func notifySessionRejected(to central: CBCentral) {
+        // Not parked when the queue is full: the phone's next rejected write sends it again.
+        _ = peripheralManager.updateValue(Data([0xFD]), for: hrCharacteristic, onSubscribedCentrals: [central])
     }
 
     /// Wysyła per-device recap (wynik zajęć) do jednego uczestnika przez `hrCharacteristic`,

@@ -132,7 +132,7 @@ struct JoinLiveClassView: View {
     }
 
     private var connectionLostSubtitleText: some View {
-        Text(connectionLostSubtitle)
+        Text(store.isSessionRejected ? sessionRejectedSubtitle : connectionLostSubtitle)
             .font(.body)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
@@ -243,6 +243,7 @@ struct JoinLiveClassView: View {
     private var connectedSubtitle: String { String(localized: "Your heart rate is visible on the Gym Room display.", bundle: .main) }
     private var connectionLostTitle: String { String(localized: "Connection lost", bundle: .main) }
     private var connectionLostSubtitle: String { String(localized: "Couldn't reach the class for 5 minutes. Your workout is still recording.", bundle: .main) }
+    private var sessionRejectedSubtitle: String { String(localized: "This class has a new QR code. Scan it again to join. Your workout is still recording.", bundle: .main) }
     private var joinTitle: String { String(localized: "Join Live Class", bundle: .main) }
     private var rejoinTitle: String { String(localized: "Scan to rejoin", bundle: .main) }
     private var leaveTitle: String { String(localized: "Leave", bundle: .main) }
