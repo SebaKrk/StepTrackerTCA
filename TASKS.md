@@ -2413,9 +2413,8 @@
     - leaving is a quiet glass button with red text; scanning is the one prominent button
     - the change of phase is animated
     - the actions sent are the same as before; the feature is unchanged
-    - eleven new texts with a Polish translation
+    - eleven new texts, and the text of IPAD-00103, translated into German, Spanish, French, Italian and Polish
     - the WorkoutMirrorLive scheme builds for a simulator
     - not done: seen on a simulator or a phone; the previews were not opened
     - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
     - not done: the lost state no longer shows the nick
-    - not done: the new texts have a Polish translation only
