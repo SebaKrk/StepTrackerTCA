@@ -94,6 +94,116 @@
         }
       }
     },
+    "Cancel search" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anuluj"
+          }
+        }
+      }
+    },
+    "Class" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zajęcia"
+          }
+        }
+      }
+    },
+    "Join a class" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dołącz do zajęć"
+          }
+        }
+      }
+    },
+    "Leave class" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opuść zajęcia"
+          }
+        }
+      }
+    },
+    "New QR code needed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te zajęcia mają nowy kod"
+          }
+        }
+      }
+    },
+    "Nick" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nick"
+          }
+        }
+      }
+    },
+    "Scan again" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj ponownie"
+          }
+        }
+      }
+    },
+    "Scan QR code" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj kod QR"
+          }
+        }
+      }
+    },
+    "Scan the code from the iPad" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj kod z iPada"
+          }
+        }
+      }
+    },
+    "Sending heart rate" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadajesz tętno"
+          }
+        }
+      }
+    },
+    "Your heart rate will appear on the Gym Room display." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje tętno pojawi się na ekranie Gym Room."
+          }
+        }
+      }
+    },
     "–" : {
       "localizations" : {
         "pl" : {
