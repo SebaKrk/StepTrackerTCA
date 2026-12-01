@@ -1061,7 +1061,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 0.9.7;
-				PRODUCT_BUNDLE_IDENTIFIER = ss.MyFitnessJournal.GymRoom;
+				PRODUCT_BUNDLE_IDENTIFIER = ss.lf.MyFitnessJournal.GymRoom;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
@@ -1107,7 +1107,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 0.9.7;
-				PRODUCT_BUNDLE_IDENTIFIER = ss.MyFitnessJournal.GymRoom;
+				PRODUCT_BUNDLE_IDENTIFIER = ss.lf.MyFitnessJournal.GymRoom;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
