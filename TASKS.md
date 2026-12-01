@@ -2422,3 +2422,19 @@
     - not done: about 80 keys marked stale or found only in comments or tests are translated where listed above and otherwise left; format-only keys such as `/%lld` and `%lld cal` have no use in code and stay empty
     - not done: the Polish text of "Per athlete" is still English
     - not done: Spanish "Apple Salud" and French "Apple Santé" follow the Apple names of the Health app and were not checked on a device
+
+### IOS-00229 The join live class sheet shows cards and a details list, and leaving is a quiet button
+    - branch: `dev/IOS-00229/IOS-00229` (from develop)
+    - seen: the sheet was a centered icon with loose text, a spinner scaled by hand, a nick as small print, no title, no scrolling, and a loud red button to leave in every phase
+    - the sheet gets a title, a scrolling body and its buttons pinned at the bottom
+    - the start and lost states use the native empty-state view on the app's card; searching uses the native progress view on the same card
+    - a details card lists the class (from the scanned code), the nick and, once connected, a green status line that the heart rate is being sent
+    - the lost state says "new QR code needed" when the host refused the code, and "connection lost" after the five-minute timeout
+    - leaving is a quiet glass button with red text; scanning is the one prominent button
+    - the change of phase is animated
+    - the actions sent are the same as before; the feature is unchanged
+    - eleven new texts, and the text of IPAD-00103, translated into German, Spanish, French, Italian and Polish
+    - the WorkoutMirrorLive scheme builds for a simulator
+    - not done: seen on a simulator or a phone; the previews were not opened
+    - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
+    - not done: the lost state no longer shows the nick
