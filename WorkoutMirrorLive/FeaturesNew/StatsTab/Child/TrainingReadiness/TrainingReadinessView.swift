@@ -34,7 +34,7 @@ struct TrainingReadinessView: View {
                  send(.unlockButtonTapped)
              },
              onHealthAccessTapped: {
-                 // send(.requestHealthAccessTapped)
+                 send(.grantAccessButtonTapped)
              },
              onRetryTapped: {
                  send(.retryButtonTapped)

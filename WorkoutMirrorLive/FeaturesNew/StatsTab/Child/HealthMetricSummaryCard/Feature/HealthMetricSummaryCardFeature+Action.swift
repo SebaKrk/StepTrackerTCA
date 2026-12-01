@@ -52,6 +52,9 @@ extension HealthMetricSummaryCardFeature {
 
             /// Action triggered when the unlock button on the locked cards is tapped
             case unlockButtonTapped
+
+            /// Action triggered when the grant access button on the overlay is tapped
+            case grantAccessButtonTapped
         }
         
         // MARK: - Destination
@@ -72,6 +75,9 @@ extension HealthMetricSummaryCardFeature {
 
             /// Asks the parent to present the offer of Pro.
             case unlockRequested
+
+            /// Asks the parent to request Health access.
+            case healthAccessRequested
         }
     }
 
