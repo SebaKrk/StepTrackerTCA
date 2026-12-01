@@ -84,8 +84,9 @@ extension PeerMirrorBLEPeerSession: CBPeripheralDelegate {
         didUpdateValueFor characteristic: CBCharacteristic,
         error: Error?
     ) {
-        // HR characteristic notify — host→peer. Three types told apart by prefix:
+        // HR characteristic notify — host→peer. Four types told apart by prefix:
         //  - 1 byte 0xFF          → class ended sentinel
+        //  - 1 byte 0xFD          → session token refused sentinel
         //  - prefix 0xFE + JSON   → per-device recap (the class result)
         //  - otherwise (JSON `{`…) → n/a (the peer takes no HR JSON, the host does not notify it)
         if characteristic.uuid == BLEServiceConstants.hrStreamCharacteristicUUID {
@@ -93,6 +94,12 @@ extension PeerMirrorBLEPeerSession: CBPeripheralDelegate {
             if value.count == 1, first == 0xFF {
                 Self.logger.info("Class ended signal received from host")
                 onPeerEvent(.classEnded)
+                return
+            }
+            if value.count == 1, first == 0xFD {
+                Self.logger.info("Session rejected signal received from host")
+                fileLog("host REJECTED the session token — a new scan is needed")
+                onPeerEvent(.sessionRejected)
                 return
             }
             if first == 0xFE {

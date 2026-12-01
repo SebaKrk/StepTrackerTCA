@@ -190,6 +190,8 @@ struct JoinLiveClassFeature {
                             // Host (iPad) explicit END Class — natychmiast reset state
                             // (NIE przechodzić do .searching, bo iPad nie wróci).
                             await send(.classEndedReceived)
+                        case .sessionRejected:
+                            await send(.sessionRejectedReceived)
                         case let .recapReceived(payload):
                             await send(.recapReceived(payload))
                         }
@@ -334,6 +336,8 @@ struct JoinLiveClassFeature {
                 return .send(.delegate(.recapReceived(payload)))
 
             case .peerDisconnected:
+                // After a refused token the phone stopped on purpose; the link going down must not restart the search.
+                guard state.phase != .connectionLost else { return .none }
                 Logger.gymRoom.info("[Peer] disconnected — searching + start 5min reconnect timeout")
                 state.phase = .searching
                 state.lastSentMetrics = nil
@@ -351,11 +355,29 @@ struct JoinLiveClassFeature {
                 guard state.phase == .searching else { return .none }
                 Logger.gymRoom.info("[Peer] reconnect timeout (5 min) — connection lost, stopping browse")
                 state.phase = .connectionLost
+                state.isSessionRejected = false
                 state.scannedQRPayload = nil
                 return .run { _ in
                     await peerMirrorClient.stopBrowsing()
                     await WorkoutFileLogger.shared.log("[Join] reconnect timeout (5 min) — connection lost")
                 }
+
+            case .sessionRejectedReceived:
+                // The token is from an earlier class; only a new scan gets the phone back in.
+                guard state.phase == .connected || state.phase == .searching else { return .none }
+                Logger.gymRoom.info("[Peer] host rejected the session token — a new scan is needed")
+                state.phase = .connectionLost
+                state.isSessionRejected = true
+                state.scannedQRPayload = nil
+                state.lastSentMetrics = nil
+                return .merge(
+                    .cancel(id: JoinLiveClassCancelID.hrStream),
+                    .cancel(id: JoinLiveClassCancelID.searchTimeout),
+                    .run { _ in
+                        await peerMirrorClient.stopBrowsing()
+                        await WorkoutFileLogger.shared.log("[Join] host rejected the session token — stopped, a new scan is needed")
+                    }
+                )
 
             case .classEndedReceived, .workoutEnded:
                 // Klasa się zakończyła z dowolnej strony:

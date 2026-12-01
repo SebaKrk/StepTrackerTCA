@@ -31279,6 +31279,16 @@
         }
       }
     },
+    "This class has a new QR code. Scan it again to join. Your workout is still recording." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te zajęcia mają nowy kod QR. Zeskanuj go ponownie, żeby dołączyć. Twój trening wciąż się zapisuje."
+          }
+        }
+      }
+    },
     "This code doesn't contain a valid training plan." : {
       "localizations" : {
         "de" : {

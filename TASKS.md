@@ -2366,6 +2366,22 @@
     - not done: the address field logic now exists twice, in class creation and in Settings
     - not done: the new texts have a Polish translation only
 
+### IPAD-00103 A phone the iPad refuses is told so, and asks for a new scan
+    - branch: `dev/IPAD-00103/IPAD-00103` (from develop)
+    - seen: after the iPad app restarted, three phones reconnected with the previous class's session token; the host dropped 985 of their writes in five minutes without a word, so the phones looked connected while their athletes were missing on the iPad
+    - cause: heart rate goes as a write without response, so the host had no way to answer a write it refused
+    - the host now answers a refused token with one byte, `0xFD`, on the heart-rate characteristic, to that phone only
+    - the phone turns it into `PeerEvent.sessionRejected`; the join screen stops sending and searching, drops the scanned code and says the class has a new QR code
+    - a phone build from before this change ignores the byte and behaves as it did
+    - the link going down after a refusal does not restart the search
+    - the GymRoom and WorkoutMirrorLive schemes build for simulators
+    - not done: run on devices; no phone has been refused by an iPad with this build
+    - not done: the athlete still has to scan again; reusing the token when the same class is restarted is a separate ticket
+    - not done: effort points earned since the first join carry into the class joined after the new scan
+    - not done: a refusal the BLE stack could not queue is sent again only on the phone's next write
+    - not done: the refused state keeps the "Connection lost" title and icon
+    - not done: the new text has a Polish translation only
+
 ### IOS-00228 The Health access overlay shows only while the permission sheet is unanswered, and its button asks for access
     - branch: `dev/IOS-00228/IOS-00228` (from develop)
     - seen: a phone with no Health data at all was told access is missing, and the "grant access" button on the overlay did nothing

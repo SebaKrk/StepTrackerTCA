@@ -55,4 +55,7 @@ public enum PeerEvent: Sendable, Equatable {
     /// na `hrCharacteristic`, tuż przed `classEnded`/`stopAdvertising`). `deviceID` w
     /// payloadzie adresuje odbiorcę — peer stąd zapisuje pending class recap (IOS-00104-C).
     case recapReceived(ClassRecapPayload)
+
+    /// Peer-side (iPhone) only: the host refused this phone's session token, so the QR code must be scanned again.
+    case sessionRejected
 }
