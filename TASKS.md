@@ -2402,3 +2402,20 @@
     - not done: run on the iPad; no class was crashed and restarted with this build
     - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
     - not done: the window of three hours is a constant, not a setting
+
+### IOS-00229 The join live class sheet shows cards and a details list, and leaving is a quiet button
+    - branch: `dev/IOS-00229/IOS-00229` (from develop)
+    - seen: the sheet was a centered icon with loose text, a spinner scaled by hand, a nick as small print, no title, no scrolling, and a loud red button to leave in every phase
+    - the sheet gets a title, a scrolling body and its buttons pinned at the bottom
+    - the start and lost states use the native empty-state view on the app's card; searching uses the native progress view on the same card
+    - a details card lists the class (from the scanned code), the nick and, once connected, a green status line that the heart rate is being sent
+    - the lost state says "new QR code needed" when the host refused the code, and "connection lost" after the five-minute timeout
+    - leaving is a quiet glass button with red text; scanning is the one prominent button
+    - the change of phase is animated
+    - the actions sent are the same as before; the feature is unchanged
+    - eleven new texts with a Polish translation
+    - the WorkoutMirrorLive scheme builds for a simulator
+    - not done: seen on a simulator or a phone; the previews were not opened
+    - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
+    - not done: the lost state no longer shows the nick
+    - not done: the new texts have a Polish translation only
