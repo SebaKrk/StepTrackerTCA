@@ -2402,3 +2402,16 @@
     - not done: run on the iPad; no class was crashed and restarted with this build
     - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
     - not done: the window of three hours is a constant, not a setting
+
+### IOS-00230 The texts still missing in German, Spanish, French and Italian are translated, and three missing Polish ones added
+    - branch: `dev/IOS-00230/IOS-00230` (from develop)
+    - seen: 194 texts of the iPhone app, 11 of GymRoom and 6 of the Watch had no German, Spanish, French or Italian; about 80 of the iPhone ones are used on screen
+    - 108 texts are translated into the four languages in the tone the catalogs already use: du, tú, vous, tu; the units, the heart rate formulas and their descriptions, Bluetooth, plan chat with AI, plan scans and the Watch alerts are among them
+    - "max cal", "max m", "max s", "Max effort" and the Watch "%lld %@" also get Polish
+    - a native-level read of the result changed five wordings: Stromsparmodus, Suche starten, Ranking nach, the St. James project in Italian and Abandonner for Discard in French
+    - not done: seen in the app; only the catalogs changed and the JSON was checked
+    - not done: the Settings and join-sheet texts are translated in IPAD-00105 and IOS-00229, not here
+    - not done: `HealthMetricSummaryDetailsCardFeature` is a type name that ended up as a key; left alone
+    - not done: about 80 keys marked stale or found only in comments or tests are translated where listed above and otherwise left; format-only keys such as `/%lld` and `%lld cal` have no use in code and stay empty
+    - not done: the Polish text of "Per athlete" is still English
+    - not done: Spanish "Apple Salud" and French "Apple Santé" follow the Apple names of the Health app and were not checked on a device
