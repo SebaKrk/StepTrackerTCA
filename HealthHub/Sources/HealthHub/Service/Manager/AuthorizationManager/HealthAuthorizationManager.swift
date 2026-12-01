@@ -96,7 +96,16 @@ public final class DefaultAuthorizationManager: AuthorizationManager {
             return .failure(error)
         }
     }
-    
+
+    /// Tells whether the permission sheet would still appear for the app's types.
+    public func needsAuthorizationRequest() async -> Bool {
+        let status = try? await healthStore.statusForAuthorizationRequest(
+            toShare: shareTypes,
+            read: readTypes
+        )
+        return status == .shouldRequest
+    }
+
     /// Returns a dictionary mapping each share type to its current authorization status.
 //    public func authorizationStatuses() -> [HKSampleType: HKAuthorizationStatus] {
 //        var statuses: [HKSampleType: HKAuthorizationStatus] = [:]

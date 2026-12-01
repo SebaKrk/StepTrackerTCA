@@ -2325,3 +2325,116 @@
     - a comment that named Textual now says "any markdown renderer"
     - not done: built; the project file parses and Xcode reads its targets and resolves the packages, but nothing has been compiled
     - not done: Factory and swift-algorithms stay, as the two legacy targets still use them
+
+### IPAD-00100 GymRoom no longer crashes after about 10 580 diagnostic lines
+    - branch: `dev/IPAD-00100/IPAD-00100` (from develop)
+    - seen: the iPad app crashed twice during classes with "Thread stack size exceeded due to excessive recursion" on the main thread, each time after about 10 580 lines handed to the log file since launch
+    - cause: the receiver of host diagnostics was a bare function kept in an `OSAllocatedUnfairLock`; every read wrapped the stored function once more, so calling it went one level deeper per line
+    - the receiver is now kept inside `HostDiagnosticsReceiver`, a struct with the function as its one field, so a read hands back the same value
+    - `install`, `write` and `trace` keep their signatures; `GymRoomApp` and the host session are unchanged
+    - measured on a Mac with a script of the same shape: the old form dies between 86 000 and 88 000 reads in a debug build and between 104 000 and 106 000 in a release build (8 MB stack); the new form passes 200 000 in both
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on the iPad past 10 600 lines (about 40 minutes with four phones and verbose logs on)
+    - not done: after the iPad app restarts, phones reconnect with the previous class's session token and the host rejects their writes until they rejoin by hand
+    - not done: `GymRoomApp` starts one `Task` per log line, so the order of lines in the file is not guaranteed
+
+### IPAD-00101 GymRoom gets Settings, with a switch that stops class logs
+    - branch: `dev/IPAD-00101/IPAD-00101` (from develop)
+    - the sidebar gets a third section, Settings, after Classes and History
+    - it holds one switch, "Collect logs", on until the trainer switches it off; the choice is kept on the iPad
+    - off: the log file gets no line and no new file is started, and the lines from the BLE host and the app lifecycle are dropped before a task is started for them
+    - a class started with the switch off writes nothing even if the switch is turned on during it; the next class logs again
+    - the switch is in debug builds only, as a release build of the iPad app records nothing
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on a device or in the simulator; the switch was not tapped
+    - not done: a release build shows Settings as an empty form until the next ticket adds the default location
+    - not done: the new texts have a Polish translation only
+    - not done: the log line is still built by the BLE host before it is dropped
+
+### IPAD-00102 GymRoom keeps the box's default location, and a new class starts with it
+    - branch: `dev/IPAD-00102/IPAD-00102` (from develop)
+    - Settings gets a "Default location" section above Diagnostics: one field for an address or a room, with the same live address suggestions as class creation
+    - a tapped suggestion keeps its coordinates; an address typed by hand has none, as in class creation
+    - the choice is kept on the iPad: the name, and the latitude and longitude when there are any
+    - the sheet for a new class opens with that location and its coordinates already filled in; the trainer can still change it for one class
+    - editing an existing class is unchanged, and an empty default leaves the field empty as before
+    - typing or tapping again cancels the coordinate lookup of an earlier tap, so its result cannot land on the new text
+    - leaving Settings stops a running address search and hides its suggestions
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on a device or in the simulator; nothing was typed or tapped
+    - not done: class creation itself can still attach the coordinates of an earlier tap to newer text; that was there before
+    - not done: the address field logic now exists twice, in class creation and in Settings
+    - not done: the new texts have a Polish translation only
+
+### IPAD-00103 A phone the iPad refuses is told so, and asks for a new scan
+    - branch: `dev/IPAD-00103/IPAD-00103` (from develop)
+    - seen: after the iPad app restarted, three phones reconnected with the previous class's session token; the host dropped 985 of their writes in five minutes without a word, so the phones looked connected while their athletes were missing on the iPad
+    - cause: heart rate goes as a write without response, so the host had no way to answer a write it refused
+    - the host now answers a refused token with one byte, `0xFD`, on the heart-rate characteristic, to that phone only
+    - the phone turns it into `PeerEvent.sessionRejected`; the join screen stops sending and searching, drops the scanned code and says the class has a new QR code
+    - a phone build from before this change ignores the byte and behaves as it did
+    - the link going down after a refusal does not restart the search
+    - the GymRoom and WorkoutMirrorLive schemes build for simulators
+    - not done: run on devices; no phone has been refused by an iPad with this build
+    - not done: the athlete still has to scan again; reusing the token when the same class is restarted is a separate ticket
+    - not done: effort points earned since the first join carry into the class joined after the new scan
+    - not done: a refusal the BLE stack could not queue is sent again only on the phone's next write
+    - not done: the refused state keeps the "Connection lost" title and icon
+    - not done: the new text has a Polish translation only
+
+### IOS-00228 The Health access overlay shows only while the permission sheet is unanswered, and its button asks for access
+    - branch: `dev/IOS-00228/IOS-00228` (from develop)
+    - seen: a phone with no Health data at all was told access is missing, and the "grant access" button on the overlay did nothing
+    - `AuthorizationManager` gets `needsAuthorizationRequest()`: true only while HealthKit says the permission sheet has not been answered
+    - Training Readiness reports missing access only when all four components are empty and the sheet is still unanswered; an empty phone that already answered is no longer treated as a refusal
+    - the overlay button on Training Readiness and on the Health summary card now sends an action; Stats asks for Health access and refreshes
+    - not done: built or run; the change was moved here from a working folder as it was
+    - not done: reviewed
+
+### IPAD-00104 A class restarted after the iPad app died keeps its QR code, so the phones come back by themselves
+    - branch: `dev/IPAD-00104/IPAD-00104` (from develop)
+    - seen: after the iPad app restarted, the phones reconnected with the dead class's session token and were refused until their athletes scanned a new code
+    - the iPad keeps the token of the class that is running: the class template, the token and the time it was first started, on the iPad
+    - starting the same class again less than three hours after its first start, when it was never ended, uses that token; the QR code and the phones' tokens match, so they come back without a scan
+    - ending the class from the trainer's confirm dialog forgets the token, so the next class of the same template gets a new one; so does a different template, and a start after three hours
+    - the restart still opens a new session record, so history shows two sessions for a class that crashed; the old one has no end time, as after any crash
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on the iPad; no class was crashed and restarted with this build
+    - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
+    - not done: the window of three hours is a constant, not a setting
+
+### IPAD-00105 The Settings texts of GymRoom are translated into German, Spanish, French and Italian
+    - branch: `dev/IPAD-00105/IPAD-00105` (from develop)
+    - seen: the six texts added with Settings and the default location (IPAD-00101, IPAD-00102) had a Polish translation only
+    - they now also have German, Spanish, French and Italian, in the tone the catalog already uses: du, tú, vous, tu
+    - not done: built; only the catalog changed
+    - not done: eleven other GymRoom texts without German, Spanish, French or Italian were found and not touched
+
+### IOS-00230 The texts still missing in German, Spanish, French and Italian are translated, and three missing Polish ones added
+    - branch: `dev/IOS-00230/IOS-00230` (from develop)
+    - seen: 194 texts of the iPhone app, 11 of GymRoom and 6 of the Watch had no German, Spanish, French or Italian; about 80 of the iPhone ones are used on screen
+    - 108 texts are translated into the four languages in the tone the catalogs already use: du, tú, vous, tu; the units, the heart rate formulas and their descriptions, Bluetooth, plan chat with AI, plan scans and the Watch alerts are among them
+    - "max cal", "max m", "max s", "Max effort" and the Watch "%lld %@" also get Polish
+    - a native-level read of the result changed five wordings: Stromsparmodus, Suche starten, Ranking nach, the St. James project in Italian and Abandonner for Discard in French
+    - not done: seen in the app; only the catalogs changed and the JSON was checked
+    - not done: the Settings and join-sheet texts are translated in IPAD-00105 and IOS-00229, not here
+    - not done: `HealthMetricSummaryDetailsCardFeature` is a type name that ended up as a key; left alone
+    - not done: about 80 keys marked stale or found only in comments or tests are translated where listed above and otherwise left; format-only keys such as `/%lld` and `%lld cal` have no use in code and stay empty
+    - not done: the Polish text of "Per athlete" is still English
+    - not done: Spanish "Apple Salud" and French "Apple Santé" follow the Apple names of the Health app and were not checked on a device
+
+### IOS-00229 The join live class sheet shows cards and a details list, and leaving is a quiet button
+    - branch: `dev/IOS-00229/IOS-00229` (from develop)
+    - seen: the sheet was a centered icon with loose text, a spinner scaled by hand, a nick as small print, no title, no scrolling, and a loud red button to leave in every phase
+    - the sheet gets a title, a scrolling body and its buttons pinned at the bottom
+    - the start and lost states use the native empty-state view on the app's card; searching uses the native progress view on the same card
+    - a details card lists the class (from the scanned code), the nick and, once connected, a green status line that the heart rate is being sent
+    - the lost state says "new QR code needed" when the host refused the code, and "connection lost" after the five-minute timeout
+    - leaving is a quiet glass button with red text; scanning is the one prominent button
+    - the change of phase is animated
+    - the actions sent are the same as before; the feature is unchanged
+    - eleven new texts, and the text of IPAD-00103, translated into German, Spanish, French, Italian and Polish
+    - the WorkoutMirrorLive scheme builds for a simulator
+    - not done: seen on a simulator or a phone; the previews were not opened
+    - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
+    - not done: the lost state no longer shows the nick

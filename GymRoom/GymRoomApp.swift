@@ -25,9 +25,11 @@ struct GymRoomApp: App {
     init() {
         // The package cannot reach the iPad's log file, so the host's BLE lines are routed here.
         HostDiagnosticsSink.install { message, date in
+            guard GymRoomLogSettings.isRecordingEnabled else { return }
             Task { await GymRoomFileLogger.shared.log(message, at: date) }
         }
         AppLifecycleLog.start { message in
+            guard GymRoomLogSettings.isRecordingEnabled else { return }
             Task { await GymRoomFileLogger.shared.log(message) }
         }
         // Bootstrap SQLiteData PRZED init store — `@Dependency(\.defaultDatabase)`

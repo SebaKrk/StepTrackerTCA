@@ -226,6 +226,13 @@ struct StatsFeature {
             case .trainingReadiness(.delegate(.refreshRequested)):
                 return .send(.view(.pullToRefresh))
 
+            case .trainingReadiness(.delegate(.healthAccessRequested)),
+                 .summaryCard(.delegate(.healthAccessRequested)):
+                return .run { send in
+                    _ = await authorizationManager.requestAuthorization()
+                    await send(.view(.pullToRefresh))
+                }
+
             case .trainingReadiness(_):
                 return .none
 

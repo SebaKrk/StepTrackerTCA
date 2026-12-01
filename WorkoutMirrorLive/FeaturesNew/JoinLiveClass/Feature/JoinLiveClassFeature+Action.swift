@@ -44,6 +44,9 @@ extension JoinLiveClassFeature {
         /// Reducer reset full state + delegate.didLeave (toolbar icon znika).
         case classEndedReceived
 
+        /// The host refused this phone's session token; the phone stops and asks for a new scan.
+        case sessionRejectedReceived
+
         /// Workout zakończony naturalnie (Watch / iPhone-standalone end) —
         /// `workoutMetricsStream` zamknięty. Reducer reset full state + delegate.didLeave.
         /// Identical outcome do `.classEndedReceived` ale różny trigger.

@@ -209,6 +209,10 @@ public final class PeerMirrorService {
             disconnectingPeers.removeAll()
             broadcast(event)
 
+        case .sessionRejected:
+            // Peer-side only: the host refused the token; the consumer asks for a new scan.
+            broadcast(event)
+
         case .recapReceived:
             // Peer-side: host przysłał wynik zajęć — forward do consumer'a (JoinLiveClass
             // parkuje pending recap). To nie zdarzenie lifecycle połączenia, więc bez

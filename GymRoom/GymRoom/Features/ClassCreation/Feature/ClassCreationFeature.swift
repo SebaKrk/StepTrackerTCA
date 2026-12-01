@@ -47,6 +47,15 @@ struct ClassCreationFeature {
                     state.deviceCapacity = bleCapacityClient.recommendedMaxConnections()
                     state.maxParticipants = state.deviceCapacity
                     state.maxParticipantsUpperBound = bleCapacityClient.upperBound()
+                    // A new class starts with the box's default location from Settings.
+                    if state.editingId == nil, state.location.isEmpty {
+                        @SharedReader(.appStorage(GymRoomDefaultLocation.nameKey)) var defaultLocation = ""
+                        @SharedReader(.appStorage(GymRoomDefaultLocation.latitudeKey)) var defaultLatitude: Double?
+                        @SharedReader(.appStorage(GymRoomDefaultLocation.longitudeKey)) var defaultLongitude: Double?
+                        state.location = defaultLocation
+                        state.selectedLatitude = defaultLatitude
+                        state.selectedLongitude = defaultLongitude
+                    }
                 }
                 return .none
 

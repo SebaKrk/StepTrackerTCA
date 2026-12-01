@@ -33,6 +33,7 @@ struct LiveClassFeature {
 
     @Dependency(\.peerMirrorClient) var peerMirrorClient
     @Dependency(\.gymClassClient) var gymClassClient
+    @Dependency(\.resumableClassClient) var resumableClassClient
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
 
@@ -65,8 +66,9 @@ struct LiveClassFeature {
                 let gymClassId = state.gymClassId
                 Logger.gymRoom.info("▶️ Start tapped — advertising as '\(gymName)'")
                 state.isLive = true
-                let token = UUID()
-                state.sessionToken = token    // fresh token per class — encoded w QR
+                // A class restarted after the app died keeps its token, so the phones that were in it come back.
+                let token = resumableClassClient.token(gymClassId, date.now)
+                state.sessionToken = token    // encoded w QR
                 state.isQRVisible = true
                 return .merge(
                     .run { send in
@@ -143,7 +145,8 @@ struct LiveClassFeature {
                 return .merge(
                     .cancel(id: LiveClassCancelID.persistenceTimer),
                     .cancel(id: LiveClassCancelID.sensorWatchdog),
-                    .run { send in
+                    .run { [resumableClassClient] send in
+                        resumableClassClient.clear()
                         await GymRoomFileLogger.shared.log("[Class] end: confirmed by trainer, finalizing")
                         /// 1. Flush remaining buffer per athlete (samples z ostatnich <30s).
                         for (deviceID, samples) in buffer where !samples.isEmpty {
@@ -509,6 +512,9 @@ struct LiveClassFeature {
                             /// Host-side no-op: iPad sam emit'uje classEnded broadcast
                             /// (via PeerMirrorBLEHostSession.broadcastClassEnded), własny event
                             /// nie wymaga reakcji w reducerze (host już wie że robi END).
+                            break
+                        case .sessionRejected:
+                            // Host-side no-op: only a phone receives this.
                             break
                         case .recapReceived:
                             /// Host-side no-op: recap płynie iPad→uczestnik (host wysyła,
