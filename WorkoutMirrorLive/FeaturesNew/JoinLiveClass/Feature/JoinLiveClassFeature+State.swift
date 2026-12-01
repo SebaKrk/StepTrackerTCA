@@ -36,6 +36,9 @@ extension JoinLiveClassFeature {
         /// Aktualna faza UI.
         var phase: Phase = .idle
 
+        /// Whether `.connectionLost` came from the host refusing the token rather than from the 5-minute timeout.
+        var isSessionRejected: Bool = false
+
         /// Maksymalny HR athlety, propagowany z parent `SessionFeature` przy creation
         /// w `.joinLiveClassToolbarButtonTapped` i aktualizowany przy `.setMaxHR`.
         /// Default 190 jako fallback gdy parent nie zdążył jeszcze obliczyć
