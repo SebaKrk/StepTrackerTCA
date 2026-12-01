@@ -2390,3 +2390,15 @@
     - the overlay button on Training Readiness and on the Health summary card now sends an action; Stats asks for Health access and refreshes
     - not done: built or run; the change was moved here from a working folder as it was
     - not done: reviewed
+
+### IPAD-00104 A class restarted after the iPad app died keeps its QR code, so the phones come back by themselves
+    - branch: `dev/IPAD-00104/IPAD-00104` (from develop)
+    - seen: after the iPad app restarted, the phones reconnected with the dead class's session token and were refused until their athletes scanned a new code
+    - the iPad keeps the token of the class that is running: the class template, the token and the time it was first started, on the iPad
+    - starting the same class again less than three hours after its first start, when it was never ended, uses that token; the QR code and the phones' tokens match, so they come back without a scan
+    - ending the class from the trainer's confirm dialog forgets the token, so the next class of the same template gets a new one; so does a different template, and a start after three hours
+    - the restart still opens a new session record, so history shows two sessions for a class that crashed; the old one has no end time, as after any crash
+    - the GymRoom scheme builds for an iPad simulator
+    - not done: run on the iPad; no class was crashed and restarted with this build
+    - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
+    - not done: the window of three hours is a constant, not a setting
