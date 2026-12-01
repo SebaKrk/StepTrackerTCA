@@ -2403,6 +2403,26 @@
     - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
     - not done: the window of three hours is a constant, not a setting
 
+### IPAD-00105 The Settings texts of GymRoom are translated into German, Spanish, French and Italian
+    - branch: `dev/IPAD-00105/IPAD-00105` (from develop)
+    - seen: the six texts added with Settings and the default location (IPAD-00101, IPAD-00102) had a Polish translation only
+    - they now also have German, Spanish, French and Italian, in the tone the catalog already uses: du, tú, vous, tu
+    - not done: built; only the catalog changed
+    - not done: eleven other GymRoom texts without German, Spanish, French or Italian were found and not touched
+
+### IOS-00230 The texts still missing in German, Spanish, French and Italian are translated, and three missing Polish ones added
+    - branch: `dev/IOS-00230/IOS-00230` (from develop)
+    - seen: 194 texts of the iPhone app, 11 of GymRoom and 6 of the Watch had no German, Spanish, French or Italian; about 80 of the iPhone ones are used on screen
+    - 108 texts are translated into the four languages in the tone the catalogs already use: du, tú, vous, tu; the units, the heart rate formulas and their descriptions, Bluetooth, plan chat with AI, plan scans and the Watch alerts are among them
+    - "max cal", "max m", "max s", "Max effort" and the Watch "%lld %@" also get Polish
+    - a native-level read of the result changed five wordings: Stromsparmodus, Suche starten, Ranking nach, the St. James project in Italian and Abandonner for Discard in French
+    - not done: seen in the app; only the catalogs changed and the JSON was checked
+    - not done: the Settings and join-sheet texts are translated in IPAD-00105 and IOS-00229, not here
+    - not done: `HealthMetricSummaryDetailsCardFeature` is a type name that ended up as a key; left alone
+    - not done: about 80 keys marked stale or found only in comments or tests are translated where listed above and otherwise left; format-only keys such as `/%lld` and `%lld cal` have no use in code and stay empty
+    - not done: the Polish text of "Per athlete" is still English
+    - not done: Spanish "Apple Salud" and French "Apple Santé" follow the Apple names of the Health app and were not checked on a device
+
 ### IOS-00229 The join live class sheet shows cards and a details list, and leaving is a quiet button
     - branch: `dev/IOS-00229/IOS-00229` (from develop)
     - seen: the sheet was a centered icon with loose text, a spinner scaled by hand, a nick as small print, no title, no scrolling, and a loud red button to leave in every phase
