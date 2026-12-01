@@ -10,6 +10,30 @@
     " cal" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " kcal"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " kcal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " kcal"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21,6 +45,30 @@
     " laps" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Runden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " vueltas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " tours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " giri"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43,6 +91,30 @@
     " min" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " min"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54,6 +126,30 @@
     " reps" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Wdh."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " reps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " rép."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " rip."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65,6 +161,30 @@
     " rounds" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Runden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " rondas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " tours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " round"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -76,6 +196,30 @@
     " sec" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Sek."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " s"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " s"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2669,6 +2813,30 @@
     "206 − 0.88 × age" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "206 − 0,88 × Alter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "206 − 0,88 × edad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "206 − 0,88 × âge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "206 − 0,88 × età"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2680,6 +2848,30 @@
     "207 − 0.78 × age (men) / women's variant" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "207 − 0,78 × Alter (Männer) / Variante für Frauen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "207 − 0,78 × edad (hombres) / variante para mujeres"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "207 − 0,78 × âge (hommes) / variante pour les femmes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "207 − 0,78 × età (uomini) / variante per le donne"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2691,6 +2883,30 @@
     "208 − 0.7 × age" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "208 − 0,7 × Alter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "208 − 0,7 × edad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "208 − 0,7 × âge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "208 − 0,7 × età"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2702,6 +2918,30 @@
     "211 − 0.64 × age" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "211 − 0,64 × Alter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "211 − 0,64 × edad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "211 − 0,64 × âge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "211 − 0,64 × età"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2713,6 +2953,30 @@
     "220 − age" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "220 − Alter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "220 − edad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "220 − âge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "220 − età"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2905,6 +3169,30 @@
     "Active Energy" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktive Energie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energía activa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Énergie active"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energia attiva"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2916,6 +3204,30 @@
     "Active people" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktive Personen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personas activas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnes actives"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persone attive"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3803,6 +4115,30 @@
     "Adjusted for women — the classic formula overestimated their max heart rate. From the St. James Women Take Heart Project (2010, 5,437 women). Gives lower, more realistic values for most women." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Frauen angepasst — die klassische Formel überschätzte ihre maximale Herzfrequenz. Aus dem St. James Women Take Heart Project (2010, 5.437 Frauen). Liefert für die meisten Frauen niedrigere, realistischere Werte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustada para mujeres — la fórmula clásica sobrestimaba su frecuencia cardiaca máxima. Del St. James Women Take Heart Project (2010, 5.437 mujeres). Da valores más bajos y más realistas para la mayoría de las mujeres."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptée aux femmes — la formule classique surestimait leur fréquence cardiaque maximale. Issue du St. James Women Take Heart Project (2010, 5 437 femmes). Donne des valeurs plus basses et plus réalistes pour la plupart des femmes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adattata alle donne — la formula classica sovrastimava la loro frequenza cardiaca massima. Dal progetto St. James Women Take Heart Project (2010, 5.437 donne). Dà valori più bassi e più realistici per la maggior parte delle donne."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3983,6 +4319,30 @@
     },
     "AI is writing…" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI schreibt…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IA está escribiendo…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'IA écrit…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'IA sta scrivendo…"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4201,6 +4561,30 @@
     "Allow Bluetooth access in Settings to connect to a heart rate monitor" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube den Bluetooth-Zugriff in den Einstellungen, um einen Herzfrequenzmesser zu verbinden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a Bluetooth en Ajustes para conectar un pulsómetro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez l'accès au Bluetooth dans les Réglages pour connecter un cardiofréquencemètre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti l'accesso a Bluetooth nelle Impostazioni per collegare un cardiofrequenzimetro"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4611,6 +4995,30 @@
     },
     "Apple Watch in Low Power Mode — heart rate readings may be delayed" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch im Stromsparmodus — Herzfrequenzwerte können verzögert sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch en modo de bajo consumo — las lecturas de frecuencia cardiaca pueden retrasarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch en mode économie d'énergie — les mesures de fréquence cardiaque peuvent être retardées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch in modalità Risparmio energia — le letture della frequenza cardiaca potrebbero essere in ritardo"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4621,6 +5029,30 @@
     },
     "Apply" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anwenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applica"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4734,6 +5166,30 @@
     "Athlete" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Athlet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atleta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Athlète"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atleta"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5617,6 +6073,30 @@
     "Block" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloque"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloc"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocco"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5662,6 +6142,30 @@
     "Bluetooth off" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth aus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth désactivé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth disattivato"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5673,6 +6177,30 @@
     "Bluetooth ready" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth bereit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth prêt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth pronto"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5684,6 +6212,30 @@
     "Bluetooth unsupported" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth nicht unterstützt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth no compatible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth non pris en charge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth non supportato"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6188,6 +6740,30 @@
     "Calibrated for people who train regularly. From the HUNT Fitness Study (Norway, 2013). Higher values than general-population formulas — reflects better conditioning." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalibriert für Menschen, die regelmäßig trainieren. Aus der HUNT Fitness Study (Norwegen, 2013). Höhere Werte als bei Formeln für die Allgemeinbevölkerung — spiegelt eine bessere Fitness wider."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrada para personas que entrenan con regularidad. Del HUNT Fitness Study (Noruega, 2013). Valores más altos que las fórmulas para la población general — refleja una mejor condición física."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrée pour les personnes qui s'entraînent régulièrement. Issue de la HUNT Fitness Study (Norvège, 2013). Valeurs plus élevées que les formules pour la population générale — reflète une meilleure condition physique."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrata per le persone che si allenano regolarmente. Dall'HUNT Fitness Study (Norvegia, 2013). Valori più alti rispetto alle formule per la popolazione generale — riflette una migliore forma fisica."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6335,6 +6911,30 @@
     "Camera" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotocamera"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6725,6 +7325,30 @@
     },
     "Changes" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiche"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6803,6 +7427,30 @@
     },
     "Chat limit reached" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat-Limit erreicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límite del chat alcanzado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite de la conversation atteinte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite della chat raggiunto"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6882,6 +7530,30 @@
     "Checking Bluetooth..." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth wird geprüft..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando Bluetooth..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification du Bluetooth..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo di Bluetooth..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6893,6 +7565,30 @@
     "Checking..." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geprüft..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7006,6 +7702,30 @@
     "Classic" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klassisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clásica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classica"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7753,6 +8473,30 @@
     },
     "Correct with AI" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit KI korrigieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corregir con IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriger avec l'IA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correggi con l'IA"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7922,6 +8666,30 @@
     "Could not process the selected image." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ausgewählte Bild konnte nicht verarbeitet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo procesar la imagen seleccionada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de traiter l'image sélectionnée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile elaborare l'immagine selezionata."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9830,6 +10598,30 @@
     },
     "Delete workout logs" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainingsprotokolle löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar registros de entrenamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les journaux d'entraînement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina i log degli allenamenti"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9908,6 +10700,30 @@
     },
     "Deletes the workout logs on this iPhone, those received from the Watch included. Recording stays on." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht die Trainingsprotokolle auf diesem iPhone, auch die von der Watch empfangenen. Die Aufzeichnung bleibt eingeschaltet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina los registros de entrenamiento de este iPhone, incluidos los recibidos del Watch. La grabación sigue activada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime les journaux d'entraînement de cet iPhone, y compris ceux reçus de l'Apple Watch. L'enregistrement reste activé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina i log degli allenamenti su questo iPhone, compresi quelli ricevuti dall'Apple Watch. La registrazione resta attiva."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10476,6 +11292,30 @@
     "Disconnected" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getrennt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déconnecté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnesso"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11371,6 +12211,30 @@
     "Edytuj wynik" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis bearbeiten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar resultado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le résultat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica risultato"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11382,6 +12246,30 @@
     "Effort" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anstrengung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esfuerzo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sforzo"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12541,6 +13429,30 @@
     "Extra reps" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliche Wiederholungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repeticiones extra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répétitions supplémentaires"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripetizioni extra"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12823,6 +13735,30 @@
     },
     "Fill the frame with the board, no flash" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fülle den Bildausschnitt mit der Tafel, ohne Blitz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llena el encuadre con la pizarra, sin flash"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplissez le cadre avec le tableau, sans flash"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riempi l'inquadratura con la lavagna, senza flash"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13220,6 +14156,30 @@
     "General population" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemeinbevölkerung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Población general"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Population générale"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popolazione generale"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13844,6 +14804,30 @@
     "Gym Room" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym Room"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym Room"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym Room"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym Room"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14578,6 +15562,30 @@
     },
     "Hi! What should I correct in this workout?" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallo! Was soll ich in diesem Training korrigieren?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Hola! ¿Qué debo corregir en este entrenamiento?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonjour ! Que dois-je corriger dans cet entraînement ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciao! Cosa devo correggere in questo allenamento?"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14679,6 +15687,30 @@
     "hours" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Std."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15958,6 +16990,30 @@
     },
     "iPhone in Low Power Mode — heart rate readings may be delayed" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone im Stromsparmodus — Herzfrequenzwerte können verzögert sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone en modo de bajo consumo — las lecturas de frecuencia cardiaca pueden retrasarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone en mode économie d'énergie — les mesures de fréquence cardiaque peuvent être retardées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone in modalità Risparmio energia — le letture della frequenza cardiaca potrebbero essere in ritardo"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16356,6 +17412,30 @@
     },
     "Keeps the photo of each scanned board and what was read from it, for the last %lld scans. They leave the device only when you send them. Turning this off deletes them." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behält das Foto jeder gescannten Tafel und das, was daraus gelesen wurde, für die letzten %lld Scans. Sie verlassen das Gerät nur, wenn du sie sendest. Wenn du das ausschaltest, werden sie gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la foto de cada pizarra escaneada y lo que se leyó de ella, de los últimos %lld escaneos. Solo salen del dispositivo cuando los envías. Al desactivarlo, se eliminan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserve la photo de chaque tableau scanné et ce qui en a été lu, pour les %lld derniers scans. Ils ne quittent l'appareil que lorsque vous les envoyez. La désactivation les supprime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserva la foto di ogni lavagna scansionata e ciò che ne è stato letto, per le ultime %lld scansioni. Lasciano il dispositivo solo quando li invii. Disattivando l'opzione vengono eliminati."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16983,6 +18063,30 @@
     "LIVE" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LIVE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN DIRECTO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN DIRECT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LIVE"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17535,10 +18639,72 @@
       }
     },
     "max cal" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max. kcal"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "máx. kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max kcal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max kcal"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maks. kcal"
+          }
+        }
+      }
     },
     "Max effort" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximale Anstrengung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esfuerzo máximo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort maximal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sforzo massimo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksymalny wysiłek"
+          }
+        }
+      }
     },
     "Max heart rate" : {
       "localizations" : {
@@ -17643,10 +18809,72 @@
       }
     },
     "max m" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max. m"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "máx. m"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max m"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max m"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maks. m"
+          }
+        }
+      }
     },
     "max s" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max. s"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "máx. s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max s"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "max s"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maks. s"
+          }
+        }
+      }
     },
     "Max weight (kg)" : {
       "extractionState" : "stale",
@@ -19767,6 +20995,30 @@
     "No permission" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Berechtigung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin permiso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune autorisation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun permesso"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19788,6 +21040,30 @@
     },
     "No plan scans are saved yet." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es sind noch keine Plan-Scans gespeichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay escaneos de planes guardados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun scan de plan n'est encore enregistré."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna scansione del piano è ancora salvata."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20092,6 +21368,30 @@
     "No text was found in the image." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Bild wurde kein Text gefunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró texto en la imagen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun texte n'a été trouvé dans l'image."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun testo trovato nell'immagine."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21045,6 +22345,30 @@
     "Off" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21226,6 +22550,30 @@
     "open bluetooth settings" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth-Einstellungen öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abrir ajustes de Bluetooth"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir les réglages Bluetooth"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "apri le impostazioni Bluetooth"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21237,6 +22585,30 @@
     "open settings" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abrir ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir les réglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "apri le impostazioni"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21622,6 +22994,30 @@
     "Parsing backend" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parsing-Backend"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backend de análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backend d'analyse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backend di parsing"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21871,6 +23267,30 @@
     "Permission required" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigung erforderlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permiso necesario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisation requise"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorizzazione richiesta"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21916,6 +23336,30 @@
     "Personal" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persönlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personale"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22131,6 +23575,30 @@
     "Plan" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piano"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22278,6 +23746,30 @@
     },
     "Plan scans" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan-Scans"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneos de planes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans de plans"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansioni dei piani"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22425,6 +23917,30 @@
     "Play" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22470,6 +23986,30 @@
     "Please wait while we initialize the Bluetooth connection" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte warte, während die Bluetooth-Verbindung initialisiert wird"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera mientras se inicializa la conexión Bluetooth"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patientez pendant l'initialisation de la connexion Bluetooth"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendi mentre inizializziamo la connessione Bluetooth"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22481,6 +24021,30 @@
     "Podgląd" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22492,6 +24056,30 @@
     "Podpnij plan" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan zuordnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Associer un plan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega un piano"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23354,6 +24942,30 @@
     "Publish" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veröffentlichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23473,6 +25085,30 @@
     "Rank by" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranking nach"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenar por"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classer par"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classifica per"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24349,10 +25985,34 @@
     "Reps field placeholder" : {
       "comment" : "Short hint inside a narrow set-table reps field; the column header already says Reps.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wdh."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "reps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rép."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rip."
           }
         },
         "pl" : {
@@ -24796,6 +26456,30 @@
     "retry" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "riprova"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25738,6 +27422,30 @@
     },
     "Save plan scans" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan-Scans speichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar escaneos de planes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer les scans de plans"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva le scansioni dei piani"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27231,6 +28939,30 @@
     },
     "Send plan scans" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan-Scans senden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar escaneos de planes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer les scans de plans"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia le scansioni dei piani"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27754,6 +29486,30 @@
     "Sex-aware" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlechtsspezifisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Según el sexo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon le sexe"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In base al sesso"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27799,6 +29555,30 @@
     "sharing" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "partage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "condivisione"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27811,6 +29591,30 @@
       "comment" : "The Sharing Tab shows the team you joined and shared workout activity.",
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condivisione"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28435,6 +30239,30 @@
     "Start class" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurs starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar clase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer le cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia lezione"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28650,6 +30478,30 @@
     "start scanning" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "empezar a escanear"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lancer la recherche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "avvia la scansione"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29632,6 +31484,30 @@
     "Takes HealthKit biological sex into account. Men: 207 − 0.78 × age; women: a separate variant. A good compromise when you want sex-specific accuracy." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berücksichtigt das biologische Geschlecht aus HealthKit. Männer: 207 − 0,78 × Alter; Frauen: eine eigene Variante. Ein guter Kompromiss, wenn du geschlechtsspezifische Genauigkeit möchtest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiene en cuenta el sexo biológico de HealthKit. Hombres: 207 − 0,78 × edad; mujeres: una variante propia. Un buen compromiso si quieres precisión según el sexo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tient compte du sexe biologique de HealthKit. Hommes : 207 − 0,78 × âge ; femmes : une variante distincte. Un bon compromis si vous voulez une précision adaptée au sexe."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiene conto del sesso biologico di HealthKit. Uomini: 207 − 0,78 × età; donne: una variante a parte. Un buon compromesso se vuoi una precisione basata sul sesso."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30141,6 +32017,30 @@
     },
     "The camera could not start. Check camera access in Settings, or pick a photo." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kamera konnte nicht gestartet werden. Prüfe den Kamerazugriff in den Einstellungen oder wähle ein Foto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo iniciar la cámara. Revisa el acceso a la cámara en Ajustes o elige una foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La caméra n'a pas pu démarrer. Vérifiez l'accès à l'appareil photo dans les Réglages ou choisissez une photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile avviare la fotocamera. Controlla l'accesso alla fotocamera nelle Impostazioni o scegli una foto."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30219,6 +32119,30 @@
     },
     "The corrected plan could not be used" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der korrigierte Plan konnte nicht verwendet werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo usar el plan corregido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plan corrigé n'a pas pu être utilisé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile usare il piano corretto"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30490,6 +32414,30 @@
     "The modern statistical replacement for the classic formula. Validated on 18,712 people. Recommended for the general population — Apple Health uses it as the baseline." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der moderne statistische Ersatz für die klassische Formel. An 18.712 Personen validiert. Empfohlen für die Allgemeinbevölkerung — Apple Health verwendet sie als Grundlage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sustituto estadístico moderno de la fórmula clásica. Validada en 18.712 personas. Recomendada para la población general — la app Salud de Apple la usa como referencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le remplaçant statistique moderne de la formule classique. Validée sur 18 712 personnes. Recommandée pour la population générale — Apple Santé l'utilise comme référence."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La moderna alternativa statistica alla formula classica. Convalidata su 18.712 persone. Consigliata per la popolazione generale — Apple Salute la usa come riferimento."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30603,6 +32551,30 @@
     "The oldest and simplest — the 1971 Fox and Haskell formula. Easy to remember but statistically the least accurate. Pick it for values comparable with legacy fitness apps." : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die älteste und einfachste — die Fox-und-Haskell-Formel von 1971. Leicht zu merken, aber statistisch am ungenauesten. Wähle sie für Werte, die mit älteren Fitness-Apps vergleichbar sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La más antigua y sencilla — la fórmula de Fox y Haskell de 1971. Fácil de recordar, pero estadísticamente la menos precisa. Elígela para obtener valores comparables con apps de fitness antiguas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plus ancienne et la plus simple — la formule de Fox et Haskell de 1971. Facile à retenir, mais statistiquement la moins précise. Choisissez-la pour obtenir des valeurs comparables à celles des anciennes applications de fitness."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La più vecchia e semplice — la formula di Fox e Haskell del 1971. Facile da ricordare, ma statisticamente la meno precisa. Sceglila per avere valori confrontabili con le vecchie app di fitness."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31271,6 +33243,30 @@
     },
     "This chat has used up its messages. Correct the rest of the plan in the editor." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Chat hat alle Nachrichten aufgebraucht. Korrigiere den Rest des Plans im Editor."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este chat ha agotado sus mensajes. Corrige el resto del plan en el editor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette conversation a épuisé ses messages. Corrigez le reste du plan dans l'éditeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa chat ha esaurito i suoi messaggi. Correggi il resto del piano nell'editor."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31326,6 +33322,30 @@
     "This device doesn't support Bluetooth Low Energy required by heart rate monitors" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät unterstützt kein Bluetooth Low Energy, das Herzfrequenzmesser benötigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no admite Bluetooth Low Energy, necesario para los pulsómetros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ne prend pas en charge le Bluetooth Low Energy requis par les cardiofréquencemètres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo non supporta il Bluetooth Low Energy richiesto dai cardiofrequenzimetri"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32538,6 +34558,30 @@
     "try again" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "intentar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "riprova"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32730,6 +34774,30 @@
     "Turn on Bluetooth to connect to a heart rate monitor and other devices" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte Bluetooth ein, um einen Herzfrequenzmesser und andere Geräte zu verbinden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Bluetooth para conectar un pulsómetro y otros dispositivos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez le Bluetooth pour connecter un cardiofréquencemètre et d'autres appareils"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva Bluetooth per collegare un cardiofrequenzimetro e altri dispositivi"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33081,6 +35149,30 @@
     "Universal" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universell"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universale"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33092,6 +35184,30 @@
     "Unknown" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconocido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inconnu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sconosciuto"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33239,6 +35355,30 @@
     "Unsupported" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht unterstützt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No compatible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non pris en charge"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non supportato"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33385,6 +35525,30 @@
     },
     "Verbose logs" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausführliche Protokolle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros detallados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journaux détaillés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log dettagliati"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33395,6 +35559,30 @@
     },
     "Verbose logs add a line for every heart rate reading on its way from the Watch to the iPhone and the iPad, and make the logs much larger. Use them for a test." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausführliche Protokolle fügen für jede Herzfrequenzmessung auf ihrem Weg von der Watch zum iPhone und zum iPad eine Zeile hinzu und machen die Protokolle deutlich größer. Nutze sie für einen Test."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los registros detallados añaden una línea por cada lectura de frecuencia cardiaca en su camino del Watch al iPhone y al iPad, y hacen los registros mucho más grandes. Úsalos para una prueba."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les journaux détaillés ajoutent une ligne pour chaque mesure de fréquence cardiaque sur son trajet de l'Apple Watch vers l'iPhone et l'iPad, et alourdissent beaucoup les journaux. Utilisez-les pour un test."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I log dettagliati aggiungono una riga per ogni lettura della frequenza cardiaca nel suo percorso dall'Apple Watch all'iPhone e all'iPad, e rendono i log molto più grandi. Usali per un test."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33576,6 +35764,30 @@
     "Waiting for Apple Watch" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf Apple Watch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando al Apple Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de l'Apple Watch"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa di Apple Watch"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34142,6 +36354,30 @@
     "welcome" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "willkommen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bienvenido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bienvenue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "benvenuto"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34288,6 +36524,30 @@
     },
     "What should change?" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was soll geändert werden?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué debería cambiar?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que faut-il changer ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa deve cambiare?"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34480,6 +36740,30 @@
     "WOD" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOD"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -34627,6 +36911,30 @@
     "Women" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frauen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mujeres"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Femmes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donne"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35703,6 +38011,30 @@
     "You can now start scanning for Bluetooth devices" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst jetzt nach Bluetooth-Geräten suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya puedes empezar a buscar dispositivos Bluetooth"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez maintenant lancer la recherche d'appareils Bluetooth"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora puoi avviare la ricerca di dispositivi Bluetooth"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35815,6 +38147,30 @@
     },
     "You have used today's AI corrections. Correct the plan in the editor or try tomorrow." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast die KI-Korrekturen für heute aufgebraucht. Korrigiere den Plan im Editor oder versuche es morgen erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has usado las correcciones de IA de hoy. Corrige el plan en el editor o inténtalo mañana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez utilisé les corrections IA du jour. Corrigez le plan dans l'éditeur ou réessayez demain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai usato le correzioni IA di oggi. Correggi il piano nell'editor o riprova domani."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35939,6 +38295,30 @@
     "Your Bluetooth device has been disconnected" : {
       "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Bluetooth-Gerät wurde getrennt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu dispositivo Bluetooth se ha desconectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre appareil Bluetooth a été déconnecté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo dispositivo Bluetooth è stato disconnesso"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
