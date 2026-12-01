@@ -2402,3 +2402,10 @@
     - not done: run on the iPad; no class was crashed and restarted with this build
     - not done: the trainer still has to open the class and tap Start; the iPad does not reopen it by itself
     - not done: the window of three hours is a constant, not a setting
+
+### IPAD-00105 The Settings texts of GymRoom are translated into German, Spanish, French and Italian
+    - branch: `dev/IPAD-00105/IPAD-00105` (from develop)
+    - seen: the six texts added with Settings and the default location (IPAD-00101, IPAD-00102) had a Polish translation only
+    - they now also have German, Spanish, French and Italian, in the tone the catalog already uses: du, tú, vous, tu
+    - not done: built; only the catalog changed
+    - not done: eleven other GymRoom texts without German, Spanish, French or Italian were found and not touched

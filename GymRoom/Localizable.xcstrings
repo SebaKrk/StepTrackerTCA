@@ -530,6 +530,30 @@
     },
     "Class logs are saved on this iPad. When off, nothing is recorded." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kursprotokolle werden auf diesem iPad gespeichert. Wenn die Option aus ist, wird nichts aufgezeichnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los registros de las clases se guardan en este iPad. Si está desactivado, no se registra nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les journaux des cours sont enregistrés sur cet iPad. Désactivé, rien n'est enregistré."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I log delle lezioni vengono salvati su questo iPad. Se disattivato, non viene registrato nulla."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,6 +666,30 @@
     },
     "Collect logs" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protokolle sammeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recopilar registros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collecter les journaux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccogli i log"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -799,6 +847,30 @@
     },
     "Default location" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación predeterminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieu par défaut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posizione predefinita"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,6 +1017,30 @@
     },
     "Diagnostics" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnóstico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostic"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostica"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1816,6 +1912,30 @@
     },
     "New classes start with this location. You can still change it for a single class." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Kurse beginnen mit diesem Ort. Du kannst ihn für einzelne Kurse weiterhin ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las clases nuevas empiezan con esta ubicación. Aún puedes cambiarla en una sola clase."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux cours commencent avec ce lieu. Vous pouvez toujours le modifier pour un seul cours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nuove lezioni iniziano con questa posizione. Puoi comunque cambiarla per una singola lezione."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2653,6 +2773,30 @@
     },
     "Settings" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
