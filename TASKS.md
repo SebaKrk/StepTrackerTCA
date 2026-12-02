@@ -2446,8 +2446,9 @@
     - the prompt carries the 132 movement names of the app's catalog, written by `scripts/sync-catalog-names.js` from `ExerciseType.swift`; a test fails when the list and the catalog differ
     - the worked example no longer names a movement "alternating …"
     - only the server changes: the app needs no release and an old app ignores nothing it did not already read
-    - not done: deployed; the function runs the old prompt until `firebase deploy --only functions:scanboard,functions:refineplan`
-    - not done: tried on a real photo; the prompt was checked by the 406 server tests only
+    - deployed to production with `firebase deploy --only functions:scanBoard,functions:refinePlan` (the export names have capitals)
+    - a try on one real board (12:39) gave only catalog names, with the negatives of the HSPU in the notes, but the notes held a word the board does not carry and the Rx+ and Pro loads stayed in the notes; so the notes now name every qualifier left out of a name in the board's words (a Z-press is a shoulder press with the note "Z-press, seated."), and loads written below the list with a label ("KB: +20/28 kg; PRO: 32/24 kg") become further tiers of that movement
+    - not done: the second round of rules was not tried on a board
     - not done: the plan chat (`refineplan`) embeds the same rules and so changes with it; its answers were not tried
     - not done: whether the app shows the section notes in the plan was not checked
     - not done: the movements the catalog lacks (Z-press, Arnold press, shuttle run as its own movement) are still unknown to the app

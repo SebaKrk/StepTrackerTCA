@@ -248,7 +248,7 @@ test("prompt contract: the catalog names in the scan prompt equal the app's exer
 });
 
 test("prompt contract: a qualifier that does not change the movement stays out of name", () => {
-  for (const phrase of ['"strict pull-ups" → name "pull-ups"', '"SHUTTLE RUNS (5m)" → name "running"', "carry the qualifier in one short phrase"]) {
+  for (const phrase of ['"strict pull-ups" → name "pull-ups"', '"SHUTTLE RUNS (5m)" → name "running"', "name EVERY qualifier left out of name", "are further tiers of that movement"]) {
     assert.ok(boardPrompt.rules.includes(phrase), `missing phrase: ${phrase}`);
   }
 });
