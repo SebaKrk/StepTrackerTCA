@@ -91,7 +91,8 @@ Board:
   { label "3)", kind strength, name "Single Dumbbell Press", format none,
     movements [ { name "single dumbbell press", sets [four entries of 8], perSide true, restAfterSetSec 90 } ] }
   { label "4)", kind strength, name "Strength", format roundsUntimed, roundCount 3, writtenDurationMin 4.5,
-    movements [ { name "biceps alternating curls", targetValue 16 }, { name "box dips", targetValue 8, repRangeMax 12 } ] }
+    notes "Alternating biceps curls.",
+    movements [ { name "bicep curl", rawName "Biceps alternating curls", targetValue 16 }, { name "box dips", targetValue 8, repRangeMax 12 } ] }
 
 WORKED EXAMPLE 2 — a WOD day
 Board:

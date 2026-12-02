@@ -254,7 +254,7 @@ test("prompt contract: a qualifier that does not change the movement stays out o
 });
 
 test("prompt contract: no worked example teaches a name the catalog cannot match", () => {
-  assert.ok(!boardPrompt.rules.includes('name "alternating'), "an example names a movement 'alternating …'");
+  assert.ok(!/name "[^"]*\b(alternating|strict|shuttle)\b[^"]*"/.test(boardPrompt.rules), "an example names a movement with a qualifier");
 });
 
 test("prompt contract: an equal pair on a dumbbell movement is reps per side, in the EQUAL pair rule", () => {
