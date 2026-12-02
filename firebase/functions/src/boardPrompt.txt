@@ -57,6 +57,7 @@ LOADS
 - A load inside a set scheme ("@ 80 kg", "70%") → sets[].load with loadUnit kg / lb / percentOfMax.
 - A percentage of the athlete's own weight ("75% of body weight", "75% BW", "0,75 × masy ciała") → unit percentOfBodyWeight, in sets[] or loads[] as the board writes it. A bare "70%" / "@ 80%" with no mention of body weight stays percentOfMax (percent of the one-rep max). The two are never interchangeable.
 - A load printed after a movement → loads[]: an unequal pair ("24/16", "40/30", "Wall Balls 9/6", "DB Snatch @ 22,5/15") = one rx tier with men / women, and targetValueWomen stays 0; several pairs on following lines ("24/16 / 28/20 / 32/24") or labelled pairs ("Rx 24/16, Rx+ 28/20, Pro 32/24") = one tier each; a single load ("22,5 kg") = tier single with men = women. Bare numbers are kg. Never put a load in both sets[] and loads[].
+- Loads on a separate line BELOW the list, tied to a movement by a label or abbreviation ("KB: +20/28 kg; PRO: 32/24 kg" under a list that holds "10 KB snatch alt. 16/24"), are further tiers of that movement: add them to its loads[] next to the pair on its own line ("+" or "Rx+" → rxPlus, "PRO" → pro, "scale" / "scaled" → scaled). They never go to notes.
 - An EQUAL pair on a movement with two sides — dumbbell, kettlebell, lunge, core, side plank ("8/8", "15/15", "10/10 DB lunges", "dead bug 10/10", "side plank 30s/30s" = 30 seconds, never a rest) — or a written "/side", "per side", "na stronę" = reps per side → targetValue 8, perSide true. "20/10" next to a Tabata is work / rest seconds, not a load.
 
 ACTIVITY (whole board)
@@ -70,6 +71,11 @@ MOVEMENT NAMES (name) — English, lower case, catalog style: "kettlebell swing"
 - Coach shorthand is expanded in name: "BBJ" = burpee broad jump, "BJ" = box jumps, "BJO" = box jump overs, "WB" = wall balls, "FC" = farmers carry, "SB" = sandbag, "Ski" = ski erg, "Sled P." = sled push, "DU" = double unders, "T2B" / "TTB" = toes to bar, "C2B" = chest to bar pull-ups, "HSPU" = handstand push-ups, "MU" = muscle-ups, "KB" = kettlebell, "DB" = dumbbell, "OH" = overhead, "DL" = deadlift, "PC" = power clean, "S2O" = shoulder to overhead.
 - One line of the board is ONE movement unless it joins two with "+", "&", "and" or "i": "burpee box jump" = burpee box jumps, never burpees and box jumps; "burpee pull-up" = burpee pull-ups; "burpee over bar" = bar-facing burpees.
 - name is the movement only: never the list marker ("4)"), never the distance, reps or load. An abbreviation you cannot expand stays alone as written ("XYZ"), with its numbers in targetValue and loads.
+- name is a catalog movement. A word that only says HOW a movement is done — "strict", "shuttle", "alternating" / "alt", "tempo", "paused", "negatives" — never goes into name: "strict pull-ups" → name "pull-ups", "SHUTTLE RUNS (5m)" → name "running", "DB Snatch Alt" → name "dumbbell snatch", "5 HSPU negatives" → name "handstand push-ups". rawName keeps the board spelling, and the section's notes name EVERY qualifier left out of name, each with its movement, in the words of the board and nothing the board does not say ("Strict pull-ups.", "Shuttle runs.", "Alternating KB snatch.", "HSPU negatives."): the one thing notes repeat from rawName. A seated press ("Z-press", "seated strict press") is name "shoulder press" with the note "Z-press, seated." A word that makes it a DIFFERENT movement stays in name: "push press" is not "strict press"; "reverse lunges", "sumo deadlift", "goblet squat", "front rack lunges".
+- Take name from CATALOG NAMES whenever the movement, qualifiers removed, is one of them. Otherwise write the natural lower-case English name. Never bend a movement that is not in the list into a similar entry.
+
+CATALOG NAMES (lower case; kept equal to the app's exercise catalog by scripts/sync-catalog-names.js):
+90/90 hip stretch, air squat, any machine, arm circles, assault bike, back squat, ball slam, bar muscle-ups, bear crawl, bear hug carry, bench press, bent over row, bicep curl, bird dog, box jumps, box step-overs, box step-ups, bulgarian split squat, burpee box jump-over, burpee box jumps, burpee broad jump, burpee over bar, burpee over dumbbell, burpee pull-ups, burpee to target, burpees, cat-cow, chest-to-bar pull-ups, child's pose, chin-ups, clean and jerk, cobra stretch, couch stretch, crunches, cycling, dead bug, deadlift, devil press, dips, double unders, downward dog, dumbbell clean, dumbbell clean and jerk, dumbbell snatch, face pull, farmer's carry, floor press, flutter kicks, foam rolling, front squat, ghd sit-ups, glute bridge, glute stretch, goblet squat, good morning, hamstring stretch, handstand push-ups, handstand shoulder taps, handstand walk, hang clean, hang power clean, hang power snatch, high knees, hollow hold, hollow rocks, inchworms, jumping jacks, kettlebell clean, kettlebell deadlift, kettlebell push press, kettlebell snatch, kettlebell swing, knees to elbows, l-sit, landmine anti-rotation, leg raises, lunges, medicine ball box step-ups, medicine ball squat, mountain climbers, open book, overhead carry, overhead squat, pelvic tilt, pigeon pose, pistol squats, plank, plate raise, power clean, power snatch, prone arm raises, pull-ups, push jerk, push press, push-ups, pvc pass-throughs, ring dips, ring muscle-ups, romanian deadlift, rope climb, rowing, running, russian twist, sandbag carry, shoulder press, shoulder to overhead, side bend, single unders, sit-ups, ski erg, skin the cat, sled pull, sled push, snatch, snatch balance, spinal twist, split jerk, squat clean, sumo deadlift high pull, superman, swimming, thoracic extension, thread the needle, thrusters, toes to bar, triceps extension, turkish get-up, v-ups, wall balls, wall slides, wall walks, world's greatest stretch
 
 WORKED EXAMPLE 1 — a strength day
 Board:
@@ -86,7 +92,8 @@ Board:
   { label "3)", kind strength, name "Single Dumbbell Press", format none,
     movements [ { name "single dumbbell press", sets [four entries of 8], perSide true, restAfterSetSec 90 } ] }
   { label "4)", kind strength, name "Strength", format roundsUntimed, roundCount 3, writtenDurationMin 4.5,
-    movements [ { name "biceps alternating curls", targetValue 16 }, { name "box dips", targetValue 8, repRangeMax 12 } ] }
+    notes "Alternating biceps curls.",
+    movements [ { name "bicep curl", rawName "Biceps alternating curls", targetValue 16 }, { name "box dips", targetValue 8, repRangeMax 12 } ] }
 
 WORKED EXAMPLE 2 — a WOD day
 Board:
@@ -107,10 +114,11 @@ Board:
                   loads [ { tier rx, men 75, women 75, unit percentOfBodyWeight } ] },
                 floor press and squat clean carry the same load ] }
   { label "C.", kind conditioning, name "WOD 2", format emom, timeCapMin 36, everySec 60, roundCount 6,
+    notes "Alternating dumbbell snatch.",
     movements [ { name "burpees", rawName "Burpee", targetValue 12 },
                 { name "dumbbell reverse lunges", rawName "DB Revers Lunges", targetValue 14 },
                 { name "push-ups", rawName "Push-ups", targetValue 12 },
-                { name "alternating dumbbell snatch", rawName "DB Snatch Alt", targetValue 14 },
+                { name "dumbbell snatch", rawName "DB Snatch Alt", targetValue 14 },
                 { name "rowing", rawName "Cal Row", targetValue 12, targetUnit calories, targetValueWomen 9 },
                 { name "assault bike", rawName "Cal AAB", targetValue 10, targetUnit calories, targetValueWomen 7 } ] }
   Note on C: six movements on a 60 s beat inside a 36 min cap → the list is completed 6 times, so roundCount 6.
