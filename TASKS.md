@@ -2438,3 +2438,16 @@
     - not done: seen on a simulator or a phone; the previews were not opened
     - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
     - not done: the lost state no longer shows the nick
+
+### IOS-00232 The scan names a movement from the catalog and keeps how it is done in the notes
+    - branch: `dev/IOS-00232/IOS-00232` (from develop)
+    - seen: the unrecognized-exercise list kept filling with plain variants ("strict pull-ups", "box sled push", "alternating kettlebell snatch"), and each alias meant an app release; the scan prompt itself taught "alternating dumbbell snatch", a name the catalog cannot match
+    - the scan prompt says the movement name is a catalog movement: a word that only says how it is done (strict, shuttle, alternating, tempo, paused, negatives) leaves `name`, stays in `rawName` and is said once in the section's notes; a word that makes another movement (push press, reverse lunges, sumo deadlift) stays
+    - the prompt carries the 132 movement names of the app's catalog, written by `scripts/sync-catalog-names.js` from `ExerciseType.swift`; a test fails when the list and the catalog differ
+    - the worked example no longer names a movement "alternating …"
+    - only the server changes: the app needs no release and an old app ignores nothing it did not already read
+    - not done: deployed; the function runs the old prompt until `firebase deploy --only functions:scanboard,functions:refineplan`
+    - not done: tried on a real photo; the prompt was checked by the 406 server tests only
+    - not done: the plan chat (`refineplan`) embeds the same rules and so changes with it; its answers were not tried
+    - not done: whether the app shows the section notes in the plan was not checked
+    - not done: the movements the catalog lacks (Z-press, Arnold press, shuttle run as its own movement) are still unknown to the app

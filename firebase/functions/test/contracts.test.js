@@ -234,6 +234,29 @@ for (const [name, phrase] of rulePhrases) {
   });
 }
 
+// ---------------------------------------------------------------- movement names
+// The names the model may pick must be the names the app's catalog knows, or the
+// movement lands in "Unknown Exercise".
+
+const catalogSync = require("../scripts/sync-catalog-names");
+
+test("prompt contract: the catalog names in the scan prompt equal the app's exercise catalog", () => {
+  const names = catalogSync.catalogNames(fs.readFileSync(catalogSync.CATALOG_FILE, "utf8"));
+  assert.ok(names.length > 100, "the catalog could not be read");
+  const line = /CATALOG NAMES \([^\n]*\):\n([^\n]*)/.exec(boardPrompt.rules)?.[1];
+  assert.equal(line, names.join(", "), "run: node scripts/sync-catalog-names.js");
+});
+
+test("prompt contract: a qualifier that does not change the movement stays out of name", () => {
+  for (const phrase of ['"strict pull-ups" → name "pull-ups"', '"SHUTTLE RUNS (5m)" → name "running"', "carry the qualifier in one short phrase"]) {
+    assert.ok(boardPrompt.rules.includes(phrase), `missing phrase: ${phrase}`);
+  }
+});
+
+test("prompt contract: no worked example teaches a name the catalog cannot match", () => {
+  assert.ok(!boardPrompt.rules.includes('name "alternating'), "an example names a movement 'alternating …'");
+});
+
 test("prompt contract: an equal pair on a dumbbell movement is reps per side, in the EQUAL pair rule", () => {
   const rule = boardPrompt.rules.split("\n").find((line) => line.trimStart().startsWith("- An EQUAL pair"));
   assert.ok(rule, "EQUAL pair rule not found");
