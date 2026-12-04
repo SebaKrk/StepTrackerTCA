@@ -25,6 +25,47 @@
         }
       }
     },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Bluetooth prompt: heart rate sent to the coach's screen during a class.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Watch sendet während eines Kurses deine Herzfrequenz an den Bildschirm des Trainers."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Watch sends your heart rate to the coach's screen during a class."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Watch envía tu frecuencia cardiaca a la pantalla del entrenador durante una clase."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Watch envoie ta fréquence cardiaque à l’écran du coach pendant un cours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Watch invia la tua frequenza cardiaca allo schermo del coach durante una lezione."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek wysyła Twoje tętno na ekran trenera podczas zajęć."
+          }
+        }
+      }
+    },
     "NSHealthShareUsageDescription" : {
       "comment" : "Health read prompt on Apple Watch.",
       "localizations" : {

@@ -33,6 +33,9 @@ extension AppFeatureAW {
         /// `.savedSummaryLoaded` confirms the old session is fully closed.
         var pendingConfiguration: WorkoutConfigurationStream.Payload?
 
+        /// Steps shown after "Start workout": workout type, then class or alone.
+        @Presents var workoutSetup: WorkoutSetupFeature.State?
+
     }
 
 }

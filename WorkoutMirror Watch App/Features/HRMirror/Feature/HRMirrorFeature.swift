@@ -39,6 +39,9 @@ struct HRMirrorFeature {
     // MARK: - Body
 
     var body: some Reducer<State, Action> {
+        Scope(state: \.roomLink, action: \.roomLink) {
+            RoomLinkFeature()
+        }
         Reduce { state, action in
             switch action {
 
@@ -80,12 +83,15 @@ struct HRMirrorFeature {
                 let pauseReminder: Effect<Action> = bpm > 0 ? judgePause(&state, at: sampleDate) : .none
                 // Without a max heart rate nothing was counted here; the iPhone then counts by itself.
                 let effortSecondsByZone = state.maxHeartRate > 0 ? state.effortPoints.secondsByZone : nil
+                // A zero is a sensor artifact; the room keeps the last real value instead.
+                let roomReading: Effect<Action> = bpm > 0 ? forwardRoomReading(state) : .none
                 // Watch-primary: send HR via HealthKit's native mirroring channel
                 // (sendToRemoteWorkoutSession) instead of WatchConnectivity.
                 // iPhone receives it in DefaultTrainingManager.didReceiveDataFromRemoteWorkoutSession.
                 return .merge(
                     pauseReminder,
                     sensorResumedLog,
+                    roomReading,
                     // Apart from the send, so tracing never delays the reading it measures.
                     shownTrace,
                     .run { [watchWorkoutSessionClient = watchWorkoutSessionClient, bpm, zone, effortSecondsByZone] send in
@@ -301,7 +307,13 @@ struct HRMirrorFeature {
                 // with stopwatch=00:00 before iPhone's countdownStart event arrives.
                 state.isCountingDown = true
                 state.countdownRemaining = 3
+                // A code chosen in the setup joins the class by itself, alongside the workout start.
+                var joinRoom: Effect<Action> = .none
+                if let joinCode = state.roomLink.joinCode {
+                    joinRoom = .send(.roomLink(.joinRequested(code: joinCode)))
+                }
                 return .merge(
+                    joinRoom,
                     .run { [activityType] _ in
                         await WorkoutFileLogger.shared.reset()
                         await WorkoutFileLogger.shared.log("STARTED — activityType: \(activityType.rawValue)")
@@ -419,6 +431,8 @@ struct HRMirrorFeature {
                 state.isLowBatteryWarningPresented = false
                 endPauseWatch(&state)
                 return .merge(
+                    // First, so the goodbye reaches the room long before this feature is torn down.
+                    .send(.roomLink(.workoutEnded)),
                     .cancel(id: HRMirrorCancelID.hrQuery),
                     .cancel(id: HRMirrorCancelID.subSecondTimer),
                     .cancel(id: HRMirrorCancelID.countdown),
@@ -482,6 +496,27 @@ struct HRMirrorFeature {
 
             case .view(.onAppear):
                 return .none
+
+            // MARK: - Child Actions
+
+            case .roomLink(.codeEntry(.presented(.delegate(.codeEntered)))):
+                // Back to the workout itself, where the room badge reports how the joining goes.
+                state.selectedTab = .hr
+                return .none
+
+            case .roomLink:
+                return .none
+            }
+        }
+        // The room learns a pause or a silent sensor at once, not with the next reading.
+        .onChange(of: \.isPaused) { _, _ in
+            Reduce { state, _ in
+                forwardRoomReading(state)
+            }
+        }
+        .onChange(of: \.isHeartRateStale) { _, _ in
+            Reduce { state, _ in
+                forwardRoomReading(state)
             }
         }
     }
@@ -523,6 +558,18 @@ extension HRMirrorFeature {
 
     /// Seconds between two haptics while the question stays unanswered.
     nonisolated static let pauseReminderRepeatSeconds: TimeInterval = 120
+
+    /// Hands the current reading to the room link; nothing is sent outside a class or before the first real reading.
+    private func forwardRoomReading(_ state: State) -> Effect<Action> {
+        guard state.roomLink.isJoinRequested, state.heartRate > 0, !state.isPostWorkout else { return .none }
+        return .send(.roomLink(.readingReceived(RoomLinkFeature.Reading(
+            heartRate: state.heartRate,
+            maxHeartRate: state.maxHeartRate,
+            effortPoints: state.effortPoints.points,
+            isPaused: state.isPaused,
+            isSensorStale: state.isHeartRateStale
+        ))))
+    }
 
     /// Starts watching a pause; called once per pause, by whichever way the pause is learned first.
     private func beginPauseWatch(_ state: inout State) {
