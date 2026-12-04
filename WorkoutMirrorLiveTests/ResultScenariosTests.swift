@@ -172,4 +172,25 @@ struct ResultScenariosTests {
     func s20_intervalsOnlyConfirm() {
         #expect(ExerciseWorkoutType.intervals.scoreEntryKind == .confirmation)
     }
+
+    // MARK: - Bar complex
+
+    @Test("S21 · The parts of one bar complex share a group, a repeat of it is another group")
+    func s21_complexPartsShareAGroup() {
+        let complex = ExerciseSession(
+            type: .unknown,
+            customName: "Bar complex",
+            target: .reps(7),
+            weight: nil,
+            info: nil,
+            complexParts: [.powerClean, .frontSquat, .pushPress, .thrusters]
+        )
+        let card = Self.freshCard(type: .forTime, timeCap: 16, exercises: [complex, Self.movement(.toesToBar, target: .reps(25)), complex])
+        let rows = card.result.exercises
+        #expect(rows.count == 9)
+        #expect(Set(rows[0...3].compactMap(\.complexGroup)).count == 1)
+        #expect(rows[4].complexGroup == nil)
+        #expect(Set(rows[5...8].compactMap(\.complexGroup)).count == 1)
+        #expect(rows[0].complexGroup != rows[5].complexGroup)
+    }
 }

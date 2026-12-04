@@ -569,4 +569,25 @@ struct WODScoringFeatureTests {
             $0.result.exercises[0].sets?[0].meters = 150
         }
     }
+
+    /// A bar complex is typed once; every part row behind it receives the same reps and load.
+    @Test("S21 · Reps and load typed once fill every part of the bar complex")
+    func s21_oneEntryFillsEveryPart() async {
+        let group = UUID()
+        let parts = [ExerciseType.powerClean, .frontSquat, .pushPress, .thrusters].map {
+            ExerciseLogInput(exerciseType: $0, complexGroup: group)
+        }
+        let store = TestStore(
+            initialState: Self.state(wodType: .forTime, exercises: parts + [ExerciseLogInput(exerciseType: .toesToBar)])
+        ) {
+            WODScoringFeature()
+        }
+
+        await store.send(.view(.updateExerciseReps(exerciseIndex: 0, text: "7"))) {
+            for index in 0...3 { $0.result.exercises[index].actualReps = "7" }
+        }
+        await store.send(.view(.updateExerciseWeight(exerciseIndex: 0, text: "40"))) {
+            for index in 0...3 { $0.result.exercises[index].actualWeight = 40 }
+        }
+    }
 }
