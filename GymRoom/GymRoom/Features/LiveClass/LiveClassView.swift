@@ -82,6 +82,7 @@ struct LiveClassView: View {
                     .padding(24)
             }
         }
+        .animation(.snappy, value: store.isQRVisible)
     }
     
     private var header: some View {
@@ -217,6 +218,9 @@ struct LiveClassView: View {
             Text(qrCaption)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.white)
+            if let joinCode = store.joinCode {
+                joinCodeTile(joinCode)
+            }
         }
         .padding(16)
         .background(.ultraThinMaterial, in: .rect(cornerRadius: 20))
@@ -226,6 +230,24 @@ struct LiveClassView: View {
         }
     }
     
+    /// The join code in large digits with its caption, for athletes who join from an Apple Watch.
+    private func joinCodeTile(_ joinCode: String) -> some View {
+        VStack(spacing: 2) {
+            Text(joinCode)
+                .font(.system(size: 64, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .kerning(6)
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(joinCodeCaption)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.white.opacity(0.7))
+        }
+        .frame(width: 204)
+        .accessibilityElement(children: .combine)
+    }
+
     /// Małęj ikoniczny button który pokazuje QR z powrotem.
     private var qrToggleButton: some View {
         Button {
@@ -266,6 +288,11 @@ struct LiveClassView: View {
         String(localized: "Skanuj kodem QR", bundle: .main)
     }
     
+    /// Caption under the join code, telling Apple Watch users what to do with it.
+    private var joinCodeCaption: String {
+        String(localized: "Apple Watch: enter this code", bundle: .main)
+    }
+
     /// Buduje JSON payload dla QR z `sessionToken` + `iPadID` + `gymName` (= className) + `createdAt`.
     /// ISO-8601 daty żeby było czytelne po dekodowaniu (peer może debugować w log'u).
     /// Pusty string fallback jeśli encoding fails (rzadkie — wszystkie pola Codable).

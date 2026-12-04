@@ -28,6 +28,9 @@ struct AppFeatureAW {
     @Dependency(\.watchConnectivityClientAW) var watchClient
     @Dependency(\.watchWorkoutSessionClient) var watchWorkoutSessionClient
 
+    /// What the Watch remembers about its athlete.
+    @Dependency(\.watchAthleteClient) var watchAthleteClient
+
     // MARK: - Reducer
 
     var body: some Reducer<State, Action> {
@@ -35,6 +38,14 @@ struct AppFeatureAW {
             ReadinessFeature()
         }
         Reduce { state, action in
+            // A workout started on the Watch is its own: an iPhone session's clock, pause or end must not steer it.
+            if case .watchEventReceived(let event) = action,
+               state.hrMirror?.isStartedOnWatch == true,
+               !event.isMaxHeartRateUpdate {
+                Logger.appAW.notice("iPhone event ignored — the workout was started on the Watch")
+                return .none
+            }
+
             switch action {
 
             // MARK: - Internal Actions
@@ -71,6 +82,8 @@ struct AppFeatureAW {
                     return .none
                 }
                 Logger.appAW.info("workoutConfigurationReceived — activityType: \(configuration.activityType.rawValue), locationType: \(configuration.locationType.rawValue)")
+                // The iPhone started a workout; a setup left open on the Watch is moot.
+                state.workoutSetup = nil
                 state.hrMirror = HRMirrorFeature.State(
                     activityType: configuration.activityType,
                     locationType: configuration.locationType
@@ -81,6 +94,7 @@ struct AppFeatureAW {
                 let hrMirrorActive = state.hrMirror != nil
                 Logger.appAW.info("watchEventReceived: .workoutStarted — activityType=\(activityTypeRaw), hrMirrorActive=\(hrMirrorActive)")
                 let activityType = HKWorkoutActivityType(rawValue: activityTypeRaw) ?? .other
+                let persistMaxHeartRate = rememberMaxHeartRate(maxHR)
 
                 if let hrMirror = state.hrMirror {
                     guard !hrMirror.isPostWorkout else {
@@ -91,13 +105,16 @@ struct AppFeatureAW {
                         // not create its own HKWorkoutSession. The watch-primary
                         // restart is owned by `workoutConfigurationReceived`.
                         Logger.appAW.notice("workoutStarted ignored — post-workout screen active")
-                        return .none
+                        return persistMaxHeartRate
                     }
                     // Already started via handleWorkoutConfiguration — only sync params.
-                    state.hrMirror?.maxHeartRate = maxHR
+                    // A zero is "not known yet" and must not erase the value a Watch-started workout began with.
+                    if maxHR > 0 { state.hrMirror?.maxHeartRate = maxHR }
                     state.hrMirror?.elapsedSeconds = elapsed
-                    return .none
+                    return persistMaxHeartRate
                 }
+
+                state.workoutSetup = nil
 
                 // Fallback: Watch app was already running (e.g. manually opened by user).
                 state.hrMirror = HRMirrorFeature.State(
@@ -107,7 +124,10 @@ struct AppFeatureAW {
                 )
                 // Started by the iPhone's own event, so the iPhone leads and a pause is resumed there.
                 state.hrMirror?.leadsWorkout = false
-                return .send(.hrMirror(.presented(.start)))
+                return .merge(
+                    persistMaxHeartRate,
+                    .send(.hrMirror(.presented(.start)))
+                )
 
             // Live-workout events are forwarded only while the workout is actually
             // live — a post-workout screen (saving overlay / mini-summary) must not
@@ -147,9 +167,10 @@ struct AppFeatureAW {
                 return .send(.hrMirror(.presented(.workoutTick(elapsedSeconds: elapsed))))
 
             case .watchEventReceived(.maxHRUpdated(let maxHR)):
-                guard state.hrMirror?.isPostWorkout == false else { return .none }
+                let persistMaxHeartRate = rememberMaxHeartRate(maxHR)
+                guard state.hrMirror?.isPostWorkout == false else { return persistMaxHeartRate }
                 state.hrMirror?.maxHeartRate = maxHR
-                return .none
+                return persistMaxHeartRate
 
             case .watchEventReceived(.workoutSaved(_)):
                 // Watch-originated — not relevant on the Watch side.
@@ -223,6 +244,11 @@ struct AppFeatureAW {
                 state.idleTab = tab
                 return .none
 
+            case .view(.startWorkoutTapped):
+                guard state.hrMirror == nil else { return .none }
+                state.workoutSetup = WorkoutSetupFeature.State()
+                return .none
+
             // MARK: - Child Actions
 
             case .hrMirror:
@@ -230,10 +256,49 @@ struct AppFeatureAW {
 
             case .readiness:
                 return .none
+
+            case let .workoutSetup(.presented(.delegate(.finished(workoutType)))):
+                state.workoutSetup = nil
+                // Same guards as `workoutConfigurationReceived`: never two sessions at once.
+                if let hrMirror = state.hrMirror {
+                    if hrMirror.isSaving {
+                        Logger.appAW.info("workoutSetup finished — previous workout still saving, not starting")
+                        return .none
+                    }
+                    guard hrMirror.summaryPhase != .hidden else {
+                        Logger.appAW.debug("workoutSetup finished — hrMirror already active, ignoring")
+                        return .none
+                    }
+                    Logger.appAW.info("workoutSetup finished — replacing stale summary, starting new workout")
+                }
+                Logger.appAW.info("workoutSetup finished — starting on the Watch (activityType: \(workoutType.hkType.rawValue))")
+                state.hrMirror = HRMirrorFeature.State(
+                    maxHeartRate: watchAthleteClient.maxHeartRate(),
+                    activityType: workoutType.hkType,
+                    locationType: workoutType.sessionLocationType
+                )
+                state.hrMirror?.isStartedOnWatch = true
+                return .send(.hrMirror(.presented(.start)))
+
+            case .workoutSetup:
+                return .none
             }
         }
         .ifLet(\.$hrMirror, action: \.hrMirror) {
             HRMirrorFeature()
+        }
+        .ifLet(\.$workoutSetup, action: \.workoutSetup) {
+            WorkoutSetupFeature()
+        }
+    }
+
+    // MARK: - Helpers
+
+    /// Keeps the iPhone's maximum heart rate for a later workout started on the Watch.
+    private func rememberMaxHeartRate(_ maxHeartRate: Int) -> Effect<Action> {
+        guard maxHeartRate > 0 else { return .none }
+        return .run { [watchAthleteClient] _ in
+            watchAthleteClient.saveMaxHeartRate(maxHeartRate)
         }
     }
 }

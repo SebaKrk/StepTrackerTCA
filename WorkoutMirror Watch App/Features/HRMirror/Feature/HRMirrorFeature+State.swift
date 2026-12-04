@@ -63,8 +63,8 @@ extension HRMirrorFeature {
         /// Readings in a row the iPhone did not take.
         var failedPhoneSendCount: Int = 0
 
-        /// Whether the iPhone counts as out of reach; one lost reading alone is not enough.
-        var isPhoneUnreachable: Bool { failedPhoneSendCount >= 2 }
+        /// Whether the iPhone counts as out of reach; never for a workout started on the Watch, which needs no iPhone.
+        var isPhoneUnreachable: Bool { !isStartedOnWatch && failedPhoneSendCount >= 2 }
 
         // MARK: - Workout Clock
 
@@ -125,6 +125,9 @@ extension HRMirrorFeature {
         /// `true` when the workout is led from the Watch; `false` when the iPhone leads and the Watch accompanies it.
         var leadsWorkout: Bool = true
 
+        /// `true` when the workout was started on the Watch itself, so no iPhone session may steer it.
+        var isStartedOnWatch: Bool = false
+
         /// Presents the "still training?" overlay: the workout is paused while the heart rate stays up.
         var isPauseReminderPresented: Bool = false
 
@@ -174,18 +177,25 @@ extension HRMirrorFeature {
         /// FINISHED workout: a new session starting on iPhone must not mutate it.
         var isPostWorkout: Bool { isSaving || summaryPhase != .hidden }
 
+        // MARK: - Room Link
+
+        /// Link to the coach's iPad during a class; idle unless a join was asked for.
+        var roomLink: RoomLinkFeature.State
+
         // MARK: - Lifecycle
 
         init(
             elapsedSeconds: TimeInterval = 0,
             maxHeartRate: Int = 0,
             activityType: HKWorkoutActivityType = HKWorkoutActivityType(rawValue: 37)!, // .other
-            locationType: HKWorkoutSessionLocationType = .unknown
+            locationType: HKWorkoutSessionLocationType = .unknown,
+            joinCode: String? = nil
         ) {
             self.elapsedSeconds = elapsedSeconds
             self.maxHeartRate = maxHeartRate
             self.activityType = activityType
             self.locationType = locationType
+            self.roomLink = RoomLinkFeature.State(joinCode: joinCode)
         }
 
     }

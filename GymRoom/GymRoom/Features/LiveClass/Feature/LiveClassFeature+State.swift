@@ -49,6 +49,11 @@ extension LiveClassFeature {
         /// `nil` w idle state (przed Start lub po End).
         var sessionToken: UUID?
 
+        /// Code an Apple Watch types to join this class; `nil` while no class is running.
+        var joinCode: String? {
+            sessionToken.map(JoinCode.code(for:))
+        }
+
         /// Foreign key do `GymClassRecord` (template). Snapshot z momentu `startLiveClass`.
         /// Używany przy `gymClassClient.startSession(gymClassId:className:location:)` —
         /// trafia jako FK do nowego `ClassSessionRecord`. Domyślny `UUID()` tylko dla

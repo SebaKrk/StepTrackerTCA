@@ -5,6 +5,7 @@
 //  Created by Sebastian Ściuba on 2026-05-25.
 //
 
+#if !os(watchOS)
 import CoreBluetooth
 import Foundation
 import OSLog
@@ -211,6 +212,12 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         return "\(nsError.domain)#\(nsError.code): \(nsError.localizedDescription)"
     }
 
+    /// Names what a refused payload tried to join with: the typed code, or the scanned token.
+    private static func refusedCredentialText(for payload: HRSamplePayload) -> String {
+        if let joinCode = payload.joinCode { return "join code=\(joinCode)" }
+        return "session token=\(payload.sessionToken.uuidString.prefix(8))"
+    }
+
     /// Short text for a payload that failed to decode; a write cut short shows up as `dataCorrupted`.
     private static func decodeFailureText(for error: any Error) -> String {
         guard let decodingError = error as? DecodingError else { return "\(error)" }
@@ -386,11 +393,12 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             // rotation po reconnect), nie emit'ujemy ponownego `.connected` ani nie
             // validate'ujemy tokenu — peer już zweryfikowany.
             if connectedCentrals[deviceID] == nil {
-                guard payload.sessionToken == currentSessionToken else {
+                guard JoinCode.admits(payload, classToken: currentSessionToken) else {
+                    let refused = Self.refusedCredentialText(for: payload)
                     Self.logger.warning(
-                        "Rejected peer with invalid sessionToken — deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(payload.nick, privacy: .public) token=\(payload.sessionToken.uuidString.prefix(8), privacy: .public)"
+                        "Rejected peer with invalid \(refused, privacy: .public) — deviceID=\(deviceID.uuidString.prefix(8), privacy: .public) nick=\(payload.nick, privacy: .public)"
                     )
-                    noteRejectedWrite(kind: "invalid session token", detail: "deviceID=\(deviceID.uuidString.prefix(8)) token=\(payload.sessionToken.uuidString.prefix(8))")
+                    noteRejectedWrite(kind: payload.joinCode == nil ? "invalid session token" : "invalid join code", detail: "deviceID=\(deviceID.uuidString.prefix(8)) \(refused)")
                     notifySessionRejected(to: request.central)
                     // NIE forward'ujemy onSample dla odrzuconych peer'ów — żaden tile
                     // ani %HR update'ów dla nieautoryzowanego connection.
@@ -418,7 +426,7 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
         // writeWithoutResponse nie wymaga `respond(to:withResult:)`.
     }
 
-    /// Tells one phone its session token was refused: a single `0xFD` byte on `hrCharacteristic`, so it stops writing and asks for a new scan.
+    /// Tells one peer its session token or join code was refused: a single `0xFD` byte on `hrCharacteristic`, so it stops writing and asks for a new scan.
     private func notifySessionRejected(to central: CBCentral) {
         // Not parked when the queue is full: the phone's next rejected write sends it again.
         _ = peripheralManager.updateValue(Data([0xFD]), for: hrCharacteristic, onSubscribedCentrals: [central])
@@ -453,3 +461,4 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
         }
     }
 }
+#endif

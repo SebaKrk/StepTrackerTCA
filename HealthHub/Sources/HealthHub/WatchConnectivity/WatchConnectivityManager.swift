@@ -74,4 +74,10 @@ public protocol WatchConnectivityManager: Sendable {
     /// - Throws: `WatchConnectivityError.sessionNotActivated` if the session is not ready.
     func publishWorkoutLogRecording(_ isEnabled: Bool) async throws
 
+    /// Tells the paired Watch who the athlete is, so a workout started there can join a class on its own.
+    ///
+    /// A `nil` value leaves its key as it was; nothing is sent when no value differs from the last one sent.
+    /// - Throws: `WatchConnectivityError.sessionNotActivated` if the session is not ready.
+    func publishAthlete(nick: String?, deviceID: String?, maxHeartRate: Int?) async throws
+
 }

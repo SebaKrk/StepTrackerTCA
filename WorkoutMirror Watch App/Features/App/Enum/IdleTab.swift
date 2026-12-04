@@ -11,6 +11,6 @@ enum IdleTab: Hashable {
     /// Daily training readiness pushed from the paired iPhone.
     case readiness
 
-    /// Placeholder shown while waiting for a workout to start on iPhone.
-    case waitingForWorkout
+    /// Start of a workout on the Watch, with a hint that the iPhone can start one too.
+    case startWorkout
 }
