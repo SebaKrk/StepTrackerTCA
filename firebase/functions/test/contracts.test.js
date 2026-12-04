@@ -289,6 +289,11 @@ test("prompt contract: rules route a SCALED column to alternatives, not to a sec
   assert.match(boardPrompt.rules, /alternatives \["running"\][^\n]*SCALED column[^\n]*goes the same way/i);
 });
 
+test("prompt contract: rules read SU as single unders, not sit-ups", () => {
+  assert.match(boardPrompt.rules, /"SU" = single unders/);
+  assert.match(boardPrompt.rules, /"100 DU \/ 200 SU"[^\n]*alternatives \["single unders"\]/);
+});
+
 for (const [name, pattern, finding] of plannedPhrases) {
   knownIssue(`prompt contract: rules say ${name}`, `${finding}: the rule is not in the prompt`, () => assert.match(boardPrompt.rules, pattern));
 }
