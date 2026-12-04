@@ -8,7 +8,7 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Small mark on the heart-rate page telling how the link to the room stands; absent when no class was joined.
+/// Class symbol above the heart-rate unit telling how the link to the room stands; absent when no class was joined.
 struct RoomStateBadge: View {
 
     // MARK: - Properties
@@ -41,50 +41,48 @@ struct RoomStateBadge: View {
 
     /// How a badge appears, leaves, or gives way to another.
     private var badgeTransition: AnyTransition {
-        .opacity.combined(with: .scale(scale: 0.9))
+        .opacity.combined(with: .scale(scale: 0.8))
     }
 
-    /// Shown while the Watch looks for the iPad.
+    /// Shown while the Watch looks for the iPad: the class symbol breathes.
     private var searchingBadge: some View {
-        badge(
-            title: String(localized: "Searching for room…"),
-            systemImage: "antenna.radiowaves.left.and.right",
-            color: .yellow
-        )
+        classSymbol
+            .foregroundStyle(.yellow)
+            .symbolEffect(.pulse, options: .repeat(.continuous))
+            .accessibilityLabel(Text(String(localized: "Searching for room…")))
     }
 
     /// Shown while the iPad takes the readings.
     private var connectedBadge: some View {
-        badge(
-            title: String(localized: "Connected"),
-            systemImage: "checkmark.circle.fill",
-            color: .green
-        )
+        classSymbol
+            .foregroundStyle(.green)
+            .accessibilityLabel(Text(String(localized: "Connected")))
     }
 
-    /// Shown once the search was given up.
+    /// Shown once the search was given up: struck through and orange, like the "iPhone out of range" mark.
     private var connectionLostBadge: some View {
-        badge(
-            title: String(localized: "Connection lost"),
-            systemImage: "wifi.slash",
-            color: .orange
-        )
+        classSymbol
+            .foregroundStyle(.orange)
+            .overlay {
+                strikeThrough
+            }
+            .accessibilityLabel(Text(String(localized: "Connection lost")))
     }
 
-    /// Shared look of every badge.
-    private func badge(title: String, systemImage: String, color: Color) -> some View {
-        HStack(spacing: 3) {
-            Image(systemName: systemImage)
-            Text(title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .font(.caption2.weight(.semibold))
-        .foregroundStyle(color)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 2)
-        .background(color.opacity(0.18), in: Capsule())
-        .padding(.top, 4)
+    /// The class symbol every badge is drawn with.
+    private var classSymbol: some View {
+        Image(systemName: "person.3")
+            .font(.caption2.weight(.semibold))
+    }
+
+    /// Diagonal line across the symbol, with a dark edge so it reads over the figures.
+    private var strikeThrough: some View {
+        Capsule()
+            .fill(.orange)
+            .frame(width: 1.5, height: 16)
+            .padding(.horizontal, 1)
+            .background(.black, in: Capsule())
+            .rotationEffect(.degrees(-50))
     }
 }
 
@@ -94,6 +92,22 @@ struct RoomStateBadge: View {
     RoomStateBadge(store: Store(initialState: {
         var state = RoomLinkFeature.State(joinCode: "1234")
         state.phase = .searching
+        return state
+    }()) { RoomLinkFeature() })
+}
+
+#Preview("Connected") {
+    RoomStateBadge(store: Store(initialState: {
+        var state = RoomLinkFeature.State(joinCode: "1234")
+        state.phase = .connected
+        return state
+    }()) { RoomLinkFeature() })
+}
+
+#Preview("Connection lost") {
+    RoomStateBadge(store: Store(initialState: {
+        var state = RoomLinkFeature.State(joinCode: "1234")
+        state.phase = .connectionLost
         return state
     }()) { RoomLinkFeature() })
 }
