@@ -28,6 +28,9 @@ struct SetTable: View {
     /// A personal record was set here, so the top row earns its chip.
     let isPR: Bool
 
+    /// The first column holds distances in metres instead of repetitions.
+    var countsMeters: Bool = false
+
     /// Drops the kg column entirely — mobility counts reps only.
     var showsWeight: Bool = true
 
@@ -67,7 +70,10 @@ struct SetTable: View {
     private var headerRow: some View {
         HStack(spacing: 0) {
             headerCell(String(localized: "Set", bundle: .main), width: 52, alignment: .leading)
-            headerCell(String(localized: "Reps", bundle: .main), alignment: .leading)
+            headerCell(
+                countsMeters ? String(localized: "Meters", bundle: .main) : String(localized: "Reps", bundle: .main),
+                alignment: .leading
+            )
             if showsWeight {
                 headerCell("kg", alignment: .trailing)
             }
@@ -104,16 +110,17 @@ struct SetTable: View {
 
     @ViewBuilder
     private func repsCell(index: Int, set: SetEntry, isTop: Bool) -> some View {
+        let value = countsMeters ? (set.meters ?? 0) : set.reps
         if isEditing {
             numericField(
                 placeholder: String(localized: "Reps field placeholder", bundle: .main),
-                text: "\(set.reps)",
+                text: "\(value)",
                 keyboard: .numberPad,
                 alignment: .leading
             ) { onReps(index, $0) }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            Text(set.reps > 0 ? "\(set.reps)" : "—")
+            Text(value > 0 ? "\(value)" : "—")
                 .font(.system(size: 14, weight: .semibold))
                 .monospacedDigit()
                 .foregroundStyle(isTop ? accent : theme.ink)

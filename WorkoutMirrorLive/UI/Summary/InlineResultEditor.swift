@@ -157,6 +157,7 @@ struct InlineResultEditor: View {
             onExtraReps: { send(.updateExtraReps($0)) },
             roundsLabel: roundsLabel(for: counters),
             extraRepsLabel: repsLabel(for: counters),
+            showsRounds: counters.showsRounds,
             showsExtraReps: store.fitnessRun == nil,
             roundsTotal: counters.roundsTotal,
             extraRepsTotal: counters.repsTotal,
@@ -420,7 +421,8 @@ struct InlineResultEditor: View {
                 accent: accent,
                 isPR: exercise.isPR,
                 // Mobility sets are reps-only — stretching never loads a bar.
-                showsWeight: store.wodType.takesWeight,
+                countsMeters: exercise.setsCountMeters,
+                showsWeight: store.wodType.takesWeight && exercise.offersWeightInSets,
                 onReps: { setIndex, text in send(.updateSetReps(exerciseIndex: index, setIndex: setIndex, text: text)) },
                 onWeight: { setIndex, text in send(.updateSetWeight(exerciseIndex: index, setIndex: setIndex, text: text)) }
             )
