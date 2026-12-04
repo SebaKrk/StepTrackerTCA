@@ -77,6 +77,9 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
     /// Number of this reading in the verbose trace; `nil` outside verbose logs, negative when the iPhone numbered it itself.
     public let seq: Int?
 
+    /// Code typed on a device without a camera, sent with `JoinCode.placeholderToken`; `nil` when the peer joined by scanning.
+    public let joinCode: String?
+
     public init(
         deviceID: UUID,
         sessionToken: UUID,
@@ -91,7 +94,8 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         disconnectReason: SensorDisconnectReason? = nil,
         watchLinkLost: Bool? = nil,
         isPaused: Bool? = nil,
-        seq: Int? = nil
+        seq: Int? = nil,
+        joinCode: String? = nil
     ) {
         self.deviceID = deviceID
         self.sessionToken = sessionToken
@@ -107,6 +111,7 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         self.watchLinkLost = watchLinkLost
         self.isPaused = isPaused
         self.seq = seq
+        self.joinCode = joinCode
     }
 
     /// %HR obliczone z bpm / maxHR. Bezpieczne na maxHR = 0.

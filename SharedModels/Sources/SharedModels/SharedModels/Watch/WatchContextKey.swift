@@ -25,4 +25,13 @@ public enum WatchContextKey {
 
     /// Holds a `Bool`: whether the iPhone's user wants every heart-rate reading traced in the logs.
     public static let workoutLogVerbose = "workoutLogVerbose"
+
+    /// Holds a `String`: the athlete's name shown on the class board.
+    public static let athleteNick = "athleteNick"
+
+    /// Holds an `Int`: the athlete's maximum heart rate, for a workout started on the Watch.
+    public static let athleteMaxHeartRate = "athleteMaxHeartRate"
+
+    /// Holds a `String`: the UUID the iPhone uses on the class board, so both devices are one athlete.
+    public static let athleteDeviceID = "athleteDeviceID"
 }
