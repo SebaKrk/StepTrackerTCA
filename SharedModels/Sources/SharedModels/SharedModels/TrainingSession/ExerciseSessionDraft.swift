@@ -51,6 +51,9 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
     /// Every load option written on the board.
     public var loadTiers: [LoadTier]?
 
+    /// Movements of a bar complex, in order; `nil` for an ordinary movement.
+    public var complexParts: [ExerciseType]?
+
     // MARK: - Init (create)
 
     public init(
@@ -66,7 +69,8 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         isMaxEffort: Bool = false,
         maxEffortUnit: SetUnit? = nil,
         segment: MovementSegment? = nil,
-        loadTiers: [LoadTier]? = nil
+        loadTiers: [LoadTier]? = nil,
+        complexParts: [ExerciseType]? = nil
     ) {
         self.type = type
         self.equipment = equipment
@@ -81,6 +85,7 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
+        self.complexParts = complexParts
     }
 
     // MARK: - Init (edit)
@@ -99,5 +104,6 @@ public struct ExerciseSessionDraft: Equatable, Sendable {
         self.maxEffortUnit = exercise.maxEffortUnit
         self.segment = exercise.segment
         self.loadTiers = exercise.loadTiers
+        self.complexParts = exercise.complexParts
     }
 }

@@ -53,6 +53,30 @@ struct ExerciseEditorFeature {
                 state.destination = .picker(ExercisePickerFeature.State())
                 return .none
 
+            case .view(.complexToggled(let enabled)):
+                if enabled {
+                    state.draft.type = .unknown
+                    state.draft.customName = String(localized: "Bar complex")
+                    state.draft.equipment = nil
+                    state.draft.equipmentSelection = nil
+                    state.draft.complexParts = []
+                } else {
+                    state.draft.type = ExerciseSessionDraft().type
+                    state.draft.customName = nil
+                    state.draft.complexParts = nil
+                }
+                return .none
+
+            case .view(.addComplexPartTapped):
+                state.destination = .partPicker(ExercisePickerFeature.State())
+                return .none
+
+            case .view(.removeComplexPart(let index)):
+                guard var parts = state.draft.complexParts, parts.indices.contains(index) else { return .none }
+                parts.remove(at: index)
+                state.draft.complexParts = parts
+                return .none
+
             case .view(.equipmentSelectionChanged(let selection)):
                 state.draft.equipmentSelection = selection
                 return .none
@@ -131,6 +155,10 @@ struct ExerciseEditorFeature {
                     state.draft.equipmentSelection = nil
                 }
                 if type != .unknown { state.draft.customName = nil }
+                return .none
+
+            case .destination(.presented(.partPicker(.delegate(.selected(let type))))):
+                state.draft.complexParts = (state.draft.complexParts ?? []) + [type]
                 return .none
 
             case .destination:

@@ -173,7 +173,7 @@ test("schema contract: warm-up builder requires blockFirst", () => {
 });
 
 test("schema contract: a scanned movement and section carry the fields the app decodes", () => {
-  for (const key of ["targetValue", "targetUnit", "targetValueWomen", "perSide", "sets", "loads", "alternatives"]) {
+  for (const key of ["targetValue", "targetUnit", "targetValueWomen", "perSide", "sets", "loads", "alternatives", "complexParts"]) {
     assert.ok(movement(boardSchema).required.includes(key), key);
   }
   for (const key of ["format", "repScheme", "repSchemeContinues", "runBeforeEachMeters", "kind", "uncertain"]) {
@@ -287,6 +287,11 @@ test("prompt contract: rules say a box or ball-target height is inches or feet, 
 
 test("prompt contract: rules route a SCALED column to alternatives, not to a second plan", () => {
   assert.match(boardPrompt.rules, /alternatives \["running"\][^\n]*SCALED column[^\n]*goes the same way/i);
+});
+
+test("prompt contract: rules read SU as single unders, not sit-ups", () => {
+  assert.match(boardPrompt.rules, /"SU" = single unders/);
+  assert.match(boardPrompt.rules, /"100 DU \/ 200 SU"[^\n]*alternatives \["single unders"\]/);
 });
 
 for (const [name, pattern, finding] of plannedPhrases) {

@@ -34,7 +34,8 @@ extension ExerciseSession {
         isMaxEffort: Bool,
         maxEffortUnit: SetUnit?,
         segment: MovementSegment?,
-        loadTiers: [LoadTier]?
+        loadTiers: [LoadTier]?,
+        complexParts: [ExerciseType]?
     ) {
         self.id = id
         self.type = type
@@ -50,6 +51,7 @@ extension ExerciseSession {
         self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
+        self.complexParts = complexParts
     }
 
     /// Re-resolves an `.unknown` exercise against the current catalog.
@@ -73,7 +75,8 @@ extension ExerciseSession {
             isMaxEffort: isMaxEffort,
             maxEffortUnit: maxEffortUnit,
             segment: segment,
-            loadTiers: loadTiers
+            loadTiers: loadTiers,
+            complexParts: complexParts
         )
     }
 }

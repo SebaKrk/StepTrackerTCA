@@ -282,6 +282,10 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
     /// Every load option written on the board; `weight` is the rounded kg pair the session UI uses.
     public let loadTiers: [LoadTier]?
 
+    /// Movements done back to back as one unit (a bar complex); `nil` for an ordinary movement.
+    /// The load and the count of the unit are this exercise's own and apply to every part.
+    public let complexParts: [ExerciseType]?
+
     public init(
         type: ExerciseType,
         equipment: Equipment? = nil,
@@ -295,7 +299,8 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         isMaxEffort: Bool = false,
         maxEffortUnit: SetUnit? = nil,
         segment: MovementSegment? = nil,
-        loadTiers: [LoadTier]? = nil
+        loadTiers: [LoadTier]? = nil,
+        complexParts: [ExerciseType]? = nil
     ) {
         self.id = UUID()
         self.type = type
@@ -311,6 +316,7 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.maxEffortUnit = maxEffortUnit
         self.segment = segment
         self.loadTiers = loadTiers
+        self.complexParts = complexParts
     }
 
     public init(id: UUID = UUID(), draft: ExerciseSessionDraft) {
@@ -328,11 +334,12 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.maxEffortUnit = draft.maxEffortUnit
         self.segment = draft.segment
         self.loadTiers = draft.loadTiers
+        self.complexParts = draft.complexParts
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, type, equipment, equipmentSelection, customName, target, weight, info, plannedSets
-        case perSide, isMaxEffort, maxEffortUnit, segment, loadTiers
+        case perSide, isMaxEffort, maxEffortUnit, segment, loadTiers, complexParts
     }
 
     // Plans saved before the flags existed lack the keys — read them as false / absent.
@@ -352,6 +359,18 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         self.maxEffortUnit = try container.decodeIfPresent(SetUnit.self, forKey: .maxEffortUnit)
         self.segment = try container.decodeIfPresent(MovementSegment.self, forKey: .segment)
         self.loadTiers = try container.decodeIfPresent([LoadTier].self, forKey: .loadTiers)
+        self.complexParts = try container.decodeIfPresent([ExerciseType].self, forKey: .complexParts)
+    }
+
+    /// The exercise is a unit of several movements, not one movement.
+    public var isComplex: Bool {
+        complexParts?.isEmpty == false
+    }
+
+    /// The parts of a bar complex in order, as one line ("Power Clean · Front Squat"); `nil` for an ordinary movement.
+    public var complexPartsLine: String? {
+        guard let parts = complexParts, !parts.isEmpty else { return nil }
+        return parts.map(\.displayName).joined(separator: " · ")
     }
 
     /// Display name - uses customName for .unknown exercises, otherwise the catalog

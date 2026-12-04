@@ -39,6 +39,7 @@ const boardMovement = (movement) => ({
   loads: [],
   restAfterSetSec: 0,
   alternatives: [],
+  complexParts: [],
 });
 
 /** The builder's form as a board section, every key the board schema requires filled. */
