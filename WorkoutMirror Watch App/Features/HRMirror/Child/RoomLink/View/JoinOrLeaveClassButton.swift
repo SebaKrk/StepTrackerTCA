@@ -70,7 +70,7 @@ struct JoinOrLeaveClassButton: View {
 
     /// Symbol of a class, sized like the pause and stop symbols beside it.
     private var joinClassIcon: some View {
-        Image(systemName: "person.3.fill")
+        Image(systemName: "person.3")
             .font(.system(size: 20, weight: .semibold))
             .foregroundStyle(.green)
     }

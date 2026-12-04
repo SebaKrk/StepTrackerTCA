@@ -362,11 +362,7 @@ struct HRMirrorView: View {
         VStack(spacing: 4) {
             Spacer()
             heartRateView
-            // Zero spacing, so the layout is untouched while no class is joined.
-            VStack(spacing: 0) {
-                zoneLabel
-                roomStateBadge
-            }
+            zoneLabel
             Spacer()
             elapsedTimeView
             Spacer()
@@ -420,13 +416,17 @@ struct HRMirrorView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 8)
-                // The system clock covers the top-trailing corner, so the mark sits above the unit instead.
+                // The system clock covers the top-trailing corner, so the marks sit above the unit instead.
                 .overlay(alignment: .top) {
-                    if store.isPhoneUnreachable {
-                        phoneUnreachableMark
-                            .offset(y: -14)
-                            .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                    HStack(spacing: 3) {
+                        roomStateBadge
+                        if store.isPhoneUnreachable {
+                            phoneUnreachableMark
+                                .transition(.opacity.combined(with: .scale(scale: 0.8)))
+                        }
                     }
+                    .fixedSize()
+                    .offset(y: -14)
                 }
                 .animation(.easeInOut(duration: 0.25), value: store.isPhoneUnreachable)
         }
@@ -582,6 +582,42 @@ private struct LowBatteryWarningView: View {
         state.heartRate = 132
         state.heartRateZone = .aerobic
         state.failedPhoneSendCount = 2
+        return state
+    }()) { HRMirrorFeature() })
+}
+
+#Preview("Joined a class") {
+    HRMirrorView(store: Store(initialState: {
+        var state = HRMirrorFeature.State(elapsedSeconds: 623, maxHeartRate: 185)
+        state.isCountingDown = false
+        state.heartRate = 132
+        state.heartRateZone = .aerobic
+        state.isStartedOnWatch = true
+        state.roomLink.phase = .connected
+        return state
+    }()) { HRMirrorFeature() })
+}
+
+#Preview("Searching for room") {
+    HRMirrorView(store: Store(initialState: {
+        var state = HRMirrorFeature.State(elapsedSeconds: 623, maxHeartRate: 185)
+        state.isCountingDown = false
+        state.heartRate = 132
+        state.heartRateZone = .aerobic
+        state.isStartedOnWatch = true
+        state.roomLink.phase = .searching
+        return state
+    }()) { HRMirrorFeature() })
+}
+
+#Preview("Room out of range") {
+    HRMirrorView(store: Store(initialState: {
+        var state = HRMirrorFeature.State(elapsedSeconds: 623, maxHeartRate: 185)
+        state.isCountingDown = false
+        state.heartRate = 132
+        state.heartRateZone = .aerobic
+        state.isStartedOnWatch = true
+        state.roomLink.phase = .connectionLost
         return state
     }()) { HRMirrorFeature() })
 }

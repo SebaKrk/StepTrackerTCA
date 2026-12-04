@@ -41,7 +41,12 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
 
     /// RSSI threshold for the proximity gate. -75 dBm ≈ 10m (the usual reach of a gym room).
     /// A weaker signal = the user is not in the room, so the advertisement is ignored.
-    static let rssiThreshold: Int = -75
+    /// `nil` on the Watch: it joins by a typed code, so any signal that arrives is good enough.
+    #if os(watchOS)
+    static let rssiThreshold: Int? = nil
+    #else
+    static let rssiThreshold: Int? = -75
+    #endif
 
     /// Max delay before the next reconnect attempt (after `lostPeripheralResetTimeoutSeconds`).
     static let maxReconnectDelaySeconds: TimeInterval = 30

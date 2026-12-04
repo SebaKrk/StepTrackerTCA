@@ -52,9 +52,9 @@ extension PeerMirrorBLEPeerSession: CBCentralManagerDelegate {
         rssi RSSI: NSNumber
     ) {
         let rssi = RSSI.intValue
-        guard rssi >= Self.rssiThreshold else {
+        if let threshold = Self.rssiThreshold, rssi < threshold {
             // Weak signal — the user is probably not in the room. Ignored.
-            debugLog("discovered RSSI=\(rssi)dBm — REJECTED (gate \(Self.rssiThreshold))")
+            debugLog("discovered RSSI=\(rssi)dBm — REJECTED (gate \(threshold))")
             return
         }
 
