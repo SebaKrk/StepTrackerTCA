@@ -2452,3 +2452,18 @@
     - not done: the plan chat (`refineplan`) embeds the same rules and so changes with it; its answers were not tried
     - not done: whether the app shows the section notes in the plan was not checked
     - not done: the movements the catalog lacks (Z-press, Arnold press, shuttle run as its own movement) are still unknown to the app
+
+### IOS-00233 The result screen is checked scenario by scenario, and each decision is pinned by a test
+    - branch: `dev/IOS-00233/IOS-00233` (from develop)
+    - seen: the Summary result cards were never checked against every kind of block (strength, rounds, EMOM, Tabata, For Time with and without a cap, ladders, fitness run, AMRAP, mobility, intervals); several showed the wrong label, a field the plan could not fill, or no way to enter what happened
+    - `PLANS/wyniki-treningu-scenariusze.md` lists scenarios S1–S20, each with the board, what the card does, what was decided and the preview that shows it; every scenario has a `#Preview` named "S<n> · …" and a `/// Scenario <n>` doc comment
+    - a block of rounds without weights is named "N rounds" and asks for "Enter results"; olympic weightlifting is named "Weightlifting"; an unfinished For Time without a cap says "No cap" (translated in de/es/fr/it/pl)
+    - an EMOM's reps and set schemes are multiplied by its rounds; a block scored by totals is prefilled only where the plan counts the movement itself (reps, calories, metres), never for "max" or timed work
+    - a set can count metres (`SetEntry.meters`), a ladder with two movements scores a stop inside a round (`LadderScore`), and a fitness run, an open ladder and a rounds-plus-reps entry follow the decisions in the plan
+    - the card labels (`chipTitle`, `roundsBlockCount`, `emptyActionTitle`, `capScoreText`) moved from the view to `WODScoringFeature+Labels.swift` so they can be tested
+    - the scan prompt was fixed for a bar complex and for loads written under the list (deployed to the dev backend only)
+    - tests are named by scenario ("S7 · …"): `ResultScenariosTests`, `WODScoringFeatureTests`, `LadderScoreTests`, `ExerciseLogInputSetColumnsTests`; a test fails when a decision changes, and a decision changes only after a conversation, then plan, test and preview together
+    - seen on a simulator: the previews S4–S20 were opened and checked; the app tests (12 scenario tests, 29 card tests) and the SharedModels package (350 tests) pass
+    - not done: the scan prompt fix is not on production, and the release app still uses the old prompt
+    - not done: a "complex" movement (a bar complex of several movements), Tabata best-round scoring, time worked for a For Time without a cap, and a percent-of-max load computed from the athlete's record are separate tickets
+    - not done: history views were not checked for `SetEntry.meters`

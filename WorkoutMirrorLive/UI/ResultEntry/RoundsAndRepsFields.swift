@@ -37,6 +37,9 @@ struct RoundsAndRepsFields: View {
     /// What the second stepper counts; an open ladder names the round in progress.
     var extraRepsLabel = String(localized: "Reps in round", bundle: .main)
 
+    /// The first stepper; a lone movement has no round to count.
+    var showsRounds = true
+
     /// The second stepper; a fitness run asks for the partial work on the station itself.
     var showsExtraReps = true
 
@@ -57,7 +60,9 @@ struct RoundsAndRepsFields: View {
         VStack(alignment: .leading, spacing: 8) {
             titleLabel
             HStack(spacing: 10) {
-                completedRoundsStepper
+                if showsRounds {
+                    completedRoundsStepper
+                }
                 if showsExtraReps {
                     extraRepsStepper
                 }
@@ -65,6 +70,7 @@ struct RoundsAndRepsFields: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.snappy, value: showsRounds)
         .animation(.snappy, value: extraRepsBigStep)
         .animation(.snappy, value: extraRepsLabel)
         .animation(.snappy, value: extraRepsTotal)

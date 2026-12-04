@@ -73,6 +73,9 @@ struct WODScoringFeature {
 
         /// The reps counter names its round, because a ladder's rounds differ in size.
         let namesRound: Bool
+
+        /// The rounds tile; a lone movement has no round to count, only its own reps.
+        var showsRounds = true
     }
 
     /// Which status control the card header carries. `nil` means none at all.
@@ -109,6 +112,14 @@ struct WODScoringFeature {
         /// Rep ladder of the block ("10-9-8…1"); when present it derives the reps instead of the user.
         var repScheme: [Int]?
 
+        /// Ladders of movements whose rungs differ from the block's, by row; a row missing here follows `repScheme`.
+        var movementLadders: [Int: [Int]] = [:]
+
+        /// The ladder one row follows: its own when the plan wrote one, else the block's.
+        func ladder(forExerciseAt index: Int) -> [Int]? {
+            movementLadders[index] ?? repScheme
+        }
+
         /// The run done before every station; nil for an ordinary block.
         var fitnessRun: FitnessRunPlan?
 
@@ -132,7 +143,10 @@ struct WODScoringFeature {
             if ladderDrivesReps, let repScheme, repScheme.indices.contains(dnfRounds) {
                 // A movement outside the ladder has reps the rung does not count, so no ceiling is known.
                 guard result.exercises.indices.allSatisfy({ ladderOwns(exerciseAt: $0) }) else { return nil }
-                return max(0, repScheme[dnfRounds] * result.exercises.count - 1)
+                let round = result.exercises.indices.reduce(0) { total, index in
+                    total + LadderScore.rung(of: ladder(forExerciseAt: index) ?? [], at: dnfRounds)
+                }
+                return max(0, round - 1)
             }
             return roundSize.map { max(0, $0 - 1) }
         }
@@ -187,12 +201,13 @@ struct WODScoringFeature {
                 repsTotal: sizes[completed],
                 repsBigStep: Self.bigStep(countingTo: sizes[completed]),
                 movementName: result.exercises[completed].displayName,
-                namesRound: false
+                namesRound: false,
+                showsRounds: sizes.count > 1
             )
         }
 
         private func countsByMovement(sizes: [Int]) -> Bool {
-            capturesUnfinished && (rounds ?? 1) <= 1 && dnfRounds == 0 && sizes.count > 1 && Self.roundSize(of: sizes) != nil
+            capturesUnfinished && (rounds ?? 1) <= 1 && dnfRounds == 0 && !sizes.isEmpty && Self.roundSize(of: sizes) != nil
         }
 
         private func completedMovements(sizes: [Int]) -> Int {
@@ -384,10 +399,10 @@ struct WODScoringFeature {
         /// target of its own means something else and keeps its unit suffix, which after
         /// the save is all that marks calories as calories.
         func ladderOwns(exerciseAt index: Int) -> Bool {
-            guard let repScheme, result.exercises.indices.contains(index) else { return false }
+            guard let ladder = ladder(forExerciseAt: index), result.exercises.indices.contains(index) else { return false }
             let exercise = result.exercises[index]
             guard exercise.target == nil else { return false }
-            return Int(exercise.plannedReps ?? "") == repScheme.reduce(0, +)
+            return Int(exercise.plannedReps ?? "") == ladder.reduce(0, +)
         }
 
         /// Whether this movement's total follows the block's rounds rather than the athlete's typing.
@@ -447,6 +462,7 @@ struct WODScoringFeature {
             capMinutes: Int? = nil,
             rounds: Int? = nil,
             repScheme: [Int]? = nil,
+            movementLadders: [Int: [Int]] = [:],
             fitnessRun: FitnessRunPlan? = nil,
             openLadder: OpenLadderPlan? = nil,
             isReadOnly: Bool = false,
@@ -458,6 +474,7 @@ struct WODScoringFeature {
             self.capMinutes = capMinutes
             self.rounds = rounds
             self.repScheme = repScheme
+            self.movementLadders = movementLadders
             self.fitnessRun = fitnessRun
             self.openLadder = openLadder
             self.isReadOnly = isReadOnly
@@ -576,8 +593,10 @@ struct WODScoringFeature {
                     let singleWeights = state.result.exercises.compactMap(\.actualWeight)
                     let maxWeight = (setWeights + singleWeights).max()
                     state.result.scoreResult = maxWeight.map { .forLoad(weight: $0) } ?? .completed
-                    // Bodyweight sets carry reps only, and those reps are still a result to show.
-                    let hasReps = state.result.exercises.contains { ($0.sets ?? []).contains { $0.reps > 0 } }
+                    // Bodyweight sets carry reps only, and a "max" movement is one typed total; both are results to show.
+                    let hasReps = state.result.exercises.contains {
+                        ($0.sets ?? []).contains { $0.reps > 0 || ($0.meters ?? 0) > 0 } || !($0.actualReps ?? "").isEmpty
+                    }
                     state.phase = maxWeight == nil && !hasReps ? .empty : .entered
 
                 case .time:
@@ -612,6 +631,7 @@ struct WODScoringFeature {
                 return .none
 
             case let .view(.setStatus(status)):
+                let cameFromNotFinished = state.wodStatus == .notFinished
                 state.wodStatus = status
                 // DNF needs the rounds picker right away — don't make the user
                 // hunt for the edit button after flipping the status.
@@ -623,6 +643,7 @@ struct WODScoringFeature {
                 if status == .notFinished { seedUnfinishedStations(&state) }
                 // A fitness run redraws its stations on the way in as well: the list is the score.
                 if status == .completed || state.fitnessRun != nil { syncDerivedReps(&state) }
+                if status == .completed, cameFromNotFinished { restorePlannedReps(&state) }
                 return .none
 
             case .view(.markNotFinishedFromHint):
@@ -688,7 +709,11 @@ struct WODScoringFeature {
                       var sets = state.result.exercises[exerciseIndex].sets,
                       sets.indices.contains(setIndex)
                 else { return .none }
-                sets[setIndex].reps = Int(text) ?? 0
+                if state.result.exercises[exerciseIndex].setsCountMeters {
+                    sets[setIndex].meters = Int(text) ?? 0
+                } else {
+                    sets[setIndex].reps = Int(text) ?? 0
+                }
                 state.result.exercises[exerciseIndex].sets = sets
                 return .none
 
@@ -759,6 +784,19 @@ struct WODScoringFeature {
         syncOpenLadderReps(&state)
     }
 
+    /// A finished For Time did all of the plan, so a movement with an exact rep target goes back to it
+    /// after an unfinished attempt wrote fewer; ladder and round movements are written by their own sync.
+    private func restorePlannedReps(_ state: inout State) {
+        guard state.wodType == .forTime else { return }
+        for index in state.result.exercises.indices {
+            let exercise = state.result.exercises[index]
+            guard case .reps? = exercise.target, exercise.sets?.isEmpty != false,
+                  !state.ladderOwns(exerciseAt: index), let planned = exercise.plannedReps
+            else { continue }
+            state.result.exercises[index].actualReps = planned
+        }
+    }
+
     /// An open ladder is scored by the two counters alone: every movement did the whole
     /// rounds in full, and the round in progress fills them in board order.
     private func syncOpenLadderReps(_ state: inout State) {
@@ -816,11 +854,12 @@ struct WODScoringFeature {
               let ladder = state.repScheme, !ladder.isEmpty
         else { return }
 
+        let ladders = state.result.exercises.indices.map { state.ladder(forExerciseAt: $0) ?? [] }
         for index in state.result.exercises.indices where state.ladderOwns(exerciseAt: index) {
             let reps = state.wodStatus == .completed
-                ? ladder.reduce(0, +)
+                ? ladders[index].reduce(0, +)
                 : LadderScore.reps(
-                    ladder: ladder,
+                    ladders: ladders,
                     movementIndex: index,
                     completedRounds: state.dnfRounds,
                     extraReps: state.dnfExtraReps

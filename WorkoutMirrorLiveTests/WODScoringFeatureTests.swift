@@ -15,6 +15,9 @@ import Testing
 /// Pins the two rules a result card cannot express in its types: which status the
 /// header carries, and what "Done" turns each kind of entry into. Both are matrices
 /// an edit can shift silently, because every branch keeps compiling either way.
+///
+/// Each test name starts with the scenario it pins (`PLANS/wyniki-treningu-scenariusze.md`). A failing
+/// test means a decision changed: discuss it and decide consciously, then update plan and test together.
 @MainActor
 struct WODScoringFeatureTests {
 
@@ -48,8 +51,8 @@ struct WODScoringFeatureTests {
     /// The invariant that no type can enforce: `wodStatus` and `isDNF` are two
     /// sources of truth about the same fact, so a card could claim a WOD was
     /// completed while its own score says the cap cut it short.
-    @Test("A card that did not finish never shows the completed pill")
-    func unfinishedNeverReadsAsCompleted() {
+    @Test("S12, S13 · A card that did not finish never shows the completed pill")
+    func s12_s13_unfinishedNeverReadsAsCompleted() {
         let card = Self.state(
             wodType: .forTime,
             scoreResult: .amrap(rounds: 3, extraReps: 49),
@@ -63,29 +66,29 @@ struct WODScoringFeatureTests {
         #expect(card.statusKind == .pill(.notFinished))
     }
 
-    @Test("A capped For Time offers the choice while it is still editable")
-    func cappedForTimeOffersTheSegment() {
+    @Test("S11 · A capped For Time offers the choice while it is still editable")
+    func s11_cappedForTimeOffersTheSegment() {
         let card = Self.state(wodType: .forTime, capMinutes: 12)
         #expect(card.statusKind == .segment(.completed))
     }
 
-    @Test("Formats that carry no verdict show no control at all")
-    func formatsWithoutAVerdict() {
+    @Test("S1, S5, S17, S20 · Formats that carry no verdict show no control at all")
+    func s1_s5_s17_s20_formatsWithoutAVerdict() {
         for wodType in [ExerciseWorkoutType.strength, .olympicWeightlifting, .amrap, .intervals] {
             #expect(Self.state(wodType: wodType, wasScored: true).statusKind == nil, "\(wodType)")
         }
     }
 
-    @Test("An untouched card shows no verdict until something is entered")
-    func emptyCardShowsNoVerdict() {
+    @Test("S7 · An untouched card shows no verdict until something is entered")
+    func s7_emptyCardShowsNoVerdict() {
         #expect(Self.state(wodType: .emom).statusKind == nil)
         #expect(Self.state(wodType: .emom, wasScored: true).statusKind == .pill(.completed))
     }
 
     // MARK: - Done
 
-    @Test("Lifting scores the heaviest load across the block")
-    func liftingScoresTheHeaviestLoad() async {
+    @Test("S1 · Lifting scores the heaviest load across the block")
+    func s1_liftingScoresTheHeaviestLoad() async {
         let store = TestStore(
             initialState: Self.state(
                 wodType: .strength,
@@ -103,8 +106,76 @@ struct WODScoringFeatureTests {
         }
     }
 
-    @Test("A timed block scores the clock")
-    func timedBlockScoresTheClock() async {
+    /// A block of bodyweight sets has no load, yet the reps typed are a result to keep.
+    @Test("S4, S6 · Bodyweight sets finish as entered, with no load to score")
+    func s4_s6_bodyweightSetsFinishWithoutALoad() async {
+        let store = TestStore(
+            initialState: Self.state(
+                wodType: .strength,
+                exercises: [
+                    ExerciseLogInput(
+                        exerciseType: .handstandPushUps,
+                        sets: (0..<5).map { _ in SetEntry(reps: 5) }
+                    )
+                ]
+            )
+        ) {
+            WODScoringFeature()
+        }
+
+        await store.send(.view(.doneTapped)) {
+            $0.phase = .entered
+        }
+    }
+
+    /// A block whose only entry is a "max" total is still a result, not an empty card.
+    @Test("S2 · A lone max total finishes the card as entered")
+    func s2_loneMaxTotalFinishesAsEntered() async {
+        let store = TestStore(
+            initialState: Self.state(
+                wodType: .strength,
+                exercises: [
+                    ExerciseLogInput(exerciseType: .handstandPushUps, maxEffortUnit: .reps, actualReps: "12")
+                ]
+            )
+        ) {
+            WODScoringFeature()
+        }
+
+        await store.send(.view(.doneTapped)) {
+            $0.phase = .entered
+        }
+    }
+
+    /// Strict Press: five HSPU sets and five loaded sets in one block, scored by the bar.
+    @Test("S2 · A strength block with bodyweight and loaded lifts scores the loaded one")
+    func s2_mixedStrengthBlockScoresTheLoadedLift() async {
+        let store = TestStore(
+            initialState: Self.state(
+                wodType: .strength,
+                exercises: [
+                    ExerciseLogInput(
+                        exerciseType: .handstandPushUps,
+                        sets: (0..<5).map { _ in SetEntry(reps: 5) }
+                    ),
+                    ExerciseLogInput(
+                        exerciseType: .shoulderPress,
+                        sets: (0..<5).map { _ in SetEntry(reps: 5, weight: 30) }
+                    ),
+                ]
+            )
+        ) {
+            WODScoringFeature()
+        }
+
+        await store.send(.view(.doneTapped)) {
+            $0.result.scoreResult = .forLoad(weight: 30)
+            $0.phase = .entered
+        }
+    }
+
+    @Test("S11 · A timed block scores the clock")
+    func s11_timedBlockScoresTheClock() async {
         var initial = Self.state(wodType: .forTime, capMinutes: 12)
         initial.draftMinutes = 9
         initial.draftSeconds = 30
@@ -117,8 +188,8 @@ struct WODScoringFeatureTests {
         }
     }
 
-    @Test("An AMRAP scores rounds plus loose reps")
-    func amrapScoresRoundsAndReps() async {
+    @Test("S17 · An AMRAP scores rounds plus loose reps")
+    func s17_amrapScoresRoundsAndReps() async {
         var initial = Self.state(wodType: .amrap, capMinutes: 20)
         initial.dnfRounds = 5
         initial.dnfExtraReps = 3
@@ -133,8 +204,8 @@ struct WODScoringFeatureTests {
 
     /// The headline is the sum of the per-movement fields, whatever unit each
     /// field was stored in — the team board ranks both formats by total reps.
-    @Test("EMOM and Tabata score the sum of the movement totals")
-    func totalPerMovementSumsTheFields() async {
+    @Test("S7, S9 · EMOM and Tabata score the sum of the movement totals")
+    func s7_s9_totalPerMovementSumsTheFields() async {
         let store = TestStore(
             initialState: Self.state(
                 wodType: .emom,
@@ -153,8 +224,8 @@ struct WODScoringFeatureTests {
         }
     }
 
-    @Test("Mobility carries no load and no clock — done means done")
-    func confirmationJustCompletes() async {
+    @Test("S19, S20 · Mobility carries no load and no clock — done means done")
+    func s19_s20_confirmationJustCompletes() async {
         let store = TestStore(initialState: Self.state(wodType: .mobility)) {
             WODScoringFeature()
         }
@@ -168,8 +239,8 @@ struct WODScoringFeatureTests {
 
     /// The gate lives at the entrance of the reducer rather than in each case, so
     /// this pins that a card built read-only ignores everything the view could send.
-    @Test("A read-only card ignores every action the view can send")
-    func readOnlyCardIgnoresEverything() async {
+    @Test("All scenarios · A read-only card ignores every action the view can send")
+    func all_readOnlyCardIgnoresEverything() async {
         let store = TestStore(
             initialState: Self.state(wodType: .forTime, capMinutes: 12, isReadOnly: true, wasScored: true)
         ) {
@@ -228,14 +299,14 @@ struct WODScoringFeatureTests {
         return store
     }
 
-    @Test("A fitness run offers the choice even without a cap")
-    func fitnessRunOffersTheSegmentWithoutACap() {
+    @Test("S15 · A fitness run offers the choice even without a cap")
+    func s15_fitnessRunOffersTheSegmentWithoutACap() {
         #expect(Self.fitnessRunState().statusKind == .segment(.completed))
         #expect(Self.state(wodType: .forTime).statusKind == nil)
     }
 
-    @Test("A fitness run counts its stations and never offers all of them as unfinished")
-    func fitnessRunCountsStations() async {
+    @Test("S15 · A fitness run counts its stations and never offers all of them as unfinished")
+    func s15_fitnessRunCountsStations() async {
         let store = Self.fitnessRunStore()
         #expect(store.state.runRowIndex == 0)
         #expect(store.state.stationCount == 3)
@@ -246,8 +317,8 @@ struct WODScoringFeatureTests {
     }
 
     /// Counting from zero would empty every row on the flip, typed values included.
-    @Test("The flip to unfinished starts one station short and keeps what was typed")
-    func flipStartsOneStationShort() async {
+    @Test("S15 · The flip to unfinished starts one station short and keeps what was typed")
+    func s15_flipStartsOneStationShort() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.updateExerciseWeight(exerciseIndex: 2, text: "130")))
@@ -261,8 +332,8 @@ struct WODScoringFeatureTests {
         #expect(rows[0].actualReps == ExerciseTarget.meters(2000).compactString)
     }
 
-    @Test("Stopping short empties the stations never reached and counts the runs done")
-    func unfinishedFitnessRunRedrawsTheList() async {
+    @Test("S15 · Stopping short empties the stations never reached and counts the runs done")
+    func s15_unfinishedFitnessRunRedrawsTheList() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.setStatus(.notFinished)))
@@ -277,8 +348,8 @@ struct WODScoringFeatureTests {
         #expect(rows[3].actualReps == nil)
     }
 
-    @Test("Work on the interrupted station is stored in its own unit and earns its run")
-    func partialStationKeepsItsUnit() async {
+    @Test("S15 · Work on the interrupted station is stored in its own unit and earns its run")
+    func s15_partialStationKeepsItsUnit() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.setStatus(.notFinished)))
@@ -292,8 +363,8 @@ struct WODScoringFeatureTests {
         #expect(rows[3].actualReps == nil)
     }
 
-    @Test("Moving the counter takes the partial work with the station it belonged to")
-    func movingTheCounterDropsThePartial() async {
+    @Test("S15 · Moving the counter takes the partial work with the station it belonged to")
+    func s15_movingTheCounterDropsThePartial() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.setStatus(.notFinished)))
@@ -310,8 +381,8 @@ struct WODScoringFeatureTests {
         #expect(rows[0].actualReps == ExerciseTarget.meters(2000).compactString)
     }
 
-    @Test("Back to completed restores the plan and keeps what the athlete typed")
-    func completedRestoresTheList() async {
+    @Test("S15 · Back to completed restores the plan and keeps what the athlete typed")
+    func s15_completedRestoresTheList() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.updateExerciseWeight(exerciseIndex: 2, text: "130")))
@@ -327,8 +398,8 @@ struct WODScoringFeatureTests {
         #expect(rows[3].actualWeight == 6)
     }
 
-    @Test("An unfinished fitness run scores stations plus the partial work")
-    func unfinishedFitnessRunScore() async {
+    @Test("S15 · An unfinished fitness run scores stations plus the partial work")
+    func s15_unfinishedFitnessRunScore() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.setStatus(.notFinished)))
@@ -343,8 +414,8 @@ struct WODScoringFeatureTests {
 
     /// The stations are done once each; the flat-round arithmetic of a capped For Time
     /// would multiply their targets by the counter.
-    @Test("A fitness run never multiplies a station by the counter")
-    func fitnessRunDoesNotMultiplyStations() async {
+    @Test("S15 · A fitness run never multiplies a station by the counter")
+    func s15_fitnessRunDoesNotMultiplyStations() async {
         let store = Self.fitnessRunStore()
 
         await store.send(.view(.setStatus(.notFinished)))
@@ -378,8 +449,8 @@ struct WODScoringFeatureTests {
         return store
     }
 
-    @Test("An open ladder writes every movement's reps from the two counters")
-    func openLadderCountsFromTheCounters() async {
+    @Test("S16 · An open ladder writes every movement's reps from the two counters")
+    func s16_openLadderCountsFromTheCounters() async {
         let store = Self.openLadderStore()
 
         await store.send(.view(.updateRounds(8)))
@@ -394,8 +465,8 @@ struct WODScoringFeatureTests {
         #expect(store.state.openLadderShares[2] == .init(whole: 36, partial: 0))
     }
 
-    @Test("Loose reps stop one short of a whole round")
-    func openLadderCapsLooseReps() async {
+    @Test("S16 · Loose reps stop one short of a whole round")
+    func s16_openLadderCapsLooseReps() async {
         let store = Self.openLadderStore()
 
         await store.send(.view(.updateRounds(8)))
@@ -408,8 +479,8 @@ struct WODScoringFeatureTests {
         #expect(store.state.result.exercises.map(\.actualReps) == ["6", "6", "5"])
     }
 
-    @Test("An open ladder scores rounds plus loose reps like any AMRAP")
-    func openLadderScore() async {
+    @Test("S16 · An open ladder scores rounds plus loose reps like any AMRAP")
+    func s16_openLadderScore() async {
         let store = Self.openLadderStore()
 
         await store.send(.view(.updateRounds(8)))
@@ -420,12 +491,82 @@ struct WODScoringFeatureTests {
         #expect(!store.state.isDNF)
     }
 
-    @Test("A ladder that climbs by two counts its own rungs")
-    func openLadderWithAStep() {
+    @Test("S16 · A ladder that climbs by two counts its own rungs")
+    func s16_openLadderWithAStep() {
         let ladder = OpenLadderPlan(writtenRungs: [2, 4, 6])
         #expect(ladder == OpenLadderPlan(firstRung: 2, step: 2))
         #expect(ladder?.rungs(count: 4) == [2, 4, 6, 8])
         #expect(ladder?.summary == "2-4-6-8-10-12…")
         #expect(OpenLadderPlan(writtenRungs: []) == nil)
+    }
+
+    @Test("S12 · A lone movement counts its own reps and shows no rounds tile")
+    func s12_loneMovementHasNoRoundsTile() {
+        var state = Self.state(
+            wodType: .forTime,
+            exercises: [ExerciseLogInput(exerciseType: .burpees, category: .mixed, target: .reps(100), plannedReps: "100")],
+            capMinutes: 10
+        )
+        state.wodStatus = .notFinished
+        state.dnfExtraReps = 72
+
+        let counters = state.counters
+        #expect(!counters.showsRounds)
+        #expect(counters.reps == 72)
+        #expect(counters.repsTotal == 100)
+        #expect(counters.movementName == state.result.exercises[0].displayName)
+    }
+
+    @Test("S13 · Several movements keep the rounds tile")
+    func s13_severalMovementsKeepTheRoundsTile() {
+        var state = Self.state(
+            wodType: .forTime,
+            exercises: [
+                ExerciseLogInput(exerciseType: .burpees, category: .mixed, target: .reps(20), plannedReps: "20"),
+                ExerciseLogInput(exerciseType: .pullUps, category: .gymnastics, target: .reps(10), plannedReps: "10"),
+            ],
+            capMinutes: 10
+        )
+        state.wodStatus = .notFinished
+
+        #expect(state.counters.showsRounds)
+    }
+
+    @Test("S12 · Back to Completed restores the planned reps an unfinished attempt had lowered")
+    func s12_completedRestoresPlannedReps() async {
+        var initial = Self.state(
+            wodType: .forTime,
+            exercises: [ExerciseLogInput(exerciseType: .burpees, category: .mixed, target: .reps(100), plannedReps: "100", actualReps: "72")],
+            capMinutes: 10
+        )
+        initial.wodStatus = .notFinished
+        initial.phase = .editing
+        let store = TestStore(initialState: initial) { WODScoringFeature() }
+
+        await store.send(.view(.setStatus(.completed))) {
+            $0.wodStatus = .completed
+            $0.result.exercises[0].actualReps = "100"
+        }
+    }
+
+    @Test("S6 · A distance set stores metres and leaves its reps at zero")
+    func s6_distanceSetStoresMetres() async {
+        var initial = Self.state(
+            wodType: .strength,
+            exercises: [
+                ExerciseLogInput(
+                    exerciseType: .running,
+                    category: .cardio,
+                    target: .meters(200),
+                    sets: [SetEntry(reps: 0, meters: 200)]
+                ),
+            ]
+        )
+        initial.phase = .editing
+        let store = TestStore(initialState: initial) { WODScoringFeature() }
+
+        await store.send(.view(.updateSetReps(exerciseIndex: 0, setIndex: 0, text: "150"))) {
+            $0.result.exercises[0].sets?[0].meters = 150
+        }
     }
 }
