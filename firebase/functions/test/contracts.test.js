@@ -253,6 +253,12 @@ test("prompt contract: a qualifier that does not change the movement stays out o
   }
 });
 
+test("prompt contract: a slash between two movements is Rx and scaled, a trailing plus is one more max set", () => {
+  for (const phrase of ['"15 BMU / 30 pull-up"', "are the board's Rx and its scaled version, never two movements of the round", 'A trailing "+" after a list of sets', "one more set after the written ones: maxEffort true", "Never one repScheme mixing the rungs of different movements", "Burpees follow rungs of their own, so they carry them as sets"]) {
+    assert.ok(boardPrompt.rules.includes(phrase), `missing phrase: ${phrase}`);
+  }
+});
+
 test("prompt contract: no worked example teaches a name the catalog cannot match", () => {
   assert.ok(!/name "[^"]*\b(alternating|strict|shuttle)\b[^"]*"/.test(boardPrompt.rules), "an example names a movement with a qualifier");
 });
