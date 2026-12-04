@@ -54,7 +54,7 @@ const movement = object(
   [
     "rawName", "name", "segment", "targetValue", "targetUnit", "targetValueWomen",
     "repRangeMax", "perSide", "maxEffort", "sets", "loads", "restAfterSetSec",
-    "alternatives",
+    "alternatives", "complexParts",
   ],
   {
     rawName: string("Exactly as written on the board; equal to name for a movement added in a plan correction"),
@@ -70,6 +70,7 @@ const movement = object(
     loads: array(load, "Loads printed after the movement: 24/16 → one rx tier; Rx 24/16, Rx+ 28/20 → two tiers; a single load → tier single. Empty when the load sits in sets[]"),
     restAfterSetSec: integer("'rest 90 s between sets' → 90; 0 otherwise"),
     alternatives: array(string("Alternative movement"), "'row or run' → [\"running\"]; empty otherwise"),
+    complexParts: array(string("Movement of a bar complex, normalised"), "Only when the board names what a bar complex is made of: 'Bar complex: power clean + front squat + push press' → the three names in order, and name is 'bar complex'. Empty otherwise"),
   }
 );
 

@@ -173,7 +173,7 @@ test("schema contract: warm-up builder requires blockFirst", () => {
 });
 
 test("schema contract: a scanned movement and section carry the fields the app decodes", () => {
-  for (const key of ["targetValue", "targetUnit", "targetValueWomen", "perSide", "sets", "loads", "alternatives"]) {
+  for (const key of ["targetValue", "targetUnit", "targetValueWomen", "perSide", "sets", "loads", "alternatives", "complexParts"]) {
     assert.ok(movement(boardSchema).required.includes(key), key);
   }
   for (const key of ["format", "repScheme", "repSchemeContinues", "runBeforeEachMeters", "kind", "uncertain"]) {

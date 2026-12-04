@@ -16,6 +16,7 @@ const movement = (overrides = {}) => ({
   loads: [],
   restAfterSetSec: 0,
   alternatives: [],
+  complexParts: [],
   ...overrides,
 });
 
