@@ -176,6 +176,7 @@ extension WorkoutResultsFeature.State {
                     capMinutes: workout?.timeCap,
                     rounds: workout?.rounds,
                     repScheme: workout?.repScheme,
+                    movementLadders: workout.map(Self.movementLadders(of:)) ?? [:],
                     fitnessRun: workout?.fitnessRun,
                     openLadder: workout?.openLadder,
                     wasScored: wasScored
@@ -183,6 +184,28 @@ extension WorkoutResultsFeature.State {
             }
         )
         return state
+    }
+
+    /// Rows whose planned rungs differ from the block's ladder ("45-36-27" under "15-12-9"), by row.
+    ///
+    /// Only a ladder as long as the block's counts: a shorter or longer list of sets is a set scheme, not rungs.
+    private static func movementLadders(of workout: WorkoutSessionNew) -> [Int: [Int]] {
+        guard let blockLadder = workout.repScheme, !blockLadder.isEmpty else { return [:] }
+        var ladders: [Int: [Int]] = [:]
+        // A complex spans one result row per part, so the row index runs ahead of the plan's index.
+        var rowIndex = 0
+        for exercise in workout.exercises {
+            let rowCount = exercise.isComplex ? exercise.complexParts?.count ?? 1 : 1
+            defer { rowIndex += rowCount }
+            guard let sets = exercise.plannedSets, sets.count == blockLadder.count,
+                  sets.allSatisfy({ ($0.unit ?? .reps) == .reps && !$0.isMaxEffort })
+            else { continue }
+            let rungs = sets.map(\.reps)
+            if rungs != blockLadder {
+                for offset in 0..<rowCount { ladders[rowIndex + offset] = rungs }
+            }
+        }
+        return ladders
     }
 
     /// Read-only cards for ActivityDetails (type/cap derived from the saved result).
@@ -209,6 +232,37 @@ extension WorkoutResultsFeature.State {
         )
     }
 
+    /// The result rows of one planned exercise: itself, or one row per part of a bar complex.
+    ///
+    /// Every part carries the unit's count and load, so each is stored, and counted in statistics, as its own movement.
+    private static func rows(of exercise: ExerciseSession, from row: ExerciseLogInput) -> [ExerciseLogInput] {
+        guard let parts = exercise.complexParts, !parts.isEmpty else { return [row] }
+        let group = UUID()
+        return parts.map { part in
+            var partRow = row
+            partRow.id = UUID()
+            partRow.complexGroup = group
+            partRow.exerciseType = part
+            partRow.category = part.category
+            partRow.unmatchedName = nil
+            partRow.equipment = nil
+            partRow.equipmentSelection = nil
+            return partRow
+        }
+    }
+
+    /// Reps, calories and metres in the plan are work to do; seconds and "max" are not.
+    private static func plansCountedWork(_ exercise: ExerciseSession) -> Bool {
+        guard exercise.maxEffortCountUnit == nil else { return false }
+        if let sets = exercise.plannedSets, !sets.isEmpty {
+            return sets.allSatisfy { ($0.unit ?? .reps) == .reps && !$0.isMaxEffort }
+        }
+        switch exercise.target {
+        case .reps?, .calories?, .meters?: return true
+        default: return false
+        }
+    }
+
     /// Fresh, empty results mapped from the plan (moved from SummaryFeature.setTrainingSession).
     private static func freshResults(from workouts: [WorkoutSessionNew]) -> [WorkoutSessionResult] {
         return workouts.map { workout -> WorkoutSessionResult in
@@ -218,7 +272,7 @@ extension WorkoutResultsFeature.State {
                 && !workout.exercises.isEmpty
                 && maxEffortUnits.count == workout.exercises.count
                 && Set(maxEffortUnits).count == 1
-            let exercises = workout.exercises.map { exercise in
+            let exercises = workout.exercises.flatMap { exercise -> [ExerciseLogInput] in
                 // Strength → structured plannedSets (reps×weight). Mobility → per-set
                 // rows too, but reps-only and never round-derived. Everything else
                 // (For Time / AMRAP / EMOM / Tabata) → one value field per exercise.
@@ -236,6 +290,9 @@ extension WorkoutResultsFeature.State {
                     // Rounds become rows rather than a factor — the pattern that keeps
                     // what is stored equal to what was done.
                     guard let rounds = workout.rounds else { return nil }
+                    if case let .meters(distance)? = exercise.target {
+                        return (0..<rounds).map { _ in SetEntry(reps: 0, meters: distance) }
+                    }
                     let reps: Int
                     if case let .reps(r) = exercise.target { reps = r } else { reps = 0 }
                     return (0..<rounds).map { _ in SetEntry(reps: reps) }
@@ -247,9 +304,9 @@ extension WorkoutResultsFeature.State {
 
                 // What is stored is always the whole block's work, so a round-based
                 // target is multiplied out here instead of surviving as a factor.
-                // Tabata totals, ladders and set tables are already whole; an AMRAP's
-                // rounds are unknown until the athlete scores them, and the score
-                // writes the reps then.
+                // Tabata totals, ladders and set tables are already whole, except an EMOM's
+                // sets, which are one visit; an AMRAP's rounds are unknown until the athlete
+                // scores them, and the score writes the reps then.
                 let repeatsRounds = workout.type.multipliesTargetByRounds && exercise.plannedSets == nil
                 let repeats = (repeatsRounds ? (workout.rounds ?? 1) : 1) * (exercise.perSide ? 2 : 1)
                 let plannedTotal = exercise.target.map { $0.with(count: $0.count * repeats) }
@@ -262,11 +319,12 @@ extension WorkoutResultsFeature.State {
                         let total = sets
                             .filter { ($0.unit ?? .reps) == .reps && !$0.isMaxEffort }
                             .reduce(0) { $0 + $1.reps }
-                        return total > 0 ? String(total) : nil
+                        let visits = workout.type == .emom ? (workout.rounds ?? 1) : 1
+                        return total > 0 ? String(total * visits) : nil
                     }
                 let repsLabel = plannedTotal?.compactString ?? ladderTotal
 
-                return ExerciseLogInput(
+                let row = ExerciseLogInput(
                     exerciseType: exercise.type,
                     equipment: exercise.equipment,
                     equipmentSelection: exercise.equipmentSelection,
@@ -277,13 +335,15 @@ extension WorkoutResultsFeature.State {
                     plannedReps: repsLabel,
                     plannedWeight: weight,
                     actualWeight: sets == nil ? weight : nil,
-                    // A block scored by totals starts empty: its plan holds an interval,
-                    // not a rep count, so there is nothing truthful to prefill.
-                    actualReps: sets == nil && workout.type.scoreEntryKind != .totalPerMovement
+                    // A block scored by totals starts empty unless the plan counts the movement
+                    // itself: an interval or an unnamed count leaves nothing truthful to prefill.
+                    actualReps: sets == nil
+                        && (workout.type.scoreEntryKind != .totalPerMovement || Self.plansCountedWork(exercise))
                         ? repsLabel
                         : nil,
                     sets: sets
                 )
+                return Self.rows(of: exercise, from: row)
             }
             return WorkoutSessionResult(
                 name: workout.name,

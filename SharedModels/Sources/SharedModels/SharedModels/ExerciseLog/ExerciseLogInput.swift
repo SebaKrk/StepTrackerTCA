@@ -62,6 +62,9 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
     /// Derived from `exerciseType.category` when matched, `nil` when unmatched.
     public var category: MovementCategory?
 
+    /// Rows of one bar complex share this id so the card can show them as one unit; `nil` for a plain movement.
+    public var complexGroup: UUID?
+
     // MARK: - Planned (read-only snapshot from ExerciseSession)
 
     /// Target from the training plan — defines the unit and value (reps, meters, calories, etc.).
@@ -119,6 +122,7 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
         equipmentSelection: ExerciseEquipmentSelection? = nil,
         unmatchedName: String? = nil,
         category: MovementCategory? = nil,
+        complexGroup: UUID? = nil,
         target: ExerciseTarget? = nil,
         maxEffortUnit: SetUnit? = nil,
         plannedReps: String? = nil,
@@ -136,6 +140,7 @@ public struct ExerciseLogInput: Equatable, Codable, Sendable, Identifiable {
         self.equipmentSelection = equipmentSelection
         self.unmatchedName = unmatchedName
         self.category = category
+        self.complexGroup = complexGroup
         self.target = target
         self.maxEffortUnit = maxEffortUnit
         self.plannedReps = plannedReps
@@ -208,5 +213,17 @@ extension ExerciseLogInput {
             return effectiveEquipment.impliesLoad
         }
         return exerciseType?.requiresWeight ?? false
+    }
+
+    /// Whether the sets of this movement are distances ("200 m shuttle run"), not repetitions.
+    public var setsCountMeters: Bool {
+        if case .meters? = target { return true }
+        return false
+    }
+
+    /// Whether a set table of this movement shows the kg column.
+    /// A movement the catalog does not know keeps the column, so a load is never hidden by a guess.
+    public var offersWeightInSets: Bool {
+        exerciseType == nil || exerciseType == .unknown || requiresWeight
     }
 }

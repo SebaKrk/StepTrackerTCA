@@ -477,7 +477,7 @@ struct ScannedBoardDecodingTests {
     /// Required keys of a movement in `boardSchema.js`.
     private static let schemaMovementKeys: Set<String> = [
         "rawName", "name", "segment", "targetValue", "targetUnit", "targetValueWomen", "repRangeMax", "perSide",
-        "maxEffort", "sets", "loads", "restAfterSetSec", "alternatives",
+        "maxEffort", "sets", "loads", "restAfterSetSec", "alternatives", "complexParts",
     ]
 
     /// Required keys of a set in `boardSchema.js`.

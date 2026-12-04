@@ -18,6 +18,7 @@ const runMovement = (meters) => ({
   loads: [],
   restAfterSetSec: 0,
   alternatives: [],
+  complexParts: [],
 });
 
 /** Format names as a board writes them, for a block put back into text. */

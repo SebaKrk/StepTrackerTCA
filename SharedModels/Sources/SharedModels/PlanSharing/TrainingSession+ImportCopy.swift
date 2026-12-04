@@ -46,7 +46,8 @@ extension TrainingSession {
                             isMaxEffort: exercise.isMaxEffort,
                             maxEffortUnit: exercise.maxEffortUnit,
                             segment: exercise.segment,
-                            loadTiers: exercise.loadTiers
+                            loadTiers: exercise.loadTiers,
+                            complexParts: exercise.complexParts
                         )
                     },
                     interval: workout.interval,

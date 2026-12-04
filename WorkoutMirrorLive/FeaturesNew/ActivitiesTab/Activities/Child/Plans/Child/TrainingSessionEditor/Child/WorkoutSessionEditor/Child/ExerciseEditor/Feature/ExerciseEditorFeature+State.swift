@@ -48,7 +48,13 @@ extension ExerciseEditorFeature {
 
         // MARK: - Computed
 
+        /// The exercise is a bar complex: a unit of several movements.
+        var isComplex: Bool {
+            draft.complexParts != nil
+        }
+
         var isSaveDisabled: Bool {
+            if draft.complexParts?.isEmpty == true { return true }
             if draft.type == .unknown {
                 return draft.customName?.trimmingCharacters(in: .whitespaces).isEmpty ?? true
             }

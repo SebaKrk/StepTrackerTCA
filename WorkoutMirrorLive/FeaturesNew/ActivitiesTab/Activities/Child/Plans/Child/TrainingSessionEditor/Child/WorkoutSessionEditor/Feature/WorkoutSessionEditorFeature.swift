@@ -85,6 +85,12 @@ struct WorkoutSessionEditorFeature {
                 state.draft.exercises.remove(atOffsets: offsets)
                 return .none
 
+            case .view(.exerciseDuplicated(let index)):
+                guard state.draft.exercises.indices.contains(index) else { return .none }
+                let copy = ExerciseSession(draft: ExerciseSessionDraft(exercise: state.draft.exercises[index]))
+                state.draft.exercises.insert(copy, at: index + 1)
+                return .none
+
             case .destination(.presented(.exerciseEditor(.delegate(.saved(let exercise))))):
                 if let index = state.draft.exercises.firstIndex(where: { $0.id == exercise.id }) {
                     state.draft.exercises[index] = exercise

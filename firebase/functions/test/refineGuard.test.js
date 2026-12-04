@@ -23,6 +23,7 @@ const movement = (name, targetValue, targetUnit = "reps", extra = {}) => ({
   loads: [],
   restAfterSetSec: 0,
   alternatives: [],
+  complexParts: [],
   ...extra,
 });
 

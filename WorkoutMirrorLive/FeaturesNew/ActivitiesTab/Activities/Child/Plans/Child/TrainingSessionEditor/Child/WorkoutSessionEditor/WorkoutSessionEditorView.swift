@@ -352,6 +352,11 @@ struct WorkoutSessionEditorView: View {
                                     Label("Move down", systemImage: "arrow.down")
                                 }
                             }
+                            Button {
+                                send(.exerciseDuplicated(index))
+                            } label: {
+                                Label("Duplicate", systemImage: "plus.square.on.square")
+                            }
                             Button(role: .destructive) {
                                 send(.exerciseDeleted(IndexSet(integer: index)))
                             } label: {
@@ -406,6 +411,11 @@ struct WorkoutSessionEditorView: View {
                     .font(.subheadline)
                     .fontWeight(.medium)
                     .foregroundStyle(.primary)
+                if let partsLine = exercise.complexPartsLine {
+                    Text(partsLine)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 if let info = exercise.info, !info.isEmpty {
                     Text(info)
                         .font(.caption)

@@ -65,7 +65,7 @@ public enum ScanReviewValidator {
                 let finding = { (kind: ScanFindingKind) in
                     ScanFinding(kind: kind, blockId: block.id, exerciseId: exercise.id, blockName: block.name, exerciseName: exercise.displayName)
                 }
-                if exercise.type == .unknown {
+                if exercise.type == .unknown, !exercise.isComplex {
                     findings.append(finding(.unknownMovement(rawName: exercise.customName ?? "")))
                 }
                 if let weight = exercise.weight {

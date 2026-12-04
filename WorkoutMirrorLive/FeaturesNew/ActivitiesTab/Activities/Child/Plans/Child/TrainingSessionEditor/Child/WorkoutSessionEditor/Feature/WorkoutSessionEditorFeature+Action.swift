@@ -36,6 +36,8 @@ extension WorkoutSessionEditorFeature {
             case exerciseMoved(from: IndexSet, to: Int)
             /// User deleted exercises via swipe.
             case exerciseDeleted(IndexSet)
+            /// User chose Duplicate in an exercise's context menu.
+            case exerciseDuplicated(Int)
         }
 
         // MARK: - Alert

@@ -42,6 +42,11 @@ struct ExerciseEditorView: View {
         ) { store in
             ExercisePickerView(store: store)
         }
+        .navigationDestination(
+            item: $store.scope(state: \.destination?.partPicker, action: \.destination.partPicker)
+        ) { store in
+            ExercisePickerView(store: store)
+        }
         .background(
             LinearGradient(
                 colors: [store.color.opacity(0.25), .clear],
@@ -69,20 +74,42 @@ struct ExerciseEditorView: View {
     private var exerciseGroupBox: some View {
         GroupBox {
             VStack(spacing: 0) {
-                exerciseTypeRow
-                if store.draft.type.supportsEquipmentSelection {
-                    Divider().padding(.leading)
-                    equipmentSelectionRow
-                }
-                if store.draft.type == .unknown {
-                    Divider().padding(.leading)
-                    customNameRow
+                if store.isComplex {
+                    complexPartsRows
+                } else {
+                    singleMovementRows
                 }
             }
+            .animation(.default, value: store.draft.complexParts)
         } label: {
-            groupBoxHeader("Exercise")
+            groupBoxHeader("Exercise", toggleTitle: "Bar complex", isOn: Binding(
+                get: { store.isComplex },
+                set: { send(.complexToggled($0)) }
+            ))
         }
         .styledGroupBox()
+    }
+
+    @ViewBuilder
+    private var singleMovementRows: some View {
+        exerciseTypeRow
+        if store.draft.type.supportsEquipmentSelection {
+            Divider().padding(.leading)
+            equipmentSelectionRow
+        }
+        if store.draft.type == .unknown {
+            Divider().padding(.leading)
+            customNameRow
+        }
+    }
+
+    @ViewBuilder
+    private var complexPartsRows: some View {
+        ForEach(Array((store.draft.complexParts ?? []).enumerated()), id: \.offset) { index, part in
+            complexPartRow(part, index: index)
+            Divider().padding(.leading)
+        }
+        addComplexPartRow
     }
 
     private var exerciseTypeRow: some View {
@@ -161,6 +188,27 @@ struct ExerciseEditorView: View {
             if selection == store.equipmentSelectionForPicker {
                 Image(systemName: "checkmark")
             }
+        }
+    }
+
+    private func complexPartRow(_ part: ExerciseType, index: Int) -> some View {
+        editorRow {
+            Text(part.displayName)
+            Spacer()
+            Button { send(.removeComplexPart(index: index)) } label: {
+                Image(systemName: "minus.circle.fill").foregroundStyle(.red.opacity(0.7))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var addComplexPartRow: some View {
+        editorRow {
+            Button { send(.addComplexPartTapped) } label: {
+                Label("Add movement", systemImage: "plus.circle.fill")
+            }
+            .tint(store.color)
+            Spacer()
         }
     }
 
@@ -384,6 +432,26 @@ struct ExerciseEditorView: View {
                 .font(.headline)
                 .foregroundStyle(.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            Divider()
+        }
+    }
+
+    /// A header whose switch is named, for a switch that does not clear the section like Target's.
+    private func groupBoxHeader(_ title: String, toggleTitle: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
+        VStack(spacing: 4) {
+            HStack {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Spacer()
+                Text(toggleTitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Toggle("", isOn: isOn)
+                    .labelsHidden()
+                    .tint(store.color)
+                    .fixedSize()
+            }
             Divider()
         }
     }

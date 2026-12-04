@@ -63,11 +63,28 @@ extension ScannedSection {
         format == .none || movements.isEmpty ? nil : toWorkoutSessionNew()
     }
 
+    /// A board writes a bar complex's load once; a repeat of the same complex in the block carries it too.
+    private static func carryingComplexLoad(_ exercises: [ExerciseSession]) -> [ExerciseSession] {
+        var loaded: [[ExerciseType]: ExerciseSession] = [:]
+        return exercises.map { exercise in
+            guard let parts = exercise.complexParts else { return exercise }
+            if exercise.weight != nil || exercise.loadTiers != nil {
+                loaded[parts] = exercise
+                return exercise
+            }
+            guard let source = loaded[parts] else { return exercise }
+            var draft = ExerciseSessionDraft(exercise: exercise)
+            draft.weight = source.weight
+            draft.loadTiers = source.loadTiers
+            return ExerciseSession(id: exercise.id, draft: draft)
+        }
+    }
+
     fileprivate func toWorkoutSessionNew() -> WorkoutSessionNew {
         // An open ladder has no last rung to expand into sets; the score writes the reps instead.
         let openLadder = repSchemeContinues ? OpenLadderPlan(writtenRungs: repScheme) : nil
         let closedLadder = openLadder == nil ? repScheme : []
-        let exercises = movements.map { $0.toExerciseSession(repScheme: closedLadder) }
+        let exercises = Self.carryingComplexLoad(movements.map { $0.toExerciseSession(repScheme: closedLadder) })
         let type = workoutType(firstExercise: exercises.first)
         let cap = timeCapMin > 0
             ? ScannedBoard.minutes(timeCapMin)
@@ -150,15 +167,20 @@ extension ScannedMovement {
     fileprivate func toExerciseSession(repScheme: [Int]) -> ExerciseSession {
         let resolved = ExerciseType.resolve(rawName: name.isEmpty ? rawName : name)
         #if DEBUG
-        if resolved.type == .unknown {
+        if resolved.type == .unknown, complexParts.isEmpty {
             print("⚠️ [BoardMapper] Unknown exercise '\(name)' (raw '\(rawName)') → using '.unknown'")
         }
         #endif
         let plannedSets = self.plannedSets(repScheme: repScheme)
+        // A complex with a part the catalog does not know stays an ordinary movement, so no lift is silently lost.
+        let parts = complexParts.map { ExerciseType.resolve(rawName: $0).type }
+        let isComplex = !parts.isEmpty && !parts.contains(.unknown)
         return ExerciseSession(
-            type: resolved.type,
-            equipment: resolved.equipment,
-            customName: resolved.type == .unknown ? (rawName.isEmpty ? name : rawName) : nil,
+            type: isComplex ? .unknown : resolved.type,
+            equipment: isComplex ? nil : resolved.equipment,
+            customName: isComplex
+                ? String(localized: "Bar complex", bundle: .module)
+                : resolved.type == .unknown ? (rawName.isEmpty ? name : rawName) : nil,
             target: plannedSets == nil ? target : nil,
             weight: weightConfiguration,
             info: info,
@@ -167,7 +189,8 @@ extension ScannedMovement {
             isMaxEffort: maxEffort,
             maxEffortUnit: maxEffortUnit,
             segment: segment == .round ? nil : segment,
-            loadTiers: loads.isEmpty ? nil : loads.map { $0.loadTier }
+            loadTiers: loads.isEmpty ? nil : loads.map { $0.loadTier },
+            complexParts: isComplex ? parts : nil
         )
     }
 
