@@ -13,5 +13,7 @@ extension ExerciseEditorFeature {
     enum Destination {
         /// Searchable list for choosing an exercise type.
         case picker(ExercisePickerFeature)
+        /// Searchable list for choosing a movement of a bar complex.
+        case partPicker(ExercisePickerFeature)
     }
 }

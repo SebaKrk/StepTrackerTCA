@@ -30,6 +30,12 @@ extension ExerciseEditorFeature {
             case deleteTapped
             /// User tapped the exercise type row to open the picker.
             case pickExerciseTapped
+            /// User switched "Bar complex": the exercise becomes a unit of several movements, or an ordinary one.
+            case complexToggled(Bool)
+            /// User tapped "Add movement" in a bar complex to open the picker.
+            case addComplexPartTapped
+            /// User removed one movement of the bar complex.
+            case removeComplexPart(index: Int)
             /// User selected how the exercise's equipment should be resolved.
             case equipmentSelectionChanged(ExerciseEquipmentSelection)
             /// User toggled the whole Target section — clears the single target,
