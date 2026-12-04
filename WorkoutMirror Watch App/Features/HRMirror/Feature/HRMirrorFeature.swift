@@ -504,6 +504,12 @@ struct HRMirrorFeature {
                 state.selectedTab = .hr
                 return .none
 
+            case .roomLink(.peerEventReceived(.connected)):
+                // The room took the Watch in: show the workout, whatever page was open. A later reconnect leaves the page alone.
+                guard state.roomLink.phase == .connected else { return .none }
+                state.selectedTab = .hr
+                return .none
+
             case .roomLink:
                 return .none
             }
