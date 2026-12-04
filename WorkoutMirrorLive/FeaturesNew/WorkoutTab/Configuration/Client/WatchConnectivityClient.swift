@@ -39,6 +39,9 @@ public struct WatchConnectivityClient: Sendable {
 
     /// Tells the paired Apple Watch whether workout logs are to be recorded.
     public var publishWorkoutLogRecording: @Sendable (Bool) async -> Void
+
+    /// Tells the paired Apple Watch the athlete's nick, device id and max heart rate, read from where the iPhone keeps them.
+    public var publishAthlete: @Sendable () async -> Void
 }
 
 // MARK: - Dependency Registration
@@ -74,6 +77,40 @@ public enum WatchConnectivityClientKey: DependencyKey {
                 } catch {
                     // Not fatal: the choice is published again on the next launch.
                     Logger.wc.error("publishWorkoutLogRecording failed: \(error.localizedDescription)")
+                }
+            },
+            publishAthlete: {
+                @Dependency(\.userProfileClient) var userProfileClient
+                @Dependency(\.personalDataClient) var personalDataClient
+                @Dependency(\.maxHeartRateClient) var maxHeartRateClient
+                @Dependency(\.defaultAppStorage) var appStorage
+                @Dependency(\.uuid) var uuid
+
+                // A default is never written by itself; saving it once keeps both devices on one id across launches.
+                @Shared(.appStorage("joinLiveClassDeviceID")) var deviceID: String = uuid().uuidString
+                if appStorage.string(forKey: "joinLiveClassDeviceID") == nil {
+                    let generatedDeviceID = deviceID
+                    $deviceID.withLock { $0 = generatedDeviceID }
+                }
+
+                // Same order the join screen resolves the nick in; its random default is never stored, so never sent.
+                let profile = try? await userProfileClient.fetch()
+                let nick = [profile?.nickname, profile?.name, appStorage.string(forKey: "joinLiveClassNick")]
+                    .compactMap { $0 }
+                    .first { !$0.isEmpty }
+
+                // Without an age the iPhone only guesses, so the Watch keeps what it has.
+                var maxHeartRate: Int?
+                if let age = try? await personalDataClient.getAge() {
+                    let sex = (try? await personalDataClient.getBiologicalSex()) ?? .notSet
+                    maxHeartRate = Int(maxHeartRateClient.fromAge(age, sex))
+                }
+
+                do {
+                    try await watchManager.publishAthlete(nick: nick, deviceID: deviceID, maxHeartRate: maxHeartRate)
+                } catch {
+                    // Not fatal: the values are published again on the next launch.
+                    Logger.wc.error("publishAthlete failed: \(error.localizedDescription)")
                 }
             }
         )

@@ -32,9 +32,11 @@ public final class PeerMirrorService {
 
     // MARK: - Sessions
 
+    #if !os(watchOS)
     /// Active iPad host session — tworzy się w `startAdvertising`, drop'owany w `stopAdvertising`.
     /// `nil` = advertising stopped (idle state).
     private var hostSession: PeerMirrorBLEHostSession?
+    #endif
 
     /// Active iPhone peer session — tworzy się w `startBrowsing`, drop'owany w `stopBrowsing`.
     /// `nil` = scanning stopped (idle state).
@@ -70,7 +72,9 @@ public final class PeerMirrorService {
 
     // MARK: - Host (iPad)
 
+    /// Starts the host role; does nothing on watchOS, which cannot be a BLE peripheral.
     public func startAdvertising(displayName: String, sessionToken: UUID) {
+        #if !os(watchOS)
         stopAdvertising()
         hostSession = PeerMirrorBLEHostSession(
             displayName: displayName,
@@ -86,9 +90,12 @@ public final class PeerMirrorService {
                 }
             }
         )
+        #endif
     }
 
+    /// Stops the host role; does nothing on watchOS, which never starts it.
     public func stopAdvertising() {
+        #if !os(watchOS)
         // Cancel wszystkie pending grace timers + emit `.disconnected` dla suspended peerów.
         // Bez tego: timery wciąż lecą po END Class → memory leak, plus late-emit `.disconnected`
         // gdy host już nie aktywny. Plus reducer mógłby pokazywać stale `.reconnecting` kafelki.
@@ -102,6 +109,7 @@ public final class PeerMirrorService {
 
         hostSession?.stop()
         hostSession = nil
+        #endif
     }
 
     // MARK: - Peer (iPhone)
@@ -140,7 +148,9 @@ public final class PeerMirrorService {
     /// Host→peer: per-device recap na koniec zajęć. Deleguje do host session (no-op gdy
     /// nie jesteśmy hostem lub peer nie ma znanego central).
     public func sendRecap(_ payload: ClassRecapPayload, toDeviceID deviceID: UUID) {
+        #if !os(watchOS)
         hostSession?.sendRecap(payload, toDeviceID: deviceID)
+        #endif
     }
 
     // MARK: - Streams (accessory)

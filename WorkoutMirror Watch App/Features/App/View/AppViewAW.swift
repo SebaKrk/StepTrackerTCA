@@ -12,13 +12,14 @@ import SwiftUI
 
 /// Root view of the WorkoutMirror Watch App.
 ///
-/// Displays a waiting state when no workout is active on the paired iPhone,
+/// Shows readiness and the workout start while no workout is active,
 /// and presents `HRMirrorView` full-screen when a workout session starts.
 @ViewAction(for: AppFeatureAW.self)
 struct AppViewAW: View {
 
     // MARK: - Properties
 
+    /// Store of the Watch app's root feature.
     @Bindable var store: StoreOf<AppFeatureAW>
 
     // MARK: - View
@@ -30,10 +31,18 @@ struct AppViewAW: View {
             )
             .tag(IdleTab.readiness)
 
-            waitingTab
-                .tag(IdleTab.waitingForWorkout)
+            startTab
+                .tag(IdleTab.startWorkout)
         }
         .tabViewStyle(.page)
+        // A plain overlay, not a sheet: it must never compete with the workout's full-screen cover.
+        .overlay {
+            if let workoutSetupStore = store.scope(state: \.workoutSetup, action: \.workoutSetup.presented) {
+                WorkoutSetupView(store: workoutSetupStore)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: store.workoutSetup == nil)
         .fullScreenCover(
             item: $store.scope(state: \.hrMirror, action: \.hrMirror)
         ) { hrMirrorStore in
@@ -54,32 +63,38 @@ struct AppViewAW: View {
 
     // MARK: - Subviews
 
-    private var waitingTab: some View {
+    /// Start of a workout on the Watch; scrolls on the smallest cases.
+    private var startTab: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            waitingView
-            versionLabel
+            ScrollView {
+                VStack(spacing: 10) {
+                    startWorkoutButton
+                    versionLabel
+                }
+                .padding(.horizontal, 4)
+            }
         }
     }
 
-    private var waitingView: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "iphone.radiowaves.left.and.right")
-                .font(.system(size: 36))
-                .foregroundStyle(.secondary)
-
-            Text(String(localized: "Waiting for workout…"))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+    /// Opens the workout setup.
+    private var startWorkoutButton: some View {
+        GlassIconButton(
+            systemImage: "figure.run",
+            title: String(localized: "Start workout"),
+            diameter: 72
+        ) {
+            send(.startWorkoutTapped)
         }
+        .padding(.top, 8)
     }
 
+    /// App version and build, for support.
     private var versionLabel: some View {
         Text(versionText)
             .font(.system(size: 9))
             .foregroundStyle(.tertiary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .padding(.top, 4)
     }
 
     private var versionText: String {

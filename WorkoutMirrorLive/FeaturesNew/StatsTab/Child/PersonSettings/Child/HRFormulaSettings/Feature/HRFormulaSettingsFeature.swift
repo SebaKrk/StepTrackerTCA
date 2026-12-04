@@ -27,6 +27,9 @@ struct HRFormulaSettingsFeature {
     @Dependency(\.calendar) var calendar
     @Dependency(\.date.now) var now
 
+    /// Tells the Watch about the athlete's new maximum heart rate.
+    @Dependency(\.watchConnectivityClient) var watchConnectivityClient
+
     // MARK: - State
 
     @ObservableState
@@ -101,8 +104,12 @@ struct HRFormulaSettingsFeature {
                 return .none
 
             case let .view(.formulaSelected(formula)):
+                guard formula != state.selectedFormula else { return .none }
                 state.selectedFormula = formula
-                return .none
+                // The formula changes the max heart rate the Watch works with.
+                return .run { [watchConnectivityClient] _ in
+                    await watchConnectivityClient.publishAthlete()
+                }
             }
         }
     }

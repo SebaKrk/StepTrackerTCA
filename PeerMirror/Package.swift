@@ -7,6 +7,7 @@ let package = Package(
     name: "PeerMirror",
     platforms: [
         .iOS("26.0"),
+        .watchOS("26.0"),
         .tvOS("26.0")
     ],
     products: [

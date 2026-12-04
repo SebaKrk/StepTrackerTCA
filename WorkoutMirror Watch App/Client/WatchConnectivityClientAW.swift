@@ -169,6 +169,7 @@ private final class WatchSession: NSObject, WCSessionDelegate, @unchecked Sendab
             Logger.wc.info("[WatchSession] activated — state=\(stateRaw)")
             // The context is readable only now; it may hold a choice made while the Watch app was closed.
             applyLogRecording(from: session.receivedApplicationContext)
+            WatchAthleteStore.apply(context: session.receivedApplicationContext)
             Task {
                 await WorkoutFileLogger.shared.log("[WC] activated — state=\(stateRaw)")
                 await transferPendingLogs()
@@ -191,6 +192,7 @@ private final class WatchSession: NSObject, WCSessionDelegate, @unchecked Sendab
 
     func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         applyLogRecording(from: applicationContext)
+        WatchAthleteStore.apply(context: applicationContext)
         guard let delivery = decodeDelivery(applicationContext) else { return }
         Logger.wc.info("[WatchSession] received readiness delivery")
         readinessContinuation?.yield(delivery)

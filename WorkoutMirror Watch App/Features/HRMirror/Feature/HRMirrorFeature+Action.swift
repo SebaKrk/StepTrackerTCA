@@ -107,6 +107,11 @@ extension HRMirrorFeature {
             case didFinishSaving
         }
 
+        // MARK: - Child Actions
+
+        /// Delegates to the `RoomLinkFeature` child reducer.
+        case roomLink(RoomLinkFeature.Action)
+
         // MARK: - View Actions
 
         /// Actions triggered directly by view lifecycle events.

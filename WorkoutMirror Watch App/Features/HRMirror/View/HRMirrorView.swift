@@ -42,6 +42,10 @@ struct HRMirrorView: View {
             send(.onAppear)
         }
         .toolbar(.hidden)
+        // Below the workout's own overlays: saving, summary and warnings always win.
+        .overlay {
+            roomLinkOverlay
+        }
         // System presentations hung on the paged TabView are broken on watchOS 26:
         // an alert traps a UIKit layout assertion, a sheet renders but receives no
         // touches on device. The warning is a plain overlay like saving/summary.
@@ -68,6 +72,29 @@ struct HRMirrorView: View {
         .animation(.easeInOut(duration: 0.3), value: store.isLowBatteryWarningPresented)
         .animation(.easeInOut(duration: 0.3), value: store.isPauseReminderPresented)
         .animation(.easeInOut(duration: 0.3), value: store.isCountingDown)
+    }
+
+    // MARK: - Room Link
+
+    /// Code entry and refused-code question; a view of its own so room changes never redraw this one.
+    private var roomLinkOverlay: some View {
+        RoomLinkOverlayView(
+            store: store.scope(state: \.roomLink, action: \.roomLink)
+        )
+    }
+
+    /// State of the link to the room, shown only when a class was joined.
+    private var roomStateBadge: some View {
+        RoomStateBadge(
+            store: store.scope(state: \.roomLink, action: \.roomLink)
+        )
+    }
+
+    /// Joins a class mid-workout, or leaves the one that is on.
+    private var joinOrLeaveClassButton: some View {
+        JoinOrLeaveClassButton(
+            store: store.scope(state: \.roomLink, action: \.roomLink)
+        )
     }
 
     // MARK: - Low Battery Overlay
@@ -240,7 +267,7 @@ struct HRMirrorView: View {
     private var controlsTab: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            HStack(spacing: 12) {
+            HStack(alignment: .top, spacing: 6) {
                 VStack {
                     pauseResumeButton
                     pauseResumeLabel
@@ -249,6 +276,7 @@ struct HRMirrorView: View {
                     stopButton
                     stopButtonLabel
                 }
+                joinOrLeaveClassButton
             }
         }
     }
@@ -261,12 +289,12 @@ struct HRMirrorView: View {
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
-        .controlSize(.large)
+        .controlSize(.regular)
     }
 
     private var pauseResumeIcon: some View {
         Image(systemName: store.isPaused ? "play.fill" : "pause.fill")
-            .font(.system(size: 26, weight: .semibold))
+            .font(.system(size: 20, weight: .semibold))
     }
 
     private var pauseResumeLabel: some View {
@@ -283,7 +311,7 @@ struct HRMirrorView: View {
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
-        .controlSize(.large)
+        .controlSize(.regular)
         .simultaneousGesture(
             LongPressGesture(minimumDuration: 1.5)
                 .onEnded { _ in
@@ -295,7 +323,7 @@ struct HRMirrorView: View {
 
     private var stopButtonIcon: some View {
         Image(systemName: "stop.fill")
-            .font(.system(size: 26, weight: .semibold))
+            .font(.system(size: 20, weight: .semibold))
             .foregroundStyle(.red)
     }
 
@@ -334,7 +362,11 @@ struct HRMirrorView: View {
         VStack(spacing: 4) {
             Spacer()
             heartRateView
-            zoneLabel
+            // Zero spacing, so the layout is untouched while no class is joined.
+            VStack(spacing: 0) {
+                zoneLabel
+                roomStateBadge
+            }
             Spacer()
             elapsedTimeView
             Spacer()

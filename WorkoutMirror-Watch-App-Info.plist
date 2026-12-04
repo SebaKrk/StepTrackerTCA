@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>The Watch sends your heart rate to the coach's screen during a class.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>During an outdoor workout your location is used to measure speed and distance and to record the route shown in the summary.</string>
 	<key>UIBackgroundModes</key>

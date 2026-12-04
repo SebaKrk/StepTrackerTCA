@@ -528,7 +528,8 @@ private let previewWatchClient = WatchConnectivityClient(
     stopWatchConnectivity: {},
     sendWorkoutEvent: { _ in },
     incomingEventStream: { AsyncStream { $0.finish() } },
-    publishWorkoutLogRecording: { _ in }
+    publishWorkoutLogRecording: { _ in },
+    publishAthlete: {}
 )
 
 // PersonalDataClient defensively — `makeCalculationForSession` uses it, but in the preview

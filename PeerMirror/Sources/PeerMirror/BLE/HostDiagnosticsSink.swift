@@ -5,6 +5,7 @@
 //  Created by Sebastian Ściuba
 //
 
+#if !os(watchOS)
 import Foundation
 import SharedModels
 import os
@@ -37,3 +38,4 @@ public enum HostDiagnosticsSink {
         receiver.handle(line(), Date())
     }
 }
+#endif

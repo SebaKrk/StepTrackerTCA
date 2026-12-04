@@ -52,6 +52,9 @@ extension AppFeatureAW {
             /// Called when the user switches the idle screen tab.
             case idleTabChanged(IdleTab)
 
+            /// Called when the user taps Start workout on the idle screen.
+            case startWorkoutTapped
+
         }
 
         // MARK: - Child Actions
@@ -61,6 +64,9 @@ extension AppFeatureAW {
 
         /// Delegates to `ReadinessFeature` child reducer.
         case readiness(ReadinessFeature.Action)
+
+        /// Delegates to the presented `WorkoutSetupFeature`.
+        case workoutSetup(PresentationAction<WorkoutSetupFeature.Action>)
 
     }
 

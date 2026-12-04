@@ -78,3 +78,12 @@ public enum WatchWorkoutEvent: Codable, Sendable, Equatable {
     /// unreachable), iPhone falls back to HealthKit polling after a timeout.
     case workoutSaved(workoutUUID: UUID)
 }
+
+extension WatchWorkoutEvent {
+
+    /// Whether the event only carries a new maximum heart rate, which any workout may take.
+    public var isMaxHeartRateUpdate: Bool {
+        if case .maxHRUpdated = self { return true }
+        return false
+    }
+}

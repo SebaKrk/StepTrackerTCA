@@ -132,6 +132,12 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
 
         do {
             let data = try JSONEncoder().encode(payload)
+            let writeLimit = peripheral.maximumWriteValueLength(for: .withoutResponse)
+            guard data.count <= writeLimit else {
+                // A write above the link's limit never reaches the host; log it instead of failing silently.
+                noteSkippedSend(reason: "payload of \(data.count) B is over the link's limit of \(writeLimit) B")
+                return
+            }
             noteSendAfterSkips()
             let isQueueFull = !peripheral.canSendWriteWithoutResponse
             noteWriteQueue(isFull: isQueueFull)

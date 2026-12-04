@@ -138,5 +138,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         Logger.wc.info("AppDelegate — WatchConnectivity activated on app launch")
         // Repeated on every launch, so a Watch app installed after the choice still learns it.
         await watchConnectivityClient.publishWorkoutLogRecording(WorkoutLogStore.isRecordingEnabled)
+        // Repeated on every launch, so a birthday or a Watch app installed later is picked up.
+        await watchConnectivityClient.publishAthlete()
     }
 }
