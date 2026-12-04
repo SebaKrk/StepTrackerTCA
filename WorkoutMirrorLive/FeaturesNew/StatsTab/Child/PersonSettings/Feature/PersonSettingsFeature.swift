@@ -19,6 +19,10 @@ struct PersonSettingsFeature {
     @Dependency(\.personalDataClient) var personalDataClient
     @Dependency(\.maxHeartRateClient) var maxHeartRateClient
     @Dependency(\.userProfileClient) var userProfileClient
+
+    /// Tells the Watch when the athlete's details change.
+    @Dependency(\.watchConnectivityClient) var watchConnectivityClient
+
     @Dependency(\.dismiss) var dismiss
     
     // MARK: - Reducer
@@ -118,7 +122,13 @@ struct PersonSettingsFeature {
 
             case .destination(.presented(.editProfile(.delegate(.profileSaved)))):
                 state.destination = nil
-                return .send(.fetchUserProfile)
+                return .merge(
+                    .send(.fetchUserProfile),
+                    // The nick may have changed, and the Watch joins a class under it.
+                    .run { [watchConnectivityClient] _ in
+                        await watchConnectivityClient.publishAthlete()
+                    }
+                )
 
             case .destination(_):
                 return .none

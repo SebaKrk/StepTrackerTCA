@@ -244,6 +244,12 @@ struct AppTabNewFeature {
                     .send(.persistClassRecap(workoutId))
                 )
 
+            case .onboarding(.presented(.saveFinished(true))):
+                // Onboarding has just stored the first nick, and the Watch joins a class under it.
+                return .run { [watchConnectivityClient] _ in
+                    await watchConnectivityClient.publishAthlete()
+                }
+
             case .destination:
                 return .none
 

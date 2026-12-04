@@ -210,6 +210,8 @@ extension SessionFeature {
                     let maxHR = Int(maxHeartRateClient.fromAge(age, sex))
                     await WorkoutFileLogger.shared.log("[MaxHR] computed: \(maxHR) (age=\(age), sex=\(String(describing: sex)))")
                     await send(.setMaxHR(maxHR))
+                    // Health access may have been granted since launch; a no-op when nothing changed.
+                    await watchConnectivityClient.publishAthlete()
                 }
 
             case let .setMaxHR(value):

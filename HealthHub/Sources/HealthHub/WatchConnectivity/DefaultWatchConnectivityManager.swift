@@ -362,6 +362,30 @@ public final class DefaultWatchConnectivityManager: NSObject, WatchConnectivityM
         Logger.wc.info("publishWorkoutLogRecording → \(isEnabled), verbose \(WorkoutLogStore.isVerboseEnabled)")
     }
 
+    /// Tells the paired Watch who the athlete is, so a workout started there can join a class on its own.
+    ///
+    /// - Throws: `WatchConnectivityError.sessionNotActivated` if the session is not active.
+    public func publishAthlete(nick: String?, deviceID: String?, maxHeartRate: Int?) async throws {
+        guard let session, session.activationState == .activated else {
+            Logger.wc.error("publishAthlete: session not activated")
+            throw WatchConnectivityError.sessionNotActivated
+        }
+        guard session.isPaired, session.isWatchAppInstalled else { return }
+
+        let sent = session.applicationContext
+        let isNickSent = nick == nil || sent[WatchContextKey.athleteNick] as? String == nick
+        let isDeviceIDSent = deviceID == nil || sent[WatchContextKey.athleteDeviceID] as? String == deviceID
+        let isMaxHeartRateSent = maxHeartRate == nil || sent[WatchContextKey.athleteMaxHeartRate] as? Int == maxHeartRate
+        guard !(isNickSent && isDeviceIDSent && isMaxHeartRateSent) else { return }
+
+        try updateContext(of: session) { context in
+            if let nick { context[WatchContextKey.athleteNick] = nick }
+            if let deviceID { context[WatchContextKey.athleteDeviceID] = deviceID }
+            if let maxHeartRate { context[WatchContextKey.athleteMaxHeartRate] = maxHeartRate }
+        }
+        Logger.wc.info("publishAthlete → nick \(nick != nil), deviceID \(deviceID != nil), maxHR \(maxHeartRate ?? 0)")
+    }
+
     /// Changes keys in the context already sent; a bare update would drop every other key.
     private func updateContext(
         of session: WCSession,
