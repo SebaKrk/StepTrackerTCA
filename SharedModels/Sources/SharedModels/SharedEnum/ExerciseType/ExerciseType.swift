@@ -125,6 +125,8 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     case goodMorning
     case plateRaise
     case landmineAntiRotation
+    case landminePress
+    case landmineRow
     case sideBend
     case facePull
 
@@ -271,6 +273,8 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
         case .facePull: return "Face Pull"
         case .plateRaise: return "Plate Raise"
         case .landmineAntiRotation: return "Landmine Anti-Rotation"
+        case .landminePress: return "Landmine Press"
+        case .landmineRow: return "Landmine Row"
         case .boxStepUps: return "Box Step-ups"
         case .boxStepOvers: return "Box Step-overs"
         case .overheadCarry: return "Overhead Carry"
@@ -518,6 +522,10 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
             return ["plate raise", "plate raises", "plate front raise", "front raise", "front raises"]
         case .landmineAntiRotation:
             return ["landmine anti-rotation", "landmine anti rotation", "landmine rotation", "landmine rotations", "landmine twist", "landmine twists"]
+        case .landminePress:
+            return ["landmine press", "landmine presses", "single arm landmine press", "one arm landmine press", "landmine shoulder press"]
+        case .landmineRow:
+            return ["landmine row", "landmine rows", "single arm landmine row", "one arm landmine row"]
         case .boxStepUps:
             return ["box step-ups", "box step ups", "box step-up", "box step up", "step-ups", "step ups"]
         case .boxStepOvers:
@@ -605,7 +613,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
         switch self {
         case .deadlift, .backSquat, .frontSquat, .benchPress, .floorPress, .shoulderPress, .overheadSquat,
              .romanianDeadlift, .bentOverRow, .gobletSquat, .bulgarianSplitSquat,
-             .gluteBridge, .tricepsExtension, .plateRaise, .landmineAntiRotation, .bicepCurl,
+             .gluteBridge, .tricepsExtension, .plateRaise, .landmineAntiRotation, .landminePress, .landmineRow, .bicepCurl,
              .goodMorning, .sideBend, .facePull:
             return .strength
         case .snatch, .cleanAndJerk, .squatClean, .powerClean, .powerSnatch, .hangPowerClean, .hangPowerSnatch,
@@ -680,7 +688,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
              .splitJerk, .thrusters, .sumoDeadliftHighPull, .shoulderToOverhead,
              .deadlift, .backSquat, .frontSquat, .benchPress, .floorPress,
              .shoulderPress, .overheadSquat, .romanianDeadlift, .bentOverRow,
-             .snatchBalance, .goodMorning:
+             .snatchBalance, .goodMorning, .landminePress, .landmineRow:
             return .barbell
 
         case .kettlebellSwing, .kettlebellClean, .kettlebellSnatch, .kettlebellPushPress,
@@ -713,7 +721,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     /// re-runs when its stored version is lower — same contract as the
     /// effort-points weights version: results frozen in the database are only
     /// recomputed through an explicit, versioned pass.
-    public static let catalogVersion = 11
+    public static let catalogVersion = 12
 
     // MARK: Name normalisation
 
