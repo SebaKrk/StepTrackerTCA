@@ -741,13 +741,17 @@ struct WODScoringFeature {
 
             case let .view(.updateExerciseReps(exerciseIndex, text)):
                 guard state.result.exercises.indices.contains(exerciseIndex) else { return .none }
-                state.result.exercises[exerciseIndex].actualReps = text.isEmpty ? nil : text
+                for row in state.result.exercises.rowIndices(sharingGroupWith: exerciseIndex) {
+                    state.result.exercises[row].actualReps = text.isEmpty ? nil : text
+                }
                 return .none
 
             case let .view(.updateExerciseWeight(exerciseIndex, text)):
                 guard state.result.exercises.indices.contains(exerciseIndex) else { return .none }
-                state.result.exercises[exerciseIndex].actualWeight
-                    = Double(text.replacingOccurrences(of: ",", with: "."))
+                let weight = Double(text.replacingOccurrences(of: ",", with: "."))
+                for row in state.result.exercises.rowIndices(sharingGroupWith: exerciseIndex) {
+                    state.result.exercises[row].actualWeight = weight
+                }
                 return .none
 
             case .view(.addNoteTapped):
@@ -887,5 +891,14 @@ struct WODScoringFeature {
             state.result.exercises[index].actualReps = state.result.exercises[index].target
                 .map { $0.with(count: total).compactString }
         }
+    }
+}
+
+private extension [ExerciseLogInput] {
+
+    /// The row itself, plus every row of the same bar complex: one entry fills them all.
+    func rowIndices(sharingGroupWith index: Int) -> [Int] {
+        guard let group = self[index].complexGroup else { return [index] }
+        return indices.filter { self[$0].complexGroup == group }
     }
 }

@@ -104,7 +104,11 @@ struct InlineResultEditor: View {
         // Read once: the set is rebuilt on every access, and the rows below are a loop.
         let derivedReps = store.derivedRepsIndices
         ForEach(Array(store.result.exercises.enumerated()), id: \.element.id) { index, exercise in
-            if let sets = exercise.sets, !sets.isEmpty {
+            if let group = exercise.complexGroup {
+                if index == 0 || store.result.exercises[index - 1].complexGroup != group {
+                    complexExerciseRow(index: index, group: group)
+                }
+            } else if let sets = exercise.sets, !sets.isEmpty {
                 setBasedExercise(index: index, exercise: exercise, sets: sets)
             } else {
                 simpleExerciseRow(
@@ -426,6 +430,37 @@ struct InlineResultEditor: View {
                 onReps: { setIndex, text in send(.updateSetReps(exerciseIndex: index, setIndex: setIndex, text: text)) },
                 onWeight: { setIndex, text in send(.updateSetWeight(exerciseIndex: index, setIndex: setIndex, text: text)) }
             )
+        }
+    }
+
+    /// A bar complex is entered once: its reps and load fill every part row behind the scenes.
+    private func complexExerciseRow(index: Int, group: UUID) -> some View {
+        let exercise = store.result.exercises[index]
+        let parts = store.result.exercises[index...].prefix { $0.complexGroup == group }
+        return HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 1) {
+                complexName(parts: Array(parts))
+                planLabel(exercise)
+            }
+            Spacer(minLength: 8)
+            actualValueField(index: index, exercise: exercise)
+            if sectionTakesWeight {
+                weightColumn(index: index, exercise: exercise)
+            }
+        }
+    }
+
+    private func complexName(parts: [ExerciseLogInput]) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(String(localized: "Bar complex", bundle: .main))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(theme.ink)
+            Text(parts.map(\.displayName).joined(separator: " · "))
+                .font(.system(size: 11))
+                .foregroundStyle(theme.inkTertiary)
+            if let caption = parts[0].equipmentCaption {
+                equipmentLabel(caption, symbol: parts[0].equipmentSymbol)
+            }
         }
     }
 

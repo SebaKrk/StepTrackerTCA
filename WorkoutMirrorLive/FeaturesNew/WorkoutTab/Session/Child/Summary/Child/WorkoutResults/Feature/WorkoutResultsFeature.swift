@@ -237,9 +237,11 @@ extension WorkoutResultsFeature.State {
     /// Every part carries the unit's count and load, so each is stored, and counted in statistics, as its own movement.
     private static func rows(of exercise: ExerciseSession, from row: ExerciseLogInput) -> [ExerciseLogInput] {
         guard let parts = exercise.complexParts, !parts.isEmpty else { return [row] }
+        let group = UUID()
         return parts.map { part in
             var partRow = row
             partRow.id = UUID()
+            partRow.complexGroup = group
             partRow.exerciseType = part
             partRow.category = part.category
             partRow.unmatchedName = nil

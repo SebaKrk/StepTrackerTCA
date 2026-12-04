@@ -63,11 +63,28 @@ extension ScannedSection {
         format == .none || movements.isEmpty ? nil : toWorkoutSessionNew()
     }
 
+    /// A board writes a bar complex's load once; a repeat of the same complex in the block carries it too.
+    private static func carryingComplexLoad(_ exercises: [ExerciseSession]) -> [ExerciseSession] {
+        var loaded: [[ExerciseType]: ExerciseSession] = [:]
+        return exercises.map { exercise in
+            guard let parts = exercise.complexParts else { return exercise }
+            if exercise.weight != nil || exercise.loadTiers != nil {
+                loaded[parts] = exercise
+                return exercise
+            }
+            guard let source = loaded[parts] else { return exercise }
+            var draft = ExerciseSessionDraft(exercise: exercise)
+            draft.weight = source.weight
+            draft.loadTiers = source.loadTiers
+            return ExerciseSession(id: exercise.id, draft: draft)
+        }
+    }
+
     fileprivate func toWorkoutSessionNew() -> WorkoutSessionNew {
         // An open ladder has no last rung to expand into sets; the score writes the reps instead.
         let openLadder = repSchemeContinues ? OpenLadderPlan(writtenRungs: repScheme) : nil
         let closedLadder = openLadder == nil ? repScheme : []
-        let exercises = movements.map { $0.toExerciseSession(repScheme: closedLadder) }
+        let exercises = Self.carryingComplexLoad(movements.map { $0.toExerciseSession(repScheme: closedLadder) })
         let type = workoutType(firstExercise: exercises.first)
         let cap = timeCapMin > 0
             ? ScannedBoard.minutes(timeCapMin)

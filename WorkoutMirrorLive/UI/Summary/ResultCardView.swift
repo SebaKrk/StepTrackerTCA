@@ -278,6 +278,14 @@ struct ResultCardView: View {
                 items.append(.limit(text: String(localized: "limit \(store.capMinutes ?? 0):00", bundle: .main)))
             }
             let isMuted = index >= cutoff
+            if let group = exercise.complexGroup {
+                let isFirstOfGroup = index == 0 || exercises[index - 1].complexGroup != group || index == cutoff
+                if isFirstOfGroup {
+                    let parts = exercises[index...].prefix { $0.complexGroup == group }.prefix(max(cutoff - index, 1))
+                    items.append(.exercise(complexRow(parts: Array(parts), withValues: withValues, isMuted: isMuted)))
+                }
+                continue
+            }
             items.append(
                 .exercise(
                     .init(
@@ -293,6 +301,22 @@ struct ResultCardView: View {
             )
         }
         return items
+    }
+
+    /// One row for a bar complex: its parts under the name, the load and implement once.
+    private func complexRow(parts: [ExerciseLogInput], withValues: Bool, isMuted: Bool) -> ExerciseList.Row {
+        let first = parts[0]
+        let partsLine = parts.map(\.displayName).joined(separator: " · ")
+        let load = first.plannedWeight.map { "\($0.roundedWeightText) kg" }
+        return .init(
+            repPrefix: repPrefix(first.plannedReps),
+            name: String(localized: "Bar complex", bundle: .main),
+            scaling: [partsLine, load].compactMap { $0 }.joined(separator: " · "),
+            equipment: first.equipmentCaption,
+            equipmentSymbol: first.equipmentSymbol,
+            actual: withValues && !isMuted ? actual(for: first) : .none,
+            isMuted: withValues ? isMuted : false
+        )
     }
 
     private func actual(for exercise: ExerciseLogInput) -> ExerciseList.Actual {
@@ -1454,6 +1478,44 @@ private func previewCard(_ state: WODScoringFeature.State) -> some View {
                 card.draftMinutes = 9
                 return card
             }())
+        }
+        .padding(16)
+    }
+    .background(SummaryTheme.background)
+}
+
+/// Scenario 21 (board: DU, bar complex, T2B, bar complex, T2B, bar complex, DU)
+/// Card 1: before entering, Card 2: after Gotowe. Each complex is one row, its parts under the name
+#Preview("S21 · Bar complex · jeden wiersz na kompleks, części pod nazwą") {
+    func complex(reps: String, group: UUID) -> [ExerciseLogInput] {
+        [ExerciseType.powerClean, .frontSquat, .pushPress, .thrusters].map {
+            ExerciseLogInput(exerciseType: $0, category: $0.category, complexGroup: group, plannedReps: reps, plannedWeight: 40)
+        }
+    }
+    func card(index: Int, phase: WODScoringFeature.CardPhase) -> WODScoringFeature.State {
+        var state = WODScoringFeature.State(
+            wodIndex: index,
+            result: WorkoutSessionResult(
+                name: "WOD 1",
+                description: "FOR TIME",
+                exercises: [ExerciseLogInput(exerciseType: .doubleUnders, category: .cardio, plannedReps: "100")]
+                    + complex(reps: "7", group: UUID())
+                    + [ExerciseLogInput(exerciseType: .toesToBar, category: .gymnastics, plannedReps: "25")]
+                    + complex(reps: "7", group: UUID())
+                    + [ExerciseLogInput(exerciseType: .toesToBar, category: .gymnastics, plannedReps: "25")]
+                    + complex(reps: "7", group: UUID())
+                    + [ExerciseLogInput(exerciseType: .doubleUnders, category: .cardio, plannedReps: "100")]
+            ),
+            wodType: .forTime,
+            capMinutes: 16
+        )
+        state.phase = phase
+        return state
+    }
+    return ScrollView {
+        VStack(spacing: 12) {
+            previewCard(card(index: 0, phase: .empty))
+            previewCard(card(index: 1, phase: .entered))
         }
         .padding(16)
     }
