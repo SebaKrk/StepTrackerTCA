@@ -352,6 +352,11 @@ struct WorkoutSessionEditorView: View {
                                     Label("Move down", systemImage: "arrow.down")
                                 }
                             }
+                            Button {
+                                send(.exerciseDuplicated(index))
+                            } label: {
+                                Label("Duplicate", systemImage: "plus.square.on.square")
+                            }
                             Button(role: .destructive) {
                                 send(.exerciseDeleted(IndexSet(integer: index)))
                             } label: {
