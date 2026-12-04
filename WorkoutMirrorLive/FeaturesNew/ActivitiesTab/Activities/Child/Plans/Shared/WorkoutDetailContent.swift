@@ -319,6 +319,12 @@ struct WorkoutDetailContent: View {
                     }
                 }
 
+                if let partsLine = exercise.complexPartsLine {
+                    Text(partsLine)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 if let tiers = exercise.loadTiers, !tiers.isEmpty {
                     Text(tiersDescription(tiers))
                         .font(.caption)

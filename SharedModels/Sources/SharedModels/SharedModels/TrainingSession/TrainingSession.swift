@@ -367,6 +367,12 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
         complexParts?.isEmpty == false
     }
 
+    /// The parts of a bar complex in order, as one line ("Power Clean · Front Squat"); `nil` for an ordinary movement.
+    public var complexPartsLine: String? {
+        guard let parts = complexParts, !parts.isEmpty else { return nil }
+        return parts.map(\.displayName).joined(separator: " · ")
+    }
+
     /// Display name - uses customName for .unknown exercises, otherwise the catalog
     /// name with the implement spelled out when it is not the movement's usual one.
     public var displayName: String {

@@ -192,12 +192,18 @@ extension WorkoutResultsFeature.State {
     private static func movementLadders(of workout: WorkoutSessionNew) -> [Int: [Int]] {
         guard let blockLadder = workout.repScheme, !blockLadder.isEmpty else { return [:] }
         var ladders: [Int: [Int]] = [:]
-        for (index, exercise) in workout.exercises.enumerated() {
+        // A complex spans one result row per part, so the row index runs ahead of the plan's index.
+        var rowIndex = 0
+        for exercise in workout.exercises {
+            let rowCount = exercise.isComplex ? exercise.complexParts?.count ?? 1 : 1
+            defer { rowIndex += rowCount }
             guard let sets = exercise.plannedSets, sets.count == blockLadder.count,
                   sets.allSatisfy({ ($0.unit ?? .reps) == .reps && !$0.isMaxEffort })
             else { continue }
             let rungs = sets.map(\.reps)
-            if rungs != blockLadder { ladders[index] = rungs }
+            if rungs != blockLadder {
+                for offset in 0..<rowCount { ladders[rowIndex + offset] = rungs }
+            }
         }
         return ladders
     }
@@ -226,6 +232,23 @@ extension WorkoutResultsFeature.State {
         )
     }
 
+    /// The result rows of one planned exercise: itself, or one row per part of a bar complex.
+    ///
+    /// Every part carries the unit's count and load, so each is stored, and counted in statistics, as its own movement.
+    private static func rows(of exercise: ExerciseSession, from row: ExerciseLogInput) -> [ExerciseLogInput] {
+        guard let parts = exercise.complexParts, !parts.isEmpty else { return [row] }
+        return parts.map { part in
+            var partRow = row
+            partRow.id = UUID()
+            partRow.exerciseType = part
+            partRow.category = part.category
+            partRow.unmatchedName = nil
+            partRow.equipment = nil
+            partRow.equipmentSelection = nil
+            return partRow
+        }
+    }
+
     /// Reps, calories and metres in the plan are work to do; seconds and "max" are not.
     private static func plansCountedWork(_ exercise: ExerciseSession) -> Bool {
         guard exercise.maxEffortCountUnit == nil else { return false }
@@ -247,7 +270,7 @@ extension WorkoutResultsFeature.State {
                 && !workout.exercises.isEmpty
                 && maxEffortUnits.count == workout.exercises.count
                 && Set(maxEffortUnits).count == 1
-            let exercises = workout.exercises.map { exercise in
+            let exercises = workout.exercises.flatMap { exercise -> [ExerciseLogInput] in
                 // Strength → structured plannedSets (reps×weight). Mobility → per-set
                 // rows too, but reps-only and never round-derived. Everything else
                 // (For Time / AMRAP / EMOM / Tabata) → one value field per exercise.
@@ -299,7 +322,7 @@ extension WorkoutResultsFeature.State {
                     }
                 let repsLabel = plannedTotal?.compactString ?? ladderTotal
 
-                return ExerciseLogInput(
+                let row = ExerciseLogInput(
                     exerciseType: exercise.type,
                     equipment: exercise.equipment,
                     equipmentSelection: exercise.equipmentSelection,
@@ -318,6 +341,7 @@ extension WorkoutResultsFeature.State {
                         : nil,
                     sets: sets
                 )
+                return Self.rows(of: exercise, from: row)
             }
             return WorkoutSessionResult(
                 name: workout.name,
