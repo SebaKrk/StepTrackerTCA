@@ -41,15 +41,21 @@ public struct SetEntry: Identifiable, Equatable, Codable, Sendable {
     /// Weight used in this set (kg). `nil` for bodyweight sets.
     public var weight: Double?
 
+    /// Distance covered in this set. Set only for a distance movement, whose `reps` stays 0
+    /// so a run never counts as repetitions in volume and records.
+    public var meters: Int?
+
     // MARK: - Init
 
     public init(
         id: UUID = UUID(),
         reps: Int = 0,
-        weight: Double? = nil
+        weight: Double? = nil,
+        meters: Int? = nil
     ) {
         self.id = id
         self.reps = reps
         self.weight = weight
+        self.meters = meters
     }
 }

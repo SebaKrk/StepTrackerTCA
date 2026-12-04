@@ -209,4 +209,16 @@ extension ExerciseLogInput {
         }
         return exerciseType?.requiresWeight ?? false
     }
+
+    /// Whether the sets of this movement are distances ("200 m shuttle run"), not repetitions.
+    public var setsCountMeters: Bool {
+        if case .meters? = target { return true }
+        return false
+    }
+
+    /// Whether a set table of this movement shows the kg column.
+    /// A movement the catalog does not know keeps the column, so a load is never hidden by a guess.
+    public var offersWeightInSets: Bool {
+        exerciseType == nil || exerciseType == .unknown || requiresWeight
+    }
 }
