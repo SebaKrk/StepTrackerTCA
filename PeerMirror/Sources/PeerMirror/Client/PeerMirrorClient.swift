@@ -37,6 +37,9 @@ public struct PeerMirrorClient: Sendable {
     /// na koniec zajęć. No-op gdy peer nie ma znanego central (rozłączony/wyszedł).
     public var sendRecap: @Sendable (_ payload: ClassRecapPayload, _ deviceID: UUID) async -> Void
 
+    /// Host only: takes one peer out of the class — it is told the class is over and its tile goes away.
+    public var removePeer: @Sendable (_ deviceID: UUID) async -> Void
+
     /// Returns fresh multicast `AsyncStream<HRSamplePayload>` — każdy subscriber dostaje swój stream.
     /// Cleanup przez `onTermination` gdy effect anuluje TCA (view re-mount, stop, itp).
     public var samplesStream: @Sendable () async -> AsyncStream<HRSamplePayload>
@@ -53,6 +56,7 @@ public struct PeerMirrorClient: Sendable {
         stopBrowsing: @escaping @Sendable () async -> Void,
         send: @escaping @Sendable (_ payload: HRSamplePayload) async -> Void,
         sendRecap: @escaping @Sendable (_ payload: ClassRecapPayload, _ deviceID: UUID) async -> Void,
+        removePeer: @escaping @Sendable (_ deviceID: UUID) async -> Void,
         samplesStream: @escaping @Sendable () async -> AsyncStream<HRSamplePayload>,
         peerEventsStream: @escaping @Sendable () async -> AsyncStream<PeerEvent>
     ) {
@@ -62,6 +66,7 @@ public struct PeerMirrorClient: Sendable {
         self.stopBrowsing = stopBrowsing
         self.send = send
         self.sendRecap = sendRecap
+        self.removePeer = removePeer
         self.samplesStream = samplesStream
         self.peerEventsStream = peerEventsStream
     }
@@ -95,6 +100,9 @@ extension PeerMirrorClient: DependencyKey {
             sendRecap: { payload, deviceID in
                 await service.sendRecap(payload, toDeviceID: deviceID)
             },
+            removePeer: { deviceID in
+                await service.removePeer(deviceID: deviceID)
+            },
             samplesStream: {
                 await service.samplesStream()
             },
@@ -111,6 +119,7 @@ extension PeerMirrorClient: DependencyKey {
         stopBrowsing: unimplemented("PeerMirrorClient.stopBrowsing"),
         send: unimplemented("PeerMirrorClient.send"),
         sendRecap: unimplemented("PeerMirrorClient.sendRecap"),
+        removePeer: unimplemented("PeerMirrorClient.removePeer"),
         samplesStream: unimplemented("PeerMirrorClient.samplesStream", placeholder: AsyncStream { _ in }),
         peerEventsStream: unimplemented("PeerMirrorClient.peerEventsStream", placeholder: AsyncStream { _ in })
     )

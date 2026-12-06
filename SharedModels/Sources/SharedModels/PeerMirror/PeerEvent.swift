@@ -41,6 +41,8 @@ public enum PeerEvent: Sendable, Equatable {
         case graceExpired
         /// Host ended the class / stopped advertising.
         case hostTeardown
+        /// Host only: the trainer took this one peer out of the class.
+        case removedByHost
         /// Peer-side (iPhone) only: the BLE link to the host dropped.
         case connectionLost
     }

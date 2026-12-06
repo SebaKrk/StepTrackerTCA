@@ -102,6 +102,12 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
     /// re-sent oldest-first from `peripheralManagerIsReady(toUpdateSubscribers:)`.
     var pendingRecapNotifies: [(data: Data, central: CBCentral)] = []
 
+    /// Peers the trainer took out of the class; their writes are refused until their link closes.
+    private var removedDeviceIDs: Set<UUID> = []
+
+    /// `central.identifier` → `deviceID` of removed peers that were told so, to clear the refusal once that link closes.
+    private var removedCentrals: [UUID: UUID] = [:]
+
     /// Rejected writes per reason since the host started; unless verbose logs are on, only the first and every 50th is written.
     private var rejectedWriteCounts: [String: Int] = [:]
 
@@ -176,7 +182,22 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         centralToDevice.removeAll()
         centralObjects.removeAll()
         pendingRecapNotifies.removeAll()
+        removedDeviceIDs.removeAll()
+        removedCentrals.removeAll()
         Self.logger.info("Host stopped")
+    }
+
+    /// Takes one peer out of the class: tells it the class is over and refuses its later writes.
+    func removePeer(deviceID: UUID) {
+        removedDeviceIDs.insert(deviceID)
+        let central = centralObjects.removeValue(forKey: deviceID)
+        // Only a registered peer has a live link; one out of range learns it on its next write.
+        if let info = connectedCentrals.removeValue(forKey: deviceID) {
+            centralToDevice.removeValue(forKey: info.centralIdentifier)
+            if let central { notifyClassEnded(to: central, removedDeviceID: deviceID) }
+        }
+        HostDiagnosticsSink.write("removed by the trainer: deviceID=\(deviceID.uuidString.prefix(8))")
+        onPeerEvent(.disconnected(deviceID: deviceID, reason: .removedByHost))
     }
 
     /// Broadcast "class ended" sentinel byte (0xFF) do wszystkich subskrybowanych centrals
@@ -321,6 +342,12 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
     ) {
         guard characteristic.uuid == BLEServiceConstants.hrStreamCharacteristicUUID else { return }
         let identifier = central.identifier
+        // The removed peer closed its link, so it may join again with a fresh scan or code.
+        if let removedDeviceID = removedCentrals.removeValue(forKey: identifier) {
+            removedDeviceIDs.remove(removedDeviceID)
+            HostDiagnosticsSink.write("removed peer closed its link: deviceID=\(removedDeviceID.uuidString.prefix(8))")
+            return
+        }
         // Delegate daje nam tylko BLE-level `central.identifier` — używamy reverse lookup
         // żeby znaleźć `deviceID` i wyciągnąć właściwy wpis z `connectedCentrals`.
         guard let deviceID = centralToDevice.removeValue(forKey: identifier),
@@ -363,6 +390,13 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
 
             let identifier = request.central.identifier
             let deviceID = payload.deviceID
+
+            // A removed peer that still writes missed the signal or came back in range: tell it again, take nothing.
+            if removedDeviceIDs.contains(deviceID) {
+                if !payload.endOfClass { notifyClassEnded(to: request.central, removedDeviceID: deviceID) }
+                noteRejectedWrite(kind: "removed by the trainer", detail: "deviceID=\(deviceID.uuidString.prefix(8))")
+                continue
+            }
 
             // Graceful disconnect: peer wysłał goodbye payload (Leave tap lub workout end
             // z HK). Skip grace period — emit `.disconnected` natychmiast, usuń peer state.
@@ -424,6 +458,13 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             onSample(payload)
         }
         // writeWithoutResponse nie wymaga `respond(to:withResult:)`.
+    }
+
+    /// Tells one removed peer the class is over for it: the `0xFF` byte every build already understands.
+    private func notifyClassEnded(to central: CBCentral, removedDeviceID deviceID: UUID) {
+        removedCentrals[central.identifier] = deviceID
+        // Not parked when the queue is full: the peer's next refused write sends it again.
+        _ = peripheralManager.updateValue(Data([0xFF]), for: hrCharacteristic, onSubscribedCentrals: [central])
     }
 
     /// Tells one peer its session token or join code was refused: a single `0xFD` byte on `hrCharacteristic`, so it stops writing and asks for a new scan.
