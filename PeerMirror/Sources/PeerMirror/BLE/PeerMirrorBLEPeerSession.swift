@@ -21,7 +21,7 @@ import os
 /// - **Reads the Discovery Info characteristic** to get the iPad's displayName, used
 ///   as `nick` in the `.connected` event (`deviceID` = `peripheral.identifier`, BLE-level)
 /// - Sends `HRSamplePayload` through `writeValue(_, for:, type: .withoutResponse)`
-/// - Auto-reconnect with exponential backoff (1s → 2s → 4s → 8s → cap 30s)
+/// - Auto-reconnect with exponential backoff (1s → 2s → 4s → cap 8s)
 ///
 /// **`.connected` emit timing**: AFTER `didUpdateValueFor(discoveryInfo)` — so the reducer
 /// gets the real displayName, not a placeholder. Falls back to the UUID when the read fails
@@ -49,7 +49,7 @@ public final class PeerMirrorBLEPeerSession: NSObject, @unchecked Sendable {
     #endif
 
     /// Max delay before the next reconnect attempt (after `lostPeripheralResetTimeoutSeconds`).
-    static let maxReconnectDelaySeconds: TimeInterval = 30
+    static let maxReconnectDelaySeconds: TimeInterval = 8
 
     /// Timeout for `central.connect()` — Apple's default is ~30s. We cancel after 8s
     /// to trigger the reconnect flow sooner when the peripheral vanished mid-connect.

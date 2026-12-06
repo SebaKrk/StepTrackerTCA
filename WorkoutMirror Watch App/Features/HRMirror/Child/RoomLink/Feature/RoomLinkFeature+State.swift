@@ -61,6 +61,9 @@ extension RoomLinkFeature {
         /// Who the Watch is on the board, fixed for one join so the tile never splits.
         var identity: AthleteIdentity?
 
+        /// `true` once a search has run long enough to suspect a weak signal; cleared when the search ends.
+        var isSearchRunningLong: Bool = false
+
         /// `true` from a typed code until the first registration is sent; tells the host this join was the athlete's own act.
         var isManualJoinPending: Bool = false
 
@@ -75,6 +78,9 @@ extension RoomLinkFeature {
 
         /// `true` when a new join can be offered.
         var canJoin: Bool { phase == .idle || phase == .connectionLost }
+
+        /// `true` while the Watch should ask the athlete to move closer to the iPad.
+        var showsMoveCloserHint: Bool { phase == .searching && isSearchRunningLong }
 
         /// Creates the link; a code given here is joined as soon as the workout starts.
         init(joinCode: String? = nil) {
