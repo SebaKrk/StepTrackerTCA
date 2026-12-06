@@ -61,6 +61,9 @@ extension RoomLinkFeature {
         /// Who the Watch is on the board, fixed for one join so the tile never splits.
         var identity: AthleteIdentity?
 
+        /// `true` from a typed code until the first registration is sent; tells the host this join was the athlete's own act.
+        var isManualJoinPending: Bool = false
+
         /// Last reading the workout forwarded; the goodbye takes its points from it.
         var lastReading: Reading?
 

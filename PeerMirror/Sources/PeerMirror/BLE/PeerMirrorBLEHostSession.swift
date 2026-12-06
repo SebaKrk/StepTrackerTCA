@@ -102,11 +102,8 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
     /// re-sent oldest-first from `peripheralManagerIsReady(toUpdateSubscribers:)`.
     var pendingRecapNotifies: [(data: Data, central: CBCentral)] = []
 
-    /// Peers the trainer took out of the class; their writes are refused until their link closes.
+    /// Peers the trainer took out of the class; their writes are refused until the athlete joins again by hand.
     private var removedDeviceIDs: Set<UUID> = []
-
-    /// `central.identifier` → `deviceID` of removed peers that were told so, to clear the refusal once that link closes.
-    private var removedCentrals: [UUID: UUID] = [:]
 
     /// Rejected writes per reason since the host started; unless verbose logs are on, only the first and every 50th is written.
     private var rejectedWriteCounts: [String: Int] = [:]
@@ -183,7 +180,6 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         centralObjects.removeAll()
         pendingRecapNotifies.removeAll()
         removedDeviceIDs.removeAll()
-        removedCentrals.removeAll()
         Self.logger.info("Host stopped")
     }
 
@@ -194,7 +190,7 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         // Only a registered peer has a live link; one out of range learns it on its next write.
         if let info = connectedCentrals.removeValue(forKey: deviceID) {
             centralToDevice.removeValue(forKey: info.centralIdentifier)
-            if let central { notifyClassEnded(to: central, removedDeviceID: deviceID) }
+            if let central { notifyClassEnded(to: central) }
         }
         HostDiagnosticsSink.write("removed by the trainer: deviceID=\(deviceID.uuidString.prefix(8))")
         onPeerEvent(.disconnected(deviceID: deviceID, reason: .removedByHost))
@@ -342,12 +338,6 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
     ) {
         guard characteristic.uuid == BLEServiceConstants.hrStreamCharacteristicUUID else { return }
         let identifier = central.identifier
-        // The removed peer closed its link, so it may join again with a fresh scan or code.
-        if let removedDeviceID = removedCentrals.removeValue(forKey: identifier) {
-            removedDeviceIDs.remove(removedDeviceID)
-            HostDiagnosticsSink.write("removed peer closed its link: deviceID=\(removedDeviceID.uuidString.prefix(8))")
-            return
-        }
         // Delegate daje nam tylko BLE-level `central.identifier` — używamy reverse lookup
         // żeby znaleźć `deviceID` i wyciągnąć właściwy wpis z `connectedCentrals`.
         guard let deviceID = centralToDevice.removeValue(forKey: identifier),
@@ -391,9 +381,9 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             let identifier = request.central.identifier
             let deviceID = payload.deviceID
 
-            // A removed peer that still writes missed the signal or came back in range: tell it again, take nothing.
-            if removedDeviceIDs.contains(deviceID) {
-                if !payload.endOfClass { notifyClassEnded(to: request.central, removedDeviceID: deviceID) }
+            // A removed peer that writes without the mark missed the signal or its link came back by itself: tell it again, take nothing.
+            if removedDeviceIDs.contains(deviceID), payload.isManualJoin != true {
+                if !payload.endOfClass { notifyClassEnded(to: request.central) }
                 noteRejectedWrite(kind: "removed by the trainer", detail: "deviceID=\(deviceID.uuidString.prefix(8))")
                 continue
             }
@@ -438,6 +428,10 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
                     // ani %HR update'ów dla nieautoryzowanego connection.
                     continue
                 }
+                // Only a hand-made join with a valid code gets here for a removed peer, so the removal no longer holds.
+                if removedDeviceIDs.remove(deviceID) != nil {
+                    HostDiagnosticsSink.write("removed peer joined again by hand: deviceID=\(deviceID.uuidString.prefix(8))")
+                }
                 let info = PeerInfo(
                     centralIdentifier: identifier,
                     deviceID: deviceID,
@@ -461,8 +455,7 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
     }
 
     /// Tells one removed peer the class is over for it: the `0xFF` byte every build already understands.
-    private func notifyClassEnded(to central: CBCentral, removedDeviceID deviceID: UUID) {
-        removedCentrals[central.identifier] = deviceID
+    private func notifyClassEnded(to central: CBCentral) {
         // Not parked when the queue is full: the peer's next refused write sends it again.
         _ = peripheralManager.updateValue(Data([0xFF]), for: hrCharacteristic, onSubscribedCentrals: [central])
     }

@@ -129,6 +129,8 @@ struct LiveClassFeature {
                 return .none
 
             case let .alert(.presented(.confirmRemove(deviceID))):
+                // The athlete may have left by themselves while the alert was up; then nobody is left to remove.
+                guard state.athletes[id: deviceID] != nil else { return .none }
                 // The tile goes away and the result is saved by `peerDisconnected`, which the removal emits.
                 return .run { [peerMirrorClient] _ in
                     await peerMirrorClient.removePeer(deviceID)

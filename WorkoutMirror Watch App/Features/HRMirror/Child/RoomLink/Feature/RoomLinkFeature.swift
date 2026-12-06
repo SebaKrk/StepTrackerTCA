@@ -60,10 +60,12 @@ struct RoomLinkFeature {
             case let .peerEventReceived(event):
                 switch event {
                 case .connected, .reconnected:
+                    // Only the first registration after a typed code carries the mark; a link that returns by itself must not.
                     guard state.isJoinRequested,
-                          let payload = payload(reading: state.lastReading, state: state) else { return .none }
+                          let payload = payload(reading: state.lastReading, state: state, isManualJoin: state.isManualJoinPending) else { return .none }
                     Logger.gymRoom.info("[Watch peer] connected — sending registration")
                     state.phase = .connected
+                    state.isManualJoinPending = false
                     // The host checks the code on the first payload, so one goes out before any reading.
                     return .merge(
                         .cancel(id: RoomLinkCancelID.searchTimeout),
@@ -185,6 +187,7 @@ extension RoomLinkFeature {
         let identity = watchAthleteClient.identity()
         state.joinCode = code
         state.identity = identity
+        state.isManualJoinPending = true
         state.phase = .searching
         let nick = identity.nick
         let deviceShort = String(identity.deviceID.uuidString.prefix(8))
@@ -230,11 +233,12 @@ extension RoomLinkFeature {
         state.phase = .idle
         state.joinCode = nil
         state.identity = nil
+        state.isManualJoinPending = false
         state.codeEntry = nil
     }
 
     /// Builds what the iPad receives; `nil` without a code or an identity, so nothing is ever sent outside a join.
-    private func payload(reading: Reading?, state: State, isGoodbye: Bool = false) -> HRSamplePayload? {
+    private func payload(reading: Reading?, state: State, isGoodbye: Bool = false, isManualJoin: Bool = false) -> HRSamplePayload? {
         guard let joinCode = state.joinCode, let identity = state.identity else { return nil }
         // A zero is "not known yet"; the board needs a real value to place the athlete in a zone.
         let knownMaxHeartRate = reading.map(\.maxHeartRate).flatMap { $0 > 0 ? $0 : nil }
@@ -249,7 +253,8 @@ extension RoomLinkFeature {
             effortPoints: reading?.effortPoints,
             isSensorStale: isGoodbye ? nil : reading?.isSensorStale,
             isPaused: isGoodbye ? nil : reading?.isPaused,
-            joinCode: joinCode
+            joinCode: joinCode,
+            isManualJoin: isManualJoin ? true : nil
         )
     }
 }

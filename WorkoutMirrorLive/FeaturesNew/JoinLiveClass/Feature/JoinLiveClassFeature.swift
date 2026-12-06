@@ -135,6 +135,7 @@ struct JoinLiveClassFeature {
                 // Sukces: zamknij scanner, set scannedQRPayload, start BLE handshake.
                 // Sheet parent też się zamyka — broadcast trwa w tle, user widzi toolbar icon.
                 state.scannedQRPayload = payload
+                state.isManualJoinPending = true
                 state.isShowingScanner = false
                 state.phase = .searching
                 let nick = state.nick
@@ -241,8 +242,11 @@ struct JoinLiveClassFeature {
                     bpm: 0,
                     maxHR: maxHR,
                     activeEnergy: 0,
-                    isPaused: state.isWorkoutPaused
+                    isPaused: state.isWorkoutPaused,
+                    // Only the first registration after a scan carries it; a link that returns by itself must not.
+                    isManualJoin: state.isManualJoinPending ? true : nil
                 )
+                state.isManualJoinPending = false
                 Logger.gymRoom.info("[Peer] sending initial registration — nick=\(nick), bpm=0")
                 return .merge(
                     .cancel(id: JoinLiveClassCancelID.searchTimeout),

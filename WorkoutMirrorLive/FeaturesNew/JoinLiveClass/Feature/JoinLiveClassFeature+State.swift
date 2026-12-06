@@ -84,6 +84,9 @@ extension JoinLiveClassFeature {
         /// przy następnym Join. `sessionToken` z payload'u wysyłany w `HRSamplePayload`.
         var scannedQRPayload: QRSessionPayload?
 
+        /// `true` from a scan until the first registration is sent; tells the host this join was the athlete's own act.
+        var isManualJoinPending: Bool = false
+
         /// Czy QR scanner (fullScreenCover) jest aktualnie widoczny.
         /// Set przez `.joinTapped`, unset przez `.qrScanned` (po successful scan)
         /// lub `.scannerDismissed` (gdy user swipe-down bez scanowania).

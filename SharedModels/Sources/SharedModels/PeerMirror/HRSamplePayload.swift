@@ -80,6 +80,9 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
     /// Code typed on a device without a camera, sent with `JoinCode.placeholderToken`; `nil` when the peer joined by scanning.
     public let joinCode: String?
 
+    /// `true` only on the first payload after the athlete scanned or typed the code; `nil` on a link that came back by itself and on legacy builds.
+    public let isManualJoin: Bool?
+
     public init(
         deviceID: UUID,
         sessionToken: UUID,
@@ -95,7 +98,8 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         watchLinkLost: Bool? = nil,
         isPaused: Bool? = nil,
         seq: Int? = nil,
-        joinCode: String? = nil
+        joinCode: String? = nil,
+        isManualJoin: Bool? = nil
     ) {
         self.deviceID = deviceID
         self.sessionToken = sessionToken
@@ -112,6 +116,7 @@ public struct HRSamplePayload: Codable, Sendable, Equatable {
         self.isPaused = isPaused
         self.seq = seq
         self.joinCode = joinCode
+        self.isManualJoin = isManualJoin
     }
 
     /// %HR obliczone z bpm / maxHR. Bezpieczne na maxHR = 0.
