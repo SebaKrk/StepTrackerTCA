@@ -31,6 +31,9 @@ extension RoomLinkFeature {
         /// Fired when the iPad did not come back within the reconnect window.
         case searchTimeoutElapsed
 
+        /// Fired when the search has run long enough to suspect a weak signal.
+        case searchHintDelayElapsed
+
         // MARK: - View Actions
 
         /// Everything the user does about joining or leaving the class.

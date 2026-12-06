@@ -153,6 +153,17 @@ public final class PeerMirrorService {
         #endif
     }
 
+    /// Host only: takes one peer out of the class; does nothing when this device is not the host.
+    public func removePeer(deviceID: UUID) {
+        #if !os(watchOS)
+        if let hostSession {
+            hostSession.removePeer(deviceID: deviceID)
+        } else {
+            broadcastPeerEvent(.disconnected(deviceID: deviceID, reason: .removedByHost))
+        }
+        #endif
+    }
+
     // MARK: - Streams (accessory)
 
     public func samplesStream() -> AsyncStream<HRSamplePayload> {

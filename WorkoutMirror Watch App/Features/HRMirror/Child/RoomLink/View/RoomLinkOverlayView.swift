@@ -8,7 +8,7 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// Full-screen room-link screens laid over the workout: the code entry and the refused-code question.
+/// Room-link screens laid over the workout: the code entry, the refused-code question and the "move closer" hint.
 @ViewAction(for: RoomLinkFeature.self)
 struct RoomLinkOverlayView: View {
 
@@ -27,9 +27,13 @@ struct RoomLinkOverlayView: View {
             } else if store.phase == .rejected {
                 wrongCodeOverlay
                     .transition(.opacity)
+            } else if store.showsMoveCloserHint {
+                moveCloserHint
+                    .transition(.opacity.combined(with: .scale(scale: 0.8, anchor: .top)))
             }
         }
         .animation(.easeInOut(duration: 0.3), value: store.phase)
+        .animation(.easeInOut(duration: 0.3), value: store.showsMoveCloserHint)
         .animation(.easeInOut(duration: 0.3), value: store.codeEntry == nil)
     }
 
@@ -41,6 +45,13 @@ struct RoomLinkOverlayView: View {
             Color.black.ignoresSafeArea()
             CodeEntryView(store: codeEntryStore)
         }
+    }
+
+    /// The "move closer" hint at the top of the workout, which stays usable underneath.
+    private var moveCloserHint: some View {
+        MoveCloserHint()
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .allowsHitTesting(false)
     }
 
     /// The refused-code question on a black backdrop.
@@ -56,6 +67,15 @@ struct RoomLinkOverlayView: View {
 }
 
 // MARK: - Preview
+
+#Preview("Move closer") {
+    RoomLinkOverlayView(store: Store(initialState: {
+        var state = RoomLinkFeature.State()
+        state.phase = .searching
+        state.isSearchRunningLong = true
+        return state
+    }()) { RoomLinkFeature() })
+}
 
 #Preview("Wrong code") {
     RoomLinkOverlayView(store: Store(initialState: {

@@ -76,7 +76,7 @@ struct HRMirrorView: View {
 
     // MARK: - Room Link
 
-    /// Code entry and refused-code question; a view of its own so room changes never redraw this one.
+    /// Code entry, refused-code question and "move closer" hint; a view of its own so room changes never redraw this one.
     private var roomLinkOverlay: some View {
         RoomLinkOverlayView(
             store: store.scope(state: \.roomLink, action: \.roomLink)

@@ -20,6 +20,9 @@ struct WatchDeviceClient: Sendable {
 
     /// Plays the `.notification` warning haptic on the wrist.
     var playWarningHaptic: @Sendable () async -> Void
+
+    /// Plays the `.success` haptic on the wrist.
+    var playSuccessHaptic: @Sendable () async -> Void
 }
 
 // MARK: - Dependency
@@ -46,6 +49,11 @@ private enum WatchDeviceClientKey: DependencyKey {
         playWarningHaptic: {
             await MainActor.run {
                 WKInterfaceDevice.current().play(.notification)
+            }
+        },
+        playSuccessHaptic: {
+            await MainActor.run {
+                WKInterfaceDevice.current().play(.success)
             }
         }
     )

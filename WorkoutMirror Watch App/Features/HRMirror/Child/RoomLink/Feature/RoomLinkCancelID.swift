@@ -13,4 +13,10 @@ nonisolated enum RoomLinkCancelID: Hashable, Sendable {
 
     /// Identifies the reconnect window timer.
     case searchTimeout
+
+    /// Identifies the wait before the "move closer" hint.
+    case searchHint
+
+    /// Identifies the short wait before the joined haptic, in which a refused code can still arrive.
+    case joinConfirmation
 }

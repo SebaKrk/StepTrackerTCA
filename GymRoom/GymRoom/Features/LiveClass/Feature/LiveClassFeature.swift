@@ -123,6 +123,19 @@ struct LiveClassFeature {
                 state.alert = .endClass
                 return .none
 
+            case let .view(.removeAthleteTapped(deviceID)):
+                guard let nick = state.athletes[id: deviceID]?.nick else { return .none }
+                state.alert = .removeAthlete(deviceID: deviceID, nick: nick)
+                return .none
+
+            case let .alert(.presented(.confirmRemove(deviceID))):
+                // The athlete may have left by themselves while the alert was up; then nobody is left to remove.
+                guard state.athletes[id: deviceID] != nil else { return .none }
+                // The tile goes away and the result is saved by `peerDisconnected`, which the removal emits.
+                return .run { [peerMirrorClient] _ in
+                    await peerMirrorClient.removePeer(deviceID)
+                }
+
             case .alert(.presented(.confirmEnd)):
                 Logger.gymRoom.info("⏹️ End confirmed — flushing buffers + finalizing session")
                 /// Snapshot persistence state PRZED clearowaniem — async effects używają snapshot.

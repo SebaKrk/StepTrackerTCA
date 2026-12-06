@@ -133,6 +133,7 @@ struct LiveClassView: View {
                 ForEach(store.athletes) { athlete in
                     AthleteTileView(athlete: athlete, tileHeight: layout.tileHeight)
                         .frame(width: layout.tileWidth, height: layout.tileHeight)
+                        .contextMenu { removeFromClassButton(deviceID: athlete.id) }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -192,6 +193,15 @@ struct LiveClassView: View {
         .controlSize(.large)
     }
     
+    /// The one entry of a tile's long-press menu: takes that athlete out of the class.
+    private func removeFromClassButton(deviceID: UUID) -> some View {
+        Button(role: .destructive) {
+            send(.removeAthleteTapped(deviceID: deviceID))
+        } label: {
+            Label(removeFromClassTitle, systemImage: "person.fill.xmark")
+        }
+    }
+
     // MARK: - QR widget (corner overlay)
     
     /// Pokaż QR card gdy widoczny, lub ikoniczny toggle button gdy schowany.
@@ -280,6 +290,10 @@ struct LiveClassView: View {
         String(localized: "Start class", bundle: .main)
     }
     
+    private var removeFromClassTitle: String {
+        String(localized: "Remove from class", bundle: .main)
+    }
+
     private var endTitle: String {
         String(localized: "End", bundle: .main)
     }

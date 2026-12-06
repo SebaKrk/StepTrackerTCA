@@ -102,6 +102,9 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
     /// re-sent oldest-first from `peripheralManagerIsReady(toUpdateSubscribers:)`.
     var pendingRecapNotifies: [(data: Data, central: CBCentral)] = []
 
+    /// Peers the trainer took out of the class; their writes are refused until the athlete joins again by hand.
+    private var removedDeviceIDs: Set<UUID> = []
+
     /// Rejected writes per reason since the host started; unless verbose logs are on, only the first and every 50th is written.
     private var rejectedWriteCounts: [String: Int] = [:]
 
@@ -176,7 +179,21 @@ public final class PeerMirrorBLEHostSession: NSObject, @unchecked Sendable {
         centralToDevice.removeAll()
         centralObjects.removeAll()
         pendingRecapNotifies.removeAll()
+        removedDeviceIDs.removeAll()
         Self.logger.info("Host stopped")
+    }
+
+    /// Takes one peer out of the class: tells it the class is over and refuses its later writes.
+    func removePeer(deviceID: UUID) {
+        removedDeviceIDs.insert(deviceID)
+        let central = centralObjects.removeValue(forKey: deviceID)
+        // Only a registered peer has a live link; one out of range learns it on its next write.
+        if let info = connectedCentrals.removeValue(forKey: deviceID) {
+            centralToDevice.removeValue(forKey: info.centralIdentifier)
+            if let central { notifyClassEnded(to: central) }
+        }
+        HostDiagnosticsSink.write("removed by the trainer: deviceID=\(deviceID.uuidString.prefix(8))")
+        onPeerEvent(.disconnected(deviceID: deviceID, reason: .removedByHost))
     }
 
     /// Broadcast "class ended" sentinel byte (0xFF) do wszystkich subskrybowanych centrals
@@ -364,6 +381,13 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             let identifier = request.central.identifier
             let deviceID = payload.deviceID
 
+            // A removed peer that writes without the mark missed the signal or its link came back by itself: tell it again, take nothing.
+            if removedDeviceIDs.contains(deviceID), payload.isManualJoin != true {
+                if !payload.endOfClass { notifyClassEnded(to: request.central) }
+                noteRejectedWrite(kind: "removed by the trainer", detail: "deviceID=\(deviceID.uuidString.prefix(8))")
+                continue
+            }
+
             // Graceful disconnect: peer wysłał goodbye payload (Leave tap lub workout end
             // z HK). Skip grace period — emit `.disconnected` natychmiast, usuń peer state.
             // Service patrząc na `.disconnected` cancel'uje pending grace timer (jeśli był)
@@ -404,6 +428,10 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
                     // ani %HR update'ów dla nieautoryzowanego connection.
                     continue
                 }
+                // Only a hand-made join with a valid code gets here for a removed peer, so the removal no longer holds.
+                if removedDeviceIDs.remove(deviceID) != nil {
+                    HostDiagnosticsSink.write("removed peer joined again by hand: deviceID=\(deviceID.uuidString.prefix(8))")
+                }
                 let info = PeerInfo(
                     centralIdentifier: identifier,
                     deviceID: deviceID,
@@ -424,6 +452,12 @@ extension PeerMirrorBLEHostSession: CBPeripheralManagerDelegate {
             onSample(payload)
         }
         // writeWithoutResponse nie wymaga `respond(to:withResult:)`.
+    }
+
+    /// Tells one removed peer the class is over for it: the `0xFF` byte every build already understands.
+    private func notifyClassEnded(to central: CBCentral) {
+        // Not parked when the queue is full: the peer's next refused write sends it again.
+        _ = peripheralManager.updateValue(Data([0xFF]), for: hrCharacteristic, onSubscribedCentrals: [central])
     }
 
     /// Tells one peer its session token or join code was refused: a single `0xFD` byte on `hrCharacteristic`, so it stops writing and asks for a new scan.

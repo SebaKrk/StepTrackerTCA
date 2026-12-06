@@ -85,10 +85,12 @@ extension SessionFeature {
                 let liveWatchLinkLost = state.live.isWatchConnectionLost
                 let liveWorkoutPaused = state.live.isWorkoutPaused
                 state.joinLiveClass?.currentEffortPoints = windowPoints
+                // Silence brings no reading to carry the flag, so the class is told at the moment it rises.
+                let hasSensorGoneStale = liveSensorStale && state.joinLiveClass?.isSensorStale == false
                 state.joinLiveClass?.isSensorStale = liveSensorStale
                 state.joinLiveClass?.watchLinkLost = liveWatchLinkLost
                 state.joinLiveClass?.isWorkoutPaused = liveWorkoutPaused
-                return .none
+                return hasSensorGoneStale ? .send(.joinLiveClass(.sensorWentStale)) : .none
 
             case let .live(.setWorkoutPaused(isPaused)):
                 // A pause can stop the metrics flow, so the class learns it from the action itself.

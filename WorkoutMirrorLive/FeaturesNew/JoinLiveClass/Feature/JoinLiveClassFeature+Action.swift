@@ -60,6 +60,9 @@ extension JoinLiveClassFeature {
         /// The workout was paused or resumed — re-sends the last sample so the host learns it at once.
         case workoutPauseChanged(Bool)
 
+        /// The sensor went silent — re-sends the last sample so the host learns it now, not with the next reading.
+        case sensorWentStale
+
         /// Host (iPad) przysłał wynik zajęć (per-device recap) przez BLE. Reducer
         /// przekazuje go do parenta (`delegate.recapReceived`), który parkuje pending
         /// class recap do konsumpcji przy zapisie treningu (IOS-00104-C).

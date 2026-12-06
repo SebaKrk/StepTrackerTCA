@@ -23,6 +23,9 @@ extension LiveClassFeature {
         enum Alert: Equatable {
             /// Trener potwierdził chęć zakończenia klasy — uruchom end logic.
             case confirmEnd
+
+            /// The trainer confirmed taking one athlete out of the class.
+            case confirmRemove(deviceID: UUID)
         }
 
         // MARK: - Internal (peer event handling)
@@ -115,6 +118,9 @@ extension LiveClassFeature {
 
             /// Tap "End" — iPad przestaje advertising, czyści listę athletów.
             case endTapped
+
+            /// "Remove from class" chosen in a tile's long-press menu.
+            case removeAthleteTapped(deviceID: UUID)
 
             /// Toggle widoczności QR widgetu (corner overlay). Trener może schować QR
             /// po dołączeniu wszystkich sportowców — sam ikonowy button zostaje

@@ -26,7 +26,7 @@ struct RoomLinkFeature {
     /// The athlete's name, identifier and maximum heart rate kept on the Watch.
     @Dependency(\.watchAthleteClient) var watchAthleteClient
 
-    /// Plays the haptic that warns the athlete about a refused code.
+    /// Plays the haptics for a refused code, a long search and a joined class.
     @Dependency(\.watchDeviceClient) var watchDeviceClient
 
     /// Clock that times the reconnect window.
@@ -60,17 +60,23 @@ struct RoomLinkFeature {
             case let .peerEventReceived(event):
                 switch event {
                 case .connected, .reconnected:
+                    // Only the first registration after a typed code carries the mark; a link that returns by itself must not.
                     guard state.isJoinRequested,
-                          let payload = payload(reading: state.lastReading, state: state) else { return .none }
+                          let payload = payload(reading: state.lastReading, state: state, isManualJoin: state.isManualJoinPending) else { return .none }
                     Logger.gymRoom.info("[Watch peer] connected — sending registration")
+                    let isFirstConnection = state.isManualJoinPending
                     state.phase = .connected
+                    state.isManualJoinPending = false
+                    state.isSearchRunningLong = false
                     // The host checks the code on the first payload, so one goes out before any reading.
                     return .merge(
                         .cancel(id: RoomLinkCancelID.searchTimeout),
+                        .cancel(id: RoomLinkCancelID.searchHint),
                         .run { [peerMirrorClient] _ in
                             await peerMirrorClient.send(payload)
                             await WorkoutFileLogger.shared.log("[Join] connected to the room")
-                        }
+                        },
+                        isFirstConnection ? joinedHaptic : .none
                     )
 
                 case .disconnected:
@@ -80,6 +86,9 @@ struct RoomLinkFeature {
                     state.phase = .searching
                     return .merge(
                         startSearchTimeout,
+                        startSearchHint,
+                        // A link that dropped this fast proved nothing, so the joined haptic must not follow it.
+                        .cancel(id: RoomLinkCancelID.joinConfirmation),
                         .run { _ in
                             await WorkoutFileLogger.shared.log("[Join] room link dropped — searching, readings are not sent until reconnect")
                         }
@@ -92,6 +101,8 @@ struct RoomLinkFeature {
                     return .merge(
                         .cancel(id: RoomLinkCancelID.peerEvents),
                         .cancel(id: RoomLinkCancelID.searchTimeout),
+                        .cancel(id: RoomLinkCancelID.searchHint),
+                        .cancel(id: RoomLinkCancelID.joinConfirmation),
                         .run { [peerMirrorClient] _ in
                             await peerMirrorClient.stopBrowsing()
                             await WorkoutFileLogger.shared.log("[Join] class ended by the host")
@@ -103,9 +114,12 @@ struct RoomLinkFeature {
                     Logger.gymRoom.info("[Watch peer] host rejected the join code")
                     state.phase = .rejected
                     state.joinCode = nil
+                    state.isSearchRunningLong = false
                     return .merge(
                         .cancel(id: RoomLinkCancelID.peerEvents),
                         .cancel(id: RoomLinkCancelID.searchTimeout),
+                        .cancel(id: RoomLinkCancelID.searchHint),
+                        .cancel(id: RoomLinkCancelID.joinConfirmation),
                         .run { [peerMirrorClient, watchDeviceClient] _ in
                             await peerMirrorClient.stopBrowsing()
                             await watchDeviceClient.playWarningHaptic()
@@ -123,13 +137,24 @@ struct RoomLinkFeature {
                 Logger.gymRoom.info("[Watch peer] reconnect window elapsed — connection lost")
                 state.phase = .connectionLost
                 state.joinCode = nil
+                state.isSearchRunningLong = false
                 return .merge(
                     .cancel(id: RoomLinkCancelID.peerEvents),
+                    .cancel(id: RoomLinkCancelID.searchHint),
                     .run { [peerMirrorClient] _ in
                         await peerMirrorClient.stopBrowsing()
                         await WorkoutFileLogger.shared.log("[Join] reconnect window elapsed — connection lost")
                     }
                 )
+
+            case .searchHintDelayElapsed:
+                // The timer is cancelled on connect, but its action may already be on the way.
+                guard state.phase == .searching, !state.isSearchRunningLong else { return .none }
+                state.isSearchRunningLong = true
+                return .run { [watchDeviceClient] _ in
+                    await watchDeviceClient.playWarningHaptic()
+                    await WorkoutFileLogger.shared.log("[Join] still searching — asked the athlete to move closer")
+                }
 
             // MARK: - View Actions
 
@@ -171,6 +196,30 @@ extension RoomLinkFeature {
     /// How long the Watch keeps looking for the iPad; matches the host's own grace window.
     nonisolated static let searchTimeout: Duration = .seconds(300)
 
+    /// How long a search runs before the Watch suspects a weak signal and asks the athlete to move closer.
+    nonisolated static let searchHintDelay: Duration = .seconds(20)
+
+    /// How long the Watch waits for a refused code before it tells the athlete the class is joined.
+    nonisolated static let joinConfirmationDelay: Duration = .seconds(2)
+
+    /// Starts the wait before the "move closer" hint, replacing a running one.
+    private var startSearchHint: Effect<Action> {
+        .run { [clock] send in
+            try await clock.sleep(for: Self.searchHintDelay)
+            await send(.searchHintDelayElapsed)
+        }
+        .cancellable(id: RoomLinkCancelID.searchHint, cancelInFlight: true)
+    }
+
+    /// Taps the wrist once the class is joined; a refused code arrives first and cancels it.
+    private var joinedHaptic: Effect<Action> {
+        .run { [clock, watchDeviceClient] _ in
+            try await clock.sleep(for: Self.joinConfirmationDelay)
+            await watchDeviceClient.playSuccessHaptic()
+        }
+        .cancellable(id: RoomLinkCancelID.joinConfirmation, cancelInFlight: true)
+    }
+
     /// Starts the reconnect window; entering the search again restarts it.
     private var startSearchTimeout: Effect<Action> {
         .run { [clock] send in
@@ -185,13 +234,15 @@ extension RoomLinkFeature {
         let identity = watchAthleteClient.identity()
         state.joinCode = code
         state.identity = identity
+        state.isManualJoinPending = true
         state.phase = .searching
         let nick = identity.nick
         let deviceShort = String(identity.deviceID.uuidString.prefix(8))
+        state.isSearchRunningLong = false
         Logger.gymRoom.info("[Watch peer] join requested — searching")
         return .merge(
             .run { [peerMirrorClient] send in
-                await WorkoutFileLogger.shared.log("[Join] join requested from the Watch: deviceID=\(deviceShort)")
+                await WorkoutFileLogger.shared.log("[Join] join requested from the Watch: deviceID=\(deviceShort) code=\(code)")
                 // Subscribed before browsing starts, so the first event cannot be missed.
                 let events = await peerMirrorClient.peerEventsStream()
                 await peerMirrorClient.startBrowsing(nick)
@@ -200,7 +251,8 @@ extension RoomLinkFeature {
                 }
             }
             .cancellable(id: RoomLinkCancelID.peerEvents, cancelInFlight: true),
-            startSearchTimeout
+            startSearchTimeout,
+            startSearchHint
         )
     }
 
@@ -214,6 +266,8 @@ extension RoomLinkFeature {
         return .merge(
             .cancel(id: RoomLinkCancelID.peerEvents),
             .cancel(id: RoomLinkCancelID.searchTimeout),
+            .cancel(id: RoomLinkCancelID.searchHint),
+            .cancel(id: RoomLinkCancelID.joinConfirmation),
             .run { [peerMirrorClient] _ in
                 if let goodbye {
                     // Suspends until the host confirms the goodbye, so the link is safe to close after it.
@@ -230,11 +284,13 @@ extension RoomLinkFeature {
         state.phase = .idle
         state.joinCode = nil
         state.identity = nil
+        state.isManualJoinPending = false
+        state.isSearchRunningLong = false
         state.codeEntry = nil
     }
 
     /// Builds what the iPad receives; `nil` without a code or an identity, so nothing is ever sent outside a join.
-    private func payload(reading: Reading?, state: State, isGoodbye: Bool = false) -> HRSamplePayload? {
+    private func payload(reading: Reading?, state: State, isGoodbye: Bool = false, isManualJoin: Bool = false) -> HRSamplePayload? {
         guard let joinCode = state.joinCode, let identity = state.identity else { return nil }
         // A zero is "not known yet"; the board needs a real value to place the athlete in a zone.
         let knownMaxHeartRate = reading.map(\.maxHeartRate).flatMap { $0 > 0 ? $0 : nil }
@@ -249,7 +305,8 @@ extension RoomLinkFeature {
             effortPoints: reading?.effortPoints,
             isSensorStale: isGoodbye ? nil : reading?.isSensorStale,
             isPaused: isGoodbye ? nil : reading?.isPaused,
-            joinCode: joinCode
+            joinCode: joinCode,
+            isManualJoin: isManualJoin ? true : nil
         )
     }
 }
