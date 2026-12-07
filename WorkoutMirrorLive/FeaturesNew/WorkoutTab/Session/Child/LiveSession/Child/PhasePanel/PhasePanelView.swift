@@ -23,6 +23,7 @@ struct PhasePanelView: View {
             panelLabel
         }
         .styledGroupBox()
+        .animation(.default, value: store.currentPhase.id)
         .onAppear { send(.appeared) }
     }
 
@@ -70,11 +71,32 @@ struct PhasePanelView: View {
         }
     }
 
-    @ViewBuilder
+    /// The current phase's body, swapped with a fade when the phase changes.
     private var phaseDescription: some View {
-        let desc = store.currentPhase.snapshotDescription
-        if !desc.isEmpty {
-            Text(desc)
+        phaseBody
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .id(store.currentPhase.id)
+            .transition(.opacity)
+    }
+
+    /// A workout block as structured rows; warm-up and cool-down as their notes.
+    @ViewBuilder
+    private var phaseBody: some View {
+        switch store.currentPhase {
+        case let .wod(workout):
+            WorkoutBlockContent(workout: workout)
+        case let .warmUp(warmUp):
+            phaseNotes(warmUp.description)
+        case let .coolDown(coolDown):
+            phaseNotes(coolDown.description)
+        }
+    }
+
+    /// Free-text notes of a phase that has no structured block to show.
+    @ViewBuilder
+    private func phaseNotes(_ notes: String) -> some View {
+        if !notes.isEmpty {
+            Text(notes)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
