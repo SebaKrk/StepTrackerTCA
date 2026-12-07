@@ -201,41 +201,55 @@ struct WorkoutBlockContent: View {
 
     // MARK: - Planned Sets
 
+    /// The sets as a table, so counts and loads line up in their own columns.
     private func plannedSetsList(_ sets: [PlannedSet]) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
+        Grid(alignment: .trailing, horizontalSpacing: 10, verticalSpacing: 1) {
             ForEach(Array(sets.enumerated()), id: \.offset) { index, set in
                 plannedSetRow(number: index + 1, set: set)
             }
         }
+        .font(.caption)
+        .monospacedDigit()
         .padding(.top, 1)
     }
 
+    /// One set: its label, its count and the load it is done with.
     private func plannedSetRow(number: Int, set: PlannedSet) -> some View {
-        HStack(spacing: 6) {
+        GridRow {
             Text(setLabel(number))
                 .foregroundStyle(.secondary)
-            Spacer(minLength: 8)
-            Text(setValue(set))
-                .foregroundColor(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(setCount(set))
+                .foregroundStyle(.primary)
+            if let load = setLoad(set) {
+                Text(load)
+                    .foregroundStyle(.blue)
+            }
         }
-        .font(.caption)
-        .monospacedDigit()
     }
 
     private func setLabel(_ number: Int) -> String {
         String(localized: "Set \(number)")
     }
 
-    private func setValue(_ set: PlannedSet) -> String {
+    /// "5×" before a load, "5" or "12 cal" when the set has none.
+    private func setCount(_ set: PlannedSet) -> String {
         let count = set.isMaxEffort ? String(localized: "max") : "\(set.reps)"
         let unit = set.unit.flatMap(setUnitSuffix).map { " \($0)" } ?? ""
+        let hasLoad = set.suggestedWeight != nil || set.percentOfMax != nil
+        guard hasLoad, !set.isMaxEffort, unit.isEmpty else { return count + unit }
+        return "\(count)×"
+    }
+
+    /// "60 kg" or "70%"; nil when the plan gives the set no load.
+    private func setLoad(_ set: PlannedSet) -> String? {
         if let kg = set.suggestedWeight {
-            return "\(count)\(unit) × \(kg.formatted(.number.precision(.fractionLength(0...1)))) kg"
+            return "\(formatLoad(kg)) kg"
         }
         if let percent = set.percentOfMax {
-            return "\(count)\(unit) @ \(percent.formatted(.number.precision(.fractionLength(0...1))))%"
+            return "\(formatLoad(percent))%"
         }
-        return "\(count)\(unit)"
+        return nil
     }
 
     private func setUnitSuffix(_ unit: SetUnit) -> String? {
