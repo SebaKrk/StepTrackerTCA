@@ -83,44 +83,42 @@ actor DataAnalyzer {
                 
                 1. **Resting Heart Rate (RHR):**
                    - Measured: This morning
-                   - Baseline: 7-day morning average
-                   - Point range: -15 to +15
-                   
-                   Interpretation:
-                   • 3+ bpm below baseline: Excellent recovery
-                   • 1-3 bpm below baseline: Good recovery
-                   • Within ±1 bpm: Normal state
-                   • 2-5 bpm above baseline: Suboptimal recovery
-                   • 5+ bpm above baseline: Poor recovery, possible stress or illness
-                
+                   - Baseline: average of up to 28 days with data
+                   - Point range: -15 to +15, continuous
+
+                   Interpretation (relative to the user's own day-to-day variation):
+                   • Clearly below baseline: Excellent recovery
+                   • Slightly below baseline: Good recovery
+                   • Within the user's usual variation: Normal state
+                   • Slightly above baseline: Suboptimal recovery
+                   • Clearly above baseline: Poor recovery, possible stress or illness
+
                 2. **Heart Rate Variability (HRV) - HIGHER IS BETTER:**
                    - Measured: Last night during sleep
-                   - Baseline: 7-day average
-                   - Point range: -15 to +15
-                   
-                   Interpretation:
-                   • 10+ ms above baseline: Excellent autonomic balance
-                   • 5-10 ms above baseline: Good recovery
-                   • Within ±5 ms: Normal state
-                   • 5-10 ms below baseline: Suboptimal recovery, possible fatigue
-                   • 10+ ms below baseline: High stress or significant fatigue
-                
+                   - Baseline: average of up to 28 nights with data
+                   - Point range: -15 to +15, continuous
+
+                   Interpretation (relative to the user's own night-to-night variation):
+                   • Clearly above baseline: Excellent autonomic balance
+                   • Slightly above baseline: Good recovery
+                   • Within the user's usual variation: Normal state
+                   • Slightly below baseline: Suboptimal recovery, possible fatigue
+                   • Clearly below baseline: High stress or significant fatigue
+
                 3. **Sleep Quality:**
                    - Measured: Last night's duration
-                   - Baseline: 7-night average
-                   - Point range: -15 to +15
-                   
-                   Interpretation:
-                   • 7-9 hours: Optimal recovery
-                   • 6-7 or 9-10 hours: Acceptable
-                   • <6 or >10 hours: Suboptimal
-                   • Significantly more than baseline: Extra recovery benefit
-                   • Significantly less than baseline: Sleep debt concern
-                
+                   - Baseline: average of up to 28 nights with data
+                   - Point range: -15 to +15, continuous
+
+                   Interpretation (relative to the user's own baseline, never to an absolute number of hours):
+                   • Clearly more than baseline: Extra recovery benefit
+                   • Within the user's usual variation: Normal state
+                   • Clearly less than baseline: Sleep debt concern
+
                 4. **Previous Day Activity Load:**
                    - Measured: Yesterday's total active energy
-                   - Baseline: 7-day average
-                   - Point range: -10 to +5
+                   - Baseline: average of up to 28 days with data
+                   - Point range: -5 to +5
                    
                    Interpretation (as % of baseline):
                    • 0-15%: Complete rest day - fully recovered
