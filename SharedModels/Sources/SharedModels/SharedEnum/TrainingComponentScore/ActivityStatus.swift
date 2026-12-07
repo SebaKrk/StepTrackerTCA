@@ -8,7 +8,7 @@
 import SwiftUI
 
 /// Represents the activity load status based on previous day's training load
-/// relative to baseline (7-day average).
+/// relative to the baseline average.
 ///
 /// Used to provide contextual feedback about recovery status and training readiness
 /// based on the percentage of baseline load from the previous day.
@@ -84,7 +84,7 @@ public enum ActivityStatus: Sendable, Equatable {
     
     /// Creates activity status from load percentage relative to baseline.
     ///
-    /// - Parameter loadPercentage: Yesterday's load as percentage of 7-day baseline (0-∞)
+    /// - Parameter loadPercentage: Yesterday's load as percentage of the baseline (0-∞)
     /// - Returns: Appropriate activity status for the given load percentage
     ///
     /// ## Example

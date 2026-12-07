@@ -38,6 +38,15 @@ public final class DefaultSleepDataManager: SleepDataManager, @unchecked Sendabl
         in windows: [ClosedRange<Date>],
         takingFirst count: Int
     ) async throws -> HealthKitData? {
+        try await getSleepBaseline(in: windows, takingFirst: count).map {
+            HealthKitData(date: windows.first?.upperBound ?? Date(), value: $0.mean)
+        }
+    }
+
+    public func getSleepBaseline(
+        in windows: [ClosedRange<Date>],
+        takingFirst count: Int
+    ) async throws -> BaselineStatistics? {
         guard let start = windows.map(\.lowerBound).min(),
               let end = windows.map(\.upperBound).max() else {
             return nil
@@ -55,13 +64,7 @@ public final class DefaultSleepDataManager: SleepDataManager, @unchecked Sendabl
 
         // Newest first, so this keeps the most recent nights that have data and
         // treats the rest of the pool as a reserve for gaps.
-        let used = Array(nightlyValues.prefix(max(count, 1)))
-
-        guard !used.isEmpty else { return nil }
-
-        let average = used.reduce(0, +) / Double(used.count)
-
-        return HealthKitData(date: windows.first?.upperBound ?? Date(), value: average)
+        return BaselineStatistics(dailyValues: Array(nightlyValues.prefix(max(count, 1))))
     }
 
     public func nightSessions(

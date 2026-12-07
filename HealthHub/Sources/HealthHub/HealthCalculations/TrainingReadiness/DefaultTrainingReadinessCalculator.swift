@@ -26,14 +26,18 @@ public struct DefaultTrainingReadinessCalculator: TrainingReadinessCalculator {
 
     // MARK: - Properties
 
-    /// How many days with data a baseline needs.
-    let baselineDayCount = 7
+    /// How many days with data a baseline takes at most.
+    ///
+    /// Four weeks, so the spread of the baseline is a stable measure of the user.
+    let baselineDayCount = 28
 
     /// How far back to look for those days.
     ///
-    /// A gap no longer shrinks the baseline, it only reaches further back — the
-    /// same shape Apple uses for overnight vitals (7 nights out of 49).
+    /// A gap does not shrink the baseline, it only reaches further back.
     let baselinePoolDays = 49
+
+    /// Turns a deviation from the baseline into component points.
+    let deviationScorer = DeviationScorer()
 
     /// Resolves which day is being scored, and whether it can be scored yet.
     ///

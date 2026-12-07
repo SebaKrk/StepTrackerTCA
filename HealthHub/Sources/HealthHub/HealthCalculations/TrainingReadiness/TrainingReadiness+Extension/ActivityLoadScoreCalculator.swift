@@ -56,6 +56,15 @@ extension DefaultTrainingReadinessCalculator {
             baseline: baselineLoad?.value
         )
 
+        #if DEBUG
+        let baselineValue = baselineLoad?.value ?? 0
+        let percentage = baselineValue > 0 ? previousLoad.value / baselineValue * 100 : 0
+        print(String(
+            format: "📐 [Readiness] Load %@: yesterday %.0f kcal, baseline %.0f kcal, %.0f%% of baseline → %+ld pts",
+            day.dayStart.formatted(date: .numeric, time: .omitted), previousLoad.value, baselineValue, percentage, score
+        ))
+        #endif
+
         return TrainingComponentScore(
             score: score,
             currentValue: previousLoad.value,
@@ -74,8 +83,8 @@ extension DefaultTrainingReadinessCalculator {
     ///
     /// - Parameters:
     ///   - current: Previous day's active energy burned in kcal
-    ///   - baseline: Average daily active energy (7-day baseline) in kcal
-    /// - Returns: Score from -10 to +5 based on recovery status
+    ///   - baseline: Average daily active energy over the baseline days, in kcal
+    /// - Returns: Score from -5 to +5 based on recovery status
     private func calculateLoadComponentScore(current: Double, baseline: Double?) -> Int {
         // A baseline at or below zero would make the ratio meaningless or infinite.
         guard let baseline = baseline, baseline > 0 else {

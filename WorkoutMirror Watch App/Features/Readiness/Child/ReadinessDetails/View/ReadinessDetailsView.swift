@@ -75,7 +75,7 @@ struct ReadinessDetailsView: View {
     private func rowBaseline(for component: TrainingComponentScore) -> some View {
         if let baseline = component.baselineValue {
             Text(String(
-                localized: "7-day average: \(Int(baseline.rounded())) \(component.unit)"
+                localized: "28-day average: \(Int(baseline.rounded())) \(component.unit)"
             ))
             .font(.caption2)
             .foregroundStyle(.tertiary)

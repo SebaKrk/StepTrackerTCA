@@ -12,6 +12,9 @@ import SharedModels
 
 extension DefaultTrainingReadinessCalculator {
 
+    /// Smallest spread, as a fraction of the mean, a resting heart rate baseline may claim.
+    static let minimumRelativeRestingHeartRateDeviation = 0.02
+
     /// Calculates training readiness score based on resting heart rate data.
     ///
     /// Compares the last closed day's resting heart rate against a baseline to
@@ -22,7 +25,7 @@ extension DefaultTrainingReadinessCalculator {
     /// - Current: the whole calendar day before the readiness day — the Watch writes
     ///   resting heart rate as a per-day aggregate stamped with that day's start,
     ///   not as a measurement taken during the night
-    /// - Baseline: the same whole-day window, 7 days with data drawn from the 49
+    /// - Baseline: the same whole-day window, the days with data drawn from the 49
     ///   preceding days, starting two days back so the measured day is excluded
     ///
     /// - Parameter day: The readiness day being calculated
@@ -30,11 +33,9 @@ extension DefaultTrainingReadinessCalculator {
     /// - Throws: HealthKit errors if data access fails
     ///
     /// ## Scoring Logic
-    /// - RHR significantly lower than baseline: +15 points (excellent recovery)
-    /// - RHR moderately lower: +5 points (good recovery)
-    /// - RHR within normal range: 0 points (neutral)
-    /// - RHR moderately elevated: -5 points (suboptimal recovery)
-    /// - RHR significantly elevated: -15 points (poor recovery)
+    /// Continuous, in the user's own standard deviations — see `DeviationScorer`.
+    /// From 0 points inside the neutral band to ±15 at the full band, with a
+    /// lower heart rate counting as the better direction.
     func calculateRestingHeartRateScore(for day: ReadinessDay) async throws -> TrainingComponentScore? {
         let window = TrainingReadinessTimeWindows.restingHeartRateWindow(
             for: day,
@@ -53,51 +54,28 @@ extension DefaultTrainingReadinessCalculator {
             skipping: 1,
             calendar: calendar
         )
-        let baselineRHR = try await personalDataManager.getAverageRestingHeartRate(
+        let baselineRHR = try await personalDataManager.getRestingHeartRateBaseline(
             in: baselineWindows,
             takingFirst: baselineDayCount
         )
 
-        let score = calculateHeartRateScore(
+        let score = deviationScorer.points(
+            label: "Resting HR \(day.dayStart.formatted(date: .numeric, time: .omitted))",
             current: currentRHR.value,
-            baseline: baselineRHR?.value
+            baseline: baselineRHR,
+            maxPoints: 15,
+            higherIsBetter: false,
+            minimumRelativeDeviation: Self.minimumRelativeRestingHeartRateDeviation
         )
 
         return TrainingComponentScore(
             score: score,
             currentValue: currentRHR.value,
-            baselineValue: baselineRHR?.value,
+            baselineValue: baselineRHR?.mean,
             unit: "bpm",
             minScore: -15,
             maxScore: 15,
             timestamp: currentRHR.date
         )
-    }
-
-    /// Calculates score based on difference between current and baseline RHR.
-    ///
-    /// - Parameters:
-    ///   - current: The night's resting heart rate in bpm
-    ///   - baseline: Baseline (7-day average) resting heart rate in bpm
-    /// - Returns: Score from -15 to +15 based on RHR deviation
-    private func calculateHeartRateScore(current: Double, baseline: Double?) -> Int {
-        guard let baseline = baseline else {
-            return 0
-        }
-
-        let difference = current - baseline
-
-        switch difference {
-        case let diff where diff > 5:
-            return -15
-        case let diff where diff > 2:
-            return -5
-        case let diff where diff < -3:
-            return 15
-        case let diff where diff < -1:
-            return 5
-        default:
-            return 0
-        }
     }
 }

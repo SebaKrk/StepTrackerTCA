@@ -47,24 +47,24 @@
     "%lld%%" : {
       "shouldTranslate" : false
     },
-    "7-day average: %lld %@" : {
+    "28-day average: %lld %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ø 7 Tage: %1$lld %2$@"
+            "value" : "Ø 28 Tage: %1$lld %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "7-day average: %1$lld %2$@"
+            "value" : "28-day average: %1$lld %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Media de 7 días: %1$lld %2$@"
+            "value" : "Media de 28 días: %1$lld %2$@"
           }
         },
         "fr" : {
@@ -76,13 +76,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Media 7 giorni: %1$lld %2$@"
+            "value" : "Media 28 giorni: %1$lld %2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Średnia z 7 dni: %1$lld %2$@"
+            "value" : "Średnia z 28 dni: %1$lld %2$@"
           }
         }
       }

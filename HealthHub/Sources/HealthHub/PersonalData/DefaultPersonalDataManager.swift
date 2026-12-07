@@ -366,15 +366,15 @@ public final class DefaultPersonalDataManager: PersonalDataManager, @unchecked S
         return HealthKitData(date: sample.endDate, value: rhrValue)
     }
     
-    /// Retrieves average resting heart rate across the given windows.
+    /// Retrieves the resting heart rate baseline across the given windows.
     ///
-    /// - Parameter windows: One range per day to average over
-    /// - Returns: A `HealthKitData` object containing average RHR in bpm, or `nil` if unavailable
+    /// - Parameter windows: One range per day to describe
+    /// - Returns: Mean and deviation of RHR in bpm, or `nil` if unavailable
     /// - Throws: HealthKit errors if data access fails
-    public func getAverageRestingHeartRate(
+    public func getRestingHeartRateBaseline(
         in windows: [ClosedRange<Date>],
         takingFirst count: Int
-    ) async throws -> HealthKitData? {
+    ) async throws -> BaselineStatistics? {
 
         // One query spanning every window, then grouped in memory. Seven windows
         // used to mean seven round trips to HealthKit for a single baseline.
@@ -396,12 +396,7 @@ public final class DefaultPersonalDataManager: PersonalDataManager, @unchecked S
 
         // Newest first, so this keeps the most recent days that have a reading
         // and treats the rest of the pool as a reserve for gaps.
-        let used = Array(allValues.prefix(max(count, 1)))
-
-        guard !used.isEmpty else { return nil }
-
-        let average = used.reduce(0, +) / Double(used.count)
-        return HealthKitData(date: windows.first?.upperBound ?? Date(), value: average)
+        return BaselineStatistics(dailyValues: Array(allValues.prefix(max(count, 1))))
     }
 
     /// Longest break between samples that still counts as continuous wear.
@@ -464,15 +459,15 @@ public final class DefaultPersonalDataManager: PersonalDataManager, @unchecked S
         return HealthKitData(date: mostRecentSample.endDate, value: averageHRV)
     }
     
-    /// Retrieves average heart rate variability across the given windows.
+    /// Retrieves the heart rate variability baseline across the given windows.
     ///
-    /// - Parameter windows: One range per night to average over
-    /// - Returns: A `HealthKitData` object containing average HRV in milliseconds, or `nil` if unavailable
+    /// - Parameter windows: One range per night to describe
+    /// - Returns: Mean and deviation of nightly HRV in milliseconds, or `nil` if unavailable
     /// - Throws: HealthKit errors if data access fails
-    public func getAverageHRV(
+    public func getHRVBaseline(
         in windows: [ClosedRange<Date>],
         takingFirst count: Int
-    ) async throws -> HealthKitData? {
+    ) async throws -> BaselineStatistics? {
         // One query spanning every window, then grouped in memory — see
         // `QuantitySampleSource`.
         let samples = try await sampleSource.quantitySamples(
@@ -494,14 +489,9 @@ public final class DefaultPersonalDataManager: PersonalDataManager, @unchecked S
 
         // Newest first, so this keeps the most recent nights that have samples
         // and treats the rest of the pool as a reserve for gaps.
-        let used = Array(allValues.prefix(max(count, 1)))
-
-        guard !used.isEmpty else { return nil }
-
-        let average = used.reduce(0, +) / Double(used.count)
-        return HealthKitData(date: windows.first?.upperBound ?? Date(), value: average)
+        return BaselineStatistics(dailyValues: Array(allValues.prefix(max(count, 1))))
     }
-    
+
     /// Retrieves total active energy for the calendar day a window starts in.
     ///
     /// Reads through the same per-day bucketing the baseline uses, so a day and

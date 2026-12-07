@@ -67,6 +67,22 @@ public protocol SleepDataManager: Sendable {
         takingFirst count: Int
     ) async throws -> HealthKitData?
 
+    /// Retrieves the sleep duration baseline across the given night windows.
+    ///
+    /// Same nights and the same rules as `getAverageSleepHours`, with the spread
+    /// of those nights alongside their mean.
+    ///
+    /// - Parameters:
+    ///   - windows: One range per night to describe, newest first
+    ///   - count: How many windows with data are enough; extras are a reserve the
+    ///     baseline falls back on when recent ones are empty
+    /// - Returns: Mean and deviation of nightly sleep in hours, or `nil` if unavailable
+    /// - Throws: HealthKit errors if data access fails
+    func getSleepBaseline(
+        in windows: [ClosedRange<Date>],
+        takingFirst count: Int
+    ) async throws -> BaselineStatistics?
+
     /// Returns each day's night session across a range, keyed by the day it ended.
     ///
     /// One query for the whole range. A baseline for a signal sampled during sleep

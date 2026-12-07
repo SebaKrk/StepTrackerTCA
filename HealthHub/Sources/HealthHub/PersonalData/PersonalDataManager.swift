@@ -183,21 +183,21 @@ public protocol PersonalDataManager: Sendable {
     /// - Throws: HealthKit errors if data access fails
     func getRestingHeartRate(in window: ClosedRange<Date>) async throws -> HealthKitData?
 
-    /// Retrieves average resting heart rate across the given windows.
+    /// Retrieves the resting heart rate baseline across the given windows.
     ///
     /// Only windows with a reading contribute, so a missing day lowers the sample
     /// count rather than the mean.
     ///
     /// - Parameters:
-    ///   - windows: One range per day to average over, newest first
+    ///   - windows: One range per day to describe, newest first
     ///   - count: How many windows with data are enough; extras are a reserve the
-    ///     averaging falls back on when recent ones are empty
-    /// - Returns: A `HealthKitData` object containing average RHR in bpm, or `nil` if unavailable
+    ///     baseline falls back on when recent ones are empty
+    /// - Returns: Mean and deviation of RHR in bpm, or `nil` if unavailable
     /// - Throws: HealthKit errors if data access fails
-    func getAverageRestingHeartRate(
+    func getRestingHeartRateBaseline(
         in windows: [ClosedRange<Date>],
         takingFirst count: Int
-    ) async throws -> HealthKitData?
+    ) async throws -> BaselineStatistics?
 
     /// Retrieves average heart rate variability within a window.
     ///
@@ -209,18 +209,18 @@ public protocol PersonalDataManager: Sendable {
     /// - Throws: HealthKit errors if data access fails
     func getHRV(in window: ClosedRange<Date>) async throws -> HealthKitData?
 
-    /// Retrieves average heart rate variability across the given windows.
+    /// Retrieves the heart rate variability baseline across the given windows.
     ///
     /// - Parameters:
-    ///   - windows: One range per night to average over, newest first
+    ///   - windows: One range per night to describe, newest first
     ///   - count: How many windows with data are enough; extras are a reserve the
-    ///     averaging falls back on when recent ones are empty
-    /// - Returns: A `HealthKitData` object containing average HRV in milliseconds, or `nil` if unavailable
+    ///     baseline falls back on when recent ones are empty
+    /// - Returns: Mean and deviation of nightly HRV in milliseconds, or `nil` if unavailable
     /// - Throws: HealthKit errors if data access fails
-    func getAverageHRV(
+    func getHRVBaseline(
         in windows: [ClosedRange<Date>],
         takingFirst count: Int
-    ) async throws -> HealthKitData?
+    ) async throws -> BaselineStatistics?
 
     /// Retrieves total active energy burned within a window.
     ///
