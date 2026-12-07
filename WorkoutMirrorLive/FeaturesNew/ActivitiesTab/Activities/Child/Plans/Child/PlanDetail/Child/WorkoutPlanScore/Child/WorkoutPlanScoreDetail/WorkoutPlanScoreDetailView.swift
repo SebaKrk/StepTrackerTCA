@@ -10,7 +10,6 @@ import HealthHub
 import SharedModels
 import SwiftUI
 
-@ViewAction(for: WorkoutPlanScoreDetailFeature.self)
 struct WorkoutPlanScoreDetailView: View {
 
     // MARK: - Properties
@@ -33,12 +32,6 @@ struct WorkoutPlanScoreDetailView: View {
         .background(backgroundGradient)
         .navigationTitle(navigationTitleText)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbarContent }
-        .fullScreenCover(
-            item: $store.scope(state: \.destination?.activityDetails, action: \.destination.activityDetails)
-        ) { activityStore in
-            activityDetailsCover(activityStore)
-        }
     }
 
     // MARK: - Composite SubViews
@@ -54,19 +47,6 @@ struct WorkoutPlanScoreDetailView: View {
 
     private var navigationTitleText: String {
         store.score.date.formatted(date: .abbreviated, time: .omitted)
-    }
-
-    @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            activityToolbarButton
-        }
-    }
-
-    private func activityDetailsCover(_ store: StoreOf<ActivityDetailsFeature>) -> some View {
-        NavigationStack {
-            ActivityDetailsView(store: store)
-        }
     }
 
     private var wodResultsSection: some View {
@@ -97,24 +77,6 @@ struct WorkoutPlanScoreDetailView: View {
         Text(String(localized: "Results"))
             .font(.headline)
             .padding(.horizontal, 4)
-    }
-
-    private var activityToolbarButton: some View {
-        Button {
-            send(.viewActivityTapped)
-        } label: {
-            activityToolbarLabel
-        }
-        .disabled(store.isLoadingActivity)
-    }
-
-    @ViewBuilder
-    private var activityToolbarLabel: some View {
-        if store.isLoadingActivity {
-            ProgressView()
-        } else {
-            Label("Activity", systemImage: "figure.run")
-        }
     }
 
     @ViewBuilder
@@ -180,9 +142,6 @@ struct WorkoutPlanScoreDetailView: View {
         WorkoutPlanScoreDetailView(
             store: Store(initialState: WorkoutPlanScoreDetailFeature.State(score: score)) {
                 WorkoutPlanScoreDetailFeature()
-            } withDependencies: {
-                $0.activityClient.fetchWorkoutById = { _ in nil }
-                $0.maxHeartRateClient.forWorkout = { _ in 190 }
             }
         )
     }

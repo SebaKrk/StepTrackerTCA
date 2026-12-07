@@ -41,6 +41,11 @@ struct WorkoutPlanScoreListView: View {
         .background(backgroundGradient)
         .onAppear { send(.viewDidAppear) }
         .navigationDestination(
+            item: $store.scope(state: \.destination?.activityDetails, action: \.destination.activityDetails)
+        ) { activityStore in
+            ActivityDetailsView(store: activityStore)
+        }
+        .navigationDestination(
             item: $store.scope(state: \.destination?.detail, action: \.destination.detail)
         ) { detailStore in
             WorkoutPlanScoreDetailView(store: detailStore)
@@ -89,22 +94,33 @@ struct WorkoutPlanScoreListView: View {
 
     private func scoreCard(score: WorkoutPlanScore) -> some View {
         GroupBox {
-            resultsPreview(score.results)
+            VStack(alignment: .leading, spacing: 8) {
+                resultsPreview(score.results)
+                if let points = store.effortPointsByScoreID[score.id] {
+                    Divider()
+                    effortRow(points: points, delta: store.effortDeltaByScoreID[score.id])
+                }
+            }
+            .animation(.default, value: store.effortPointsByScoreID)
         } label: {
-            scoreCardLabel(date: score.date)
+            scoreCardLabel(score)
         }
         .styledGroupBox()
         .padding(4)
     }
 
-    private func scoreCardLabel(date: Date) -> some View {
+    /// Date of the score with a trailing chevron, or a spinner while its workout is fetched.
+    private func scoreCardLabel(_ score: WorkoutPlanScore) -> some View {
         HStack {
-            scoreCardDateText(date)
+            scoreCardDateText(score.date)
             Spacer()
-            if !editMode.isEditing {
+            if store.openingScoreID == score.id {
+                scoreCardSpinner
+            } else if !editMode.isEditing {
                 scoreCardChevron
             }
         }
+        .animation(.default, value: store.openingScoreID)
     }
 
     private func resultsPreview(_ results: [WorkoutSessionResult]) -> some View {
@@ -164,6 +180,13 @@ struct WorkoutPlanScoreListView: View {
             .foregroundColor(.primary)
     }
 
+    /// Shown in place of the chevron while the linked workout is fetched.
+    private var scoreCardSpinner: some View {
+        ProgressView()
+            .controlSize(.small)
+            .transition(.opacity)
+    }
+
     private var scoreCardChevron: some View {
         Image(systemName: "chevron.right")
             .font(.caption)
@@ -181,7 +204,52 @@ struct WorkoutPlanScoreListView: View {
                 .font(.caption)
                 .fontWeight(.semibold)
                 .foregroundColor(.primary)
+            if let change = store.changesByResultID[result.id] {
+                scoreChangeBadge(change)
+            }
         }
+    }
+
+    /// Arrow and size of the change against the previous execution; green only when it improved.
+    private func scoreChangeBadge(_ change: WodScoreChange) -> some View {
+        let tint: Color = change.isImprovement ? .green : .secondary
+
+        return HStack(spacing: 2) {
+            Image(systemName: change.isIncrease ? "arrow.up" : "arrow.down")
+            Text(verbatim: change.magnitude)
+        }
+        .font(.caption2)
+        .fontWeight(.medium)
+        .monospacedDigit()
+        .foregroundStyle(tint)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(tint.opacity(0.15), in: Capsule())
+    }
+
+    /// Effort points of the execution, with the signed difference to the previous one.
+    private func effortRow(points: Int, delta: Int?) -> some View {
+        HStack(spacing: 6) {
+            Label {
+                Text("Effort")
+            } icon: {
+                Image(systemName: "heart")
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            Spacer()
+            Text("\(points) pts")
+                .font(.caption)
+                .fontWeight(.semibold)
+                .monospacedDigit()
+            if let delta {
+                Text(verbatim: delta.formatted(.number.sign(strategy: .always())))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+        }
+        .transition(.opacity)
     }
 
     private func resultPreviewMoreText(_ count: Int) -> some View {
