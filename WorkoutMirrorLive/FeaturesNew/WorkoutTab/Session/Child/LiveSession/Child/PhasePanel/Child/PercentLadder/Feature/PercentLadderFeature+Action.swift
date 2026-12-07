@@ -34,6 +34,12 @@ extension PercentLadderFeature {
             /// User tapped the button that takes the kilograms off the plan card.
             case revertTapped
 
+            /// User moved the weight a movement's rows are counted from.
+            case baseChanged(exerciseId: UUID, kilograms: Double)
+
+            /// User tapped the button that counts a movement from its record again.
+            case backToRecordTapped(exerciseId: UUID)
+
         }
 
         // MARK: - Delegate Actions

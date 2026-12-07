@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import Foundation
 import SharedModels
 
 /// Implementation of `PercentLadderFeature` state.
@@ -15,14 +16,19 @@ extension PercentLadderFeature {
     struct State: Equatable {
 
         /// One ladder per movement of the block that prescribes percentages.
-        let ladders: [PercentLadder]
+        var ladders: [PercentLadder]
 
-        /// Whether the plan card already shows these kilograms.
-        let isApplied: Bool
+        /// The ladders the plan card shows now, by exercise id.
+        let applied: [UUID: PercentLadder]
 
-        /// `true` when at least one movement has a record to convert from.
+        /// `true` when applying would change what the plan card shows.
         var canApply: Bool {
-            ladders.contains { $0.recordKilograms != nil }
+            ladders.contains { $0.baseKilograms != nil && applied[$0.id] != $0 }
+        }
+
+        /// `true` when the plan card shows kilograms for any movement of this block.
+        var hasApplied: Bool {
+            ladders.contains { applied[$0.id] != nil }
         }
 
     }

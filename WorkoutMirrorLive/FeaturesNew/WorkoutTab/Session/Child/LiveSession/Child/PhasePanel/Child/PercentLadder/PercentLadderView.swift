@@ -26,7 +26,11 @@ struct PercentLadderView: View {
                     ladderSection(ladder)
                 }
                 explanationSection
+                if store.hasApplied {
+                    revertSection
+                }
             }
+            .animation(.default, value: store.ladders)
             .navigationTitle(sheetTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -34,11 +38,7 @@ struct PercentLadderView: View {
                     closeButton
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    if store.isApplied {
-                        revertButton
-                    } else {
-                        applyButton
-                    }
+                    applyButton
                 }
             }
         }
@@ -47,10 +47,10 @@ struct PercentLadderView: View {
 
     // MARK: - Sections
 
-    /// One movement: the record it is measured against, then its converted rows.
+    /// One movement: the weight it is counted from, then its converted rows.
     private func ladderSection(_ ladder: PercentLadder) -> some View {
         Section {
-            recordRow(ladder)
+            baseRow(ladder)
             rowsGrid(ladder)
         } header: {
             Text(ladder.exerciseName)
@@ -68,28 +68,63 @@ struct PercentLadderView: View {
 
     // MARK: - Rows
 
-    /// The record with its date, or why there is nothing to convert from.
-    @ViewBuilder
-    private func recordRow(_ ladder: PercentLadder) -> some View {
-        if let record = ladder.recordKilograms {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(recordTitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text("\(formatted(record)) kg")
+    /// The weight the rows are counted from, moved in loadable steps.
+    private func baseRow(_ ladder: PercentLadder) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(baseTitle)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            HStack {
+                Text(baseText(ladder))
                     .font(.title2)
                     .fontWeight(.semibold)
                     .monospacedDigit()
-                if let date = ladder.recordDate {
-                    Text(recordDateText(date))
-                        .font(.caption)
+                    .contentTransition(.numericText())
+                Spacer()
+                Stepper(
+                    baseTitle,
+                    value: baseBinding(ladder),
+                    in: PercentLadderBuilder.roundingStep...500,
+                    step: PercentLadderBuilder.roundingStep
+                )
+                .labelsHidden()
+            }
+            baseCaption(ladder)
+        }
+    }
+
+    /// Where the base comes from: the record, a correction of it, or the athlete's own pick.
+    @ViewBuilder
+    private func baseCaption(_ ladder: PercentLadder) -> some View {
+        if let record = ladder.recordKilograms {
+            if ladder.baseKilograms == record {
+                Text(recordCaption(ladder))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                HStack(spacing: 6) {
+                    Text(String(localized: "Your record: \(formatted(record)) kg", bundle: .main))
                         .foregroundStyle(.secondary)
+                    Button(String(localized: "Back to record", bundle: .main)) {
+                        send(.backToRecordTapped(exerciseId: ladder.id))
+                    }
+                    .buttonStyle(.borderless)
                 }
+                .font(.caption)
             }
         } else {
-            Label(missingRecordText(ladder), systemImage: "trophy")
-                .font(.subheadline)
+            Text(String(localized: "No record. Set the weight you take as 100%.", bundle: .main))
+                .font(.caption)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    /// Takes the applied kilograms off the plan card.
+    private var revertSection: some View {
+        Section {
+            Button(String(localized: "Remove from the plan card", bundle: .main), role: .destructive) {
+                send(.revertTapped)
+            }
         }
     }
 
@@ -107,6 +142,7 @@ struct PercentLadderView: View {
                         .foregroundStyle(.blue)
                     Text(kilogramsText(row))
                         .fontWeight(.semibold)
+                        .contentTransition(.numericText())
                         .foregroundStyle(row.kilograms == nil ? .secondary : .primary)
                 }
             }
@@ -133,34 +169,42 @@ struct PercentLadderView: View {
         .disabled(!store.canApply)
     }
 
-    private var revertButton: some View {
-        Button(String(localized: "Undo", bundle: .main), role: .destructive) {
-            send(.revertTapped)
-        }
-    }
-
     // MARK: - Helpers
 
     private var sheetTitle: String {
         String(localized: "Conversion to kg", bundle: .main)
     }
 
-    private var recordTitle: String {
-        String(localized: "Your record", bundle: .main)
+    private var baseTitle: String {
+        String(localized: "Count from", bundle: .main)
+    }
+
+    private func baseText(_ ladder: PercentLadder) -> String {
+        guard let base = ladder.baseKilograms else { return "–" }
+        return "\(formatted(base)) kg"
+    }
+
+    /// Reads the base for the stepper and reports every step to the reducer.
+    private func baseBinding(_ ladder: PercentLadder) -> Binding<Double> {
+        Binding(
+            get: { ladder.baseKilograms ?? PercentLadderBuilder.emptyBarKilograms },
+            set: { send(.baseChanged(exerciseId: ladder.id, kilograms: $0)) }
+        )
+    }
+
+    /// "Your record · from 12 November 2026", or just the title when the date is unknown.
+    private func recordCaption(_ ladder: PercentLadder) -> String {
+        let title = String(localized: "Your record", bundle: .main)
+        guard let date = ladder.recordDate else { return title }
+        return "\(title) · \(recordDateText(date))"
     }
 
     private var explanationText: String {
-        String(localized: "Kilograms are the plan's percent of your record, rounded to 2.5 kg.", bundle: .main)
+        String(localized: "Kilograms are the plan's percent of the weight above, rounded to 2.5 kg.", bundle: .main)
     }
 
     private func recordDateText(_ date: Date) -> String {
         String(localized: "from \(date.formatted(date: .long, time: .omitted))", bundle: .main)
-    }
-
-    private func missingRecordText(_ ladder: PercentLadder) -> String {
-        ladder.canHoldRecord
-            ? String(localized: "Add a record to convert the percentages to kilograms.", bundle: .main)
-            : String(localized: "This movement has no record to convert from.", bundle: .main)
     }
 
     /// "Set 3" for a planned set; empty when the percentage comes from a load tier.
@@ -194,7 +238,7 @@ struct PercentLadderView: View {
             exerciseName: "Snatch",
             recordKilograms: 75,
             recordDate: .now,
-            canHoldRecord: true,
+            baseKilograms: 75,
             rows: [
                 PercentLadderRow(id: 0, setIndex: 0, reps: 3, percent: 70, kilograms: 52.5),
                 PercentLadderRow(id: 1, setIndex: 1, reps: 2, percent: 75, kilograms: 57.5),
@@ -206,12 +250,12 @@ struct PercentLadderView: View {
             exerciseName: "Power Clean",
             recordKilograms: nil,
             recordDate: nil,
-            canHoldRecord: true,
+            baseKilograms: nil,
             rows: [PercentLadderRow(id: 0, setIndex: nil, reps: nil, percent: 70, kilograms: nil)]
         )
     ]
     PercentLadderView(
-        store: Store(initialState: PercentLadderFeature.State(ladders: ladders, isApplied: false)) {
+        store: Store(initialState: PercentLadderFeature.State(ladders: ladders, applied: [:])) {
             PercentLadderFeature()
         }
     )

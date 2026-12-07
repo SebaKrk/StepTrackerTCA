@@ -10,8 +10,11 @@ import Foundation
 /// Pure conversion of a block's prescribed percentages into kilograms from the athlete's records.
 public enum PercentLadderBuilder {
 
-    /// Smallest load step the result is rounded to.
-    static let roundingStep = 2.5
+    /// Smallest load step the result is rounded to, and the step the base moves by.
+    public static let roundingStep = 2.5
+
+    /// Base offered when the movement has no record: an empty barbell.
+    public static let emptyBarKilograms = 20.0
 
     /// Whether the movement prescribes a percent of the record, in its sets or its load tiers.
     public static func hasPercentages(in exercise: ExerciseSession) -> Bool {
@@ -42,10 +45,30 @@ public enum PercentLadderBuilder {
                 exerciseName: exercise.displayName,
                 recordKilograms: record?.kilograms,
                 recordDate: record?.date,
-                canHoldRecord: movement != nil,
+                baseKilograms: record?.kilograms,
                 rows: rows
             )
         }
+    }
+
+    /// The same ladder with every row counted from another weight.
+    public static func rebased(_ ladder: PercentLadder, to baseKilograms: Double) -> PercentLadder {
+        PercentLadder(
+            id: ladder.id,
+            exerciseName: ladder.exerciseName,
+            recordKilograms: ladder.recordKilograms,
+            recordDate: ladder.recordDate,
+            baseKilograms: baseKilograms,
+            rows: ladder.rows.map { row in
+                PercentLadderRow(
+                    id: row.id,
+                    setIndex: row.setIndex,
+                    reps: row.reps,
+                    percent: row.percent,
+                    kilograms: kilograms(record: baseKilograms, percent: row.percent)
+                )
+            }
+        )
     }
 
     /// Percent of the record, rounded to the nearest loadable step.

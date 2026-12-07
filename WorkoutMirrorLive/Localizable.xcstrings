@@ -238,36 +238,36 @@
         }
       }
     },
-    "Add a record to convert the percentages to kilograms." : {
+    "Back to record" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge einen Rekord hinzu, um die Prozente in Kilogramm umzurechnen."
+            "value" : "Zurück zum Rekord"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade un récord para convertir los porcentajes a kilogramos."
+            "value" : "Volver al récord"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoute un record pour convertir les pourcentages en kilogrammes."
+            "value" : "Revenir au record"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi un record per convertire le percentuali in chilogrammi."
+            "value" : "Torna al record"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodaj rekord, aby przeliczyć procenty na kilogramy."
+            "value" : "Wróć do rekordu"
           }
         }
       }
@@ -340,6 +340,74 @@
         }
       }
     },
+    "Count from" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechnen ab"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular desde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculer à partir de"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcola da"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licz od"
+          }
+        }
+      }
+    },
+    "Counted from %@ kg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechnet ab %@ kg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado desde %@ kg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculé à partir de %@ kg"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcolato da %@ kg"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczone od %@ kg"
+          }
+        }
+      }
+    },
     "from %@" : {
       "localizations" : {
         "de" : {
@@ -408,104 +476,104 @@
         }
       }
     },
-    "Kilograms are the plan's percent of your record, rounded to 2.5 kg." : {
+    "Kilograms are the plan's percent of the weight above, rounded to 2.5 kg." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Kilogramm sind der Prozentwert aus dem Plan von deinem Rekord, gerundet auf 2,5 kg."
+            "value" : "Die Kilogramm sind der Prozentwert aus dem Plan vom Gewicht oben, gerundet auf 2,5 kg."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los kilogramos son el porcentaje del plan sobre tu récord, redondeado a 2,5 kg."
+            "value" : "Los kilogramos son el porcentaje del plan sobre el peso de arriba, redondeado a 2,5 kg."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les kilogrammes sont le pourcentage du plan appliqué à ton record, arrondi à 2,5 kg."
+            "value" : "Les kilogrammes sont le pourcentage du plan appliqué au poids ci-dessus, arrondi à 2,5 kg."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I chilogrammi sono la percentuale del piano sul tuo record, arrotondata a 2,5 kg."
+            "value" : "I chilogrammi sono la percentuale del piano sul peso indicato sopra, arrotondata a 2,5 kg."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilogramy to procent z planu pomnożony przez Twój rekord, zaokrąglony do 2,5 kg."
+            "value" : "Kilogramy to procent z planu pomnożony przez ciężar powyżej, zaokrąglony do 2,5 kg."
           }
         }
       }
     },
-    "This movement has no record to convert from." : {
+    "No record. Set the weight you take as 100%." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für diese Übung gibt es keinen Rekord zum Umrechnen."
+            "value" : "Kein Rekord. Stelle das Gewicht ein, das für dich 100 % ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este movimiento no tiene un récord para convertir."
+            "value" : "Sin récord. Ajusta el peso que tomas como 100 %."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce mouvement n'a pas de record à convertir."
+            "value" : "Pas de record. Règle le poids que tu prends pour 100 %."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo movimento non ha un record da convertire."
+            "value" : "Nessun record. Imposta il peso che consideri il 100%."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dla tego ćwiczenia nie ma rekordu do przeliczenia."
+            "value" : "Brak rekordu. Ustaw ciężar, który bierzesz za 100%."
           }
         }
       }
     },
-    "Undo" : {
+    "Remove from the plan card" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rückgängig"
+            "value" : "Von der Plankarte entfernen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deshacer"
+            "value" : "Quitar de la tarjeta del plan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annuler"
+            "value" : "Retirer de la carte du plan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annulla"
+            "value" : "Rimuovi dalla scheda del piano"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cofnij"
+            "value" : "Usuń z karty planu"
           }
         }
       }
@@ -540,6 +608,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Twój rekord"
+          }
+        }
+      }
+    },
+    "Your record: %@ kg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Rekord: %@ kg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu récord: %@ kg"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton record : %@ kg"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo record: %@ kg"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój rekord: %@ kg"
           }
         }
       }

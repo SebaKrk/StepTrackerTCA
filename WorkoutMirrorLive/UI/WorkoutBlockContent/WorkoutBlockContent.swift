@@ -267,10 +267,12 @@ struct WorkoutBlockContent: View {
     }
 
     private func convertTitle(_ ladder: PercentLadder?) -> String {
-        guard let record = ladder?.recordKilograms else {
+        guard let base = ladder?.baseKilograms else {
             return String(localized: "Convert to kg")
         }
-        return String(localized: "From your record of \(formatLoad(record)) kg")
+        return base == ladder?.recordKilograms
+            ? String(localized: "From your record of \(formatLoad(base)) kg")
+            : String(localized: "Counted from \(formatLoad(base)) kg")
     }
 
     /// "52.5 kg" for applied kilograms that no set row shows; empty when there are none.

@@ -45,18 +45,20 @@ struct PhasePanelFeature {
                 }
 
             case let .laddersBuilt(ladders):
-                let convertible = ladders.filter { $0.recordKilograms != nil }
+                let applied = state.appliedLadders
                 state.destination = .percentLadder(
                     PercentLadderFeature.State(
-                        ladders: ladders,
-                        isApplied: !convertible.isEmpty
-                            && convertible.allSatisfy { state.appliedLadders[$0.id] != nil }
+                        ladders: ladders.map { ladder in
+                            guard let base = applied[ladder.id]?.baseKilograms else { return ladder }
+                            return PercentLadderBuilder.rebased(ladder, to: base)
+                        },
+                        applied: applied
                     )
                 )
                 return .none
 
             case let .destination(.presented(.percentLadder(.delegate(.applied(ladders))))):
-                for ladder in ladders where ladder.recordKilograms != nil {
+                for ladder in ladders where ladder.baseKilograms != nil {
                     state.appliedLadders[ladder.id] = ladder
                 }
                 state.destination = nil

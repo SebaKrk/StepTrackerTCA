@@ -22,8 +22,8 @@ public struct PercentLadder: Identifiable, Equatable, Sendable {
     /// Day the record was set; nil when there is no record.
     public let recordDate: Date?
 
-    /// Whether the record catalog has a movement this exercise can be measured against.
-    public let canHoldRecord: Bool
+    /// The weight the rows are counted from; the record until the athlete picks another one.
+    public let baseKilograms: Double?
 
     /// Prescribed percentages in plan order.
     public let rows: [PercentLadderRow]
@@ -33,14 +33,14 @@ public struct PercentLadder: Identifiable, Equatable, Sendable {
         exerciseName: String,
         recordKilograms: Double?,
         recordDate: Date?,
-        canHoldRecord: Bool,
+        baseKilograms: Double?,
         rows: [PercentLadderRow]
     ) {
         self.id = id
         self.exerciseName = exerciseName
         self.recordKilograms = recordKilograms
         self.recordDate = recordDate
-        self.canHoldRecord = canHoldRecord
+        self.baseKilograms = baseKilograms
         self.rows = rows
     }
 }
