@@ -12415,7 +12415,6 @@
       }
     },
     "Effort" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

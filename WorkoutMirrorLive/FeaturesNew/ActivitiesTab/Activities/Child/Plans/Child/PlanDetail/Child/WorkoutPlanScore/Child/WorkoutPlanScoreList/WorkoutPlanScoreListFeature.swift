@@ -17,6 +17,7 @@ struct WorkoutPlanScoreListFeature {
     // MARK: - Dependency
 
     @Dependency(\.activityClient) var activityClient
+    @Dependency(\.effortScoreClient) var effortScoreClient
     @Dependency(\.maxHeartRateClient) var maxHeartRateClient
 
     // MARK: - State
@@ -32,6 +33,15 @@ struct WorkoutPlanScoreListFeature {
 
         /// The score whose linked workout is being fetched; `nil` when idle.
         var openingScoreID: WorkoutPlanScore.ID?
+
+        /// Change against the previous execution, keyed by result.
+        var changesByResultID: [WorkoutSessionResult.ID: WodScoreChange] = [:]
+
+        /// Effort points of each execution that has them.
+        var effortPointsByScoreID: [WorkoutPlanScore.ID: Int] = [:]
+
+        /// Effort points compared with the previous execution that has them.
+        var effortDeltaByScoreID: [WorkoutPlanScore.ID: Int] = [:]
 
         @Presents var destination: Destination.State?
 
@@ -57,6 +67,9 @@ struct WorkoutPlanScoreListFeature {
 
         /// The linked workout is gone from HealthKit, so the stored results open instead.
         case activityMissing(WorkoutPlanScore)
+
+        /// Effort points of the listed executions arrived from the local store.
+        case effortPointsLoaded([WorkoutPlanScore.ID: Int])
 
         @CasePathable
         enum View {
@@ -145,10 +158,60 @@ struct WorkoutPlanScoreListFeature {
 
                 // MARK: - Score Loader
 
+            case let .scoreLoader(.loaded(scores)):
+                state.changesByResultID = Self.changes(in: scores)
+                state.effortDeltaByScoreID = Self.effortDeltas(points: state.effortPointsByScoreID, scores: scores)
+                return .run { [effortScoreClient] send in
+                    var points: [WorkoutPlanScore.ID: Int] = [:]
+                    for score in scores {
+                        points[score.id] = try? await effortScoreClient.fetchByHKWorkoutId(score.hkWorkoutId)?.points
+                    }
+                    await send(.effortPointsLoaded(points))
+                }
+                .cancellable(id: WorkoutPlanScoreListCancelID.effortPoints, cancelInFlight: true)
+
+            case let .effortPointsLoaded(points):
+                state.effortPointsByScoreID = points
+                state.effortDeltaByScoreID = Self.effortDeltas(points: points, scores: state.scoreLoader.scores)
+                return .none
+
             case .scoreLoader:
                 return .none
             }
         }
         .ifLet(\.$destination, action: \.destination)
+    }
+
+    // MARK: - Comparison
+
+    /// Pairs every result with the same-named result of the nearest older execution; `scores` are newest first.
+    private static func changes(in scores: [WorkoutPlanScore]) -> [WorkoutSessionResult.ID: WodScoreChange] {
+        var changes: [WorkoutSessionResult.ID: WodScoreChange] = [:]
+        for (index, score) in scores.enumerated() {
+            let olderScores = scores[(index + 1)...]
+            for result in score.results {
+                let previous = olderScores.lazy
+                    .compactMap { older in older.results.first { $0.name == result.name } }
+                    .first
+                guard let previous else { continue }
+                changes[result.id] = WodScoreChange(from: previous.scoreResult, to: result.scoreResult)
+            }
+        }
+        return changes
+    }
+
+    /// Effort points minus those of the nearest older execution that has any; `scores` are newest first.
+    private static func effortDeltas(
+        points: [WorkoutPlanScore.ID: Int],
+        scores: [WorkoutPlanScore]
+    ) -> [WorkoutPlanScore.ID: Int] {
+        var deltas: [WorkoutPlanScore.ID: Int] = [:]
+        for (index, score) in scores.enumerated() {
+            guard let current = points[score.id] else { continue }
+            let previous = scores[(index + 1)...].lazy.compactMap { points[$0.id] }.first
+            guard let previous, previous != current else { continue }
+            deltas[score.id] = current - previous
+        }
+        return deltas
     }
 }
