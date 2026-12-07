@@ -18,6 +18,7 @@ struct PhasePanelFeature {
     // MARK: - Dependency
 
     @Dependency(\.continuousClock) var clock
+    @Dependency(\.percentLadderClient) var percentLadderClient
 
     // MARK: - Reducer
 
@@ -36,6 +37,40 @@ struct PhasePanelFeature {
 
             case .view(.timerTapped):
                 return .send(.delegate(.timerManagementRequested(elapsedSeconds: state.elapsedSeconds)))
+
+            case .view(.convertTapped):
+                guard case let .wod(workout) = state.currentPhase else { return .none }
+                return .run { send in
+                    await send(.laddersBuilt(await percentLadderClient.ladders(workout)))
+                }
+
+            case let .laddersBuilt(ladders):
+                let convertible = ladders.filter { $0.recordKilograms != nil }
+                state.destination = .percentLadder(
+                    PercentLadderFeature.State(
+                        ladders: ladders,
+                        isApplied: !convertible.isEmpty
+                            && convertible.allSatisfy { state.appliedLadders[$0.id] != nil }
+                    )
+                )
+                return .none
+
+            case let .destination(.presented(.percentLadder(.delegate(.applied(ladders))))):
+                for ladder in ladders where ladder.recordKilograms != nil {
+                    state.appliedLadders[ladder.id] = ladder
+                }
+                state.destination = nil
+                return .none
+
+            case let .destination(.presented(.percentLadder(.delegate(.reverted(exerciseIds))))):
+                for exerciseId in exerciseIds {
+                    state.appliedLadders[exerciseId] = nil
+                }
+                state.destination = nil
+                return .none
+
+            case .destination:
+                return .none
 
             case .delegate:
                 return .none
@@ -83,6 +118,7 @@ struct PhasePanelFeature {
 
             }
         }
+        .ifLet(\.$destination, action: \.destination)
     }
 
 }

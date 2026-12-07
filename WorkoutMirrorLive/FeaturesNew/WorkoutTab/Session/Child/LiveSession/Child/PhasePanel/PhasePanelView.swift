@@ -12,7 +12,8 @@ struct PhasePanelView: View {
 
     // MARK: - Properties
 
-    let store: StoreOf<PhasePanelFeature>
+    /// Store of the plan card.
+    @Bindable var store: StoreOf<PhasePanelFeature>
 
     // MARK: - Body
 
@@ -24,7 +25,13 @@ struct PhasePanelView: View {
         }
         .styledGroupBox()
         .animation(.default, value: store.currentPhase.id)
+        .animation(.default, value: store.appliedLadders)
         .onAppear { send(.appeared) }
+        .sheet(
+            item: $store.scope(state: \.destination?.percentLadder, action: \.destination.percentLadder)
+        ) { ladderStore in
+            PercentLadderView(store: ladderStore)
+        }
     }
 
     // MARK: - Label
@@ -84,7 +91,11 @@ struct PhasePanelView: View {
     private var phaseBody: some View {
         switch store.currentPhase {
         case let .wod(workout):
-            WorkoutBlockContent(workout: workout)
+            WorkoutBlockContent(
+                workout: workout,
+                appliedLadders: store.appliedLadders,
+                onConvertTapped: { send(.convertTapped) }
+            )
         case let .warmUp(warmUp):
             phaseNotes(warmUp.description)
         case let .coolDown(coolDown):

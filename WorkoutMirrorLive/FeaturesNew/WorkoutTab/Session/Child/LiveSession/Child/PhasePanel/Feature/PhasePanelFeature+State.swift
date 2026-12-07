@@ -31,6 +31,12 @@ extension PhasePanelFeature {
         /// Set by the parent when the user stopwatch is open — disables the timer button.
         var isTimerButtonDisabled: Bool = false
 
+        /// Sheet presented over the panel.
+        @Presents var destination: Destination.State?
+
+        /// Conversions the athlete applied in this workout, by exercise id.
+        var appliedLadders: [UUID: PercentLadder] = [:]
+
         // MARK: - Phase Timestamps
 
         /// Records when each phase started and ended — used for per-phase HR calculation.

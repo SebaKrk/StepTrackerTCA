@@ -19,6 +19,12 @@ struct WorkoutBlockContent: View {
     /// Movements with an open scan finding; empty everywhere but the scan preview.
     var flaggedExerciseIds: Set<UUID> = []
 
+    /// Applied kilogram conversions by exercise id; empty everywhere but the live workout.
+    var appliedLadders: [UUID: PercentLadder] = [:]
+
+    /// Opens the kilogram conversion of the block; nil hides the button.
+    var onConvertTapped: (() -> Void)? = nil
+
     // MARK: - Body
 
     var body: some View {
@@ -161,11 +167,15 @@ struct WorkoutBlockContent: View {
                 }
 
                 if let tiers = exercise.loadTiers, !tiers.isEmpty {
-                    Text(tiersDescription(tiers))
+                    Text(tiersDescription(tiers) + appliedSummary(exercise, type: type, separator: " · "))
                         .font(.caption)
                         .foregroundStyle(.blue)
                 } else if let weight = exercise.weight {
                     Text(weightDescription(weight))
+                        .font(.caption)
+                        .foregroundStyle(.blue)
+                } else if !appliedSummary(exercise, type: type, separator: "").isEmpty {
+                    Text(appliedSummary(exercise, type: type, separator: ""))
                         .font(.caption)
                         .foregroundStyle(.blue)
                 }
@@ -187,7 +197,11 @@ struct WorkoutBlockContent: View {
                 }
 
                 if type.showsPerSetRows, let sets = exercise.plannedSets, !sets.isEmpty {
-                    plannedSetsList(sets)
+                    plannedSetsList(sets, ladder: appliedLadders[exercise.id])
+                }
+
+                if let onConvertTapped, PercentLadderBuilder.hasPercentages(in: exercise) {
+                    convertButton(appliedLadders[exercise.id], action: onConvertTapped)
                 }
 
                 if let note = exerciseNote(exercise, type: type) {
@@ -202,10 +216,14 @@ struct WorkoutBlockContent: View {
     // MARK: - Planned Sets
 
     /// The sets as a table, so counts and loads line up in their own columns.
-    private func plannedSetsList(_ sets: [PlannedSet]) -> some View {
+    private func plannedSetsList(_ sets: [PlannedSet], ladder: PercentLadder?) -> some View {
         Grid(alignment: .trailing, horizontalSpacing: 10, verticalSpacing: 1) {
             ForEach(Array(sets.enumerated()), id: \.offset) { index, set in
-                plannedSetRow(number: index + 1, set: set)
+                plannedSetRow(
+                    number: index + 1,
+                    set: set,
+                    appliedKilograms: ladder?.rows.first { $0.setIndex == index }?.kilograms
+                )
             }
         }
         .font(.caption)
@@ -213,8 +231,8 @@ struct WorkoutBlockContent: View {
         .padding(.top, 1)
     }
 
-    /// One set: its label, its count and the load it is done with.
-    private func plannedSetRow(number: Int, set: PlannedSet) -> some View {
+    /// One set: its label, its count, its load and the kilograms applied from the record.
+    private func plannedSetRow(number: Int, set: PlannedSet, appliedKilograms: Double?) -> some View {
         GridRow {
             Text(setLabel(number))
                 .foregroundStyle(.secondary)
@@ -225,7 +243,47 @@ struct WorkoutBlockContent: View {
                 Text(load)
                     .foregroundStyle(.blue)
             }
+            if let appliedKilograms {
+                Text("\(formatLoad(appliedKilograms)) kg")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.primary)
+            }
         }
+    }
+
+    /// Opens the conversion; once applied it names the record the kilograms come from.
+    private func convertButton(_ ladder: PercentLadder?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Text(convertTitle(ladder))
+                Image(systemName: "chevron.right")
+            }
+            .font(.caption)
+            .foregroundStyle(.blue)
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.top, 2)
+    }
+
+    private func convertTitle(_ ladder: PercentLadder?) -> String {
+        guard let record = ladder?.recordKilograms else {
+            return String(localized: "Convert to kg")
+        }
+        return String(localized: "From your record of \(formatLoad(record)) kg")
+    }
+
+    /// "52.5 kg" for applied kilograms that no set row shows; empty when there are none.
+    private func appliedSummary(_ exercise: ExerciseSession, type: ExerciseWorkoutType, separator: String) -> String {
+        let showsSetRows = type.showsPerSetRows && !(exercise.plannedSets ?? []).isEmpty
+        var kilograms: [Double] = []
+        for row in appliedLadders[exercise.id]?.rows ?? [] where !showsSetRows || row.setIndex == nil {
+            if let value = row.kilograms, !kilograms.contains(value) {
+                kilograms.append(value)
+            }
+        }
+        guard !kilograms.isEmpty else { return "" }
+        return separator + kilograms.map(formatLoad).joined(separator: " / ") + " kg"
     }
 
     private func setLabel(_ number: Int) -> String {
