@@ -2491,18 +2491,20 @@
     - the block's rows moved out of `WorkoutDetailContent` into a shared view, `WorkoutBlockContent` (`WorkoutMirrorLive/UI/WorkoutBlockContent/`), and the live plan card (`PhasePanelView`) now renders the current block with it; warm-up and cool-down still show their notes
     - a set row is a grid: label, count and load in separate columns, the load in blue ("3×" + "70%", "3×" + "60 kg"); the "@" connector is gone on every screen that uses the shared view
     - a movement that prescribes a percent of the max, in its sets or in a load tier, shows a "Convert to kg" text button under its rows in the live workout only (`onConvertTapped`; the other screens pass nothing)
-    - the button opens a sheet (`PercentLadderFeature`) with the athlete's record and its date, and one row per prescription: set, count, percent, kilograms; the kilograms are the percent of the best PR Board entry for the movement, rounded to 2.5 kg
-    - "Apply" puts the kilograms on the plan card beside the percentages for the rest of the workout (`PhasePanelFeature.State.appliedLadders`, by exercise id); the button then names the record and the sheet offers "Undo"; the saved plan is not changed
-    - a movement without a record shows its percentages and a hint to add one; a movement the PR catalog cannot measure says so; "Apply" is disabled when no movement of the block has a record
+    - the button opens a sheet (`PercentLadderFeature`) with one row per prescription: set, count, percent, kilograms; the kilograms are the percent of a base weight, rounded to 2.5 kg
+    - the base starts at the best PR Board entry for the movement and a stepper moves it in 2.5 kg steps; after a move the sheet names the record and offers "Back to record"; a movement without a record shows no kilograms until the first step, which lands on 20 kg
+    - "Apply" puts the kilograms on the plan card beside the percentages for the rest of the workout (`PhasePanelFeature.State.appliedLadders`, by exercise id); the button then reads "From your record of …" or "Counted from …", and the sheet offers "Remove from the plan card"; the saved plan and the PR Board are not changed
+    - "Apply" is enabled only when it would change the card, and it skips a movement whose base was never set; any movement can be converted, also one the PR catalog does not know
     - the arithmetic is a pure function in SharedModels (`PercentLadderBuilder`, models `PercentLadder` and `PercentLadderRow`); the app reaches it through `PercentLadderClient`, which reads the entries with `PREntryClient`
     - the exercise-to-PR-movement bridge moved from a private helper in `PRSuggestionBuilder` to `PRCatalog.weightMovement(for:)`; behaviour is unchanged
-    - new strings in de, es, fr, it and pl: "Convert to kg", "From your record of %@ kg", "Conversion to kg", "Your record", "from %@", "Kilograms are the plan's percent of your record, rounded to 2.5 kg.", "Undo", "Add a record to convert the percentages to kilograms.", "This movement has no record to convert from."
+    - new strings in de, es, fr, it and pl: "Convert to kg", "From your record of %@ kg", "Counted from %@ kg", "Conversion to kg", "Count from", "Your record", "Your record: %@ kg", "from %@", "Back to record", "No record. Set the weight you take as 100%.", "Remove from the plan card", "Kilograms are the plan's percent of the weight above, rounded to 2.5 kg."
     - seen: a scanned board with a two-wave snatch, a 5-4-3-2-1 back squat and an EMOM of power cleans at 70% kept every percentage; the sets carried them for the first two and a load tier for the third
     - seen: the SharedModels package builds and its 353 tests pass; the plan card and the first version of the sheet were run on a phone
-    - not done: the close icon, "Apply" and "Undo", the record card and `PercentLadderClient` were reviewed by reading the code and not run in the app
+    - not done: the stepper, "Back to record", "Apply" and "Remove from the plan card" were reviewed by reading the code and not run in the app by the author of the change
     - not done: no tests for `PercentLadderBuilder` or the two features
     - not done: the exercise editor cannot enter a percent by hand; a percent reaches a plan only through a scan
-    - not done: a movement without a record gets no estimate from the workout history
+    - not done: a movement without a record gets no starting value from the workout history; the athlete sets the base by hand
+    - not done: the base cannot be typed or picked from a wheel, and the stepper does not snap a record such as 76 kg to the 2.5 kg grid
     - not done: applied kilograms do not prefill the weight fields of the summary, and they are lost when the app is killed mid-workout
     - not done: the sheet is attached to the plan card, which exists only in portrait; rotating with the sheet open was not checked
     - not done: a load tier with different percentages for men and women gives two unlabelled values
