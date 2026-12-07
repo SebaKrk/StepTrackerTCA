@@ -53,7 +53,7 @@ public struct TrainingComponentScore: Sendable, Equatable {
     /// Baseline value for comparison (typically a recent average).
     ///
     /// Used to contextualize the current value. May be nil if insufficient historical data exists.
-    /// Often represents a 7-day average or similar baseline period.
+    /// The average over the baseline days.
     public let baselineValue: Double?
     
     /// Unit of measurement for this component.
@@ -198,7 +198,7 @@ extension TrainingComponentScore {
     /// Maps the component score to an activity status.
     ///
     /// This should only be used for activity load metrics where `currentValue`
-    /// represents calories burned and `baselineValue` represents the 7-day average.
+    /// represents calories burned and `baselineValue` represents the baseline average.
     ///
     /// - Returns: Activity status if baseline is available, nil otherwise
     ///

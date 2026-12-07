@@ -54,7 +54,7 @@ public protocol TrainingReadinessCalculator: Sendable {
     ///
     /// ## Data Requirements
     /// While the calculation can work with partial data, optimal results require:
-    /// - At least 7 days of baseline heart rate data
+    /// - At least 5 days of baseline data per signal, ideally 28
     /// - A completed sleep session for the current night
     /// - Activity data from previous day
     /// - HRV data (if available)

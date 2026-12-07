@@ -4,6 +4,7 @@
 //
 
 import ComposableArchitecture
+import SharedModels
 
 /// Implementation of `PhasePanelFeature` actions.
 extension PhasePanelFeature {
@@ -17,6 +18,12 @@ extension PhasePanelFeature {
         /// Internal timer tick — fires every second while `timerRunning` is `true`.
         /// Triggered by `.view(.appeared)` and self-schedules via a cancellable effect.
         case timerTick
+
+        /// The ladders of the current block, built from the stored records.
+        case laddersBuilt([PercentLadder])
+
+        /// Destination navigation actions managed by `@Presents`.
+        case destination(PresentationAction<Destination.Action>)
 
         /// Delegate actions sent to the parent feature.
         case delegate(Delegate)
@@ -39,6 +46,9 @@ extension PhasePanelFeature {
 
             /// User tapped the timer display — requests stopwatch to take over timer control.
             case timerTapped
+
+            /// User tapped the button that converts the block's percentages to kilograms.
+            case convertTapped
 
         }
 

@@ -238,410 +238,410 @@
         }
       }
     },
-    "Cancel search" : {
+    "Back to record" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche abbrechen"
+            "value" : "Zurück zum Rekord"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelar búsqueda"
+            "value" : "Volver al récord"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annuler la recherche"
+            "value" : "Revenir au record"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annulla ricerca"
+            "value" : "Torna al record"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anuluj"
+            "value" : "Wróć do rekordu"
           }
         }
       }
     },
-    "Class" : {
+    "Conversion to kg" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurs"
+            "value" : "Umrechnung in kg"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clase"
+            "value" : "Conversión a kg"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cours"
+            "value" : "Conversion en kg"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lezione"
+            "value" : "Conversione in kg"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zajęcia"
+            "value" : "Przeliczenie na kg"
           }
         }
       }
     },
-    "Duplicate" : {
+    "Convert to kg" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplizieren"
+            "value" : "In kg umrechnen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicar"
+            "value" : "Convertir a kg"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dupliquer"
+            "value" : "Convertir en kg"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplica"
+            "value" : "Converti in kg"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplikuj"
+            "value" : "Przelicz na kg"
           }
         }
       }
     },
-    "Join a class" : {
+    "Count from" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurs beitreten"
+            "value" : "Rechnen ab"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unirse a una clase"
+            "value" : "Calcular desde"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rejoindre un cours"
+            "value" : "Calculer à partir de"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unisciti a una lezione"
+            "value" : "Calcola da"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dołącz do zajęć"
+            "value" : "Licz od"
           }
         }
       }
     },
-    "Leave class" : {
+    "Counted from %@ kg" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurs verlassen"
+            "value" : "Berechnet ab %@ kg"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salir de la clase"
+            "value" : "Calculado desde %@ kg"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitter le cours"
+            "value" : "Calculé à partir de %@ kg"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esci dalla lezione"
+            "value" : "Calcolato da %@ kg"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opuść zajęcia"
+            "value" : "Liczone od %@ kg"
           }
         }
       }
     },
-    "New QR code needed" : {
+    "from %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neuer QR-Code nötig"
+            "value" : "vom %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se necesita un código QR nuevo"
+            "value" : "del %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nouveau code QR nécessaire"
+            "value" : "du %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve un nuovo codice QR"
+            "value" : "del %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te zajęcia mają nowy kod"
+            "value" : "z %@"
           }
         }
       }
     },
-    "Nick" : {
+    "From your record of %@ kg" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spitzname"
+            "value" : "Aus deinem Rekord von %@ kg"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apodo"
+            "value" : "De tu récord de %@ kg"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pseudo"
+            "value" : "D'après ton record de %@ kg"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soprannome"
+            "value" : "Dal tuo record di %@ kg"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nick"
+            "value" : "Z rekordu %@ kg"
           }
         }
       }
     },
-    "Scan again" : {
+    "Kilograms are the plan's percent of the weight above, rounded to 2.5 kg." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erneut scannen"
+            "value" : "Die Kilogramm sind der Prozentwert aus dem Plan vom Gewicht oben, gerundet auf 2,5 kg."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear de nuevo"
+            "value" : "Los kilogramos son el porcentaje del plan sobre el peso de arriba, redondeado a 2,5 kg."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanner à nouveau"
+            "value" : "Les kilogrammes sont le pourcentage du plan appliqué au poids ci-dessus, arrondi à 2,5 kg."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona di nuovo"
+            "value" : "I chilogrammi sono la percentuale del piano sul peso indicato sopra, arrotondata a 2,5 kg."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeskanuj ponownie"
+            "value" : "Kilogramy to procent z planu pomnożony przez ciężar powyżej, zaokrąglony do 2,5 kg."
           }
         }
       }
     },
-    "Scan QR code" : {
+    "No record. Set the weight you take as 100%." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-Code scannen"
+            "value" : "Kein Rekord. Stelle das Gewicht ein, das für dich 100 % ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear código QR"
+            "value" : "Sin récord. Ajusta el peso que tomas como 100 %."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanner le code QR"
+            "value" : "Pas de record. Règle le poids que tu prends pour 100 %."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona il codice QR"
+            "value" : "Nessun record. Imposta il peso che consideri il 100%."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeskanuj kod QR"
+            "value" : "Brak rekordu. Ustaw ciężar, który bierzesz za 100%."
           }
         }
       }
     },
-    "Scan the code from the iPad" : {
+    "Remove from the plan card" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanne den Code vom iPad"
+            "value" : "Von der Plankarte entfernen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanea el código del iPad"
+            "value" : "Quitar de la tarjeta del plan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scannez le code de l'iPad"
+            "value" : "Retirer de la carte du plan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona il codice dall'iPad"
+            "value" : "Rimuovi dalla scheda del piano"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeskanuj kod z iPada"
+            "value" : "Usuń z karty planu"
           }
         }
       }
     },
-    "Sending heart rate" : {
+    "Your record" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Herzfrequenz wird gesendet"
+            "value" : "Dein Rekord"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enviando frecuencia cardiaca"
+            "value" : "Tu récord"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Envoi de la fréquence cardiaque"
+            "value" : "Ton record"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invio della frequenza cardiaca"
+            "value" : "Il tuo record"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nadajesz tętno"
+            "value" : "Twój rekord"
           }
         }
       }
     },
-    "Your heart rate will appear on the Gym Room display." : {
+    "Your record: %@ kg" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Herzfrequenz erscheint auf dem Gym Room-Display."
+            "value" : "Dein Rekord: %@ kg"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu frecuencia cardiaca aparecerá en la pantalla de Gym Room."
+            "value" : "Tu récord: %@ kg"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre fréquence cardiaque s'affichera sur l'écran Gym Room."
+            "value" : "Ton record : %@ kg"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua frequenza cardiaca apparirà sullo schermo Gym Room."
+            "value" : "Il tuo record: %@ kg"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoje tętno pojawi się na ekranie Gym Room."
+            "value" : "Twój rekord: %@ kg"
           }
         }
       }
@@ -7004,6 +7004,7 @@
       }
     },
     "Broadcasting" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7517,6 +7518,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rezygnujesz, kiedy chcesz"
+          }
+        }
+      }
+    },
+    "Cancel search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche abbrechen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar búsqueda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler la recherche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla ricerca"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anuluj"
           }
         }
       }
@@ -8137,6 +8172,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chroniczny niedobór"
+          }
+        }
+      }
+    },
+    "Class" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lezione"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zajęcia"
           }
         }
       }
@@ -12106,6 +12175,40 @@
         }
       }
     },
+    "Duplicate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplizieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dupliquer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplica"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplikuj"
+          }
+        }
+      }
+    },
     "Duration" : {
       "localizations" : {
         "de" : {
@@ -12720,7 +12823,6 @@
       }
     },
     "Effort" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13664,36 +13766,36 @@
         }
       }
     },
-    "Every signal is compared against 7 days that have data, looked for across the last 49. A week without the Watch makes the app reach further back instead of averaging fewer days." : {
+    "Every signal is compared against up to 28 days that have data, looked for across the last 49. A week without the Watch makes the app reach further back instead of averaging fewer days." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Signal wird mit 7 Tagen verglichen, für die Daten vorliegen, gesucht in den letzten 49. Nach einer Woche ohne Watch greift die App weiter zurück, statt über weniger Tage zu mitteln."
+            "value" : "Jedes Signal wird mit bis zu 28 Tagen verglichen, für die Daten vorliegen, gesucht in den letzten 49. Nach einer Woche ohne Watch greift die App weiter zurück, statt über weniger Tage zu mitteln."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada señal se compara con 7 días con datos, buscados entre los últimos 49. Tras una semana sin el reloj, la app retrocede más en el tiempo en lugar de promediar menos días."
+            "value" : "Cada señal se compara con hasta 28 días con datos, buscados entre los últimos 49. Tras una semana sin el reloj, la app retrocede más en el tiempo en lugar de promediar menos días."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque signal est comparé à 7 jours disposant de données, recherchés parmi les 49 derniers. Après une semaine sans la montre, l'app remonte plus loin au lieu de faire la moyenne sur moins de jours."
+            "value" : "Chaque signal est comparé à 28 jours au maximum disposant de données, recherchés parmi les 49 derniers. Après une semaine sans la montre, l'app remonte plus loin au lieu de faire la moyenne sur moins de jours."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni segnale viene confrontato con 7 giorni che hanno dati, cercati negli ultimi 49. Dopo una settimana senza Apple Watch l'app guarda più indietro invece di fare la media su meno giorni."
+            "value" : "Ogni segnale viene confrontato con un massimo di 28 giorni che hanno dati, cercati negli ultimi 49. Dopo una settimana senza Apple Watch l'app guarda più indietro invece di fare la media su meno giorni."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Każdy sygnał porównujemy do 7 dni z danymi, szukanych w ostatnich 49. Tydzień bez zegarka sprawia, że aplikacja sięga głębiej w historię, zamiast liczyć średnią z mniejszej liczby dni."
+            "value" : "Każdy sygnał porównujemy do maksymalnie 28 dni z danymi, szukanych w ostatnich 49. Tydzień bez zegarka sprawia, że aplikacja sięga głębiej w historię, zamiast liczyć średnią z mniejszej liczby dni."
           }
         }
       }
@@ -16229,6 +16331,40 @@
         }
       }
     },
+    "How far a signal has to move depends on you: only a change bigger than your usual day-to-day swings counts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit ein Signal abweichen muss, hängt von dir ab: Es zählt nur eine Veränderung, die größer ist als deine üblichen Schwankungen von Tag zu Tag."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto debe desviarse una señal depende de ti: solo cuenta un cambio mayor que tus variaciones habituales de un día a otro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'écart nécessaire dépend de vous : seul compte un changement plus grand que vos variations habituelles d'un jour à l'autre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di quanto deve scostarsi un segnale dipende da te: conta solo una variazione più grande delle tue normali oscillazioni da un giorno all'altro."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To, jak bardzo sygnał musi odbiec, zależy od Ciebie: liczy się tylko zmiana większa niż Twoje zwykłe wahania z dnia na dzień."
+          }
+        }
+      }
+    },
     "How far did you get before the cap?" : {
       "localizations" : {
         "de" : {
@@ -17600,6 +17736,40 @@
         }
       }
     },
+    "Join a class" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurs beitreten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unirse a una clase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre un cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unisciti a una lezione"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dołącz do zajęć"
+          }
+        }
+      }
+    },
     "Join a fitness group to track progress with your teammates and stay motivated together." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -17646,6 +17816,7 @@
       }
     },
     "Join a Live Class" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17680,6 +17851,7 @@
       }
     },
     "Join Live Class" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18324,6 +18496,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opuścić %@?"
+          }
+        }
+      }
+    },
+    "Leave class" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurs verlassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir de la clase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter le cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci dalla lezione"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opuść zajęcia"
           }
         }
       }
@@ -20301,6 +20507,40 @@
         }
       }
     },
+    "New QR code needed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer QR-Code nötig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se necesita un código QR nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau code QR nécessaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve un nuovo codice QR"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te zajęcia mają nowy kod"
+          }
+        }
+      }
+    },
     "New record?" : {
       "localizations" : {
         "de" : {
@@ -20369,7 +20609,42 @@
         }
       }
     },
+    "Nick" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spitzname"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apodo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pseudo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soprannome"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nick"
+          }
+        }
+      }
+    },
     "Nick: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20478,6 +20753,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak danych spalonych kalorii."
+          }
+        }
+      }
+    },
+    "No cap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Time Cap"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin límite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans limite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza limite"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez limitu"
           }
         }
       }
@@ -21872,40 +22181,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie znaleziono tekstu na zdjęciu."
-          }
-        }
-      }
-    },
-    "No cap" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Time Cap"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin límite"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans limite"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senza limite"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez limitu"
           }
         }
       }
@@ -28088,6 +28363,40 @@
         }
       }
     },
+    "Scan again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut scannen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner à nouveau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona di nuovo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj ponownie"
+          }
+        }
+      }
+    },
     "Scan Again" : {
       "localizations" : {
         "de" : {
@@ -28224,7 +28533,76 @@
         }
       }
     },
+    "Scan QR code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code scannen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear código QR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner le code QR"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona il codice QR"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj kod QR"
+          }
+        }
+      }
+    },
+    "Scan the code from the iPad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne den Code vom iPad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea el código del iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez le code de l'iPad"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona il codice dall'iPad"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj kod z iPada"
+          }
+        }
+      }
+    },
     "Scan to rejoin" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29682,6 +30060,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wysłać do developera?"
+          }
+        }
+      }
+    },
+    "Sending heart rate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herzfrequenz wird gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando frecuencia cardiaca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi de la fréquence cardiaque"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invio della frequenza cardiaca"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadajesz tętno"
           }
         }
       }
@@ -32072,6 +32484,7 @@
       }
     },
     "Tap Join to broadcast your heart rate to the Gym Room display." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39129,6 +39542,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Twoje tętno jest widoczne na ekranie Gym Room."
+          }
+        }
+      }
+    },
+    "Your heart rate will appear on the Gym Room display." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Herzfrequenz erscheint auf dem Gym Room-Display."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu frecuencia cardiaca aparecerá en la pantalla de Gym Room."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre fréquence cardiaque s'affichera sur l'écran Gym Room."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua frequenza cardiaca apparirà sullo schermo Gym Room."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje tętno pojawi się na ekranie Gym Room."
           }
         }
       }

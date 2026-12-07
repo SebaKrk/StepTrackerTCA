@@ -65,5 +65,8 @@ public enum ReadinessAlgorithm {
     ///   the component instead of being scored as a short night
     /// - 5: activity load range made symmetric (-5...+5), so a full set of
     ///   components maps points to the score one-to-one in both directions
-    public static let currentVersion = 5
+    /// - 6: resting heart rate, HRV and sleep scored on a continuous ramp in the
+    ///   user's own standard deviations instead of fixed steps in bpm, ms and
+    ///   hours, and every baseline draws 28 days with data from the 49-day pool
+    public static let currentVersion = 6
 }

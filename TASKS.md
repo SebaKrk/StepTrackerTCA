@@ -2467,3 +2467,48 @@
     - not done: the scan prompt fix is not on production, and the release app still uses the old prompt
     - not done: a "complex" movement (a bar complex of several movements), Tabata best-round scoring, time worked for a For Time without a cap, and a percent-of-max load computed from the athlete's record are separate tickets
     - not done: history views were not checked for `SetEntry.meters`
+
+### IOS-00237 Plan history opens the activity itself and shows the change since the last time
+    - branch: `dev/IOS-00237/IOS-00237` (from develop)
+    - seen: from Plan → History → a day's results, the "Activity" toolbar button presented Activity Details as a full-screen cover inside a new navigation stack; the screen had no close control and a cover cannot be swiped away, so it could not be left
+    - a history row now fetches the linked `HKWorkout` and pushes Activity Details onto the stack, so the back arrow returns to the history; the row shows a spinner in place of its chevron while the workout is fetched
+    - when the workout is gone from HealthKit, or the fetch fails, the stored results screen (`WorkoutPlanScoreDetailFeature`) opens instead; that screen lost its "Activity" button and its cover and now only displays the score
+    - beside every WOD result a badge gives the difference to the same-named result of the nearest older execution (`WodScoreChange` in SharedModels): time, load, reps, AMRAP rounds or reps, and remaining reps under the same cap; green when it improved, gray when it did not, no badge when equal or not comparable
+    - an "Effort" row under the results shows the execution's effort points and their signed change against the nearest older execution that has points; nothing is shown for a workout without points
+    - differences are computed once per load in the reducer, and effort points come from the local store only; a reload cancels the fetch still in flight (`WorkoutPlanScoreListCancelID`)
+    - no new strings: "Effort" and "%lld pts" already existed in every language
+    - seen: the SharedModels package builds; the change was reviewed by reading the code
+    - not done: nothing was checked in the running app by the author of the change
+    - not done: going from a capped result to a finished one (`timeCap` → `forTime`) shows no badge, although it is the clearest improvement
+    - not done: two WODs with the same name in one plan are both compared with the same older result
+    - not done: effort points are read with one query per history row; a single batched query in `EffortScoreClient` would be cheaper
+    - not done: the Pro lock that Activity applies to older workouts is not applied on this path, as it was not before
+    - decided: the WOD description text is not added to Activity Details; the card's list of movements carries it
+
+### IOS-00238 The plan card in a live workout shows the block as rows and converts percentages to kilograms
+    - branch: `dev/IOS-00238/IOS-00238` (from develop)
+    - seen: during a live workout the plan card printed the block as one paragraph of text, while the plan detail showed the same block as a badge, a format row and one row per movement
+    - the block's rows moved out of `WorkoutDetailContent` into a shared view, `WorkoutBlockContent` (`WorkoutMirrorLive/UI/WorkoutBlockContent/`), and the live plan card (`PhasePanelView`) now renders the current block with it; warm-up and cool-down still show their notes
+    - a set row is a grid: label, count and load in separate columns, the load in blue ("3×" + "70%", "3×" + "60 kg"); the "@" connector is gone on every screen that uses the shared view
+    - a movement that prescribes a percent of the max, in its sets or in a load tier, shows a "Convert to kg" text button under its rows in the live workout only (`onConvertTapped`; the other screens pass nothing)
+    - the button opens a sheet (`PercentLadderFeature`) with one row per prescription: set, count, percent, kilograms; the kilograms are the percent of a base weight, rounded to 2.5 kg
+    - the base starts at the best PR Board entry for the movement and a stepper moves it in 2.5 kg steps; after a move the sheet names the record and offers "Back to record"; a movement without a record shows no kilograms until the first step, which lands on 20 kg
+    - "Apply" puts the kilograms on the plan card beside the percentages for the rest of the workout (`PhasePanelFeature.State.appliedLadders`, by exercise id); the button then reads "From your record of …" or "Counted from …", and the sheet offers "Remove from the plan card"; the saved plan and the PR Board are not changed
+    - "Apply" is enabled only when it would change the card, and it skips a movement whose base was never set; any movement can be converted, also one the PR catalog does not know
+    - the arithmetic is a pure function in SharedModels (`PercentLadderBuilder`, models `PercentLadder` and `PercentLadderRow`); the app reaches it through `PercentLadderClient`, which reads the entries with `PREntryClient`
+    - the exercise-to-PR-movement bridge moved from a private helper in `PRSuggestionBuilder` to `PRCatalog.weightMovement(for:)`; behaviour is unchanged
+    - new strings in de, es, fr, it and pl: "Convert to kg", "From your record of %@ kg", "Counted from %@ kg", "Conversion to kg", "Count from", "Your record", "Your record: %@ kg", "from %@", "Back to record", "No record. Set the weight you take as 100%.", "Remove from the plan card", "Kilograms are the plan's percent of the weight above, rounded to 2.5 kg."
+    - seen: a scanned board with a two-wave snatch, a 5-4-3-2-1 back squat and an EMOM of power cleans at 70% kept every percentage; the sets carried them for the first two and a load tier for the third
+    - seen: the SharedModels package builds and its 353 tests pass; the plan card and the first version of the sheet were run on a phone
+    - not done: the stepper, "Back to record", "Apply" and "Remove from the plan card" were reviewed by reading the code and not run in the app by the author of the change
+    - not done: no tests for `PercentLadderBuilder` or the two features
+    - not done: the exercise editor cannot enter a percent by hand; a percent reaches a plan only through a scan
+    - not done: a movement without a record gets no starting value from the workout history; the athlete sets the base by hand
+    - not done: the base cannot be typed or picked from a wheel, and the stepper does not snap a record such as 76 kg to the 2.5 kg grid
+    - not done: applied kilograms do not prefill the weight fields of the summary, and they are lost when the app is killed mid-workout
+    - not done: the sheet is attached to the plan card, which exists only in portrait; rotating with the sheet open was not checked
+    - not done: a load tier with different percentages for men and women gives two unlabelled values
+    - not done: rounding is fixed at 2.5 kg and the unit at kilograms
+    - not done: the timer still re-evaluates the whole plan card every second
+    - decided: no weight is suggested on its own; the app converts only the percentages the plan gives, and only when asked
+    - decided: the record counts as 100% and the best entry overall is used

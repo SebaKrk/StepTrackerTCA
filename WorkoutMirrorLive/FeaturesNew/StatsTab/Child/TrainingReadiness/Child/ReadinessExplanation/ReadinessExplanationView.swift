@@ -100,12 +100,21 @@ struct ReadinessExplanationView: View {
             icon: "gauge.with.dots.needle.33percent",
             title: Text("What the number means", bundle: .main)
         ) {
-            prose(
-                Text(
-                    "50 means every signal sits at your usual level. That is normal, not a warning. Above 50 you are better recovered than usual, below it — less.",
-                    bundle: .main
+            VStack(alignment: .leading, spacing: 12) {
+                prose(
+                    Text(
+                        "50 means every signal sits at your usual level. That is normal, not a warning. Above 50 you are better recovered than usual, below it — less.",
+                        bundle: .main
+                    )
                 )
-            )
+
+                prose(
+                    Text(
+                        "How far a signal has to move depends on you: only a change bigger than your usual day-to-day swings counts.",
+                        bundle: .main
+                    )
+                )
+            }
         }
     }
 
@@ -118,7 +127,7 @@ struct ReadinessExplanationView: View {
             VStack(alignment: .leading, spacing: 12) {
                 prose(
                     Text(
-                        "Every signal is compared against 7 days that have data, looked for across the last 49. A week without the Watch makes the app reach further back instead of averaging fewer days.",
+                        "Every signal is compared against up to 28 days that have data, looked for across the last 49. A week without the Watch makes the app reach further back instead of averaging fewer days.",
                         bundle: .main
                     )
                 )
