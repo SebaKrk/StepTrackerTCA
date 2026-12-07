@@ -41,6 +41,11 @@ struct WorkoutPlanScoreListView: View {
         .background(backgroundGradient)
         .onAppear { send(.viewDidAppear) }
         .navigationDestination(
+            item: $store.scope(state: \.destination?.activityDetails, action: \.destination.activityDetails)
+        ) { activityStore in
+            ActivityDetailsView(store: activityStore)
+        }
+        .navigationDestination(
             item: $store.scope(state: \.destination?.detail, action: \.destination.detail)
         ) { detailStore in
             WorkoutPlanScoreDetailView(store: detailStore)
@@ -91,20 +96,24 @@ struct WorkoutPlanScoreListView: View {
         GroupBox {
             resultsPreview(score.results)
         } label: {
-            scoreCardLabel(date: score.date)
+            scoreCardLabel(score)
         }
         .styledGroupBox()
         .padding(4)
     }
 
-    private func scoreCardLabel(date: Date) -> some View {
+    /// Date of the score with a trailing chevron, or a spinner while its workout is fetched.
+    private func scoreCardLabel(_ score: WorkoutPlanScore) -> some View {
         HStack {
-            scoreCardDateText(date)
+            scoreCardDateText(score.date)
             Spacer()
-            if !editMode.isEditing {
+            if store.openingScoreID == score.id {
+                scoreCardSpinner
+            } else if !editMode.isEditing {
                 scoreCardChevron
             }
         }
+        .animation(.default, value: store.openingScoreID)
     }
 
     private func resultsPreview(_ results: [WorkoutSessionResult]) -> some View {
@@ -162,6 +171,13 @@ struct WorkoutPlanScoreListView: View {
         Text(date.formatted(date: .abbreviated, time: .omitted))
             .font(.headline)
             .foregroundColor(.primary)
+    }
+
+    /// Shown in place of the chevron while the linked workout is fetched.
+    private var scoreCardSpinner: some View {
+        ProgressView()
+            .controlSize(.small)
+            .transition(.opacity)
     }
 
     private var scoreCardChevron: some View {

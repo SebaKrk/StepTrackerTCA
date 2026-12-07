@@ -6,10 +6,18 @@
 //
 
 import ComposableArchitecture
+import HealthHub
+import HealthKit
+import IssueReporting
 import SharedModels
 
 @Reducer
 struct WorkoutPlanScoreListFeature {
+
+    // MARK: - Dependency
+
+    @Dependency(\.activityClient) var activityClient
+    @Dependency(\.maxHeartRateClient) var maxHeartRateClient
 
     // MARK: - State
 
@@ -21,6 +29,9 @@ struct WorkoutPlanScoreListFeature {
 
         /// Child feature managing fetch and load state for workout scores.
         var scoreLoader: WorkoutPlanScoreFeature.State
+
+        /// The score whose linked workout is being fetched; `nil` when idle.
+        var openingScoreID: WorkoutPlanScore.ID?
 
         @Presents var destination: Destination.State?
 
@@ -41,13 +52,19 @@ struct WorkoutPlanScoreListFeature {
         case view(View)
         case destination(PresentationAction<Destination.Action>)
 
+        /// The linked workout and its max heart rate arrived.
+        case activityLoaded(HKWorkout, Double)
+
+        /// The linked workout is gone from HealthKit, so the stored results open instead.
+        case activityMissing(WorkoutPlanScore)
+
         @CasePathable
         enum View {
 
             /// Triggered when the view appears — starts loading history.
             case viewDidAppear
 
-            /// User tapped a score row — navigate to detail.
+            /// User tapped a score row — opens the activity behind it.
             case scoreTapped(WorkoutPlanScore)
 
             /// User tapped retry after a load failure.
@@ -63,7 +80,10 @@ struct WorkoutPlanScoreListFeature {
     @Reducer
     enum Destination {
 
-        /// Show detail of a single workout score.
+        /// Show the full activity behind a single workout score.
+        case activityDetails(ActivityDetailsFeature)
+
+        /// Show the stored results of a score whose workout left HealthKit.
         case detail(WorkoutPlanScoreDetailFeature)
 
         /// Compare two or more selected workout scores.
@@ -88,6 +108,29 @@ struct WorkoutPlanScoreListFeature {
                 return .send(.scoreLoader(.load))
 
             case let .view(.scoreTapped(score)):
+                guard state.openingScoreID == nil, state.destination == nil else { return .none }
+                state.openingScoreID = score.id
+                return .run { [activityClient, maxHeartRateClient] send in
+                    guard let workout = try await activityClient.fetchWorkoutById(score.hkWorkoutId) else {
+                        await send(.activityMissing(score))
+                        return
+                    }
+                    let maxHR = await maxHeartRateClient.forWorkout(workout)
+                    await send(.activityLoaded(workout, maxHR))
+                } catch: { error, send in
+                    reportIssue(error)
+                    await send(.activityMissing(score))
+                }
+
+            case let .activityLoaded(workout, maxHR):
+                state.openingScoreID = nil
+                state.destination = .activityDetails(
+                    ActivityDetailsFeature.State(workout: workout, maxHeartRate: maxHR)
+                )
+                return .none
+
+            case let .activityMissing(score):
+                state.openingScoreID = nil
                 state.destination = .detail(WorkoutPlanScoreDetailFeature.State(score: score))
                 return .none
 
