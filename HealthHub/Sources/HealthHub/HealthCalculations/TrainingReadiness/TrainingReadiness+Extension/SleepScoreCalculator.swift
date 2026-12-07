@@ -18,6 +18,9 @@ extension DefaultTrainingReadinessCalculator {
     /// It never costs points — it only lets the app say so.
     static let minimumHealthySleepHours = 6.0
 
+    /// Smallest spread, as a fraction of the mean, a sleep baseline may claim.
+    static let minimumRelativeSleepDeviation = 0.04
+
     /// Calculates training readiness score from how the night compares with the
     /// user's own baseline.
     ///
@@ -30,12 +33,12 @@ extension DefaultTrainingReadinessCalculator {
     /// - Throws: HealthKit errors if data access fails
     ///
     /// ## Scoring Logic
-    /// Entirely relative to the user's own baseline, in hours:
-    /// - more than +1.0 against baseline: +15 points
-    /// - +0.5 to +1.0: +10 points
-    /// - within half an hour either way: 0 points — this is the norm
-    /// - -1.5 to -0.5: -10 points
-    /// - more than -1.5: -15 points
+    /// Entirely relative to the user's own baseline, and continuous in the
+    /// user's own standard deviations — see `DeviationScorer`. From 0 points
+    /// inside the neutral band to ±15 at the full band.
+    ///
+    /// Chronic short sleep deliberately does not show up here: it is a habit,
+    /// not today's recovery, and `longTermValue` reports it instead.
     func calculateSleepScore(
         for day: ReadinessDay,
         baselineWindows: [ClosedRange<Date>],
@@ -55,14 +58,18 @@ extension DefaultTrainingReadinessCalculator {
             return nil
         }
 
-        let baselineSleep = try await sleepDataManager.getAverageSleepHours(
+        let baselineSleep = try await sleepDataManager.getSleepBaseline(
             in: baselineWindows,
             takingFirst: baselineDayCount
         )
 
-        let score = calculateSleepComponentScore(
+        let score = deviationScorer.points(
+            label: "Sleep \(day.dayStart.formatted(date: .numeric, time: .omitted))",
             current: currentHours,
-            baseline: baselineSleep?.value
+            baseline: baselineSleep,
+            maxPoints: 15,
+            higherIsBetter: true,
+            minimumRelativeDeviation: Self.minimumRelativeSleepDeviation
         )
 
         // Separate from the baseline on purpose: the baseline says what is normal
@@ -86,7 +93,7 @@ extension DefaultTrainingReadinessCalculator {
         return TrainingComponentScore(
             score: score,
             currentValue: currentHours,
-            baselineValue: baselineSleep?.value,
+            baselineValue: baselineSleep?.mean,
             // The only readiness unit that differs between languages (bpm/ms/kcal
             // are universal) — resolved against the app bundle at display time.
             unit: String(localized: "hours"),
@@ -96,41 +103,5 @@ extension DefaultTrainingReadinessCalculator {
             longTermValue: longTermSleep?.value,
             longTermMinimum: Self.minimumHealthySleepHours
         )
-    }
-
-    /// Calculates score from how the night compares with the user's own baseline.
-    ///
-    /// Purely differential, like resting heart rate and HRV. It used to add points
-    /// for an absolute 7-9 hours regardless of the baseline, which broke the one
-    /// promise the whole feature makes — that it compares you against yourself.
-    /// Someone who always sleeps five hours was scored as badly recovered on a
-    /// night that matched their own norm exactly, and a zero no longer meant
-    /// "on your baseline" for this component alone.
-    ///
-    /// The cost is deliberate: chronic short sleep no longer shows up here. That
-    /// is a fact about the user's habits, not about today's recovery, and it
-    /// belongs wherever sleep itself is reported rather than in a readiness score.
-    ///
-    /// - Parameters:
-    ///   - current: The night's sleep duration in hours
-    ///   - baseline: Average sleep duration in hours
-    /// - Returns: Score from -15 to +15 based on deviation from the baseline
-    private func calculateSleepComponentScore(current: Double, baseline: Double?) -> Int {
-        guard let baseline, baseline > 0 else { return 0 }
-
-        let difference = current - baseline
-
-        switch difference {
-        case let diff where diff > 1.0:
-            return 15
-        case let diff where diff > 0.5:
-            return 10
-        case let diff where diff < -1.5:
-            return -15
-        case let diff where diff < -0.5:
-            return -10
-        default:
-            return 0
-        }
     }
 }
