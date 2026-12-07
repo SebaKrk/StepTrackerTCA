@@ -12,7 +12,8 @@ struct PhasePanelView: View {
 
     // MARK: - Properties
 
-    let store: StoreOf<PhasePanelFeature>
+    /// Store of the plan card.
+    @Bindable var store: StoreOf<PhasePanelFeature>
 
     // MARK: - Body
 
@@ -23,7 +24,14 @@ struct PhasePanelView: View {
             panelLabel
         }
         .styledGroupBox()
+        .animation(.default, value: store.currentPhase.id)
+        .animation(.default, value: store.appliedLadders)
         .onAppear { send(.appeared) }
+        .sheet(
+            item: $store.scope(state: \.destination?.percentLadder, action: \.destination.percentLadder)
+        ) { ladderStore in
+            PercentLadderView(store: ladderStore)
+        }
     }
 
     // MARK: - Label
@@ -70,11 +78,36 @@ struct PhasePanelView: View {
         }
     }
 
-    @ViewBuilder
+    /// The current phase's body, swapped with a fade when the phase changes.
     private var phaseDescription: some View {
-        let desc = store.currentPhase.snapshotDescription
-        if !desc.isEmpty {
-            Text(desc)
+        phaseBody
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .id(store.currentPhase.id)
+            .transition(.opacity)
+    }
+
+    /// A workout block as structured rows; warm-up and cool-down as their notes.
+    @ViewBuilder
+    private var phaseBody: some View {
+        switch store.currentPhase {
+        case let .wod(workout):
+            WorkoutBlockContent(
+                workout: workout,
+                appliedLadders: store.appliedLadders,
+                onConvertTapped: { send(.convertTapped) }
+            )
+        case let .warmUp(warmUp):
+            phaseNotes(warmUp.description)
+        case let .coolDown(coolDown):
+            phaseNotes(coolDown.description)
+        }
+    }
+
+    /// Free-text notes of a phase that has no structured block to show.
+    @ViewBuilder
+    private func phaseNotes(_ notes: String) -> some View {
+        if !notes.isEmpty {
+            Text(notes)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

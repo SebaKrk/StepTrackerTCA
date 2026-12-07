@@ -41,7 +41,7 @@ enum PRSuggestionBuilder {
             for exercise in result.exercises {
                 guard
                     let type = exercise.exerciseType,
-                    let movement = weightMovement(for: type),
+                    let movement = PRCatalog.weightMovement(for: type),
                     let heaviest = exercise.sets?.compactMap(\.weight).max() ?? exercise.actualWeight,
                     heaviest > 0
                 else { continue }
@@ -77,23 +77,5 @@ enum PRSuggestionBuilder {
                 previousBest: bestKilograms
             )
         }
-    }
-
-    /// Explicit primary movement for ambiguous reverse bridges — catalog order
-    /// is NOT a contract (a reorder must never silently retarget suggestions).
-    private static let primaryMovementId: [ExerciseType: String] = [
-        .deadlift: "deadlift"
-    ]
-
-    /// Reverse bridge lookup. Ambiguous types resolve only through the pinned
-    /// primary above; an unpinned ambiguity yields no suggestion (conservative).
-    private static func weightMovement(for type: ExerciseType) -> PRMovement? {
-        if let pinnedId = primaryMovementId[type] {
-            return PRCatalog.movement(id: pinnedId)
-        }
-        let matches = PRCatalog.movements.filter {
-            $0.scoreType == .weight && $0.exerciseType == type
-        }
-        return matches.count == 1 ? matches.first : nil
     }
 }
