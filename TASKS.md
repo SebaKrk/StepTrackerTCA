@@ -2467,3 +2467,20 @@
     - not done: the scan prompt fix is not on production, and the release app still uses the old prompt
     - not done: a "complex" movement (a bar complex of several movements), Tabata best-round scoring, time worked for a For Time without a cap, and a percent-of-max load computed from the athlete's record are separate tickets
     - not done: history views were not checked for `SetEntry.meters`
+
+### IOS-00237 Plan history opens the activity itself and shows the change since the last time
+    - branch: `dev/IOS-00237/IOS-00237` (from develop)
+    - seen: from Plan → History → a day's results, the "Activity" toolbar button presented Activity Details as a full-screen cover inside a new navigation stack; the screen had no close control and a cover cannot be swiped away, so it could not be left
+    - a history row now fetches the linked `HKWorkout` and pushes Activity Details onto the stack, so the back arrow returns to the history; the row shows a spinner in place of its chevron while the workout is fetched
+    - when the workout is gone from HealthKit, or the fetch fails, the stored results screen (`WorkoutPlanScoreDetailFeature`) opens instead; that screen lost its "Activity" button and its cover and now only displays the score
+    - beside every WOD result a badge gives the difference to the same-named result of the nearest older execution (`WodScoreChange` in SharedModels): time, load, reps, AMRAP rounds or reps, and remaining reps under the same cap; green when it improved, gray when it did not, no badge when equal or not comparable
+    - an "Effort" row under the results shows the execution's effort points and their signed change against the nearest older execution that has points; nothing is shown for a workout without points
+    - differences are computed once per load in the reducer, and effort points come from the local store only; a reload cancels the fetch still in flight (`WorkoutPlanScoreListCancelID`)
+    - no new strings: "Effort" and "%lld pts" already existed in every language
+    - seen: the SharedModels package builds; the change was reviewed by reading the code
+    - not done: nothing was checked in the running app by the author of the change
+    - not done: going from a capped result to a finished one (`timeCap` → `forTime`) shows no badge, although it is the clearest improvement
+    - not done: two WODs with the same name in one plan are both compared with the same older result
+    - not done: effort points are read with one query per history row; a single batched query in `EffortScoreClient` would be cheaper
+    - not done: the Pro lock that Activity applies to older workouts is not applied on this path, as it was not before
+    - decided: the WOD description text is not added to Activity Details; the card's list of movements carries it
