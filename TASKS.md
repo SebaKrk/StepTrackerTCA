@@ -2484,3 +2484,29 @@
     - not done: effort points are read with one query per history row; a single batched query in `EffortScoreClient` would be cheaper
     - not done: the Pro lock that Activity applies to older workouts is not applied on this path, as it was not before
     - decided: the WOD description text is not added to Activity Details; the card's list of movements carries it
+
+### IOS-00238 The plan card in a live workout shows the block as rows and converts percentages to kilograms
+    - branch: `dev/IOS-00238/IOS-00238` (from develop)
+    - seen: during a live workout the plan card printed the block as one paragraph of text, while the plan detail showed the same block as a badge, a format row and one row per movement
+    - the block's rows moved out of `WorkoutDetailContent` into a shared view, `WorkoutBlockContent` (`WorkoutMirrorLive/UI/WorkoutBlockContent/`), and the live plan card (`PhasePanelView`) now renders the current block with it; warm-up and cool-down still show their notes
+    - a set row is a grid: label, count and load in separate columns, the load in blue ("3×" + "70%", "3×" + "60 kg"); the "@" connector is gone on every screen that uses the shared view
+    - a movement that prescribes a percent of the max, in its sets or in a load tier, shows a "Convert to kg" text button under its rows in the live workout only (`onConvertTapped`; the other screens pass nothing)
+    - the button opens a sheet (`PercentLadderFeature`) with the athlete's record and its date, and one row per prescription: set, count, percent, kilograms; the kilograms are the percent of the best PR Board entry for the movement, rounded to 2.5 kg
+    - "Apply" puts the kilograms on the plan card beside the percentages for the rest of the workout (`PhasePanelFeature.State.appliedLadders`, by exercise id); the button then names the record and the sheet offers "Undo"; the saved plan is not changed
+    - a movement without a record shows its percentages and a hint to add one; a movement the PR catalog cannot measure says so; "Apply" is disabled when no movement of the block has a record
+    - the arithmetic is a pure function in SharedModels (`PercentLadderBuilder`, models `PercentLadder` and `PercentLadderRow`); the app reaches it through `PercentLadderClient`, which reads the entries with `PREntryClient`
+    - the exercise-to-PR-movement bridge moved from a private helper in `PRSuggestionBuilder` to `PRCatalog.weightMovement(for:)`; behaviour is unchanged
+    - new strings in de, es, fr, it and pl: "Convert to kg", "From your record of %@ kg", "Conversion to kg", "Your record", "from %@", "Kilograms are the plan's percent of your record, rounded to 2.5 kg.", "Undo", "Add a record to convert the percentages to kilograms.", "This movement has no record to convert from."
+    - seen: a scanned board with a two-wave snatch, a 5-4-3-2-1 back squat and an EMOM of power cleans at 70% kept every percentage; the sets carried them for the first two and a load tier for the third
+    - seen: the SharedModels package builds and its 353 tests pass; the plan card and the first version of the sheet were run on a phone
+    - not done: the close icon, "Apply" and "Undo", the record card and `PercentLadderClient` were reviewed by reading the code and not run in the app
+    - not done: no tests for `PercentLadderBuilder` or the two features
+    - not done: the exercise editor cannot enter a percent by hand; a percent reaches a plan only through a scan
+    - not done: a movement without a record gets no estimate from the workout history
+    - not done: applied kilograms do not prefill the weight fields of the summary, and they are lost when the app is killed mid-workout
+    - not done: the sheet is attached to the plan card, which exists only in portrait; rotating with the sheet open was not checked
+    - not done: a load tier with different percentages for men and women gives two unlabelled values
+    - not done: rounding is fixed at 2.5 kg and the unit at kilograms
+    - not done: the timer still re-evaluates the whole plan card every second
+    - decided: no weight is suggested on its own; the app converts only the percentages the plan gives, and only when asked
+    - decided: the record counts as 100% and the best entry overall is used
