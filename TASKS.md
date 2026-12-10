@@ -2512,3 +2512,12 @@
     - not done: the timer still re-evaluates the whole plan card every second
     - decided: no weight is suggested on its own; the app converts only the percentages the plan gives, and only when asked
     - decided: the record counts as 100% and the best entry overall is used
+
+### IOS-00239 The plan editor shows a Rounds block's exercises
+    - branch: `dev/IOS-00239/IOS-00239` (from develop)
+    - seen: opening a Rounds block in "Edit Workout" showed only the timer; the block's exercises and the add button were hidden, so a scanned "3 min on / 1 min off" WOD could not be edited
+    - cause: the editor treated Rounds as a bare timer with no exercises (IOS-00129), while the scan maps an on/off board with movements to Rounds and keeps the movements (IOS-00157-B1)
+    - `WorkoutSessionEditorView` now shows the exercises card for every type when the block has exercises, and the add button for every type; the card fades in and out
+    - saving a Rounds block still needs only the interval, so a bare boxing timer saves as before
+    - checked on the simulator: a scanned Rounds block shows its exercises and the add button, and Clean and Jerk could be opened, switched from barbell to dumbbell and saved
+    - not done: the live session was not checked for how it shows a Rounds block's exercises
