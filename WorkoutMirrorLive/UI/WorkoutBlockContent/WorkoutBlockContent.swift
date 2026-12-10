@@ -351,8 +351,8 @@ struct WorkoutBlockContent: View {
 
     private func weightDescription(_ weight: WeightConfiguration) -> String {
         var parts: [String] = []
-        if let men = weight.men { parts.append("M: \(men) kg") }
-        if let women = weight.women { parts.append("W: \(women) kg") }
+        if let men = weight.men { parts.append("M: \(men.formatted(.number.precision(.fractionLength(0...1)))) kg") }
+        if let women = weight.women { parts.append("W: \(women.formatted(.number.precision(.fractionLength(0...1)))) kg") }
         return parts.joined(separator: " / ")
     }
 

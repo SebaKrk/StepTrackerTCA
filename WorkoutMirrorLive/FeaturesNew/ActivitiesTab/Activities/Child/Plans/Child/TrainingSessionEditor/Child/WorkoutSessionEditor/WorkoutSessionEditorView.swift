@@ -23,10 +23,13 @@ struct WorkoutSessionEditorView: View {
         ScrollView {
             VStack(spacing: 12) {
                 detailsGroupBox
-                if store.draft.type != .intervals && !store.draft.exercises.isEmpty {
+                // A scanned "3 min on / 1 min off" board lands as Rounds with movements.
+                if !store.draft.exercises.isEmpty {
                     exercisesGroupBox
+                        .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
+            .animation(.default, value: store.draft.exercises.isEmpty)
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
@@ -304,19 +307,17 @@ struct WorkoutSessionEditorView: View {
                 .buttonStyle(.plain)
             }
             Spacer()
-            if store.draft.type != .intervals {
-                Button {
-                    send(.exerciseAddTapped)
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.title3)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(store.color)
-                        .frame(width: 52, height: 52)
-                        .glassEffect(.regular.interactive(), in: Circle())
-                }
-                .buttonStyle(.plain)
+            Button {
+                send(.exerciseAddTapped)
+            } label: {
+                Image(systemName: "plus")
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(store.color)
+                    .frame(width: 52, height: 52)
+                    .glassEffect(.regular.interactive(), in: Circle())
             }
+            .buttonStyle(.plain)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
@@ -454,11 +455,16 @@ struct WorkoutSessionEditorView: View {
 
     private func weightLabel(_ weight: WeightConfiguration) -> String {
         switch (weight.men, weight.women) {
-        case let (m?, w?): return "\(m)/\(w) kg"
-        case let (m?, nil): return "\(m) kg"
-        case let (nil, w?): return "\(w) kg"
+        case let (m?, w?): return "\(kilogramsText(m))/\(kilogramsText(w)) kg"
+        case let (m?, nil): return "\(kilogramsText(m)) kg"
+        case let (nil, w?): return "\(kilogramsText(w)) kg"
         default: return ""
         }
+    }
+
+    /// Kilograms in the user's locale, the half kilo kept and a whole number left bare: "22,5", "60".
+    private func kilogramsText(_ kilograms: Double) -> String {
+        kilograms.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     // MARK: - Helpers

@@ -17,7 +17,7 @@ struct ScannedBoardMapperLoadsTests {
 
     /// The weight as kilograms, men and women.
     private func kilograms(_ configuration: WeightConfiguration?) -> (men: Double?, women: Double?) {
-        (configuration?.men.map { Double($0) }, configuration?.women.map { Double($0) })
+        (configuration?.men, configuration?.women)
     }
 
     /// The block weight and the tier value a pound load becomes.
@@ -125,10 +125,8 @@ struct ScannedBoardMapperLoadsTests {
         let movement = ScannedMovement(name: "Thruster", loads: [ScannedLoad(tier: .rx, men: men, women: women, unit: .kg)])
         let weight = kilograms(try ScannedBoardBuilders.exercise(movement).weight)
 
-        withKnownIssue("M-A7: WeightConfiguration holds whole kilograms, so 22.5 kg becomes 23 and 52.5 kg becomes 53") {
-            #expect(weight.men == men)
-            #expect(weight.women == women)
-        }
+        #expect(weight.men == men)
+        #expect(weight.women == women)
     }
 
     @Test("Half-kilo loads in written sets keep their half kilo", arguments: [22.5, 52.5, 17.5, 102.5])
@@ -159,9 +157,7 @@ struct ScannedBoardMapperLoadsTests {
 
         #expect(abs(converted.rows - exact) <= 0.5)
         #expect(abs(converted.tier - exact) <= 0.5)
-        withKnownIssue("M-A8: set rows round to half a kilo, the block weight rounds to a whole kilo, so 100 lb is 45.5 and 45") {
-            #expect(converted.rows == converted.tier)
-        }
+        #expect(converted.rows == converted.tier)
     }
 
     @Test(

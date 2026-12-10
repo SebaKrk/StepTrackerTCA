@@ -373,7 +373,7 @@ struct ExerciseEditorView: View {
                 set: { enabled in
                     store.send(.binding(.set(
                         \.draft.weight,
-                        enabled ? WeightConfiguration(men: 60, women: 40) : nil
+                        enabled ? store.defaultWeight : nil
                     )))
                 }
             ))
@@ -381,12 +381,17 @@ struct ExerciseEditorView: View {
         .styledGroupBox()
     }
 
-    private func weightRow(_ label: String, value: Binding<Int>) -> some View {
+    private func weightRow(_ label: String, value: Binding<Double>) -> some View {
         editorRow {
             Text(label).foregroundStyle(.secondary)
             Spacer()
-            Stepper("\(value.wrappedValue) kg", value: value, in: 1...500, step: 1)
-                .fixedSize()
+            Stepper(
+                "\(value.wrappedValue.formatted(.number.precision(.fractionLength(0...1)))) kg",
+                value: value,
+                in: 0.5...500,
+                step: store.weightStep
+            )
+            .fixedSize()
         }
     }
 
