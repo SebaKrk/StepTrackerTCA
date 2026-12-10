@@ -25,24 +25,24 @@ struct AppViewAW: View {
     // MARK: - View
 
     var body: some View {
-        TabView(selection: $store.idleTab.sending(\.view.idleTabChanged)) {
-            ReadinessView(
-                store: store.scope(state: \.readiness, action: \.readiness)
-            )
-            .tag(IdleTab.readiness)
+        NavigationStack {
+            TabView(selection: $store.idleTab.sending(\.view.idleTabChanged)) {
+                ReadinessView(
+                    store: store.scope(state: \.readiness, action: \.readiness)
+                )
+                .tag(IdleTab.readiness)
 
-            startTab
-                .tag(IdleTab.startWorkout)
-        }
-        .tabViewStyle(.page)
-        // A plain overlay, not a sheet: it must never compete with the workout's full-screen cover.
-        .overlay {
-            if let workoutSetupStore = store.scope(state: \.workoutSetup, action: \.workoutSetup.presented) {
+                startTab
+                    .tag(IdleTab.startWorkout)
+            }
+            .tabViewStyle(.page)
+            // A push, not a sheet: popping it never competes with the workout's full-screen cover.
+            .navigationDestination(
+                item: $store.scope(state: \.workoutSetup, action: \.workoutSetup)
+            ) { workoutSetupStore in
                 WorkoutSetupView(store: workoutSetupStore)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .animation(.easeInOut(duration: 0.3), value: store.workoutSetup == nil)
         .fullScreenCover(
             item: $store.scope(state: \.hrMirror, action: \.hrMirror)
         ) { hrMirrorStore in
@@ -80,12 +80,13 @@ struct AppViewAW: View {
     /// Opens the workout setup.
     private var startWorkoutButton: some View {
         GlassIconButton(
-            systemImage: "figure.run",
+            systemImage: "play.fill",
             title: String(localized: "Start workout"),
             diameter: 72
         ) {
             send(.startWorkoutTapped)
         }
+        .symbolEffect(.bounce, value: store.idleTab == .startWorkout)
         .padding(.top, 8)
     }
 

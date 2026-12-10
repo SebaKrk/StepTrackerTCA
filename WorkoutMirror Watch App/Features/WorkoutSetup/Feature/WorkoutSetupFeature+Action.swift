@@ -36,9 +36,6 @@ extension WorkoutSetupFeature {
 
             /// Called when the user picks a workout type.
             case workoutTypeTapped(WorkoutType)
-
-            /// Called when the user leaves the setup without starting.
-            case cancelTapped
         }
     }
 }
