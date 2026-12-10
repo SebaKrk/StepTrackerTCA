@@ -83,16 +83,24 @@ struct ScannedBoardAdvanceBoardTests {
         }
     }
 
-    @Test("B2's barbell movements carry the load written in B and B1")
+    // MARK: - Loads across blocks
+
+    @Test("B2's barbell movements carry the load written in B and B1, and say where from")
     func amrapCarriesEarlierLoads() throws {
-        let block = try Self.workouts()[3]
+        let workouts = try Self.workouts()
+        let block = workouts[3]
         let snatch = try #require(block.exercises.first { $0.type == .powerSnatch })
         let clean = try #require(block.exercises.first { $0.type == .powerClean })
+        let bodyweight = block.exercises.filter { $0.type == .toesToBar || $0.type == .handstandPushUps }
 
-        withKnownIssue("A load is carried only inside one block, and only for a bar complex") {
-            #expect(snatch.weight?.men == 50)
-            #expect(clean.weight?.men == 60)
-        }
+        #expect(snatch.weight?.men == 50)
+        #expect(snatch.weight?.women == 30)
+        #expect(snatch.loadTiers?.map(\.tier) == [.rx, .rxPlus])
+        #expect(snatch.info?.contains(workouts[1].name) == true)
+        #expect(clean.weight?.men == 60)
+        #expect(clean.weight?.women == 35)
+        #expect(clean.info?.contains(workouts[2].name) == true)
+        #expect(bodyweight.allSatisfy { $0.weight == nil && $0.loadTiers == nil && $0.info == nil })
     }
 
     // MARK: - Helpers
