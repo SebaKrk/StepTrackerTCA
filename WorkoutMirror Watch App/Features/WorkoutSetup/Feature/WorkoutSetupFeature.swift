@@ -12,11 +12,6 @@ import SharedModels
 @Reducer
 struct WorkoutSetupFeature {
 
-    // MARK: - Dependencies
-
-    /// Closes the setup when the user leaves it.
-    @Dependency(\.dismiss) var dismiss
-
     // MARK: - Reducer
 
     var body: some Reducer<State, Action> {
@@ -27,11 +22,6 @@ struct WorkoutSetupFeature {
 
             case let .view(.workoutTypeTapped(workoutType)):
                 return .send(.delegate(.finished(workoutType: workoutType)))
-
-            case .view(.cancelTapped):
-                return .run { [dismiss] _ in
-                    await dismiss()
-                }
 
             // MARK: - Delegate
 

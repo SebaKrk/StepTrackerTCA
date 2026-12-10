@@ -70,8 +70,8 @@ public enum ScanReviewValidator {
                 }
                 if let weight = exercise.weight {
                     let heaviest = max(weight.men ?? 0, weight.women ?? 0)
-                    if heaviest > maxPlausibleKilograms {
-                        findings.append(finding(.loadTooHeavy(kilograms: heaviest)))
+                    if heaviest > Double(maxPlausibleKilograms) {
+                        findings.append(finding(.loadTooHeavy(kilograms: heaviest.safeInt)))
                     } else if let men = weight.men, let women = weight.women, women > men {
                         findings.append(finding(.womenHeavierThanMen))
                     }

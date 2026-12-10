@@ -397,10 +397,14 @@ public struct ExerciseSession: Identifiable, Equatable, Codable, Sendable {
 
 // MARK: - Weight Configuration
 public struct WeightConfiguration: Equatable, Codable, Sendable {
-    public let men: Int?
-    public let women: Int?
 
-    public init(men: Int?, women: Int?) {
+    /// Prescribed load for men in kilograms; half kilograms allowed, e.g. a 22.5 kg dumbbell.
+    public let men: Double?
+
+    /// Prescribed load for women in kilograms; half kilograms allowed, e.g. a 15 kg dumbbell.
+    public let women: Double?
+
+    public init(men: Double?, women: Double?) {
         self.men = men
         self.women = women
     }
@@ -485,14 +489,19 @@ public enum ExerciseTarget: Equatable, Codable, Sendable {
 // MARK: - Snapshot
 
 extension WeightConfiguration {
-    /// Compact weight string, e.g. "43/30kg", "80kg".
+    /// Compact weight string, e.g. "43/30kg", "22.5/15kg", "80kg".
     public var compactString: String {
         switch (men, women) {
-        case let (m?, w?): return "\(m)/\(w)kg"
-        case let (m?, nil): return "\(m)kg"
-        case let (nil, w?): return "\(w)kg"
+        case let (m?, w?): return "\(Self.plainKilograms(m))/\(Self.plainKilograms(w))kg"
+        case let (m?, nil): return "\(Self.plainKilograms(m))kg"
+        case let (nil, w?): return "\(Self.plainKilograms(w))kg"
         case (nil, nil): return ""
         }
+    }
+
+    /// Kilograms without a trailing ".0", locale-free so snapshots stay stable: 43 → "43", 22.5 → "22.5".
+    static func plainKilograms(_ kilograms: Double) -> String {
+        kilograms == kilograms.rounded() ? String(kilograms.safeInt) : String(kilograms)
     }
 }
 

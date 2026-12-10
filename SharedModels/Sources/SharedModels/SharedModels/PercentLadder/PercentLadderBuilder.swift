@@ -26,26 +26,26 @@ public enum PercentLadderBuilder {
 
     /// One ladder per movement of the block that prescribes percentages, in plan order.
     public static func ladders(for workout: WorkoutSessionNew, entries: [PREntry]) -> [PercentLadder] {
-        workout.exercises.compactMap { exercise in
-            let prescriptions = prescriptions(of: exercise)
-            guard !prescriptions.isEmpty else { return nil }
+        workout.exercises.compactMap { exercise -> PercentLadder? in
+            let planned = Self.prescriptions(of: exercise)
+            guard !planned.isEmpty else { return nil }
             let movement = PRCatalog.weightMovement(for: exercise.type)
-            let record = movement.flatMap { record(for: $0, entries: entries) }
-            let rows = prescriptions.enumerated().map { index, prescription in
+            let best = movement.flatMap { Self.record(for: $0, entries: entries) }
+            let rows = planned.enumerated().map { index, prescription in
                 PercentLadderRow(
                     id: index,
                     setIndex: prescription.setIndex,
                     reps: prescription.reps,
                     percent: prescription.percent,
-                    kilograms: record.map { kilograms(record: $0.kilograms, percent: prescription.percent) }
+                    kilograms: best.map { Self.kilograms(record: $0.kilograms, percent: prescription.percent) }
                 )
             }
             return PercentLadder(
                 id: exercise.id,
                 exerciseName: exercise.displayName,
-                recordKilograms: record?.kilograms,
-                recordDate: record?.date,
-                baseKilograms: record?.kilograms,
+                recordKilograms: best?.kilograms,
+                recordDate: best?.date,
+                baseKilograms: best?.kilograms,
                 rows: rows
             )
         }

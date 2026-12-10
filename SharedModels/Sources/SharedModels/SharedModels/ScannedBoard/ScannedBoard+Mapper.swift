@@ -20,7 +20,7 @@ extension ScannedBoard {
         let coolDown = sections.first { $0.kind == .cooldown }.map { section in
             CoolDownSession(goal: .timeLimit, time: section.writtenMinutes, description: section.boardText, block: section.sideBlock, order: section.sideOrder)
         }
-        var workouts = workoutSections.map { $0.toWorkoutSessionNew() }
+        var workouts = Self.carryingLoadsAcrossBlocks(workoutSections.map { $0.toWorkoutSessionNew() })
         if classTimeCapMin > 0, let first = workouts.first {
             // Informational only: a class budget is never a block cap.
             workouts[0] = first.appendingNote("Class budget \(Self.minutes(classTimeCapMin)) min")
@@ -38,6 +38,46 @@ extension ScannedBoard {
 
     fileprivate static func minutes(_ value: Double) -> Int {
         value.rounded(.up).safeInt
+    }
+
+    /// A board writes a lift's load once; the same lift with the same equipment in a later block without one takes it, and says where from.
+    private static func carryingLoadsAcrossBlocks(_ workouts: [WorkoutSessionNew]) -> [WorkoutSessionNew] {
+        /// One lift as the board names it: a dumbbell snatch never lends its load to a barbell one.
+        struct Lift: Hashable {
+
+            /// The movement.
+            let type: ExerciseType
+
+            /// The equipment the board named with it.
+            let equipment: Equipment?
+        }
+
+        var lastLoaded: [Lift: (exercise: ExerciseSession, block: String)] = [:]
+        return workouts.map { workout in
+            var draft = WorkoutSessionDraft(workout: workout)
+            draft.exercises = workout.exercises.map { exercise in
+                let lift = Lift(type: exercise.type, equipment: exercise.equipment)
+                guard exercise.type != .unknown,
+                      exercise.weight == nil,
+                      exercise.loadTiers == nil,
+                      exercise.plannedSets == nil,
+                      let source = lastLoaded[lift],
+                      !source.block.isEmpty
+                else { return exercise }
+                var carried = ExerciseSessionDraft(exercise: exercise)
+                carried.weight = source.exercise.weight
+                carried.loadTiers = source.exercise.loadTiers
+                carried.info = [carried.info, String(localized: "Load as in \(source.block)", bundle: .module)]
+                    .filter { !$0.isEmpty }
+                    .joined(separator: "\n")
+                return ExerciseSession(id: exercise.id, draft: carried)
+            }
+            // Only kilograms carry: a percent tier means nothing without the athlete's max. Sources count from the next block on.
+            for exercise in workout.exercises where exercise.type != .unknown && exercise.weight != nil {
+                lastLoaded[Lift(type: exercise.type, equipment: exercise.equipment)] = (exercise, workout.name)
+            }
+            return WorkoutSessionNew(id: workout.id, draft: draft)
+        }
     }
 }
 
@@ -240,12 +280,12 @@ extension ScannedMovement {
         return nil
     }
 
-    /// The session UI keeps one rounded kg pair; Rx wins, then a single load, then the first tier.
+    /// The session UI keeps one kg pair to the half kilo, as the set rows do; Rx wins, then a single load, then the first tier.
     private var weightConfiguration: WeightConfiguration? {
         let chosen = loads.first { $0.tier == .rx } ?? loads.first { $0.tier == .single } ?? loads.first
         guard let chosen, chosen.unit != .percentOfMax, chosen.unit != .percentOfBodyWeight else { return nil }
-        let men = chosen.unit.kilograms(chosen.men).map { $0.safeInt }
-        let women = chosen.unit.kilograms(chosen.women).map { $0.safeInt }
+        let men = chosen.unit.kilograms(chosen.men).map { ($0 * 2).rounded() / 2 }
+        let women = chosen.unit.kilograms(chosen.women).map { ($0 * 2).rounded() / 2 }
         guard men != nil || women != nil else { return nil }
         return WeightConfiguration(men: men, women: women ?? men)
     }

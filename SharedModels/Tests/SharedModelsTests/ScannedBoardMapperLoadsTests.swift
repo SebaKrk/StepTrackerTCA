@@ -5,6 +5,7 @@
 //  Created by Sebastian Ściuba on 28/11/2026.
 //
 
+import Foundation
 import Testing
 
 @testable import SharedModels
@@ -17,7 +18,7 @@ struct ScannedBoardMapperLoadsTests {
 
     /// The weight as kilograms, men and women.
     private func kilograms(_ configuration: WeightConfiguration?) -> (men: Double?, women: Double?) {
-        (configuration?.men.map { Double($0) }, configuration?.women.map { Double($0) })
+        (configuration?.men, configuration?.women)
     }
 
     /// The block weight and the tier value a pound load becomes.
@@ -125,10 +126,8 @@ struct ScannedBoardMapperLoadsTests {
         let movement = ScannedMovement(name: "Thruster", loads: [ScannedLoad(tier: .rx, men: men, women: women, unit: .kg)])
         let weight = kilograms(try ScannedBoardBuilders.exercise(movement).weight)
 
-        withKnownIssue("M-A7: WeightConfiguration holds whole kilograms, so 22.5 kg becomes 23 and 52.5 kg becomes 53") {
-            #expect(weight.men == men)
-            #expect(weight.women == women)
-        }
+        #expect(weight.men == men)
+        #expect(weight.women == women)
     }
 
     @Test("Half-kilo loads in written sets keep their half kilo", arguments: [22.5, 52.5, 17.5, 102.5])
@@ -159,9 +158,7 @@ struct ScannedBoardMapperLoadsTests {
 
         #expect(abs(converted.rows - exact) <= 0.5)
         #expect(abs(converted.tier - exact) <= 0.5)
-        withKnownIssue("M-A8: set rows round to half a kilo, the block weight rounds to a whole kilo, so 100 lb is 45.5 and 45") {
-            #expect(converted.rows == converted.tier)
-        }
+        #expect(converted.rows == converted.tier)
     }
 
     @Test(
@@ -262,6 +259,74 @@ struct ScannedBoardMapperLoadsTests {
         #expect(exercise.target == expected)
         #expect(exercise.weight == WeightConfiguration(men: 20, women: 14))
         #expect(exercise.info == nil)
+    }
+
+    // MARK: - Loads across blocks
+
+    @Test("A lift with its own load in a later block keeps it")
+    func ownLoadIsNotOverwritten() throws {
+        let workouts = try Self.twoBlocks(later: ScannedMovement(name: "Power Clean", targetValue: 3, loads: [ScannedLoad(tier: .rx, men: 70, women: 45, unit: .kg)]))
+        let later = try #require(workouts.last?.exercises.first)
+
+        #expect(later.weight == WeightConfiguration(men: 70, women: 45))
+        #expect(later.info == nil)
+    }
+
+    @Test("A lift with written sets in a later block gets no carried load")
+    func writtenSetsGetNoCarriedLoad() throws {
+        let workouts = try Self.twoBlocks(later: ScannedMovement(name: "Power Clean", sets: [ScannedSet(value: 3), ScannedSet(value: 3)]))
+        let later = try #require(workouts.last?.exercises.first)
+
+        #expect(later.weight == nil)
+        #expect(later.loadTiers == nil)
+    }
+
+    @Test("A lift without a load in a later block takes the earlier one")
+    func laterLiftTakesEarlierLoad() throws {
+        let workouts = try Self.twoBlocks(later: ScannedMovement(name: "Power Clean"))
+        let later = try #require(workouts.last?.exercises.first)
+
+        #expect(later.weight == WeightConfiguration(men: 60, women: 35))
+        #expect(later.info?.isEmpty == false)
+    }
+
+    @Test("A load written with other equipment does not carry: kettlebell goblet squats lend nothing to goblet squats")
+    func otherEquipmentDoesNotCarry() throws {
+        let first = ScannedMovement(name: "Kettlebell Goblet Squats", targetValue: 10, loads: [ScannedLoad(tier: .rx, men: 24, women: 16, unit: .kg)])
+        let workouts = try Self.twoBlocks(first: first, later: ScannedMovement(name: "Goblet Squats"))
+        let later = try #require(workouts.last?.exercises.first)
+
+        #expect(workouts.first?.exercises.first?.type == later.type)
+        #expect(later.weight == nil)
+    }
+
+    @Test("A percent load does not carry, since it means nothing without the athlete's max")
+    func percentLoadDoesNotCarry() throws {
+        let first = ScannedMovement(name: "Power Clean", targetValue: 5, loads: [ScannedLoad(tier: .single, men: 70, women: 70, unit: .percentOfMax)])
+        let workouts = try Self.twoBlocks(first: first, later: ScannedMovement(name: "Power Clean"))
+        let later = try #require(workouts.last?.exercises.first)
+
+        #expect(later.weight == nil)
+        #expect(later.loadTiers == nil)
+    }
+
+    /// A first block holding `first` (power clean at 60/35 kg by default), then a second block holding `later`.
+    private static func twoBlocks(
+        first: ScannedMovement = ScannedMovement(name: "Power Clean", targetValue: 5, loads: [ScannedLoad(tier: .rx, men: 60, women: 35, unit: .kg)]),
+        later: ScannedMovement
+    ) throws -> [WorkoutSessionNew] {
+        let board = ScannedBoard(
+            boardKind: .wodDay,
+            title: "Test board",
+            activity: "crossTraining",
+            sections: [
+                ScannedBoardBuilders.section(kind: .conditioning, format: .emom, timeCapMin: 6, movements: [first]),
+                ScannedBoardBuilders.section(kind: .conditioning, format: .amrap, timeCapMin: 4, movements: [later])
+            ]
+        )
+        let workouts = board.toTrainingSession(scanDate: Date(timeIntervalSince1970: 0)).workouts
+        try #require(workouts.count == 2)
+        return workouts
     }
 
     // MARK: - Alternatives and rest

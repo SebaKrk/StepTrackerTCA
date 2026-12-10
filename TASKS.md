@@ -1397,7 +1397,7 @@
     - chart year picker: accent chips over the chart appear from 2 years of data; default = newest year with entries, stale selection falls back automatically (mixing years squeezed points into unreadable clusters)
     - localization sweep: 57 PL entries added across both catalogs (editor, alerts, hub/list/detail, categories/subgroups/equipment/context; "%lld entries" with full plural forms); "Strength" key collision resolved with a dedicated "Strength category" key (plain key stays "Trening siłowy" for workout types)
     - caveat: v13 was edited in place (allowed — never committed/shipped; phone still on v12 gets the final shape), so txhe simulator DB was auto-erased once by the DEBUG `eraseDatabaseOnSchemaChange` predicate; MigratorTests cover the v12→v13 data path (fresh→NULL, values intact) — suites: SharedModels 61, AppDatabase 25 green
-    - pending: flip S-03/S-04 to done in `context/foundation/roadmap.md` (milestone M-1 functionally 7/7); user field-checks all score-type forms and the dual-PR hero before committing
+    - done: S-03/S-04 are `done` in `context/foundation/roadmap.md`; still pending: user field-checks all score-type forms and the dual-PR hero
 
 ### IOS-00128 PR suggestions from Summary — the catalog bridge goes live
     - branch: `dev/IOS-00128/IOS-00128`; also closes milestone M-1 in roadmap.md (S-03/S-04 flipped to done)
@@ -1415,7 +1415,7 @@
     - `IntervalTimerFeature`: deadline-driven engine (scheduled wake-ups, no per-tick store actions), 3 s countdown, session pause freezes time, reversible ▶︎/◀︎ navigation (skip has an undo instead of confirm dialogs)
     - tile matches the session screen (`styledGroupBox` + HR-zone accents, GREEN "BOX" / RED rest), white 84 pt digits, inner state ring glowing in the final 10 s; hidden by default — the toolbar ⏱ becomes a Stopwatch/Intervals menu, exclusive both ways
     - signals via AVAudioSession `.playback` (plays through the silent switch and a locked screen): −10 s = single bell, round end + finish = bell burst from "Boxing Bell" by Benboncan (freesound, **CC-BY — TODO attribution in About**); round start = haptic only
-    - follow-ups: remember the last ad-hoc config (`@Shared(.appStorage)`), scan convention for intervals (parked in roadmap); known gap: rest = 0 s ⇒ no round-end bell (accepted)
+    - follow-ups: remember the last ad-hoc config (`@Shared(.appStorage)`) — still open; scan convention for intervals — done later, the scan reads work/rest intervals; known gap: rest = 0 s ⇒ no round-end bell (accepted)
 
 ### IOS-00130 Rounds timer polish — mute, landscape clock, signal tuning
     - branch: (user assigns)
@@ -1450,7 +1450,7 @@
     - launch race fixed: recovery completes BEFORE subscribing to `WorkoutConfigurationStream` (buffered, nothing lost), so a fresh start can no longer fight the recovered session over the manager's session/builder
     - accepted gaps: iPhone in-memory extras (effort points, plan link, class recap) not recoverable — future ticket; Apple does not document recovery after a full power-off boot → manual device test (drain battery mid-workout, recharge, launch, check Health)
     - review round (3 subagents; existing flows traced clean): bounded `stopActivityAndWait` (10 s timeout + continuation resumed on `.ended` and `didFailWithError` — a zombie session may never report `.stopped`, and the sequenced launch effect would have blocked all future starts), `start()` gated behind the same single-flight recovery (closes the WC `.workoutStarted` fallback race on all 3 entry points), transient HK failures no longer cached as "nothing to recover" (retryable results clear the cache), recovery snapshot delivered once (no duplicate log transfer per re-appear); leftover: 4 orphaned alert keys in Watch `Localizable.xcstrings` to delete via Xcode UI
-    - low-battery warning at ≤5% (D): new `WatchDeviceClient` (polled `batteryLevel` — watchOS has no low-battery callback — plus warning haptic), once-a-minute poll during the session, one-shot full-screen overlay "End workout / OK" — ending now is the only guaranteed save, since post-power-off recovery is undocumented; no banner, no auto-end by design; system presentations over the paged TabView proved broken on watchOS 26 (alert → UIKit assertion trap, sheet → rendered but dead to touch on device), so the warning joined the proven saving/summary overlay chain (PL translations of the 4 new keys pending in Xcode)
+    - low-battery warning at ≤5% (D): new `WatchDeviceClient` (polled `batteryLevel` — watchOS has no low-battery callback — plus warning haptic), once-a-minute poll during the session, one-shot full-screen overlay "End workout / OK" — ending now is the only guaranteed save, since post-power-off recovery is undocumented; no banner, no auto-end by design; system presentations over the paged TabView proved broken on watchOS 26 (alert → UIKit assertion trap, sheet → rendered but dead to touch on device), so the warning joined the proven saving/summary overlay chain (the 4 new keys are translated into all five languages)
     - review round 2 (post-commit): `sessionStoppedContinuation` double-resume race fixed with a dedicated lock (timeout task vs delegate callbacks — CheckedContinuation traps on double resume); 5% threshold compared as rounded integer percent (`Double(Float(0.05)) > 0.05` silently made the guard behave as ≤4% — found on a real device test); late battery poll can no longer sheet over the "Saving…"/summary screen
     
 
@@ -1519,7 +1519,7 @@
     - search and type filter combine; an empty result shows the system search-unavailable view; the filter menu stays available on an empty list so the period can be widened
     - the magnifier search is a reusable navigation bar component, matching the search pattern from Smaczny Posiłek
     - limits: filters are not remembered between launches; exercise search covers plan-linked workouts only, within the loaded period
-    - pending: build, on-device check (title hidden while searching, toolbar order), Polish translations for new strings
+    - pending: build, on-device check (title hidden while searching, toolbar order); Polish translations for new strings — done later
 
 ### IOS-00143 Team — Firebase foundation (develop)
     - branch: `dev/IOS-00143/IOS-00143`; first step of the Team tab (private groups, QR invites, daily plan, day/week leaderboard); plan in `PLANS/IOS-00143-team-v01.md`
@@ -1608,7 +1608,7 @@
     - mandatory crop before upload (names on whiteboards) and a one-time disclosure that the photo leaves the device
     - on-device comparison text vs photo vs photo+hint on the handwritten board: photo alone wins (two WODs, Rx tiers, fewer tokens); the hint is kept only as a comparison backend
     - default backend switches to claudeVision (photo only); claudeText and claudeVisionWithOCRHint remain selectable
-    - B: the photo path skips OCR and the text step (photo → "Analyzing photo…" → preview); OCR and the editor stay for claudeText; gallery crop and upload disclosure remain backlog
+    - B: the photo path skips OCR and the text step (photo → "Analyzing photo…" → preview); OCR and the editor stay for claudeText; gallery crop done in IOS-00162; the upload disclosure was dropped in IOS-00162, and IOS-00198 later added the AI consent
 
 ### IOS-00156 Plan scan — Apple Foundation Models backends
     - `FoundationModelsStrategy` restored from git (removed in IOS-00106) and rewritten for image input (`Attachment`, iOS 27) with a `@Generable` DTO mapped to `ExtractedWorkout`
@@ -1926,7 +1926,7 @@
     - ticket numbers left the comments of `DefaultCentralManager` and its delegate, and a commented-out `connectedPeripheral` property is deleted
     - every Swift file changed in comments only: no line of code moved
     - not done: a device check with the app in the background, with the strap and with the Watch as the source, on the iPhone and on the iPad
-    - not done: the review notes for App Store Connect, the Polish comments of `PeerMirrorBLEHostSession`, and the deprecated `NSBluetoothPeripheralUsageDescription` key
+    - not done: the review notes for App Store Connect and the Polish comments of `PeerMirrorBLEHostSession`; the deprecated `NSBluetoothPeripheralUsageDescription` key was removed in IOS-00198
 
 ### IOS-00198 App Review — every prompt speaks the user's language, and AI asks before it sends
     - branch: `dev/IOS-00198/IOS-00198` (from develop)
@@ -1949,7 +1949,7 @@
     - the eight new strings are in all six languages
     - checked and left alone: the settings footer about personal data is true, height, weight and heart rate do stay on the device
     - not done: a run on a device in each language, to see the prompts and the consent as the system shows them
-    - not done: the privacy policy that names Anthropic, and the privacy manifest
+    - not done: the privacy policy that names Anthropic; the privacy manifest was added in IOS-00199
 
 ### IOS-00199 App Review — each app declares what it collects and which system APIs it reads
     - branch: `dev/IOS-00199/IOS-00199` (from develop)
@@ -2009,7 +2009,7 @@
     - the unused `users/{uid}` rule is gone from `firestore.rules`: no code reads or writes that collection
     - sixteen new strings in all six languages
     - the function is deployed to the development project
-    - not done: `firebase deploy` of the function on the production project, and of the rules on both — in production the button answers with an error until then
+    - done later: the function is deployed to the production project, and the production Firestore rules match the repo; the development rules were not checked
     - not done: a run on a device against the deployed function, as a sole member, as an owner with company, and as a plain member
     - not done: removing a member as the owner still leaves that member's results in the group
     - not done: the local Firestore cache still holds the old groups until the app restarts
@@ -2121,7 +2121,7 @@
     - not done: a workout ended on the Watch while the iPhone is out of reach loses the points after the last payload that arrived
     - not done: the Live Activity still shows the last heart rate as live when readings stop
     - not done: `startWatchApp` that never answers leaves the waiting screen up; the fifteen seconds start only after it answers
-    - not done: the privacy manifest lists no collected data, while diagnostics can now carry heart rate
+    - done in IOS-00199: the app's privacy manifest lists health data as collected; the Watch and GymRoom manifests list nothing collected
 
 ### IOS-00208 Watch asks "Still training?" when a paused workout's heart rate says so
     - branch: `dev/IOS-00208/IOS-00208` (from develop)
@@ -2151,7 +2151,7 @@
     - one moment is taken when the allowance is reserved and used for the tally and the refund, so a call that crosses midnight stays on the day it was charged to
     - fixed on the way: the quota row was merged, so on a new day only the counter used first was reset; two scans yesterday and a note first today refused every scan today
     - a second reviewer replayed the two-day example on the real `reserve`, both orders and a refund after a failed first call
-    - not done: no deployment to the production project
+    - done later: deployed to the production project
     - not done: the last two edits after the review (the refund's clock, the guard against an older call overwriting a newer day) were checked for syntax only
     - not done: tokens in leave out cached input; right while caching is off
     - not done: truncated and refused replies are billed by the model and not counted, so the sheet shows use, not spend
@@ -2186,7 +2186,7 @@
     - order: Watch in Low Power Mode, then iPhone in Low Power Mode, then the fit as before
     - the workout log's STALE line records both modes
     - not done: a Watch that turns the mode on and goes silent at once is not known to be in it; a message sent on the power-state change would close that
-    - not done: Polish and English only; the other languages fall back to English
+    - done in IOS-00230: translated into German, Spanish, French and Italian
     - not done: the strap path, the Watch's own grey heart and the Live Activity are unchanged
 
 ### IOS-00212 The author of a team plan no longer sees "Plan changed" right after publishing it
@@ -2216,7 +2216,7 @@
     - two previews show the block open for entry and after Done
     - three reviewers read the change; no faults left in it
     - not done: built and tried on a device
-    - not done: a timed set still sits under a Reps header; a unit on `SetEntry` would show seconds or metres
+    - partly done: `SetEntry.meters` shows distance sets; a timed set still sits under a Reps header, as there is no seconds unit
     - not done: intervals with both the 40/20 clock and a row per set
     - not done: a set with a load and no reps can still suggest a record
 
@@ -2251,7 +2251,7 @@
     - built and run on the iPhone, the Watch and the iPad: one run with one athlete let every reading be followed by its number across the three devices, and each gap was placed on its hop
     - not done: a run with several people
     - not done: a line per retry of a send, a per-minute summary of the smallest delay per hop, a line telling whether a reading carried a trace
-    - not done: translations of the two new texts in Diagnostics ("Verbose logs" and its footer)
+    - done in IOS-00230: "Verbose logs" and its footer are translated
     - not done: the iPad's heart-rate characteristic takes only writes without response, so the iPhone's goodbye (with response) is refused with "Writing is not permitted" and never reaches the iPad; the log shows "goodbye NOT confirmed" after every Leave
     - the run showed the Watch app going silent ten seconds after the link returned and being started again by the system a minute later with no crash report; its recovery then ended the workout, so readings stopped for about a minute
     - the Watch now writes lifecycle lines (active, inactive, background, foreground and the system's relaunch to recover a workout, each stamped with the time of the event, not of the write), and its 30-second heart-rate line, like the iPhone's, carries the memory the app may still use, so the next silence can be read as a sleep, a memory kill or a hang
@@ -2274,7 +2274,7 @@
     - tests in SharedModels: the scan mapper keeps the unit, it resolves from the stored value or the movement, a plan saved without it decodes, and the editor draft, a shared copy and the catalog repair carry it; the entry field and the history type follow it
     - not done: tests for the exercise editor reducer, the result form's one-total mode and `freshResults`; they need the app test target
     - not done: the saved score is still a reps total, so the team board shows "267 reps", its block kind stays rounds, and a build from before this change ranks the same block by rounds; a calorie-aware score would need a new `WodScoreResult` case that older builds cannot read
-    - not done: built and tried on a device; the new texts ("Max effort", "max cal", "max m", "max s", "N cal") are not translated in the strings catalog
+    - not done: built and tried on a device; the new texts are translated in IOS-00230, except the format key "%lld cal"
     - not done: an exercise that was already flagged "max" and also holds a target or a set scheme (older scans) shows "Max effort" on with no value row; switching Target off and on clears it
 
 ### IOS-00223 The simulator suites run for a release and on demand, so a develop pull request is checked in about two minutes
@@ -2301,7 +2301,7 @@
     - the verbose logs switch and its text get a Polish translation; they had none
     - not done: built and tried on a device; the scans switch and the send button have not been tried, and nothing has been saved to send yet
     - not done: no tests for the store, the pruning or the bundle
-    - not done: the new texts have a Polish translation only; the other four languages need approval first, as the project rules say
+    - done in IOS-00230: the new texts are translated into all five languages
     - not done: both bundles share the subject and the file name pattern of the diagnostics mail, so a scans bundle is told apart only by its content
 
 ### IOS-00225 Workout logs can be deleted from Developer settings without switching recording off
@@ -2314,7 +2314,7 @@
     - not done: built and tried on a device
     - not done: logs still waiting on the Watch to be transferred are not deleted; that needs a new message to the Watch
     - not done: a delete during a workout lets the next line recreate the file without its header
-    - not done: the new texts have a Polish translation only
+    - done in IOS-00230: the new texts are translated into all five languages
     - not done: verbose logs have no size limit; a measured log grows about 0.2 MB per hour
 
 ### IOS-00226 Two packages nothing imports leave the project: Textual and LNPopupUI
@@ -2335,7 +2335,7 @@
     - measured on a Mac with a script of the same shape: the old form dies between 86 000 and 88 000 reads in a debug build and between 104 000 and 106 000 in a release build (8 MB stack); the new form passes 200 000 in both
     - the GymRoom scheme builds for an iPad simulator
     - not done: run on the iPad past 10 600 lines (about 40 minutes with four phones and verbose logs on)
-    - not done: after the iPad app restarts, phones reconnect with the previous class's session token and the host rejects their writes until they rejoin by hand
+    - done in IPAD-00103 and IPAD-00104: a phone with an old token is told to scan again, and a restarted class keeps its token
     - not done: `GymRoomApp` starts one `Task` per log line, so the order of lines in the file is not guaranteed
 
 ### IPAD-00101 GymRoom gets Settings, with a switch that stops class logs
@@ -2347,8 +2347,8 @@
     - the switch is in debug builds only, as a release build of the iPad app records nothing
     - the GymRoom scheme builds for an iPad simulator
     - not done: run on a device or in the simulator; the switch was not tapped
-    - not done: a release build shows Settings as an empty form until the next ticket adds the default location
-    - not done: the new texts have a Polish translation only
+    - done in IPAD-00102: the default location section shows in a release build
+    - done in IPAD-00105: the new texts are translated into all five languages
     - not done: the log line is still built by the BLE host before it is dropped
 
 ### IPAD-00102 GymRoom keeps the box's default location, and a new class starts with it
@@ -2364,7 +2364,7 @@
     - not done: run on a device or in the simulator; nothing was typed or tapped
     - not done: class creation itself can still attach the coordinates of an earlier tap to newer text; that was there before
     - not done: the address field logic now exists twice, in class creation and in Settings
-    - not done: the new texts have a Polish translation only
+    - done in IPAD-00105: the new texts are translated into all five languages
 
 ### IPAD-00103 A phone the iPad refuses is told so, and asks for a new scan
     - branch: `dev/IPAD-00103/IPAD-00103` (from develop)
@@ -2376,11 +2376,11 @@
     - the link going down after a refusal does not restart the search
     - the GymRoom and WorkoutMirrorLive schemes build for simulators
     - not done: run on devices; no phone has been refused by an iPad with this build
-    - not done: the athlete still has to scan again; reusing the token when the same class is restarted is a separate ticket
+    - done in IPAD-00104: a restarted class reuses its token, so the athlete does not scan again
     - not done: effort points earned since the first join carry into the class joined after the new scan
     - not done: a refusal the BLE stack could not queue is sent again only on the phone's next write
-    - not done: the refused state keeps the "Connection lost" title and icon
-    - not done: the new text has a Polish translation only
+    - done in IOS-00229: the refused state is titled "New QR code needed"
+    - done in IOS-00229: the new text is translated into all five languages
 
 ### IOS-00228 The Health access overlay shows only while the permission sheet is unanswered, and its button asks for access
     - branch: `dev/IOS-00228/IOS-00228` (from develop)
@@ -2407,8 +2407,8 @@
     - branch: `dev/IPAD-00105/IPAD-00105` (from develop)
     - seen: the six texts added with Settings and the default location (IPAD-00101, IPAD-00102) had a Polish translation only
     - they now also have German, Spanish, French and Italian, in the tone the catalog already uses: du, tú, vous, tu
-    - not done: built; only the catalog changed
-    - not done: eleven other GymRoom texts without German, Spanish, French or Italian were found and not touched
+    - done: built in the 0.9.7 release builds
+    - done in IPAD-00105 and IOS-00230: every GymRoom text in use is translated (the count of eleven was wrong; IOS-00230 translated the last five)
 
 ### IOS-00230 The texts still missing in German, Spanish, French and Italian are translated, and three missing Polish ones added
     - branch: `dev/IOS-00230/IOS-00230` (from develop)
@@ -2417,7 +2417,7 @@
     - "max cal", "max m", "max s", "Max effort" and the Watch "%lld %@" also get Polish
     - a native-level read of the result changed five wordings: Stromsparmodus, Suche starten, Ranking nach, the St. James project in Italian and Abandonner for Discard in French
     - not done: seen in the app; only the catalogs changed and the JSON was checked
-    - not done: the Settings and join-sheet texts are translated in IPAD-00105 and IOS-00229, not here
+    - done: the Settings texts in IPAD-00105, the join-sheet texts in IOS-00229
     - not done: `HealthMetricSummaryDetailsCardFeature` is a type name that ended up as a key; left alone
     - not done: about 80 keys marked stale or found only in comments or tests are translated where listed above and otherwise left; format-only keys such as `/%lld` and `%lld cal` have no use in code and stay empty
     - not done: the Polish text of "Per athlete" is still English
@@ -2437,7 +2437,7 @@
     - the WorkoutMirrorLive scheme builds for a simulator
     - not done: seen on a simulator or a phone; the previews were not opened
     - not done: the layout in the medium sheet on a small iPhone is unchecked; the body scrolls if it does not fit
-    - not done: the lost state no longer shows the nick
+    - done in a release fix: the details section always shows the nick
 
 ### IOS-00232 The scan names a movement from the catalog and keeps how it is done in the notes
     - branch: `dev/IOS-00232/IOS-00232` (from develop)
@@ -2450,7 +2450,7 @@
     - a try on one real board (12:39) gave only catalog names, with the negatives of the HSPU in the notes, but the notes held a word the board does not carry and the Rx+ and Pro loads stayed in the notes; so the notes now name every qualifier left out of a name in the board's words (a Z-press is a shoulder press with the note "Z-press, seated."), and loads written below the list with a label ("KB: +20/28 kg; PRO: 32/24 kg") become further tiers of that movement
     - not done: the second round of rules was not tried on a board
     - not done: the plan chat (`refineplan`) embeds the same rules and so changes with it; its answers were not tried
-    - not done: whether the app shows the section notes in the plan was not checked
+    - done: the plan card shows the plan's notes (`WorkoutBlockContent`); not traced from a scan end to end
     - not done: the movements the catalog lacks (Z-press, Arnold press, shuttle run as its own movement) are still unknown to the app
 
 ### IOS-00233 The result screen is checked scenario by scenario, and each decision is pinned by a test
@@ -2464,8 +2464,8 @@
     - the scan prompt was fixed for a bar complex and for loads written under the list (deployed to the dev backend only)
     - tests are named by scenario ("S7 · …"): `ResultScenariosTests`, `WODScoringFeatureTests`, `LadderScoreTests`, `ExerciseLogInputSetColumnsTests`; a test fails when a decision changes, and a decision changes only after a conversation, then plan, test and preview together
     - seen on a simulator: the previews S4–S20 were opened and checked; the app tests (12 scenario tests, 29 card tests) and the SharedModels package (350 tests) pass
-    - not done: the scan prompt fix is not on production, and the release app still uses the old prompt
-    - not done: a "complex" movement (a bar complex of several movements), Tabata best-round scoring, time worked for a For Time without a cap, and a percent-of-max load computed from the athlete's record are separate tickets
+    - done: the scan prompt fix is deployed to production; the prompt lives on the server, so the release app uses it too
+    - not done: Tabata best-round scoring and time worked for a For Time without a cap are separate tickets; the bar complex was done in IOS-00234 and the percent-of-max load in IOS-00238
     - not done: history views were not checked for `SetEntry.meters`
 
 ### IOS-00237 Plan history opens the activity itself and shows the change since the last time
@@ -2512,3 +2512,37 @@
     - not done: the timer still re-evaluates the whole plan card every second
     - decided: no weight is suggested on its own; the app converts only the percentages the plan gives, and only when asked
     - decided: the record counts as 100% and the best entry overall is used
+
+### IOS-00239 The plan editor shows a Rounds block's exercises
+    - branch: `dev/IOS-00239/IOS-00239` (from develop)
+    - seen: opening a Rounds block in "Edit Workout" showed only the timer; the block's exercises and the add button were hidden, so a scanned "3 min on / 1 min off" WOD could not be edited
+    - cause: the editor treated Rounds as a bare timer with no exercises (IOS-00129), while the scan maps an on/off board with movements to Rounds and keeps the movements (IOS-00157-B1)
+    - `WorkoutSessionEditorView` now shows the exercises card for every type when the block has exercises, and the add button for every type; the card fades in and out
+    - saving a Rounds block still needs only the interval, so a bare boxing timer saves as before
+    - checked on the simulator: a scanned Rounds block shows its exercises and the add button, and Clean and Jerk could be opened, switched from barbell to dumbbell and saved
+    - a plan weight holds half kilograms: `WeightConfiguration.men` / `women` are `Double?` instead of `Int?`, and the scan keeps a board's 22.5 kg instead of rounding it to 23 (known issues M-A7 and M-A8 in `ScannedBoardMapperLoadsTests` are fixed and unwrapped)
+    - choosing a dumbbell in the exercise editor turns the untouched 60/40 kg default into 22.5/15 kg, and the Weight switch starts there; a load the user set stays; the weight stepper moves 0.5 kg for a dumbbell and 1 kg otherwise
+    - weights show the half kilo in the user's locale ("22,5 kg"); the plan snapshot writes "22.5/15kg"
+    - decided: no compatibility with older app versions, since the app is not released yet
+    - not done: the live session was not checked for how it shows a Rounds block's exercises
+    - checked on the simulator: barbell 60/40 became 22.5/15 on choosing a dumbbell, the steppers moved 22.5 → 23 and 15 → 14.5, a typed 23/14.5 stayed when switching to a barbell, and the plan card showed "M: 22,5 kg / W: 14,5 kg"
+
+### IOS-00240 The scan reads the ADVANCE board's blocks, names and loads right
+    - branch: `dev/IOS-00240/IOS-00240` (from develop)
+    - seen: scanning the handwritten "ADVANCE" board (A 5× every 2:30, B / B1 EMOM 6, B2 AMRAP 4 2-4-6-8…) gave blocks named "Thrusters" and "WOD 1-3" instead of A, B, B1, B2, no loads in the B2 AMRAP, C2B "+15-30 kg" read as women 30 / men 15, the second "rest 2'" lost and the first put on power snatch as rest between sets, the "++" minimum load and the green warm-up column dropped, and the finding "the reader was not sure about: loads" with the field name untranslated
+    - `ScannedBoardAdvanceBoardTests` holds the reader's reply for this board verbatim and checks what maps right today: four blocks, B and B1 EMOM reps, rep ranges and Rx / Rx+ loads, the B2 open ladder
+    - known issue in that suite: block names lose the board's marker (the reader sent A., B., B1., B2. as `label`; the mapper prefers `name`)
+    - a lift without a load in a later block takes the kg load of the same lift with the same equipment written in an earlier block (weight and every tier), and its info says "Load as in <block>"; a lift with its own load or written sets keeps what it has, a percent load does not carry, bodyweight movements are untouched — B2's power snatch now gets Rx 50/30 + Rx+ 60/45 and its power clean 60/35
+    - the review card names the fields loads, sets, targetValue and restBetweenRoundsSec in the athlete's language ("Odczyt nie był pewny: ciężary.") instead of the raw schema key, in de/es/fr/it/pl
+    - the reader prompt keeps a load added to a movement done without equipment ("@ +15-30 kg", "weighted", a vest) out of the load fields and in the notes, a range there being one choice for all and a vest pair men / women; notes are written in the athlete's language even on an English board; six passages the prompt said twice were cut to stay under the 24 KB budget (24 252 B) — on dev the C2B pair was gone in 4 of 6 scans, never before
+    - not done: a second load written under the first inside a set scheme (thrusters 60 / 30 kg — a prompt rule for it did not take, 0 of 2 scans), "++" as "or heavier" (its prompt rule cost the thrusters' women's load, withdrawn), the side warm-up column; rest after a block and block names wait for a decision
+
+### IOS-00241 Watch — the workout type picker can be left with Back
+    - branch: `dev/IOS-00241/IOS-00241` (from develop)
+    - seen: after "Start workout" on the Watch the workout type picker had no back button or gesture; the only way out was a Cancel below all eight types
+    - cause: the picker was a plain overlay, not a navigation push, so watchOS gave it no system back
+    - the idle `TabView` sits in a `NavigationStack` and the picker is pushed with `navigationDestination(item:)`; the system back chevron and the edge swipe pop it
+    - the bottom Cancel, `cancelTapped` and the `dismiss` dependency are gone; the last type gets the same empty space below as the first above
+    - the Start workout button shows `play.fill` instead of `figure.run` (which looked like Running) and bounces once when its tab comes up
+    - `ReadinessView` drops its own `NavigationStack`, so the readiness breakdown pushes onto the same root stack instead of a nested one
+    - not done: not built or checked on the Watch yet

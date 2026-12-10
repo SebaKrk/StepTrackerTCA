@@ -12,7 +12,7 @@ const systemPrompt = `${coachPersona}\n\n${rules}`;
 
 // In the per-request user prompt, not the cached system prompt, so the cache survives a language change.
 const languageRule = (language) =>
-  `Write every free-text field (notes, labels, warm-up and cool-down text) in ${language}. ` +
+  `Write every free-text field (notes, labels, warm-up and cool-down text) in ${language}, even when the board itself is written in English. ` +
   "Movement names (name) stay English catalog style; rawName keeps the board spelling.";
 
 /** User prompt for a text-only scan; the OCR transcript is the source. */

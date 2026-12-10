@@ -48,7 +48,7 @@ extension WorkoutSessionEditorFeature {
         // MARK: - Computed
 
         var isSaveDisabled: Bool {
-            // A Rounds WOD is a bare timer — it carries an interval, no exercises.
+            // A Rounds WOD may be a bare timer — the interval alone is enough to save.
             let missingContent = draft.type == .intervals
                 ? draft.interval == nil
                 : draft.exercises.isEmpty
