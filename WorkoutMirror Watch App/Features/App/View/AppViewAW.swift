@@ -80,12 +80,13 @@ struct AppViewAW: View {
     /// Opens the workout setup.
     private var startWorkoutButton: some View {
         GlassIconButton(
-            systemImage: "figure.run",
+            systemImage: "play.fill",
             title: String(localized: "Start workout"),
             diameter: 72
         ) {
             send(.startWorkoutTapped)
         }
+        .symbolEffect(.bounce, value: store.idleTab == .startWorkout)
         .padding(.top, 8)
     }
 

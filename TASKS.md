@@ -2543,5 +2543,6 @@
     - cause: the picker was a plain overlay, not a navigation push, so watchOS gave it no system back
     - the idle `TabView` sits in a `NavigationStack` and the picker is pushed with `navigationDestination(item:)`; the system back chevron and the edge swipe pop it
     - the bottom Cancel, `cancelTapped` and the `dismiss` dependency are gone; the last type gets the same empty space below as the first above
+    - the Start workout button shows `play.fill` instead of `figure.run` (which looked like Running) and bounces once when its tab comes up
     - `ReadinessView` drops its own `NavigationStack`, so the readiness breakdown pushes onto the same root stack instead of a nested one
     - not done: not built or checked on the Watch yet
