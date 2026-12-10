@@ -25,23 +25,22 @@ struct ReadinessView: View {
     // MARK: - View
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Color.black.ignoresSafeArea()
+        // Pushes onto the root stack in `AppViewAW`; a stack of its own here would nest inside it.
+        ZStack {
+            Color.black.ignoresSafeArea()
 
-                if store.isLocked {
-                    lockedView
-                } else if let snapshot = store.snapshot {
-                    scoreContent(for: snapshot)
-                } else {
-                    noDataView
-                }
+            if store.isLocked {
+                lockedView
+            } else if let snapshot = store.snapshot {
+                scoreContent(for: snapshot)
+            } else {
+                noDataView
             }
-            .navigationDestination(
-                item: $store.scope(state: \.details, action: \.details)
-            ) { detailsStore in
-                ReadinessDetailsView(store: detailsStore)
-            }
+        }
+        .navigationDestination(
+            item: $store.scope(state: \.details, action: \.details)
+        ) { detailsStore in
+            ReadinessDetailsView(store: detailsStore)
         }
         .onAppear {
             send(.onAppear)
@@ -199,7 +198,9 @@ struct ReadinessView: View {
 // MARK: - Preview
 
 #Preview {
-    ReadinessView(store: Store(initialState: ReadinessFeature.State()) {
-        ReadinessFeature()
-    })
+    NavigationStack {
+        ReadinessView(store: Store(initialState: ReadinessFeature.State()) {
+            ReadinessFeature()
+        })
+    }
 }

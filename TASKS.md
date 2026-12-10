@@ -2536,3 +2536,12 @@
     - the review card names the fields loads, sets, targetValue and restBetweenRoundsSec in the athlete's language ("Odczyt nie był pewny: ciężary.") instead of the raw schema key, in de/es/fr/it/pl
     - the reader prompt keeps a load added to a movement done without equipment ("@ +15-30 kg", "weighted", a vest) out of the load fields and in the notes, a range there being one choice for all and a vest pair men / women; notes are written in the athlete's language even on an English board; six passages the prompt said twice were cut to stay under the 24 KB budget (24 252 B) — on dev the C2B pair was gone in 4 of 6 scans, never before
     - not done: a second load written under the first inside a set scheme (thrusters 60 / 30 kg — a prompt rule for it did not take, 0 of 2 scans), "++" as "or heavier" (its prompt rule cost the thrusters' women's load, withdrawn), the side warm-up column; rest after a block and block names wait for a decision
+
+### IOS-00241 Watch — the workout type picker can be left with Back
+    - branch: `dev/IOS-00241/IOS-00241` (from develop)
+    - seen: after "Start workout" on the Watch the workout type picker had no back button or gesture; the only way out was a Cancel below all eight types
+    - cause: the picker was a plain overlay, not a navigation push, so watchOS gave it no system back
+    - the idle `TabView` sits in a `NavigationStack` and the picker is pushed with `navigationDestination(item:)`; the system back chevron and the edge swipe pop it
+    - the bottom Cancel, `cancelTapped` and the `dismiss` dependency are gone; the last type gets the same empty space below as the first above
+    - `ReadinessView` drops its own `NavigationStack`, so the readiness breakdown pushes onto the same root stack instead of a nested one
+    - not done: not built or checked on the Watch yet

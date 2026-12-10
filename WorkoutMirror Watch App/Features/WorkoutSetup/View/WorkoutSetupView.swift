@@ -29,13 +29,13 @@ struct WorkoutSetupView: View {
 
     // MARK: - Sections
 
-    /// Workout types one under another, the middle one in focus, then a way out.
+    /// Workout types one under another, the middle one in focus.
     private var workoutTypeStep: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
-                firstWorkoutTypeSpace
+                workoutTypeEdgeSpace
                 workoutTypeList
-                cancelButton
+                workoutTypeEdgeSpace
             }
             .scrollTargetLayout()
         }
@@ -57,8 +57,8 @@ struct WorkoutSetupView: View {
     /// Share of the screen height above the first and below the last workout type.
     private var workoutTypeEdgeShare: CGFloat { (1 - workoutTypeHeightShare) / 2 }
 
-    /// Empty space above the first type, so it can rest in the middle like the others.
-    private var firstWorkoutTypeSpace: some View {
+    /// Empty space above the first and below the last type, so they can rest in the middle like the others.
+    private var workoutTypeEdgeSpace: some View {
         Color.clear
             .containerRelativeFrame(.vertical) { height, _ in height * workoutTypeEdgeShare }
     }
@@ -93,19 +93,6 @@ struct WorkoutSetupView: View {
                 .scaleEffect(max(0.5, 1 - distance * 0.9), anchor: offset > 0 ? .top : .bottom)
                 .opacity(max(0.35, 1 - distance * 1.2))
         }
-    }
-
-    /// Leaves the setup without starting anything.
-    private var cancelButton: some View {
-        Button(role: .cancel) {
-            send(.cancelTapped)
-        } label: {
-            Text(String(localized: "Cancel"))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .buttonStyle(.plain)
-        .containerRelativeFrame(.vertical) { height, _ in height * workoutTypeEdgeShare }
     }
 }
 
