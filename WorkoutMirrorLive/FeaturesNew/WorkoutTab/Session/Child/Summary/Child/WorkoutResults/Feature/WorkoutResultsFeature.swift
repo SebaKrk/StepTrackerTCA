@@ -299,7 +299,7 @@ extension WorkoutResultsFeature.State {
                 }()
 
                 let weight = exercise.weight.flatMap { config in
-                    config.men.map(Double.init) ?? config.women.map(Double.init)
+                    config.men ?? config.women
                 }
 
                 // What is stored is always the whole block's work, so a round-based

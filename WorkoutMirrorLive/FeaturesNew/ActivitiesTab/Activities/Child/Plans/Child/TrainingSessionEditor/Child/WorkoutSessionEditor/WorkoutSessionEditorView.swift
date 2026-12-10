@@ -455,11 +455,16 @@ struct WorkoutSessionEditorView: View {
 
     private func weightLabel(_ weight: WeightConfiguration) -> String {
         switch (weight.men, weight.women) {
-        case let (m?, w?): return "\(m)/\(w) kg"
-        case let (m?, nil): return "\(m) kg"
-        case let (nil, w?): return "\(w) kg"
+        case let (m?, w?): return "\(kilogramsText(m))/\(kilogramsText(w)) kg"
+        case let (m?, nil): return "\(kilogramsText(m)) kg"
+        case let (nil, w?): return "\(kilogramsText(w)) kg"
         default: return ""
         }
+    }
+
+    /// Kilograms in the user's locale, the half kilo kept and a whole number left bare: "22,5", "60".
+    private func kilogramsText(_ kilograms: Double) -> String {
+        kilograms.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     // MARK: - Helpers

@@ -240,12 +240,12 @@ extension ScannedMovement {
         return nil
     }
 
-    /// The session UI keeps one rounded kg pair; Rx wins, then a single load, then the first tier.
+    /// The session UI keeps one kg pair to the half kilo, as the set rows do; Rx wins, then a single load, then the first tier.
     private var weightConfiguration: WeightConfiguration? {
         let chosen = loads.first { $0.tier == .rx } ?? loads.first { $0.tier == .single } ?? loads.first
         guard let chosen, chosen.unit != .percentOfMax, chosen.unit != .percentOfBodyWeight else { return nil }
-        let men = chosen.unit.kilograms(chosen.men).map { $0.safeInt }
-        let women = chosen.unit.kilograms(chosen.women).map { $0.safeInt }
+        let men = chosen.unit.kilograms(chosen.men).map { ($0 * 2).rounded() / 2 }
+        let women = chosen.unit.kilograms(chosen.women).map { ($0 * 2).rounded() / 2 }
         guard men != nil || women != nil else { return nil }
         return WeightConfiguration(men: men, women: women ?? men)
     }

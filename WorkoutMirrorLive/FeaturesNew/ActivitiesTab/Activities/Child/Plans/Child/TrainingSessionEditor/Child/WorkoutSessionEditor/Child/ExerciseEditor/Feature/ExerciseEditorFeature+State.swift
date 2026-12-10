@@ -91,6 +91,37 @@ extension ExerciseEditorFeature {
             draft.equipment ?? draft.type.defaultEquipment
         }
 
+        /// The equipment the exercise ends up with: the user's pick, or the movement's own when left automatic.
+        var resolvedEquipment: Equipment? {
+            switch equipmentSelectionForPicker {
+            case .automatic: automaticEquipment
+            case .none: nil
+            case let .equipment(equipment): equipment
+            }
+        }
+
+        /// How far one stepper tap moves a weight; dumbbells come in half kilograms.
+        var weightStep: Double {
+            resolvedEquipment == .dumbbell ? 0.5 : 1
+        }
+
+        /// The load the Weight switch starts from for the chosen equipment.
+        var defaultWeight: WeightConfiguration {
+            resolvedEquipment == .dumbbell ? Self.dumbbellDefaultWeight : Self.barbellDefaultWeight
+        }
+
+        /// Typical Rx barbell load the Weight switch starts from.
+        static let barbellDefaultWeight = WeightConfiguration(men: 60, women: 40)
+
+        /// Typical Rx dumbbell load the Weight switch starts from.
+        static let dumbbellDefaultWeight = WeightConfiguration(men: 22.5, women: 15)
+
+        /// Swaps an untouched default load for the one that fits the equipment now chosen; a load the user set stays.
+        mutating func refreshDefaultWeight() {
+            guard draft.weight == Self.barbellDefaultWeight || draft.weight == Self.dumbbellDefaultWeight else { return }
+            draft.weight = defaultWeight
+        }
+
         // MARK: - Init
 
         init(exercise: ExerciseSession? = nil) {

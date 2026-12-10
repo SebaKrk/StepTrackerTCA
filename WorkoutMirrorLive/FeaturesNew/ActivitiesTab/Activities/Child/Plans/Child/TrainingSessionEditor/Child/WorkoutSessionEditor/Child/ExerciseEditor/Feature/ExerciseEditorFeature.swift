@@ -79,6 +79,7 @@ struct ExerciseEditorFeature {
 
             case .view(.equipmentSelectionChanged(let selection)):
                 state.draft.equipmentSelection = selection
+                state.refreshDefaultWeight()
                 return .none
 
             case .view(.targetToggled(let enabled)):
@@ -155,6 +156,7 @@ struct ExerciseEditorFeature {
                     state.draft.equipmentSelection = nil
                 }
                 if type != .unknown { state.draft.customName = nil }
+                state.refreshDefaultWeight()
                 return .none
 
             case .destination(.presented(.partPicker(.delegate(.selected(let type))))):

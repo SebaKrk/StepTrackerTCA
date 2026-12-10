@@ -2520,4 +2520,9 @@
     - `WorkoutSessionEditorView` now shows the exercises card for every type when the block has exercises, and the add button for every type; the card fades in and out
     - saving a Rounds block still needs only the interval, so a bare boxing timer saves as before
     - checked on the simulator: a scanned Rounds block shows its exercises and the add button, and Clean and Jerk could be opened, switched from barbell to dumbbell and saved
+    - a plan weight holds half kilograms: `WeightConfiguration.men` / `women` are `Double?` instead of `Int?`, and the scan keeps a board's 22.5 kg instead of rounding it to 23 (known issues M-A7 and M-A8 in `ScannedBoardMapperLoadsTests` are fixed and unwrapped)
+    - choosing a dumbbell in the exercise editor turns the untouched 60/40 kg default into 22.5/15 kg, and the Weight switch starts there; a load the user set stays; the weight stepper moves 0.5 kg for a dumbbell and 1 kg otherwise
+    - weights show the half kilo in the user's locale ("22,5 kg"); the plan snapshot writes "22.5/15kg"
+    - decided: no compatibility with older app versions, since the app is not released yet
     - not done: the live session was not checked for how it shows a Rounds block's exercises
+    - checked on the simulator: barbell 60/40 became 22.5/15 on choosing a dumbbell, the steppers moved 22.5 → 23 and 15 → 14.5, a typed 23/14.5 stayed when switching to a barbell, and the plan card showed "M: 22,5 kg / W: 14,5 kg"
