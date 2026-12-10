@@ -53,6 +53,10 @@ extension ScanFinding {
         case "notes": return String(localized: "the notes")
         case "alternatives": return String(localized: "the alternatives")
         case "everySec": return String(localized: "the interval")
+        case "loads": return String(localized: "the loads")
+        case "sets": return String(localized: "the sets")
+        case "targetValue": return String(localized: "the target")
+        case "restBetweenRoundsSec": return String(localized: "rest between rounds")
         default: return field
         }
     }

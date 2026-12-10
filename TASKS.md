@@ -2526,3 +2526,13 @@
     - decided: no compatibility with older app versions, since the app is not released yet
     - not done: the live session was not checked for how it shows a Rounds block's exercises
     - checked on the simulator: barbell 60/40 became 22.5/15 on choosing a dumbbell, the steppers moved 22.5 → 23 and 15 → 14.5, a typed 23/14.5 stayed when switching to a barbell, and the plan card showed "M: 22,5 kg / W: 14,5 kg"
+
+### IOS-00240 The scan reads the ADVANCE board's blocks, names and loads right
+    - branch: `dev/IOS-00240/IOS-00240` (from develop)
+    - seen: scanning the handwritten "ADVANCE" board (A 5× every 2:30, B / B1 EMOM 6, B2 AMRAP 4 2-4-6-8…) gave blocks named "Thrusters" and "WOD 1-3" instead of A, B, B1, B2, no loads in the B2 AMRAP, C2B "+15-30 kg" read as women 30 / men 15, the second "rest 2'" lost and the first put on power snatch as rest between sets, the "++" minimum load and the green warm-up column dropped, and the finding "the reader was not sure about: loads" with the field name untranslated
+    - `ScannedBoardAdvanceBoardTests` holds the reader's reply for this board verbatim and checks what maps right today: four blocks, B and B1 EMOM reps, rep ranges and Rx / Rx+ loads, the B2 open ladder
+    - known issue in that suite: block names lose the board's marker (the reader sent A., B., B1., B2. as `label`; the mapper prefers `name`)
+    - a lift without a load in a later block takes the kg load of the same lift with the same equipment written in an earlier block (weight and every tier), and its info says "Load as in <block>"; a lift with its own load or written sets keeps what it has, a percent load does not carry, bodyweight movements are untouched — B2's power snatch now gets Rx 50/30 + Rx+ 60/45 and its power clean 60/35
+    - the review card names the fields loads, sets, targetValue and restBetweenRoundsSec in the athlete's language ("Odczyt nie był pewny: ciężary.") instead of the raw schema key, in de/es/fr/it/pl
+    - the reader prompt keeps a load added to a movement done without equipment ("@ +15-30 kg", "weighted", a vest) out of the load fields and in the notes, a range there being one choice for all and a vest pair men / women; notes are written in the athlete's language even on an English board; six passages the prompt said twice were cut to stay under the 24 KB budget (24 252 B) — on dev the C2B pair was gone in 4 of 6 scans, never before
+    - not done: a second load written under the first inside a set scheme (thrusters 60 / 30 kg — a prompt rule for it did not take, 0 of 2 scans), "++" as "or heavier" (its prompt rule cost the thrusters' women's load, withdrawn), the side warm-up column; rest after a block and block names wait for a decision
