@@ -259,7 +259,7 @@ struct PublishPlanView: View {
     private let planListHintText = String(localized: "Pick a plan to see it in full before publishing.")
     private let planFooter = String(localized: "The group sees the whole plan and can download it to their Plans.")
     private let scoredBlockTitle = String(localized: "Results in the Leaderboard")
-    private let scoredBlockFooter = String(localized: "Members can enter a result for each block that is on. Effort points rank everyone either way.")
+    private let scoredBlockFooter = String(localized: "Members can enter a result for each block that is on. Effort points rank everyone who shares them.")
     private let effortWindowHeader = String(localized: "Points Window")
     private let effortWindowFooter = String(localized: "Effort points count from each member's start for this long — the same window for the whole group. The plan itself is published unchanged.")
     private let cancelTitle = String(localized: "Cancel")

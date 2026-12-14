@@ -19915,36 +19915,36 @@
         }
       }
     },
-    "Members can enter a result for each block that is on. Effort points rank everyone either way." : {
+    "Members can enter a result for each block that is on. Effort points rank everyone who shares them." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitglieder können für jeden aktivierten Block ein Ergebnis eintragen. Effort Points reihen so oder so alle ein."
+            "value" : "Mitglieder können für jeden aktivierten Block ein Ergebnis eintragen. Effort-Punkte reihen alle ein, die sie teilen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los miembros pueden introducir un resultado por cada bloque activado. Los puntos de esfuerzo clasifican a todos igualmente."
+            "value" : "Los miembros pueden introducir un resultado por cada bloque activado. Los puntos de esfuerzo clasifican a quienes los comparten."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les membres peuvent saisir un résultat pour chaque bloc activé. Dans tous les cas, les points d'effort classent tout le monde."
+            "value" : "Les membres peuvent saisir un résultat pour chaque bloc activé. Les points d'effort classent ceux qui les partagent."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I membri possono inserire un risultato per ogni blocco attivo. I punti sforzo mettono comunque tutti in classifica."
+            "value" : "I membri possono inserire un risultato per ogni blocco attivo. I punti sforzo mettono in classifica chi li condivide."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dla każdego włączonego bloku można wpisać wynik. Punkty wysiłku i tak ustawiają wszystkich w tabeli."
+            "value" : "Dla każdego włączonego bloku można wpisać wynik. Punkty wysiłku ustawiają w tabeli osoby, które je udostępniają."
           }
         }
       }
