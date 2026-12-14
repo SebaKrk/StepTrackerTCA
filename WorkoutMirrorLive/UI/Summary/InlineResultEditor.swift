@@ -428,7 +428,9 @@ struct InlineResultEditor: View {
                 countsMeters: exercise.setsCountMeters,
                 showsWeight: store.wodType.takesWeight && exercise.offersWeightInSets,
                 onReps: { setIndex, text in send(.updateSetReps(exerciseIndex: index, setIndex: setIndex, text: text)) },
-                onWeight: { setIndex, text in send(.updateSetWeight(exerciseIndex: index, setIndex: setIndex, text: text)) }
+                onWeight: { setIndex, text in send(.updateSetWeight(exerciseIndex: index, setIndex: setIndex, text: text)) },
+                onAddSet: { send(.addSet(exerciseIndex: index)) },
+                onRemoveLastSet: { send(.removeLastSet(exerciseIndex: index)) }
             )
         }
     }
@@ -746,5 +748,35 @@ private func previewEditor(_ state: WODScoringFeature.State) -> some View {
         }
         .padding(16)
     }
+    .background(SummaryTheme.background)
+}
+
+#Preview("Edycja — Clean and Jerk, build to 1RM (dodaj serię)") {
+    VStack {
+        previewEditor({
+            var card = WODScoringFeature.State(
+                wodIndex: 0,
+                result: WorkoutSessionResult(
+                    name: "Clean and Jerk",
+                    description: "Build to 1-rep max",
+                    exercises: [
+                        ExerciseLogInput(
+                            exerciseType: .cleanAndJerk,
+                            equipment: .barbell,
+                            category: .olympicLifting,
+                            plannedReps: "1",
+                            sets: [SetEntry(reps: 1, weight: 70)]
+                        ),
+                    ]
+                ),
+                wodType: .olympicWeightlifting
+            )
+            card.phase = .editing
+            return card
+        }())
+    }
+    .summaryCard()
+    .padding(16)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(SummaryTheme.background)
 }

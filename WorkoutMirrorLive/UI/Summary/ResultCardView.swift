@@ -228,7 +228,9 @@ struct ResultCardView: View {
                     countsMeters: exercise.setsCountMeters,
                     showsWeight: store.wodType.takesWeight && exercise.offersWeightInSets,
                     onReps: { _, _ in },
-                    onWeight: { _, _ in }
+                    onWeight: { _, _ in },
+                    onAddSet: {},
+                    onRemoveLastSet: {}
                 )
             } else if let reps = exercise.actualReps.flatMap(enteredRepsDisplay) {
                 maxEffortRow(exercise, value: reps)
