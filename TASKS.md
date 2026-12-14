@@ -2666,3 +2666,16 @@
     - added sets are saved with the result and count in volume, the heaviest set and PRs; a read-only card shows no buttons
     - preview "Edycja — Clean and Jerk, build to 1RM (dodaj serię)" in `InlineResultEditor.swift`
     - not done: checked only in the preview's design and a simulator build; the result screen needs a finished workout with a heart-rate sensor
+
+### IOS-00247 Team — effort points from heart rate are shared only with the health data consent
+    - branch: `dev/IOS-00247/IOS-00247` (from develop)
+    - seen: a Team group entry always carried `effortPoints` from heart rate, while only `kcal` waited for "Share kcal" (off by default); effort points are health data too
+    - one toggle, "Share kcal and effort points" (`shareHealthData`, still stored as `teamShareKcal`, off by default), covers kcal and every heart-rate field of the entry
+    - with the toggle off the Summary builds the entry from no heart rate: no `effortPoints` or `weightsVersion`, `hrVerified` and `startedAfterActivity` false, `measuredMinutes` 0; `TeamEntryBuilder` is unchanged
+    - with the toggle off the Summary does not ask HealthKit for the max heart rate when saving
+    - editing an entry with the toggle off removes its earlier effort points, since the entry is written whole (`setData` without merge)
+    - the toggle's hint says where the data comes from (heart rate and energy in Health), who sees it (members of this group), that effort points place the member in the effort ranking, that without consent only the result is sent, and that it can be changed with every workout; "Effort counts the first … minutes" shows only while the toggle is on, and fades in and out
+    - the leaderboard shows "measured …/… min" only on an entry that has effort points
+    - new strings in de, es, fr, it and pl; the two replaced keys are removed
+    - decided: a member who keeps the toggle off has no place on the effort ranking and adds no points to the week, while the workout still counts
+    - not done: not built or run; the plan editor still says "Effort points rank everyone either way"

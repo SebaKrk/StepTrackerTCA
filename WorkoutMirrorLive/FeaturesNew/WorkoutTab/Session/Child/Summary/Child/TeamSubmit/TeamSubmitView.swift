@@ -26,6 +26,7 @@ struct TeamSubmitView: View {
         }
         // App-wide AccentColor is empty — switched-on toggles turn white without an explicit tint.
         .tint(palette.mint)
+        .animation(.default, value: store.shareHealthData)
         .onAppear {
             send(.viewDidAppear)
         }
@@ -44,8 +45,10 @@ struct TeamSubmitView: View {
         case .success:
             if store.isEnabled {
                 divisionPicker
-                kcalToggle
-                windowCaption
+                healthDataToggle
+                if store.shareHealthData {
+                    windowCaption
+                }
             }
         }
     }
@@ -68,14 +71,14 @@ struct TeamSubmitView: View {
         .pickerStyle(.segmented)
     }
 
-    private var kcalToggle: some View {
+    private var healthDataToggle: some View {
         Toggle(isOn: Binding(
-            get: { store.includeKcal },
-            set: { send(.includeKcalChanged($0)) }
+            get: { store.shareHealthData },
+            set: { send(.shareHealthDataChanged($0)) }
         )) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(kcalTitle)
-                Text(kcalHint)
+                Text(healthDataTitle)
+                Text(healthDataHint)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -101,7 +104,7 @@ struct TeamSubmitView: View {
     private let divisionTitle = String(localized: "Division")
     private let rxTitle = String(localized: "Rx")
     private let scaledTitle = String(localized: "Scaled")
-    private let kcalTitle = String(localized: "Share kcal")
-    private let kcalHint = String(localized: "Health data — the group sees it next to your result. Never used for ranking.")
+    private let healthDataTitle = String(localized: "Share kcal and effort points")
+    private let healthDataHint = String(localized: "Health data from your heart rate and energy in Health. Members of this group see it next to your result, and effort points place you in the effort ranking. Without it, only your result is sent. You can change this with every workout.")
     private let unavailableText = String(localized: "The group plan isn't available — the result stays only on this phone.")
 }
