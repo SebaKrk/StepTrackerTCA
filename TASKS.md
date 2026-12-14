@@ -2220,6 +2220,13 @@
     - not done: intervals with both the 40/20 clock and a row per set
     - not done: a set with a load and no reps can still suggest a record
 
+### IOS-00214 A scanned table of timed sets stays set work, and a set's load is typed once
+    - branch: `dev/IOS-00214/IOS-00214` (from develop)
+    - seen: "5 sets of: 40 s HSPU / 40 s row" was read as conditioning and became an AMRAP with a 15-minute cap and a "Plan: 200" made of seconds
+    - sets written in reps or seconds keep the block as strength; the summary's plan total counts reps only
+    - the reps field reads "powt." instead of the cut "Powt…"; the column header keeps the full word
+    - a load typed in a set flows down to the blank sets below and to those it filled before, and stops at the first set the athlete typed or the plan filled
+
 ### IOS-00215 Our own one-tap camera for the board, with the crop already on it
     - branch: `dev/IOS-00215/IOS-00215` (from develop)
     - scanning took too long: Apple's document scanner asked for a shutter, corner fixes, Keep and Save
@@ -2233,6 +2240,52 @@
     - reviewers read each step; tried on a device, camera and crop work
     - later, to check: light colour enhancement (background division, mild gamma) only together with a test on 10–20 board photos; it may wash out faint marker
     - not done: a live board outline in the camera, a four-corner crop with perspective correction, several photos in one scan
+
+### IOS-00216 A scanned board can be corrected through a short chat with AI
+    - branch: `dev/IOS-00216/IOS-00216` (from develop)
+    - server: `refinePlan` restates the change and asks first; a corrected board comes back only after a plain yes, filled by the same board-reading rules as a scan
+    - limits: training plans only, six athlete messages per chat, thirty replies a day, counted in `scanStats`; the board rules are cached between turns
+    - the app calls `refinePlan` and has its own chat-limit error
+    - plan chat: a half sheet with a glass input, tailed bubbles and Apply
+    - preview: "Correct with AI" rebuilds the plan; doubts sit in an orange card below it
+    - own equipment symbols for kettlebell, sandbag and wall ball
+    - server: chat rules for names, waves, warm-ups and yes, a waves example, transcripts in dev only
+
+### IOS-00217 Warm-up and cool-down are one block each, read from the scan and built by the chat
+    - branch: `dev/IOS-00217/IOS-00217` (from develop)
+    - warm-up and cool-down carry one block, mapped from the scan and shown like a workout block
+    - server: form 4, one warm-up and cool-down section in the chat, a side-block guard
+    - the editor shows the warm-up and cool-down block read-only, removable after a confirm
+    - catalog: abs and warm-up movements, catalog version 11
+    - scan screens: Use at the bottom, Reset in the corner, the chat button apart from Save
+    - server: the chat hands warm-ups and cool-downs to a small Haiku call (warm-up builder)
+    - the cool-down block sits above the stretching in the plan and the editor
+
+### IOS-00218 The plan editor has activation and finisher blocks, and side blocks keep their order
+    - branch: `dev/IOS-00218/IOS-00218` (from develop)
+    - warm-up and cool-down: a block or notes come first, are kept in the plan and shown in their order
+    - plan editor: activation and finisher blocks, drag to reorder, Polish section names, TCA facade
+    - server: warm-up and cool-down cues know the activation or finisher block and its order
+    - HealthHub: the training note carries the side block
+    - plan editor: the AI cue button knows the block and its order
+
+### IOS-00219 The plan chat takes dictation from the microphone
+    - branch: `dev/IOS-00219/IOS-00219` (from develop)
+    - an on-device dictation client and the microphone permission
+    - plan chat: a message can be dictated with the mic and sent while dictating
+
+### IOS-00220 The plan chat and the scan follow the coach's rules, guarded on the server and tested
+    - branch: `dev/IOS-00220/IOS-00220` (from develop)
+    - plan chat works on its latest proposal; Apply keeps every turn's edits
+    - warm-up and cool-down order goes from the builder through the board into the plan
+    - scan: printed loads stay out of the rep fields; calories and distances are untouched
+    - server: an expert coach persona, the chat proposes side sections, a guard keeps the plan intact
+    - scan prompt: complex lifts, per-side pairs, benchmarks, scaled movements and tidy notes
+    - server guards: loads only on gear, stricter open ladders, honest warm-up repairs; the chat uses the load guard
+    - mapper: a ladder keeps its unit, safe integers, a stricter row heuristic
+    - tests: server guards, chat guard, contracts and the scan pipeline; app-side mapper, validator, names, decoding and safe integers
+    - CI: a server tests job
+    - chat: a clear instruction counts as the confirmation, so the chat proposes at once
 
 ### IOS-00221 Heart-rate path logs that show, from the files alone, which hop lost a reading and for how long
     - branch: `dev/IOS-00221/IOS-00221` (from develop)
@@ -2382,6 +2435,12 @@
     - done in IOS-00229: the refused state is titled "New QR code needed"
     - done in IOS-00229: the new text is translated into all five languages
 
+### IOS-00227 Watch — the iPhone out of range mark sits above the BPM unit
+    - branch: `dev/IOS-00227/IOS-00227` (from develop)
+    - seen: the system clock covers the top-trailing corner of the Watch screen, so the orange mark was hidden behind it
+    - the mark moves from an overlay on the top-trailing corner to an overlay on the BPM unit, keeping its fade and scale
+    - a preview shows the heart rate screen with the iPhone out of range
+
 ### IOS-00228 The Health access overlay shows only while the permission sheet is unanswered, and its button asks for access
     - branch: `dev/IOS-00228/IOS-00228` (from develop)
     - seen: a phone with no Health data at all was told access is missing, and the "grant access" button on the overlay did nothing
@@ -2467,6 +2526,31 @@
     - done: the scan prompt fix is deployed to production; the prompt lives on the server, so the release app uses it too
     - not done: Tabata best-round scoring and time worked for a For Time without a cap are separate tickets; the bar complex was done in IOS-00234 and the percent-of-max load in IOS-00238
     - not done: history views were not checked for `SetEntry.meters`
+
+### IOS-00234 A bar complex is one exercise that carries its movements, from the scan to the result
+    - branch: `dev/IOS-00234/IOS-00234` (from develop)
+    - scan server: SU reads as single unders, never sit-ups
+    - shared models: an exercise can be a bar complex that carries its movements
+    - plan editor: pick Bar complex, add its movements, keep them with the exercise; Duplicate in an exercise's menu copies it right below, parts included
+    - scan: a bar complex the board spells out becomes one exercise with its movements, and the review does not report it as missing from the catalog
+    - result card and entry: a bar complex is one row, entered once, stored per movement, so each movement counts in statistics
+    - catalog: landmine press and landmine row are known movements
+    - scan prompt: every line of the board's list is one movement; repeats are never merged
+    - later: renamed to "Complex" in IOS-00244
+
+### IOS-00235 A class can be joined with a four-digit code, also from a workout started on the Watch
+    - branch: `dev/IOS-00235/IOS-00235` (from develop)
+    - join code: a class is joined with four digits; PeerMirror builds for watchOS
+    - Gym Room shows the class code under the QR
+    - the iPhone sends the nick, the device id and the max heart rate to the Watch
+    - Watch: a workout starts on the Watch and joins a class by code
+
+### IOS-00236 Readiness scores each signal against the user's own variation over 28 days
+    - branch: `dev/IOS-00236/IOS-00236` (from develop)
+    - resting heart rate, HRV and sleep move on a continuous ramp counted in the user's own standard deviations, instead of fixed steps in bpm, ms and hours
+    - every baseline draws 28 days with data from the 49-day pool
+    - algorithm version 6, so history is rebuilt; Debug builds log each component's breakdown
+    - the explanation screen, the Watch details row and the AI prompt describe the new baseline and scoring, in all five languages
 
 ### IOS-00237 Plan history opens the activity itself and shows the change since the last time
     - branch: `dev/IOS-00237/IOS-00237` (from develop)
