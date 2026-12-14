@@ -30,7 +30,7 @@ extension ExerciseEditorFeature {
             case deleteTapped
             /// User tapped the exercise type row to open the picker.
             case pickExerciseTapped
-            /// User switched "Bar complex": the exercise becomes a unit of several movements, or an ordinary one.
+            /// User switched "Complex": the exercise becomes a unit of several movements, or an ordinary one.
             case complexToggled(Bool)
             /// User tapped "Add movement" in a bar complex to open the picker.
             case addComplexPartTapped

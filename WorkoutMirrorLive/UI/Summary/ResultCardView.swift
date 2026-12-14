@@ -228,7 +228,9 @@ struct ResultCardView: View {
                     countsMeters: exercise.setsCountMeters,
                     showsWeight: store.wodType.takesWeight && exercise.offersWeightInSets,
                     onReps: { _, _ in },
-                    onWeight: { _, _ in }
+                    onWeight: { _, _ in },
+                    onAddSet: {},
+                    onRemoveLastSet: {}
                 )
             } else if let reps = exercise.actualReps.flatMap(enteredRepsDisplay) {
                 maxEffortRow(exercise, value: reps)
@@ -310,7 +312,7 @@ struct ResultCardView: View {
         let load = first.plannedWeight.map { "\($0.roundedWeightText) kg" }
         return .init(
             repPrefix: repPrefix(first.plannedReps),
-            name: String(localized: "Bar complex", bundle: .main),
+            name: String(localized: "Complex", bundle: .main),
             scaling: [partsLine, load].compactMap { $0 }.joined(separator: " · "),
             equipment: first.equipmentCaption,
             equipmentSymbol: first.equipmentSymbol,

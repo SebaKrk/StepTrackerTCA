@@ -2546,3 +2546,39 @@
     - the Start workout button shows `play.fill` instead of `figure.run` (which looked like Running) and bounces once when its tab comes up
     - `ReadinessView` drops its own `NavigationStack`, so the readiness breakdown pushes onto the same root stack instead of a nested one
     - not done: not built or checked on the Watch yet
+
+### IOS-00242 Scan — counts written per line stay on their lines instead of a ladder
+    - branch: `dev/IOS-00242/IOS-00242` (from develop)
+    - seen: a board listing "21 hang squat clean, 21 pull-ups, 15 hang squat clean, 15 C2B, 9 …, 9 …" came back as a 21-21-15-15-9-9 ladder over every movement, so the result asked for 90 reps of each
+    - `withLineCountsOutOfLadder` in both chains (scan and chat) gives each line its own count back and drops the ladder, for the two shapes the reader returned: counts folded into the ladder, or the ladder copied next to the counts; a real ladder (Fran, alternating movements, rounds, open ladders) stays
+    - the reader prompt says a count before a line naming its own movement is that line's count, and every such line stays its own movement even when its name repeats
+    - the scan prompt budget is 28 KB instead of 24 KB
+    - checked on dev: the board scanned as six lines, one round, 21/21/15/15/9/9
+
+### IOS-00243 Catalog — Hang Squat Clean and Hang Squat Snatch
+    - branch: `dev/IOS-00243/IOS-00243` (from develop)
+    - seen: boards write "hang squat clean" and "hang squat snatch", but the catalog had only "Hang Clean" and the power variants
+    - `hangClean` is shown as "Hang Squat Clean"; a new `hangSquatSnatch` (Olympic lifting, barbell) with aliases "hang squat snatch", "hang snatch", "hang full snatch", "HSS"
+    - `catalogVersion` 13, so saved plans re-match their names; the reader prompt's catalog names were synced by `scripts/sync-catalog-names.js`
+
+### IOS-00244 Scan — a complex is "Complex", with a barbell, dumbbells or bodyweight
+    - branch: `dev/IOS-00244/IOS-00244` (from develop)
+    - seen: a complex done with push-ups and dumbbells was still named "Bar complex"
+    - the complex row, the result card, the result editor and the exercise editor toggle say "Complex" ("Kompleks" in Polish), in de/es/fr/it/pl
+    - the reader prompt and the schema read a named complex of barbell, dumbbell, kettlebell or bodyweight movements as one movement named "complex"
+    - not done: plans saved before keep the name "Bar complex"
+
+### IOS-00245 Scan — "build to 1RM" asks for the load, not max reps
+    - branch: `dev/IOS-00245/IOS-00245` (from develop)
+    - seen: "Clean and Jerk — build to 1-rep max" came back as one set marked max, so the plan showed "Seria 1 … max" and the result asked for reps instead of kilograms
+    - `withHeavySingleAsLoad` in both chains turns one max set with no load into a plain set of one rep, when its value is 1 or the block note names a 1-rep max ("1-rep max", "1RM", "heavy single"); "3x max" and a heavy single before written sets stay as they are
+    - the reader prompt says a lone "build to 1RM" is one set of one rep, never maxEffort
+    - checked on dev: the board's Clean and Jerk scanned as one set of 1 with the note "Build to 1-rep max"
+
+### IOS-00246 Result — sets can be added and removed while entering a result
+    - branch: `dev/IOS-00246/IOS-00246` (from develop)
+    - seen: "build to 1-rep max" gave one set row, so the climbing sets (70, 80, 90 … 110 kg) and their volume could not be logged
+    - the set table offers "Add set" and "Remove last set" while editing; a new set repeats the last count with an empty load, the first set always stays, rows and buttons animate in and out
+    - added sets are saved with the result and count in volume, the heaviest set and PRs; a read-only card shows no buttons
+    - preview "Edycja — Clean and Jerk, build to 1RM (dodaj serię)" in `InlineResultEditor.swift`
+    - not done: checked only in the preview's design and a simulator build; the result screen needs a finished workout with a heart-rate sensor
