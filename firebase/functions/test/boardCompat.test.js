@@ -3,7 +3,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { boardForForm, withLadderInItsField, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
+const { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
 const { movement, section, board, rxLoad, throughOneMovement } = require("./helpers/movements");
 const { check } = require("./helpers/knownIssue");
 
@@ -276,6 +276,89 @@ test("1-2-3 +1 every round is an open ladder", () => {
   const out = laddered({ notes: "1-2-3 +1 every round" });
   assert.deepEqual(out.repScheme, [1, 2, 3]);
   assert.equal(out.repSchemeContinues, true);
+});
+
+// --- withLineCountsOutOfLadder ---
+
+/** A forTime block whose movements carry no numbers, under the given ladder. */
+const forTimeBlock = (names, repScheme) =>
+  section({ format: "forTime", timeCapMin: 12, repScheme, movements: names.map((name) => movement({ name })) });
+
+test("per-line counts folded into a 21-21-15-15-9-9 ladder go back to their lines", () => {
+  const names = ["hang clean", "pull-ups", "hang clean", "chest-to-bar pull-ups", "hang clean", "pull-ups"];
+  const out = withLineCountsOutOfLadder(board([forTimeBlock(names, [21, 21, 15, 15, 9, 9])])).sections[0];
+  assert.deepEqual(out.repScheme, []);
+  assert.equal(out.roundCount, 1);
+  assert.deepEqual(out.movements.map((m) => m.targetValue), [21, 21, 15, 15, 9, 9]);
+  assert.deepEqual(out.movements.map((m) => m.name), names);
+});
+
+test("a real 21-15-9 ladder over two movements stays a ladder", () => {
+  const fran = forTimeBlock(["thrusters", "pull-ups"], [21, 15, 9]);
+  assert.deepEqual(withLineCountsOutOfLadder(board([fran])).sections[0], fran);
+});
+
+test("a rung per movement without a repeated movement stays a ladder", () => {
+  const chipper = forTimeBlock(["thrusters", "pull-ups", "burpees"], [21, 15, 9]);
+  assert.deepEqual(withLineCountsOutOfLadder(board([chipper])).sections[0], chipper);
+});
+
+test("a ladder copied from per-line counts the reader also kept is dropped", () => {
+  const names = ["hang squat clean", "pull-ups", "hang squat clean", "chest-to-bar pull-ups", "hang squat clean", "pull-ups"];
+  const counts = [21, 21, 15, 15, 9, 9];
+  const both = section({
+    format: "forTime",
+    repScheme: counts,
+    movements: names.map((name, index) => movement({ name, targetValue: counts[index] })),
+  });
+  const out = withLineCountsOutOfLadder(board([both])).sections[0];
+  assert.deepEqual(out.repScheme, []);
+  assert.equal(out.roundCount, 1);
+  assert.deepEqual(out.movements.map((m) => m.targetValue), counts);
+});
+
+test("a copied ladder is dropped even when an Rx+ variant sits apart with no count", () => {
+  const names = ["hang squat clean", "pull-ups", "hang squat clean", "chest-to-bar pull-ups", "hang squat clean", "pull-ups"];
+  const counts = [21, 21, 15, 15, 9, 9];
+  const movements = [...names.map((name, index) => movement({ name, targetValue: counts[index] })), movement({ name: "bar muscle-ups" })];
+  const out = withLineCountsOutOfLadder(board([section({ format: "forTime", repScheme: counts, movements })])).sections[0];
+  assert.deepEqual(out.repScheme, []);
+  assert.equal(out.roundCount, 1);
+  assert.deepEqual(out.movements.map((m) => m.targetValue), [...counts, 0]);
+});
+
+test("a real ladder stays when every movement also carries the first rung", () => {
+  const both = section({
+    format: "forTime",
+    repScheme: [21, 15, 9],
+    movements: [movement({ name: "thrusters", targetValue: 21 }), movement({ name: "pull-ups", targetValue: 21 })],
+  });
+  assert.deepEqual(withLineCountsOutOfLadder(board([both])).sections[0], both);
+});
+
+test("a ladder stays when a movement's own count differs from its rung", () => {
+  const names = ["pull-ups", "pull-ups"];
+  const mixed = section({
+    format: "forTime",
+    repScheme: [10, 10],
+    movements: [movement({ name: names[0], targetValue: 5 }), movement({ name: names[1] })],
+  });
+  assert.deepEqual(withLineCountsOutOfLadder(board([mixed])).sections[0], mixed);
+});
+
+test("a real 21-15-9 ladder over a list that repeats a movement stays a ladder", () => {
+  const alternating = forTimeBlock(["thrusters", "pull-ups", "thrusters"], [21, 15, 9]);
+  assert.deepEqual(withLineCountsOutOfLadder(board([alternating])).sections[0], alternating);
+});
+
+test("a block with a round count is never turned into line counts", () => {
+  const rounds = { ...forTimeBlock(["pull-ups", "pull-ups"], [10, 10]), roundCount: 3 };
+  assert.deepEqual(withLineCountsOutOfLadder(board([rounds])).sections[0], rounds);
+});
+
+test("an open ladder is never turned into line counts", () => {
+  const open = { ...forTimeBlock(["pull-ups", "pull-ups"], [1, 2]), repSchemeContinues: true };
+  assert.deepEqual(withLineCountsOutOfLadder(board([open])).sections[0], open);
 });
 
 test("a note about rest survives next to an open ladder 1-2-3", () => {

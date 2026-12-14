@@ -312,8 +312,8 @@ knownIssue("prompt contract: an OCR hint cannot close its own tag", "S-C6: the h
 const anthropicSource = fs.readFileSync(path.join(__dirname, "../src/anthropic.js"), "utf8");
 const maxTokens = Number(/const MAX_TOKENS = (\d+);/.exec(anthropicSource)?.[1]);
 
-test("token budget: the scan system prompt stays under 24 KB", () => {
-  assert.ok(Buffer.byteLength(boardPrompt.systemPrompt, "utf8") < 24 * 1024);
+test("token budget: the scan system prompt stays under 28 KB", () => {
+  assert.ok(Buffer.byteLength(boardPrompt.systemPrompt, "utf8") < 28 * 1024);
 });
 
 test("token budget: the chat system prompt (persona, chat rules and board rules) stays under 32 KB", () => {

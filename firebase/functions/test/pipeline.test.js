@@ -9,23 +9,23 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const { boardForForm, withLadderInItsField, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
+const { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
 const { movement, section, board, rxLoad } = require("./helpers/movements");
 const { knownIssue } = require("./helpers/knownIssue");
 
-const scanChain = (parsed, formVersion = CURRENT_FORM) => boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(parsed))), formVersion);
-const chatChain = (proposed, formVersion = CURRENT_FORM) => boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(proposed))), formVersion);
+const scanChain = (parsed, formVersion = CURRENT_FORM) => boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(parsed)))), formVersion);
+const chatChain = (proposed, formVersion = CURRENT_FORM) => boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(proposed)))), formVersion);
 
 const indexSource = fs.readFileSync(path.join(__dirname, "../index.js"), "utf8").replace(/\s+/g, " ");
 
 // --- wiring ---
 
-test("index.js wires the scan chain as load guard, ladder, side blocks, form", () => {
-  assert.ok(indexSource.includes("boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(parsed))), formVersion)"));
+test("index.js wires the scan chain as load guard, line counts, ladder, side blocks, form", () => {
+  assert.ok(indexSource.includes("boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(parsed)))), formVersion)"));
 });
 
-test("index.js wires the chat chain as loads, ladder, side blocks, form", () => {
-  assert.ok(indexSource.includes("boardForForm(withSideBlocksComplete(withLadderInItsField(withLoadsOutOfReps(proposed))), input.formVersion)"));
+test("index.js wires the chat chain as loads, line counts, ladder, side blocks, form", () => {
+  assert.ok(indexSource.includes("boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(proposed)))), input.formVersion)"));
 });
 
 // --- board A: strength, AMRAP with a dumbbell load, 21-15-9 wall balls ---

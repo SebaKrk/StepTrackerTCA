@@ -2546,3 +2546,11 @@
     - the Start workout button shows `play.fill` instead of `figure.run` (which looked like Running) and bounces once when its tab comes up
     - `ReadinessView` drops its own `NavigationStack`, so the readiness breakdown pushes onto the same root stack instead of a nested one
     - not done: not built or checked on the Watch yet
+
+### IOS-00242 Scan — counts written per line stay on their lines instead of a ladder
+    - branch: `dev/IOS-00242/IOS-00242` (from develop)
+    - seen: a board listing "21 hang squat clean, 21 pull-ups, 15 hang squat clean, 15 C2B, 9 …, 9 …" came back as a 21-21-15-15-9-9 ladder over every movement, so the result asked for 90 reps of each
+    - `withLineCountsOutOfLadder` in both chains (scan and chat) gives each line its own count back and drops the ladder, for the two shapes the reader returned: counts folded into the ladder, or the ladder copied next to the counts; a real ladder (Fran, alternating movements, rounds, open ladders) stays
+    - the reader prompt says a count before a line naming its own movement is that line's count, and every such line stays its own movement even when its name repeats
+    - the scan prompt budget is 28 KB instead of 24 KB
+    - checked on dev: the board scanned as six lines, one round, 21/21/15/15/9/9

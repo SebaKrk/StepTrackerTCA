@@ -168,6 +168,53 @@ function withLadderInItsField(board) {
   };
 }
 
+/** True when `names` holds one name twice or more. */
+const repeatsName = (names) => new Set(names).size < names.length;
+
+/**
+ * How the reader folded per-line counts into a ladder, or null when the ladder is real.
+ *
+ * "folded": one rung per movement and no movement keeps a count, so the rungs are the counts.
+ * "copied": the movements kept their counts too and the ladder only repeats them, in order;
+ * a movement with no count (an Rx+ variant the reader listed apart) does not break the copy.
+ */
+const foldedLineCounts = (section) => {
+  const rungs = section.repScheme ?? [];
+  // A real ladder never repeats a rung back to back; the folded counts do (21, 21, 15, 15).
+  const repeatsRung = rungs.some((rung, index) => index > 0 && rung === rungs[index - 1]);
+  const hasSets = section.movements.some((movement) => (movement.sets ?? []).length > 0);
+  if (section.repSchemeContinues || section.roundCount > 0 || !repeatsRung || hasSets) return null;
+
+  const counted = section.movements.filter((movement) => movement.targetValue > 0);
+  const copiesCounts = counted.length === rungs.length && counted.every((movement, index) => movement.targetValue === rungs[index]);
+  if (copiesCounts && repeatsName(counted.map((movement) => movement.name))) return "copied";
+
+  const oneRungPerMovement = rungs.length === section.movements.length;
+  if (oneRungPerMovement && counted.length === 0 && repeatsName(section.movements.map((movement) => movement.name))) return "folded";
+  return null;
+};
+
+/**
+ * Gives each line back its own count when the reader turned the counts into a ladder.
+ *
+ * "21 hang squat clean, 21 pull-ups, 15 hang squat clean, 15 C2B, 9 …, 9 …" is six lines
+ * done once each, but reads like 21-15-9; a ladder there makes the app count every rung
+ * for every movement.
+ */
+function withLineCountsOutOfLadder(board) {
+  return {
+    ...board,
+    sections: board.sections.map((section) => {
+      const shape = foldedLineCounts(section);
+      if (shape === null) return section;
+      const rungs = section.repScheme;
+      const movements =
+        shape === "folded" ? section.movements.map((movement, index) => ({ ...movement, targetValue: rungs[index] })) : section.movements;
+      return { ...section, repScheme: [], roundCount: 1, movements };
+    }),
+  };
+}
+
 /** An unequal pair closing a movement's raw name, the way a board prints its load: "Wall Balls 9/6", "@ 22,5/15 kg". */
 const TRAILING_PAIR = /[a-z].*?(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(kg|lb)?\s*$/i;
 
@@ -281,4 +328,4 @@ function boardForForm(board, formVersion) {
   };
 }
 
-module.exports = { boardForForm, withLadderInItsField, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM };
+module.exports = { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM };
