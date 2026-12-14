@@ -33,6 +33,9 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     case hangPowerClean
     case hangPowerSnatch
     case hangClean
+
+    /// A snatch from the hang caught in a full squat; the power version is `hangPowerSnatch`.
+    case hangSquatSnatch
     case pushPress
     case pushJerk
     case splitJerk
@@ -203,7 +206,8 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
         case .powerSnatch: return "Power Snatch"
         case .hangPowerClean: return "Hang Power Clean"
         case .hangPowerSnatch: return "Hang Power Snatch"
-        case .hangClean: return "Hang Clean"
+        case .hangClean: return "Hang Squat Clean"
+        case .hangSquatSnatch: return "Hang Squat Snatch"
         case .pushPress: return "Push Press"
         case .pushJerk: return "Push Jerk"
         case .splitJerk: return "Split Jerk"
@@ -365,6 +369,8 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
             return ["HPS", "HPSs", "hang PS", "hang PSs", "hang power snatch", "hang power snatches"]
         case .hangClean:
             return ["hang clean", "hang cleans", "HC", "HCs", "hang squat clean", "hang squat cleans", "hang clean squat"]
+        case .hangSquatSnatch:
+            return ["hang squat snatch", "hang squat snatches", "hang snatch", "hang snatches", "hang full snatch", "HSS"]
         case .pushPress:
             return ["push press", "push presses", "push-press", "push-presses", "PP"]
         case .pushJerk:
@@ -617,7 +623,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
              .goodMorning, .sideBend, .facePull:
             return .strength
         case .snatch, .cleanAndJerk, .squatClean, .powerClean, .powerSnatch, .hangPowerClean, .hangPowerSnatch,
-             .hangClean, .pushPress, .pushJerk, .splitJerk, .thrusters, .sumoDeadliftHighPull, .shoulderToOverhead,
+             .hangClean, .hangSquatSnatch, .pushPress, .pushJerk, .splitJerk, .thrusters, .sumoDeadliftHighPull, .shoulderToOverhead,
              .snatchBalance:
             return .olympicLifting
         case .pullUps, .pushUps, .toesToBar, .sitUps, .handstandPushUps, .barMuscleUps, .ringMuscleUps,
@@ -684,7 +690,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     public var defaultEquipment: Equipment? {
         switch self {
         case .snatch, .cleanAndJerk, .squatClean, .powerClean, .powerSnatch,
-             .hangPowerClean, .hangPowerSnatch, .hangClean, .pushPress, .pushJerk,
+             .hangPowerClean, .hangPowerSnatch, .hangClean, .hangSquatSnatch, .pushPress, .pushJerk,
              .splitJerk, .thrusters, .sumoDeadliftHighPull, .shoulderToOverhead,
              .deadlift, .backSquat, .frontSquat, .benchPress, .floorPress,
              .shoulderPress, .overheadSquat, .romanianDeadlift, .bentOverRow,
@@ -721,7 +727,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     /// re-runs when its stored version is lower — same contract as the
     /// effort-points weights version: results frozen in the database are only
     /// recomputed through an explicit, versioned pass.
-    public static let catalogVersion = 12
+    public static let catalogVersion = 13
 
     // MARK: Name normalisation
 

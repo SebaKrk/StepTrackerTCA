@@ -2554,3 +2554,9 @@
     - the reader prompt says a count before a line naming its own movement is that line's count, and every such line stays its own movement even when its name repeats
     - the scan prompt budget is 28 KB instead of 24 KB
     - checked on dev: the board scanned as six lines, one round, 21/21/15/15/9/9
+
+### IOS-00243 Catalog — Hang Squat Clean and Hang Squat Snatch
+    - branch: `dev/IOS-00243/IOS-00243` (from develop)
+    - seen: boards write "hang squat clean" and "hang squat snatch", but the catalog had only "Hang Clean" and the power variants
+    - `hangClean` is shown as "Hang Squat Clean"; a new `hangSquatSnatch` (Olympic lifting, barbell) with aliases "hang squat snatch", "hang snatch", "hang full snatch", "HSS"
+    - `catalogVersion` 13, so saved plans re-match their names; the reader prompt's catalog names were synced by `scripts/sync-catalog-names.js`
