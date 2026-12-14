@@ -215,6 +215,35 @@ function withLineCountsOutOfLadder(board) {
   };
 }
 
+/** A block note naming a one-rep max: "Build to 1-rep max", "1RM", "heavy single". */
+const NAMES_ONE_REP_MAX = /\b1\s*-?\s*rep\s*max\b|\b1\s*-?\s*rm\b|heavy single/i;
+
+/** One set of one rep marked max: "build to a 1-rep max", where the athlete raises the load, never the reps. */
+const isHeavySingle = (sets, notes) =>
+  sets.length === 1 &&
+  sets[0].maxEffort === true &&
+  !(sets[0].load > 0) &&
+  (sets[0].value === 1 || (sets[0].value === 0 && NAMES_ONE_REP_MAX.test(notes ?? "")));
+
+/**
+ * Turns "build to 1RM" back into a plain set of one, so the app asks for its load.
+ *
+ * The reader marks it maxEffort, which the app reads as "max reps" and shows "max" with no load to enter.
+ */
+function withHeavySingleAsLoad(board) {
+  return {
+    ...board,
+    sections: board.sections.map((section) => ({
+      ...section,
+      movements: section.movements.map((movement) =>
+        isHeavySingle(movement.sets ?? [], section.notes)
+          ? { ...movement, maxEffort: false, sets: [{ ...movement.sets[0], value: 1, maxEffort: false }] }
+          : movement
+      ),
+    })),
+  };
+}
+
 /** An unequal pair closing a movement's raw name, the way a board prints its load: "Wall Balls 9/6", "@ 22,5/15 kg". */
 const TRAILING_PAIR = /[a-z].*?(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(kg|lb)?\s*$/i;
 
@@ -328,4 +357,4 @@ function boardForForm(board, formVersion) {
   };
 }
 
-module.exports = { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM };
+module.exports = { boardForForm, withHeavySingleAsLoad, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM };

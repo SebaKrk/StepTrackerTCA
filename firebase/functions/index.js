@@ -12,7 +12,7 @@ const refinePrompt = require("./src/refinePrompt");
 const { guardedProposal } = require("./src/refineGuard");
 const { refineSchema } = require("./src/refineSchema");
 const { boardSchema } = require("./src/boardSchema");
-const { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete } = require("./src/boardCompat");
+const { boardForForm, withHeavySingleAsLoad, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete } = require("./src/boardCompat");
 const { notesSchema, BOUNDS } = require("./src/notesSchema");
 const quota = require("./src/quota");
 const stats = require("./src/stats");
@@ -83,7 +83,7 @@ exports.scanBoard = onCall(options, async (request) => {
     });
 
     const parsed = JSON.parse(text);
-    const board = boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(parsed)))), formVersion);
+    const board = boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withHeavySingleAsLoad(withLoadsOutOfReps(parsed))))), formVersion);
     logScanTranscript(parsed);
     await stats.recordCall(uid, "scan", usage, now);
     return { board, quota: taken };
@@ -173,7 +173,7 @@ exports.refinePlan = onCall(options, async (request) => {
         spent
       );
     }
-    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withLoadsOutOfReps(proposed)))), input.formVersion) : null;
+    const board = proposed ? boardForForm(withSideBlocksComplete(withLadderInItsField(withLineCountsOutOfLadder(withHeavySingleAsLoad(withLoadsOutOfReps(proposed))))), input.formVersion) : null;
     logRefineTranscript(input, reply, proposed, requests);
     await stats.recordCall(uid, "refine", spent, now);
     return {

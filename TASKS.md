@@ -2567,3 +2567,10 @@
     - the complex row, the result card, the result editor and the exercise editor toggle say "Complex" ("Kompleks" in Polish), in de/es/fr/it/pl
     - the reader prompt and the schema read a named complex of barbell, dumbbell, kettlebell or bodyweight movements as one movement named "complex"
     - not done: plans saved before keep the name "Bar complex"
+
+### IOS-00245 Scan — "build to 1RM" asks for the load, not max reps
+    - branch: `dev/IOS-00245/IOS-00245` (from develop)
+    - seen: "Clean and Jerk — build to 1-rep max" came back as one set marked max, so the plan showed "Seria 1 … max" and the result asked for reps instead of kilograms
+    - `withHeavySingleAsLoad` in both chains turns one max set with no load into a plain set of one rep, when its value is 1 or the block note names a 1-rep max ("1-rep max", "1RM", "heavy single"); "3x max" and a heavy single before written sets stay as they are
+    - the reader prompt says a lone "build to 1RM" is one set of one rep, never maxEffort
+    - checked on dev: the board's Clean and Jerk scanned as one set of 1 with the note "Build to 1-rep max"
