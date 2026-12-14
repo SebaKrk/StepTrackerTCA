@@ -2574,3 +2574,11 @@
     - `withHeavySingleAsLoad` in both chains turns one max set with no load into a plain set of one rep, when its value is 1 or the block note names a 1-rep max ("1-rep max", "1RM", "heavy single"); "3x max" and a heavy single before written sets stay as they are
     - the reader prompt says a lone "build to 1RM" is one set of one rep, never maxEffort
     - checked on dev: the board's Clean and Jerk scanned as one set of 1 with the note "Build to 1-rep max"
+
+### IOS-00246 Result — sets can be added and removed while entering a result
+    - branch: `dev/IOS-00246/IOS-00246` (from develop)
+    - seen: "build to 1-rep max" gave one set row, so the climbing sets (70, 80, 90 … 110 kg) and their volume could not be logged
+    - the set table offers "Add set" and "Remove last set" while editing; a new set repeats the last count with an empty load, the first set always stays, rows and buttons animate in and out
+    - added sets are saved with the result and count in volume, the heaviest set and PRs; a read-only card shows no buttons
+    - preview "Edycja — Clean and Jerk, build to 1RM (dodaj serię)" in `InlineResultEditor.swift`
+    - not done: checked only in the preview's design and a simulator build; the result screen needs a finished workout with a heart-rate sensor

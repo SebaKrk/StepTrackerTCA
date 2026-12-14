@@ -534,6 +534,12 @@ struct WODScoringFeature {
             /// Strength set table inline editing — weight cell of one set.
             case updateSetWeight(exerciseIndex: Int, setIndex: Int, text: String)
 
+            /// Strength set table — adds a set under the last one, e.g. one more climb toward a max.
+            case addSet(exerciseIndex: Int)
+
+            /// Strength set table — removes the last set; the first one always stays.
+            case removeLastSet(exerciseIndex: Int)
+
             /// Per-exercise actual reps field (non-set-based exercises).
             case updateExerciseReps(exerciseIndex: Int, text: String)
 
@@ -556,6 +562,11 @@ struct WODScoringFeature {
             case savedNoteTapped
         }
     }
+
+    // MARK: - Dependencies
+
+    /// Ids for sets the athlete adds.
+    @Dependency(\.uuid) var uuid
 
     // MARK: - Reducer
 
@@ -732,6 +743,26 @@ struct WODScoringFeature {
                     sets[later].weight = weight
                     state.copiedWeightSetIds.insert(id)
                 }
+                state.result.exercises[exerciseIndex].sets = sets
+                return .none
+
+            case let .view(.addSet(exerciseIndex)):
+                guard state.result.exercises.indices.contains(exerciseIndex),
+                      var sets = state.result.exercises[exerciseIndex].sets,
+                      let last = sets.last
+                else { return .none }
+                // The count repeats, the load stays empty: climbing to a max changes only the load.
+                sets.append(SetEntry(id: uuid(), reps: last.reps, meters: last.meters))
+                state.result.exercises[exerciseIndex].sets = sets
+                return .none
+
+            case let .view(.removeLastSet(exerciseIndex)):
+                guard state.result.exercises.indices.contains(exerciseIndex),
+                      var sets = state.result.exercises[exerciseIndex].sets,
+                      sets.count > 1
+                else { return .none }
+                let removed = sets.removeLast()
+                state.copiedWeightSetIds.remove(removed.id)
                 state.result.exercises[exerciseIndex].sets = sets
                 return .none
 

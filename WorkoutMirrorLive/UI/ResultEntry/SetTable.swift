@@ -41,13 +41,27 @@ struct SetTable: View {
     /// Reports a typed load, required on the same terms as `onReps`.
     let onWeight: (_ setIndex: Int, _ text: String) -> Void
 
+    /// Adds a set under the last one; offered only while editing.
+    let onAddSet: () -> Void
+
+    /// Removes the last set; offered only while editing and while more than one set is left.
+    let onRemoveLastSet: () -> Void
+
     /// Colors of the surrounding Summary section.
     @Environment(\.summaryPalette) private var theme
 
     // MARK: - Body
 
     var body: some View {
-        tableContent
+        VStack(spacing: 10) {
+            tableContent
+            if isEditing {
+                setCountButtons
+                    .transition(.opacity)
+            }
+        }
+        .animation(.snappy, value: sets.count)
+        .animation(.snappy, value: isEditing)
     }
 
     // MARK: - Implementation
@@ -57,6 +71,7 @@ struct SetTable: View {
             headerRow
             ForEach(Array(sets.enumerated()), id: \.element.id) { index, set in
                 setRow(index: index, set: set)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .background(theme.card, in: .rect(cornerRadius: SummaryTheme.innerRadius))
@@ -104,6 +119,41 @@ struct SetTable: View {
                 Divider().background(Color.white.opacity(0.05))
             }
         }
+    }
+
+    // MARK: - Set Count
+
+    /// Add and remove controls under the table, shown only while editing.
+    private var setCountButtons: some View {
+        HStack(spacing: 8) {
+            addSetButton
+            if sets.count > 1 {
+                removeLastSetButton
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    /// Adds one more set, e.g. the next climb toward a max.
+    private var addSetButton: some View {
+        Button(action: onAddSet) {
+            Label(String(localized: "Add set", bundle: .main), systemImage: "plus")
+                .font(.system(size: 13, weight: .semibold))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .tint(accent)
+    }
+
+    /// Removes the last set; hidden when only one is left.
+    private var removeLastSetButton: some View {
+        Button(action: onRemoveLastSet) {
+            Label(String(localized: "Remove last set", bundle: .main), systemImage: "minus")
+                .font(.system(size: 13, weight: .semibold))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .tint(theme.inkSecondary)
     }
 
     // MARK: - Cells
@@ -218,7 +268,9 @@ struct SetTable: View {
             accent: SummaryTheme.mint,
             isPR: true,
             onReps: { _, _ in },
-            onWeight: { _, _ in }
+            onWeight: { _, _ in },
+            onAddSet: {},
+            onRemoveLastSet: {}
         )
         SetTable(
             sets: [
@@ -230,7 +282,9 @@ struct SetTable: View {
             accent: SummaryTheme.mint,
             isPR: false,
             onReps: { _, _ in },
-            onWeight: { _, _ in }
+            onWeight: { _, _ in },
+            onAddSet: {},
+            onRemoveLastSet: {}
         )
     }
     .padding(16)
