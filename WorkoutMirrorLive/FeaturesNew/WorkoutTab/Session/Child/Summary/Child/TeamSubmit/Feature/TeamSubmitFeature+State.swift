@@ -34,8 +34,8 @@ extension TeamSubmitFeature {
         /// Rx or Scaled.
         var division: BoardDivision = .rx
 
-        /// Share active kcal with the group — health data, so off until the user turns it on once.
-        @Shared(.appStorage("teamShareKcal")) var includeKcal = false
+        /// Share kcal and heart-rate effort with the group — health data, so off until the user turns it on once.
+        @Shared(.appStorage("teamShareKcal")) var shareHealthData = false
 
         // MARK: - Init
 

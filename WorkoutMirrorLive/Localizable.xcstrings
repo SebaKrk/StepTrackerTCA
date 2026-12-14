@@ -15686,36 +15686,36 @@
         }
       }
     },
-    "Health data — the group sees it next to your result. Never used for ranking." : {
+    "Health data from your heart rate and energy in Health. Members of this group see it next to your result, and effort points place you in the effort ranking. Without it, only your result is sent. You can change this with every workout." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gesundheitsdaten — die Gruppe sieht sie neben deinem Ergebnis. Fließen nie ins Ranking ein."
+            "value" : "Gesundheitsdaten aus deiner Herzfrequenz und Energie in Health. Mitglieder dieser Gruppe sehen sie neben deinem Ergebnis, und Effort-Punkte bestimmen deinen Platz im Effort-Ranking. Ohne Zustimmung wird nur dein Ergebnis gesendet. Du kannst das bei jedem Training ändern."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dato de salud — el grupo lo ve junto a tu resultado. Nunca se usa para la clasificación."
+            "value" : "Datos de salud de tu frecuencia cardiaca y energía en Salud. Los miembros de este grupo los ven junto a tu resultado, y los puntos de esfuerzo te sitúan en la clasificación de esfuerzo. Sin ello, solo se envía tu resultado. Puedes cambiarlo en cada entrenamiento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donnée de santé — le groupe la voit à côté de votre résultat. Jamais utilisée pour le classement."
+            "value" : "Données de santé issues de votre fréquence cardiaque et de l'énergie dans Santé. Les membres de ce groupe les voient à côté de votre résultat, et les points d'effort vous placent dans le classement d'effort. Sans cela, seul votre résultat est envoyé. Vous pouvez le modifier à chaque entraînement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dati sanitari — il gruppo li vede accanto al tuo risultato. Mai usati per la classifica."
+            "value" : "Dati sanitari dalla tua frequenza cardiaca e dall'energia in Salute. I membri di questo gruppo li vedono accanto al tuo risultato, e i punti sforzo ti collocano nella classifica dello sforzo. Senza consenso viene inviato solo il risultato. Puoi cambiarlo a ogni allenamento."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dane zdrowotne — grupa widzi je obok Twojego wyniku. Nigdy nie wpływają na ranking."
+            "value" : "Dane zdrowotne z tętna i energii w Zdrowiu. Członkowie tej grupy widzą je przy Twoim wyniku, a punkty ustawiają Cię w rankingu wysiłku. Bez zgody wysyłasz tylko wynik. Możesz to zmienić przy każdym treningu."
           }
         }
       }
@@ -30644,36 +30644,36 @@
         }
       }
     },
-    "Share kcal" : {
+    "Share kcal and effort points" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "kcal teilen"
+            "value" : "kcal und Effort-Punkte teilen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartir kcal"
+            "value" : "Compartir kcal y puntos de esfuerzo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partager les kcal"
+            "value" : "Partager les kcal et les points d'effort"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condividi kcal"
+            "value" : "Condividi kcal e punti sforzo"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udostępnij kcal"
+            "value" : "Udostępnij kcal i punkty wysiłku"
           }
         }
       }
