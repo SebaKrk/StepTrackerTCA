@@ -2679,3 +2679,9 @@
     - new strings in de, es, fr, it and pl; the two replaced keys are removed
     - decided: a member who keeps the toggle off has no place on the effort ranking and adds no points to the week, while the workout still counts
     - not done: not built or run; the plan editor still says "Effort points rank everyone either way"
+
+### IOS-00248 Publishing a plan no longer says effort points rank everyone
+    - branch: `dev/IOS-00248/IOS-00248` (from develop)
+    - seen: the footer under the scored blocks said "Effort points rank everyone either way", but since IOS-00247 a member without the health data consent sends no effort points and has no place in the effort ranking
+    - the footer says effort points rank everyone who shares them, in de, es, fr, it and pl
+    - not done: not built or run
