@@ -56,7 +56,7 @@ struct ExerciseEditorFeature {
             case .view(.complexToggled(let enabled)):
                 if enabled {
                     state.draft.type = .unknown
-                    state.draft.customName = String(localized: "Bar complex")
+                    state.draft.customName = String(localized: "Complex")
                     state.draft.equipment = nil
                     state.draft.equipmentSelection = nil
                     state.draft.complexParts = []

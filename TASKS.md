@@ -2560,3 +2560,10 @@
     - seen: boards write "hang squat clean" and "hang squat snatch", but the catalog had only "Hang Clean" and the power variants
     - `hangClean` is shown as "Hang Squat Clean"; a new `hangSquatSnatch` (Olympic lifting, barbell) with aliases "hang squat snatch", "hang snatch", "hang full snatch", "HSS"
     - `catalogVersion` 13, so saved plans re-match their names; the reader prompt's catalog names were synced by `scripts/sync-catalog-names.js`
+
+### IOS-00244 Scan — a complex is "Complex", with a barbell, dumbbells or bodyweight
+    - branch: `dev/IOS-00244/IOS-00244` (from develop)
+    - seen: a complex done with push-ups and dumbbells was still named "Bar complex"
+    - the complex row, the result card, the result editor and the exercise editor toggle say "Complex" ("Kompleks" in Polish), in de/es/fr/it/pl
+    - the reader prompt and the schema read a named complex of barbell, dumbbell, kettlebell or bodyweight movements as one movement named "complex"
+    - not done: plans saved before keep the name "Bar complex"

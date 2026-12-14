@@ -219,7 +219,7 @@ extension ScannedMovement {
             type: isComplex ? .unknown : resolved.type,
             equipment: isComplex ? nil : resolved.equipment,
             customName: isComplex
-                ? String(localized: "Bar complex", bundle: .module)
+                ? String(localized: "Complex", bundle: .module)
                 : resolved.type == .unknown ? (rawName.isEmpty ? name : rawName) : nil,
             target: plannedSets == nil ? target : nil,
             weight: weightConfiguration,
