@@ -3,7 +3,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { boardForForm, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
+const { boardForForm, withHeavySingleAsLoad, withLadderInItsField, withLineCountsOutOfLadder, withLoadsOutOfReps, withSideBlocksComplete, CURRENT_FORM } = require("../src/boardCompat");
 const { movement, section, board, rxLoad, throughOneMovement } = require("./helpers/movements");
 const { check } = require("./helpers/knownIssue");
 
@@ -276,6 +276,41 @@ test("1-2-3 +1 every round is an open ladder", () => {
   const out = laddered({ notes: "1-2-3 +1 every round" });
   assert.deepEqual(out.repScheme, [1, 2, 3]);
   assert.equal(out.repSchemeContinues, true);
+});
+
+// --- withHeavySingleAsLoad ---
+
+/** A strength block with one movement and the given sets. */
+const strengthWith = (sets, notes = "") =>
+  board([section({ kind: "strength", notes, movements: [movement({ name: "clean and jerk", sets })] })]);
+
+/** One set as the strict schema delivers it. */
+const set = (overrides) => ({ value: 0, unit: "reps", load: 0, loadUnit: "none", maxEffort: false, ...overrides });
+
+test("build to 1RM read as one max set of 1 becomes a plain set of 1", () => {
+  const out = withHeavySingleAsLoad(strengthWith([set({ value: 1, maxEffort: true })])).sections[0].movements[0];
+  assert.deepEqual(out.sets, [set({ value: 1 })]);
+  assert.equal(out.maxEffort, false);
+});
+
+test("one max set of 0 under a 1-rep max note becomes a plain set of 1", () => {
+  const out = withHeavySingleAsLoad(strengthWith([set({ maxEffort: true })], "Build to 1-rep max.")).sections[0].movements[0];
+  assert.deepEqual(out.sets, [set({ value: 1 })]);
+});
+
+test("one max set of 0 without a 1-rep max note stays max reps", () => {
+  const sets = [set({ maxEffort: true })];
+  assert.deepEqual(withHeavySingleAsLoad(strengthWith(sets, "Max reps.")).sections[0].movements[0].sets, sets);
+});
+
+test("three max sets stay max effort", () => {
+  const sets = [set({ maxEffort: true }), set({ maxEffort: true }), set({ maxEffort: true })];
+  assert.deepEqual(withHeavySingleAsLoad(strengthWith(sets)).sections[0].movements[0].sets, sets);
+});
+
+test("a heavy single before written sets is left as written", () => {
+  const sets = [set({ value: 1, maxEffort: true }), set({ value: 3, load: 80, loadUnit: "kg" })];
+  assert.deepEqual(withHeavySingleAsLoad(strengthWith(sets)).sections[0].movements[0].sets, sets);
 });
 
 // --- withLineCountsOutOfLadder ---
