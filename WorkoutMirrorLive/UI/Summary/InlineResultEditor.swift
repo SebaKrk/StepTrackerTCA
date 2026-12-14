@@ -452,7 +452,7 @@ struct InlineResultEditor: View {
 
     private func complexName(parts: [ExerciseLogInput]) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(String(localized: "Bar complex", bundle: .main))
+            Text(String(localized: "Complex", bundle: .main))
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(theme.ink)
             Text(parts.map(\.displayName).joined(separator: " · "))

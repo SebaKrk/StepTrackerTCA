@@ -310,7 +310,7 @@ struct ResultCardView: View {
         let load = first.plannedWeight.map { "\($0.roundedWeightText) kg" }
         return .init(
             repPrefix: repPrefix(first.plannedReps),
-            name: String(localized: "Bar complex", bundle: .main),
+            name: String(localized: "Complex", bundle: .main),
             scaling: [partsLine, load].compactMap { $0 }.joined(separator: " · "),
             equipment: first.equipmentCaption,
             equipmentSymbol: first.equipmentSymbol,

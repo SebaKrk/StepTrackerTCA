@@ -82,7 +82,7 @@ struct ExerciseEditorView: View {
             }
             .animation(.default, value: store.draft.complexParts)
         } label: {
-            groupBoxHeader("Exercise", toggleTitle: "Bar complex", isOn: Binding(
+            groupBoxHeader("Exercise", toggleTitle: "Complex", isOn: Binding(
                 get: { store.isComplex },
                 set: { send(.complexToggled($0)) }
             ))
