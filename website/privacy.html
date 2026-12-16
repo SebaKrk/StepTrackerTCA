@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
       <li><a href="support.html">Wsparcie</a></li>
       <li><a href="privacy.html" aria-current="page">Prywatność</a></li>
       <li><a href="delete-data.html">Usunięcie danych</a></li>
+      <li><a href="gym-room.html">Gym Room</a></li>
     </ul>
   </div>
 </nav>
@@ -28,12 +29,12 @@
   <a class="back" href="index.html">← Strona główna</a>
   <h1>Polityka prywatności</h1>
   <p class="lead">Jakie dane zbiera aplikacja MyFitnessJournal, komu je przekazuje, jak długo je trzyma i jak je usunąć.</p>
-  <p class="updated">Ostatnia aktualizacja: 14 grudnia 2026</p>
+  <p class="updated">Ostatnia aktualizacja: 16 grudnia 2026</p>
 
   <div class="card">
     <h3>W skrócie</h3>
     <ul>
-      <li><strong>Twoje zdrowie zostaje w aplikacji Zdrowie.</strong> Na nasz serwer trafia tylko wynik treningu, który sam wyślesz do grupy.</li>
+      <li><strong>Twoje zdrowie zostaje w aplikacji Zdrowie.</strong> Na nasz serwer trafia tylko wynik treningu, który sam wyślesz do grupy. Kalorie i punkty wysiłku wysyłamy tylko za Twoją zgodą.</li>
       <li><strong>Nie zakładasz konta z e-mailem.</strong> Aplikacja używa anonimowego identyfikatora.</li>
       <li><strong>Skan tablicy tylko za Twoją zgodą.</strong> Zdjęcie idzie do usługi AI (Anthropic) i nie zapisujemy go.</li>
       <li><strong>Bez reklam i śledzenia.</strong> Nie sprzedajemy danych i nie łączymy ich z innymi aplikacjami.</li>
@@ -50,11 +51,12 @@
     <tr><th>Dane</th><th>Gdzie są</th><th>Po co</th></tr>
     <tr><td>Tętno, HRV, sen, kalorie, dystans, treningi</td><td>Aplikacja Zdrowie (Apple Health) na iPhonie i Apple Watch</td><td>Tętno na żywo, gotowość treningowa, historia</td></tr>
     <tr><td>Historia treningów i plany</td><td>Pamięć aplikacji na iPhonie</td><td>Dziennik treningowy</td></tr>
-    <tr><td>Tętno z pasa Bluetooth</td><td>iPhone; w sali przez Bluetooth na iPad trenera, bez internetu</td><td>Trening i ekran sali (Gym Room)</td></tr>
+    <tr><td>Tętno z pasa Bluetooth</td><td>iPhone i aplikacja Zdrowie</td><td>Tętno na żywo i zapis treningu</td></tr>
+    <tr><td>Pseudonim, tętno (także maksymalne) i kalorie, gdy dołączysz do zajęć</td><td>Wysyłane przez Bluetooth na iPad trenera, nie na nasz serwer. Zostają tam, dopóki trener nie usunie zajęć.</td><td>Podgląd tętna na zajęciach</td></tr>
     <tr><td>Lokalizacja i trasa</td><td>iPhone i aplikacja Zdrowie</td><td>Dystans i trasa treningu na zewnątrz</td></tr>
     <tr><td>Głos (dyktowanie)</td><td>Rozpoznawany na iPhonie, bez nagrań</td><td>Wiadomości w czacie poprawek planu</td></tr>
   </table></div>
-  <p>Dane w aplikacji Zdrowie kontrolujesz w Ustawieniach iPhone'a. Nie używamy ich do reklam, nie sprzedajemy ich i nie wysyłamy ich do usługi AI. Wyjątki to wynik treningu wysłany do grupy (punkt 3) i diagnostyka, którą sam wyślesz (punkt 7).</p>
+  <p>Dane w aplikacji Zdrowie kontrolujesz w Ustawieniach iPhone'a. Nie używamy ich do reklam, nie sprzedajemy ich i nie wysyłamy ich do usługi AI. Wyjątki to wynik treningu wysłany do grupy (punkt 3), dane wysłane na iPad trenera i diagnostyka, którą sam wyślesz (punkt 7).</p>
 
   <h2>3. Dane, które wysyłamy na serwer</h2>
   <p>Nasz serwer działa w Google Firebase, w regionie Warszawa (europe-central2).</p>
@@ -62,7 +64,8 @@
     <tr><th>Dane</th><th>Po co</th><th>Podstawa (RODO)</th><th>Jak długo</th></tr>
     <tr><td>Anonimowy identyfikator konta</td><td>Rozpoznanie Cię przy limitach i w grupach</td><td>Umowa — korzystanie z aplikacji (art. 6 ust. 1 lit. b)</td><td>Do usunięcia danych</td></tr>
     <tr><td>Licznik użyć na dzień</td><td>Dzienne limity: 2 skany, 6 rozgrzewek, 30 odpowiedzi czatu</td><td>Umowa (art. 6 ust. 1 lit. b)</td><td>Do usunięcia danych</td></tr>
-    <tr><td>Nazwa w grupie i wynik treningu: Rx / Scaled, czas, rundy i godzina startu; kalorie, punkty wysiłku i czas pomiaru tętna tylko po włączeniu „Udostępnij kcal i punkty wysiłku”</td><td>Wspólna tablica wyników grupy boxu</td><td>Umowa (art. 6 ust. 1 lit. b); kalorie i punkty wysiłku — Twoja wyraźna zgoda (art. 9 ust. 2 lit. a), przełącznik domyślnie wyłączony</td><td>Do usunięcia danych</td></tr>
+    <tr><td>Nazwa w grupie i wynik treningu: Rx / Scaled, czas, rundy i godzina startu; kalorie, punkty wysiłku i czas pomiaru tętna tylko po włączeniu „Udostępnij kcal i punkty wysiłku”</td><td>Wspólna tablica wyników grupy klubu</td><td>Umowa (art. 6 ust. 1 lit. b); kalorie i punkty wysiłku — Twoja wyraźna zgoda (art. 9 ust. 2 lit. a), przełącznik domyślnie wyłączony</td><td>Do usunięcia danych</td></tr>
+    <tr><td>Nazwa grupy i zaproszenia: kto je utworzył, kto je zeskanował i kiedy</td><td>Tworzenie grupy i dołączanie do niej</td><td>Umowa (art. 6 ust. 1 lit. b)</td><td>Zaproszenia do usunięcia danych; nazwa tak długo, jak istnieje grupa</td></tr>
     <tr><td>Plany opublikowane w grupie</td><td>Wspólny plan dnia</td><td>Umowa (art. 6 ust. 1 lit. b)</td><td>Zostają w grupie; po usunięciu danych znika Twoje imię</td></tr>
     <tr><td>Raporty awarii (model urządzenia, wersja systemu, przebieg błędu)</td><td>Naprawa błędów (Firebase Crashlytics)</td><td>Prawnie uzasadniony interes (art. 6 ust. 1 lit. f)</td><td>90 dni</td></tr>
     <tr><td>Logi techniczne serwera, bez treści planów</td><td>Działanie i bezpieczeństwo usługi</td><td>Prawnie uzasadniony interes (art. 6 ust. 1 lit. f)</td><td>30 dni</td></tr>
@@ -76,12 +79,12 @@
     <li><strong>Pytamy o zgodę</strong> przed pierwszym wysłaniem czegokolwiek. Bez zgody możesz dodać plan ręcznie.</li>
     <li><strong>Co wysyłamy:</strong> zdjęcie tablicy i odczytany z niego tekst, odczytany plan z treścią czatu poprawek oraz nazwy ćwiczeń i bloków.</li>
     <li><strong>Czego nie wysyłamy:</strong> Twojego imienia, identyfikatora ani danych ze Zdrowia.</li>
-    <li><strong>Nie zapisujemy</strong> zdjęć ani treści czatu. Nie trafiają do bazy ani do logów.</li>
+    <li><strong>Nie zapisujemy</strong> zdjęć ani treści czatu na serwerze. Nie trafiają do bazy ani do logów. Zdjęcia zostają na Twoim iPhonie tylko wtedy, gdy włączysz ich zapis w Diagnostyce (punkt 7).</li>
     <li><strong>Anthropic</strong> przetwarza dane w naszym imieniu i nie używa ich do trenowania modeli. Usuwa je w ciągu 30 dni, chyba że musi je zatrzymać dłużej z powodu naruszenia zasad korzystania z usługi albo przepisów prawa.</li>
     <li><strong>Przekazanie poza Europę:</strong> Anthropic przetwarza dane w USA. Podstawą są standardowe klauzule umowne UE, zawarte w umowie o przetwarzaniu danych z Anthropic.</li>
   </ul>
   <p>Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Możesz ją cofnąć w każdej chwili: Statystyki → przycisk profilu → Prywatność i dane → wyłącz „Skan i rozgrzewki przez AI”.</p>
-  <p>Zdjęcie tablicy może pokazywać imiona innych osób z boxu. Jeśli to możliwe, kadruj tylko plan treningu.</p>
+  <p>Zdjęcie tablicy może pokazywać imiona innych osób z klubu. Jeśli to możliwe, kadruj tylko plan treningu.</p>
 
   <h2>5. Komu przekazujemy dane</h2>
   <div class="tablewrap"><table>
@@ -90,15 +93,16 @@
     <tr><td>Anthropic</td><td>Odczyt tablicy, czat poprawek, rozgrzewka i schłodzenie</td></tr>
     <tr><td>Apple</td><td>Pobranie aplikacji i subskrypcje — według polityki prywatności Apple</td></tr>
     <tr><td>Członkowie Twojej grupy</td><td>Widzą Twoją nazwę w grupie i Twoje wyniki</td></tr>
+    <tr><td>Trener zajęć, do których dołączysz</td><td>Widzi na iPadzie Twój pseudonim, tętno i kalorie</td></tr>
     <tr><td>Twórca aplikacji (e-mail)</td><td>Diagnostyka — tylko gdy sam ją wyślesz</td></tr>
   </table></div>
   <p>Nie sprzedajemy danych. Nie korzystamy z reklam ani z narzędzi śledzących.</p>
 
   <h2>6. Uprawnienia w telefonie</h2>
   <ul>
-    <li><strong>Aparat</strong> — zdjęcie tablicy i kod QR, żeby dołączyć do sali.</li>
+    <li><strong>Aparat</strong> — zdjęcie tablicy i kod QR, żeby dołączyć do zajęć.</li>
     <li><strong>Mikrofon</strong> — dyktowanie wiadomości; mowa jest rozpoznawana na iPhonie.</li>
-    <li><strong>Zdrowie</strong> — odczyt: treningi, tętno (także spoczynkowe i HRV), sen, kroki, aktywność, wzrost, waga, data urodzenia i płeć; zapis: treningi, kalorie, kroki, dystans, trasy i waga.</li>
+    <li><strong>Zdrowie</strong> — odczyt: treningi, tętno (także spoczynkowe i HRV), sen, kroki, aktywność, kalorie, dystans, trasy, ocena wysiłku, technika biegu, wzrost, waga, data urodzenia i płeć; zapis: treningi, tętno, kalorie, kroki, dystans, trasy i waga.</li>
     <li><strong>Lokalizacja</strong> — trasa i dystans treningu na zewnątrz.</li>
     <li><strong>Bluetooth</strong> — pas tętna i połączenie z iPadem trenera.</li>
   </ul>
@@ -106,7 +110,8 @@
 
   <h2>7. Diagnostyka</h2>
   <p>Gdy włączysz diagnostykę, aplikacja zapisuje na iPhonie i Apple Watch zdarzenia treningu i połączeń, z tętnem co 30 sekund. Logi są trzymane 7 dni, a wyłączenie diagnostyki je usuwa.</p>
-  <p>Logi opuszczają urządzenie tylko wtedy, gdy sam wyślesz je mailem (Prywatność i dane → Diagnostyka). Używamy ich wyłącznie do szukania błędu i usuwamy po jego naprawie. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO).</p>
+  <p>Możesz też włączyć zapis 3 ostatnich skanów ze zdjęciami, szczegółowe logi z każdym odczytem tętna i dołączenie bazy z całą historią treningów i profilem.</p>
+  <p>Te dane opuszczają urządzenie tylko wtedy, gdy sam wyślesz je mailem (Prywatność i dane → Diagnostyka). Używamy ich wyłącznie do szukania błędu i usuwamy po jego naprawie. Podstawa: Twoja zgoda (art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO).</p>
 
   <h2>8. Usunięcie danych</h2>
   <p>W aplikacji wybierz „Usuń moje dane z chmury”. Szczegóły, co znika, a co zostaje, opisuje strona <a href="delete-data.html">Usunięcie danych</a>.</p>
@@ -129,7 +134,7 @@
   <p>Aplikacja jest dla osób, które mają co najmniej 16 lat.</p>
 
   <h2>11. Ta strona internetowa</h2>
-  <p>Strona nie używa ciasteczek ani narzędzi analitycznych. Jest hostowana w Google Firebase Hosting, które zapisuje techniczne logi odwiedzin. Czcionki pobiera z Google Fonts.</p>
+  <p>Strona nie używa ciasteczek ani narzędzi analitycznych. Jest hostowana w Google Firebase Hosting, które zapisuje techniczne logi odwiedzin. Czcionki pobiera z Google Fonts. Google widzi wtedy Twój adres IP.</p>
 
   <h2>12. Zmiany</h2>
   <p>Gdy zmienimy tę politykę, zaktualizujemy datę na górze strony. O ważnych zmianach poinformujemy w aplikacji.</p>
@@ -146,6 +151,7 @@
       <li><a href="privacy.html">Polityka prywatności</a></li>
       <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Warunki (EULA)</a></li>
       <li><a href="delete-data.html">Usunięcie danych</a></li>
+      <li><a href="gym-room.html">Gym Room dla klubów</a></li>
     </ul>
   </div>
 </footer>
