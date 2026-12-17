@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFitnessJournal — dziennik treningowy na iPhone i Apple Watch</title>
+<meta name="claude:search" content="Strona aplikacji MyFitnessJournal, dziennika treningowego na iPhone i Apple Watch. Pokazuje skan tablicy z WOD-em do dziennika, gotowość treningową, objętość treningów, tętno na żywo i ekran sali dla trenerów. Grafitowe tło, pierścień w kolorach stref tętna i czerwony, pisany napis Journal jak na ikonie aplikacji. Landing page aplikacji fitness.">
+<meta name="description" content="MyFitnessJournal to dziennik treningowy na iPhone i Apple Watch. Zdjęcie tablicy z treningiem zamienia się we wpis z ćwiczeniami, ciężarami i rundami.">
+<link rel="alternate" hreflang="pl" href="https://myfitnessjournal.app/">
+<link rel="alternate" hreflang="en" href="https://myfitnessjournal.app/en/">
+<link rel="alternate" hreflang="de" href="https://myfitnessjournal.app/de/">
+<link rel="alternate" hreflang="es" href="https://myfitnessjournal.app/es/">
+<link rel="alternate" hreflang="fr" href="https://myfitnessjournal.app/fr/">
+<link rel="alternate" hreflang="it" href="https://myfitnessjournal.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://myfitnessjournal.app/en/">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Kaushan+Script&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body>
+
+<nav aria-label="Główna">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon.png" alt="" width="36" height="36"><span>MyFitness<span class="script">Journal</span></span></a>
+    <ul>
+      <li><a href="#skan">Skan tablicy</a></li>
+      <li><a href="#gotowosc">Gotowość</a></li>
+      <li><a href="#objetosc">Objętość</a></li>
+      <li><a href="#kluby">Dla klubów</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <details class="lang">
+      <summary aria-label="Język: Polski">PL</summary>
+      <ul>
+        <li><a href="index.html" lang="pl" hreflang="pl" aria-current="true">Polski</a></li>
+        <li><a href="en/index.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="de/index.html" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="es/index.html" lang="es" hreflang="es">Español</a></li>
+        <li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li>
+      </ul>
+    </details>
+    <a class="btn" href="#pobierz">Pobierz</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Twój dziennik treningowy, <span class="script">zawsze pod ręką.</span></h1>
+      <p class="lead">MyFitnessJournal to dziennik treningowy na iPhone i Apple Watch. Zdjęcie tablicy z treningiem staje się wpisem z ćwiczeniami, ciężarami i rundami. Tętno, gotowość i objętość dopisują się same.</p>
+      <div class="cta">
+        <a class="btn" href="#pobierz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.3 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.6-1-2.6-4.2zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>Wkrótce w App Store</a>
+        <a class="btn ghost" href="#jak">Zobacz, jak to działa</a>
+      </div>
+      <div class="works"><span>iPhone</span><span>Apple Watch</span><span>Pasy tętna Bluetooth</span><span>6 języków</span></div>
+    </div>
+    <div class="stage" aria-label="Ekran Dziś: gotowość treningowa i pomiary, z których się liczy">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="chip a" aria-hidden="true"><i></i><span>Sen 7,5 godz.<small>podnosi</small></span></div>
+      <div class="chip b" aria-hidden="true"><i></i><span>Gotowość 75<small>wysoka</small></span></div>
+      <div class="chip c" aria-hidden="true"><i></i><span>HRV 95 ms<small>silnie podnosi</small></span></div>
+      <div class="chip d" aria-hidden="true"><i></i><span>Tętno 56 bpm<small>spoczynkowe</small></span></div>
+      <div class="chip e" aria-hidden="true"><i></i><span>Aktywność 750 kcal<small>obniża</small></span></div>
+      <div class="phone"><img src="img/gotowosc.jpg?v=2" alt="Ekran Dziś: gotowość treningowa 75, wysoka, tętno spoczynkowe, HRV, sen i aktywność"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="jak">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Znasz to?</h2>
+      <p>Każdy, kto trenuje, prowadzi jakiś dziennik. Zwykle w trzech miejscach naraz.</p>
+    </div>
+    <div class="pains">
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M4 4h16v11H4z"/><path d="M9 8l6 4M15 8l-6 4"/></svg></div>
+        <h3>Zeszyt został w domu</h3>
+        <p>Wyniki są w notatkach, zeszycie i na zdjęciach. Potem nic nie możesz znaleźć.</p>
+      </div>
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></div>
+        <h3>„Ile wtedy było na sztandze?”</h3>
+        <p>Benchmark wraca po trzech miesiącach, a ty zgadujesz ciężar.</p>
+      </div>
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>200 zdjęć tablic w galerii</h3>
+        <p>Między zdjęciami z wakacji. Nic z nich nie wynika.</p>
+      </div>
+    </div>
+    <div class="day rv">
+      <a href="#gotowosc"><small>Przed treningiem</small><strong>Gotowość</strong></a>
+      <a class="main" href="#skan"><small>Na treningu</small><strong>Skan tablicy</strong></a>
+      <a href="#objetosc"><small>Po treningu</small><strong>Objętość</strong></a>
+    </div>
+  </div>
+</section>
+
+<section id="skan">
+  <div class="wrap feat">
+    <div class="txt rv">
+      <span class="tag">Na treningu</span>
+      <h2>Jedno zdjęcie. Gotowy wpis w dzienniku.</h2>
+      <ol class="steps">
+        <li><div><b>Zrób zdjęcie tablicy</b><span>Albo wybierz je z galerii.</span></div></li>
+        <li><div><b>AI odczytuje trening</b><span>Ćwiczenia, ciężary Rx i Scaled, rundy, EMOM i AMRAP.</span></div></li>
+        <li><div><b>Coś się nie zgadza? Popraw</b><span>W krótkim czacie albo ręcznie.</span></div></li>
+        <li><div><b>Wpis zostaje w dzienniku</b><span>Razem z rozgrzewką i schłodzeniem.</span></div></li>
+      </ol>
+      <div class="chips"><span>OLYMPIC WL</span><span>EMOM</span><span>AMRAP</span><span>FOR TIME</span><span>RX / SCALED</span></div>
+    </div>
+    <div class="vis rv"><div class="scanvis" aria-label="Zdjęcie tablicy z WOD-em zamienia się we wpis w aplikacji">
+      <div class="board" aria-hidden="true">
+        <b>WOD</b>
+        <div><span class="k">A)</span> 2 rounds</div>
+        <div>8× 20s Air Squats</div>
+        <div>AMRAP 2' T2B, 1' rest</div>
+        <div style="margin-top:4%"><span class="g">B)</span> AMRAP 12'</div>
+        <div>21 Hang Power Clean</div>
+        <div>15 Thrusters</div>
+        <div>5 Wall Walk</div>
+        <div class="scan"><i></i><i></i><i></i><i></i><s></s></div>
+      </div>
+      <div class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>WOD odczytany</div>
+      <div class="phone"><video class="once" src="video/skan.mp4?v=2" poster="img/skan-wynik.jpg" muted playsinline preload="metadata" aria-label="Nagranie: zdjęcie tablicy, przycięcie, analiza i odczytany plan z blokami Air Squats, Toes to Bar i WOD 1"></video></div>
+      <button class="replay" type="button" aria-label="Odtwórz nagranie od nowa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </div></div>
+  </div>
+</section>
+
+<section id="plany">
+  <div class="wrap feat flip">
+    <div class="txt rv">
+      <span class="tag">Plany</span>
+      <h2>Każdy plan na wyciągnięcie ręki.</h2>
+      <p>Zeskanowane tablice czekają w zakładce Plany. Wracasz do nich, gdy ten sam trening pojawi się znowu.</p>
+    </div>
+    <div class="vis rv"><div class="phone"><img src="img/plany.jpg" alt="Zakładka Plany: lista zeskanowanych planów z datą, czasem trwania, typem i ćwiczeniami" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="band" id="gotowosc">
+  <div class="wrap feat flip">
+    <div class="txt rv">
+      <span class="tag">Przed treningiem</span>
+      <h2>Rano wiesz, czy cisnąć, czy odpuścić.</h2>
+      <p>Gotowość treningowa to jedna liczba od 0 do 100. Liczy się z danych w aplikacji Zdrowie i pokazuje, co ją dziś podnosi, a co obniża.</p>
+      <div class="gauge" aria-label="Przykład: gotowość 75 na 100, wysoka">
+        <div class="bar"><div class="dot">75</div></div>
+        <div class="scale"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:45%">45</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+      </div>
+      <div class="factors"><span>Tętno spoczynkowe</span><span>HRV</span><span>Sen</span><span>Aktywność</span></div>
+    </div>
+    <div class="vis rv"><div class="phone"><img src="img/gotowosc.jpg?v=2" alt="Ekran Dziś: gotowość treningowa 75, wysoka, tętno spoczynkowe, HRV, sen i aktywność" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section id="objetosc">
+  <div class="wrap feat">
+    <div class="txt rv">
+      <span class="tag">Po treningu</span>
+      <h2>Po miesiącu widzisz, co naprawdę robisz.</h2>
+      <p>Każdy wpis w dzienniku się sumuje. Widzisz balans ruchów, jak często wraca każde ćwiczenie i ile godzin trenujesz.</p>
+      <div class="mix" aria-label="Przykładowy balans ruchów z jednego miesiąca">
+        <div class="row"><span>Gimnastyka</span><div><i data-w="28" style="background:var(--blu)"></i></div><em>28%</em></div>
+        <div class="row"><span>Siłowe</span><div><i data-w="25" style="background:var(--acc)"></i></div><em>25%</em></div>
+        <div class="row"><span>Dwubój</span><div><i data-w="20" style="background:#c943e8"></i></div><em>20%</em></div>
+        <div class="row"><span>Cross</span><div><i data-w="20" style="background:var(--red)"></i></div><em>20%</em></div>
+        <div class="row"><span>Kardio</span><div><i data-w="5" style="background:var(--grn)"></i></div><em>5%</em></div>
+      </div>
+    </div>
+    <div class="vis two rv">
+      <div class="phone"><img src="img/balans.jpg" alt="Balans ruchów w grudniu: siłowe, dwubój, gimnastyka, kardio i cross, lista najczęstszych ćwiczeń" loading="lazy"></div>
+      <div class="phone"><img src="img/objetosc.jpg" alt="Objętość treningów z 28 dni: 32 treningi, 27 godzin 21 minut, średnio 51 minut" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tetno">
+  <div class="wrap rows">
+    <div class="feat flip">
+      <div class="txt rv">
+        <span class="tag">Na treningu</span>
+        <h2>Tętno na żywo.</h2>
+        <p>Kolor ekranu mówi, jak mocno pracujesz. Czerwony to maksimum, niebieski to lekki wysiłek.</p>
+      </div>
+      <div class="vis glow rv"><div class="phone"><img src="img/maksimum.jpg?v=2" alt="Trening na żywo: 170 uderzeń na minutę, 90 procent tętna maksymalnego, strefa 5, niżej plan z tablicy" loading="lazy"></div></div>
+    </div>
+    <div class="feat">
+      <div class="txt rv">
+        <span class="tag">Po treningu</span>
+        <h2>Cały trening na jednym wykresie.</h2>
+        <p>Tętno minuta po minucie i czas w każdej strefie. Widzisz, ile było mocnej pracy, a ile odpoczynku.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="img/strefy-czas.jpg" alt="Podsumowanie treningu: wykres tętna minuta po minucie i czas w strefach od 1 do 5" loading="lazy"></div></div>
+    </div>
+    <div class="feat flip">
+      <div class="txt rv">
+        <span class="tag">W dzienniku</span>
+        <h2>Wszystkie treningi w jednym miejscu.</h2>
+        <p>Każdy wpis ma czas, kalorie, tętno i ćwiczenia z tablicy.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="img/treningi.jpg" alt="Lista treningów: spacer i treningi crossowe z czasem, kaloriami i tętnem" loading="lazy"></div></div>
+    </div>
+    <div class="feat">
+      <div class="txt rv">
+        <span class="tag">Rekordy</span>
+        <h2>Twoje rekordy w jednym miejscu.</h2>
+        <p>Tablica PR pamięta każdy rekord: ciężar, czas i datę. Benchmark wraca, a ty nie zgadujesz.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="img/tablica-pr.jpg" alt="Tablica PR: 15 z 29 ruchów z rekordem, ostatni rekord Clean and Jerk 101 kg, kategorie od bojów olimpijskich po benchmarki" loading="lazy"></div></div>
+    </div>
+    <div class="devices">
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>iPhone</b><span>iOS 26.5 lub nowszy</span></div>
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-4h4.8L15 6M9 18l.6 4h4.8l.6-4"/></svg><b>Apple Watch</b><span>watchOS 26.5 lub nowszy</span></div>
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg><b>Czujnik tętna</b><span>Bluetooth</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kluby">
+  <div class="wrap box">
+    <div class="rv">
+      <span class="tag">Dla klubów i trenerów · Wkrótce</span>
+      <h2>Cała sala na jednym ekranie.</h2>
+      <p>Gym Room to aplikacja na iPada. Pokazuje tętno i strefy całej grupy na żywo.</p>
+      <a class="btn ghost" href="gym-room.html">Zobacz, jak to działa</a>
+    </div>
+    <div class="rv"><img src="img/gymroom.jpg" alt="Gym Room na iPadzie: kafelki z procentem tętna maksymalnego każdego zawodnika, i kod QR do dołączenia" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="dane">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Twoje dane są twoje.</h2>
+      <p>Bez drobnego druku. Tak działa aplikacja.</p>
+    </div>
+    <div class="trust">
+      <div class="rv"><h3>Zdrowie zostaje w Zdrowiu</h3><p>Czytamy tętno, sen i treningi, a zapisujemy treningi i tętno. Kalorie i punkty wysiłku trafiają do grupy tylko za twoją zgodą.</p></div>
+      <div class="rv"><h3>Bez reklam</h3><p>Nie sprzedajemy danych i nie śledzimy cię między aplikacjami.</p></div>
+      <div class="rv"><h3>Skan tylko za zgodą</h3><p>Zdjęcie tablicy trafia do usługi AI (Anthropic) dopiero po twojej zgodzie. Nie przechowujemy go.</p></div>
+      <div class="rv"><h3>Usuwasz jednym przyciskiem</h3><p>W ustawieniach usuniesz konto, wyniki w grupach i licznik skanów.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cena">
+  <div class="wrap">
+    <div class="head rv"><h2>Zacznij za darmo.</h2></div>
+    <div class="price">
+      <div class="plan rv">
+        <h3>Za darmo</h3>
+        <div class="big">0 zł</div>
+        <p class="mute">Na zawsze.</p>
+        <ul>
+          <li>2 skany dziennie</li>
+          <li>Poprawki planu w czacie</li>
+          <li>Tętno na żywo i 3 ostatnie treningi</li>
+          <li>Objętość i balans ruchów</li>
+          <li>Tablica rekordów</li>
+        </ul>
+      </div>
+      <div class="plan pro rv">
+        <h3>Pro</h3>
+        <div class="big acc">Wkrótce</div>
+        <p class="mute">Subskrypcja miesięczna lub roczna. Cena pojawi się w App Store.</p>
+        <ul>
+          <li>Gotowość treningowa i trendy</li>
+          <li>Wszystkie treningi i plany</li>
+          <li>Postęp rekordów</li>
+          <li>Anulujesz w ustawieniach Apple</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head rv"><h2>Pytania</h2></div>
+    <details><summary>Czy odczyta tablicę z mojego klubu?</summary><p>Czyta tablice pisane markerem: ćwiczenia, ciężary, rundy, EMOM, AMRAP i For Time. Gdy coś przeczyta źle, poprawisz to w czacie albo ręcznie.</p></details>
+    <details><summary>Czy potrzebuję Apple Watch?</summary><p>Nie. Tętno może przyjść z pasa Bluetooth albo z AirPods z czujnikiem tętna. Skan tablicy i plan działają bez żadnego czujnika.</p></details>
+    <details><summary>Skąd aplikacja zna moją gotowość?</summary><p>Z danych w aplikacji Zdrowie: tętna spoczynkowego, HRV, snu i aktywności. Wynik liczy się na twoim iPhonie.</p></details>
+    <details><summary>Co się dzieje ze zdjęciem tablicy?</summary><p>Po twojej zgodzie zdjęcie idzie przez nasz serwer w Warszawie do usługi AI firmy Anthropic, która odczytuje trening. Zdjęcia nie zapisujemy. Bez zgody możesz dodać plan ręcznie.</p></details>
+    <details><summary>Jak usunąć moje dane?</summary><p>Wybierz Statystyki → przycisk profilu → Prywatność i dane → „Usuń moje dane z chmury”. Znika konto, twoje wyniki w grupach i licznik skanów. Dane w aplikacji Zdrowie zostają pod twoją kontrolą.</p></details>
+    <details><summary>W jakich językach działa aplikacja?</summary><p>Po polsku, angielsku, niemiecku, hiszpańsku, francusku i włosku.</p></details>
+  </div>
+</section>
+
+<section class="final" id="pobierz">
+  <div class="wrap rv">
+    <h2>Każdy WOD w jednym <span class="script">dzienniku.</span></h2>
+    <p>MyFitnessJournal jest w testach. Premiera w App Store już wkrótce.</p>
+    <a class="btn" href="#top">Wróć na górę</a>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><img src="img/icon.png" alt="" width="36" height="36"><span>MyFitness<span class="script">Journal</span></span></a>
+      <p style="margin-top:12px">© 2026 Sebastian Ściuba · <a href="mailto:support@myfitnessjournal.app">support@myfitnessjournal.app</a></p>
+    </div>
+    <ul>
+      <li><a href="support.html">Wsparcie i zgłoszenie błędu</a></li>
+      <li><a href="privacy.html">Polityka prywatności</a></li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Warunki (EULA)</a></li>
+      <li><a href="delete-data.html">Usunięcie danych</a></li>
+      <li><a href="gym-room.html">Gym Room dla klubów</a></li>
+    </ul>
+    <ul class="langs" aria-label="Język">
+      <li><a href="index.html" lang="pl" hreflang="pl" aria-current="true">Polski</a></li>
+      <li><a href="en/index.html" lang="en" hreflang="en">English</a></li>
+      <li><a href="de/index.html" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="es/index.html" lang="es" hreflang="es">Español</a></li>
+      <li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      for (const bar of e.target.querySelectorAll('.mix i')) bar.style.width = bar.dataset.w * 3 + '%';
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.18 });
+  for (const el of document.querySelectorAll('.rv')) io.observe(el);
+
+  // Runs the scan clip once in view and keeps the board line, the badge and the replay button in step with it.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of document.querySelectorAll('.scanvis')) {
+    const clip = box.querySelector('video'), again = box.querySelector('.replay');
+    if (!clip || !again) continue;
+    const finish = () => { box.classList.remove('playing'); box.classList.add('read', 'done'); };
+    const start = () => {
+      box.classList.remove('read', 'done'); box.classList.add('playing');
+      clip.currentTime = 0; clip.play().catch(finish);
+    };
+    box.classList.add('armed');
+    clip.addEventListener('timeupdate', () => { if (clip.currentTime >= 5.7) box.classList.add('read'); });
+    clip.addEventListener('ended', finish);
+    again.addEventListener('click', start);
+    if (still) { finish(); continue; }
+    const vo = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      start(); vo.disconnect();
+    }, { threshold: 0.6 });
+    vo.observe(clip);
+  }
+}
+</script>
+</body>
+</html>

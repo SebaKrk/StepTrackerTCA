@@ -6,6 +6,7 @@
 //
 
 import Charts
+import Commons
 import ComposableArchitecture
 import SharedModels
 import SwiftUI
@@ -214,7 +215,7 @@ extension HealthMetricsTrendView {
         switch store.selectedMetric {
         case .rhr: return String(format: "%.0f bpm", value)
         case .hrv: return String(format: "%.0f ms", value)
-        case .sleep: return String(format: "%.1f h", value)
+        case .sleep: return "\(value.formatted(MetricFormatter.oneDecimal)) h"
         case .activity: return String(format: "%.0f kcal", value)
         }
     }

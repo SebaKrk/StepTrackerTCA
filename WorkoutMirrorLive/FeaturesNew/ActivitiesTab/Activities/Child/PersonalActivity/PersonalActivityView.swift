@@ -21,17 +21,17 @@ struct PersonalActivityView: View {
     
     var body: some View {
         Group {
-            switch store.viewState {
-            case .loading:
+            switch store.phase {
+            case .idle, .loading:
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .success:
+            case .loaded:
                 workoutsListView
             case .failed:
                 failedView
             }
         }
-        .animation(.default, value: store.viewState)
+        .animation(.default, value: store.phase)
         .searchToolbar(
             title: navigationTitle,
             phrase: $store.exerciseSearchText.sending(\.view.changeExerciseSearchText),

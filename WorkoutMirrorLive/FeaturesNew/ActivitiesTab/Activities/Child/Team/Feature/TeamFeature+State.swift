@@ -46,7 +46,7 @@ extension TeamFeature {
         var myEntries: [String: TeamEntry] = [:]
 
         /// Loading state of the private segment.
-        var viewState: ViewState = .loading
+        var phase: LoadPhase = .idle
 
         /// Account id once signed in; marks the user's own groups.
         var myUid: String?

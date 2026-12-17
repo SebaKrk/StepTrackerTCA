@@ -6,6 +6,7 @@
 //
 
 import AppDatabase
+import Commons
 import ComposableArchitecture
 import HealthHub
 import SharedModels
@@ -51,6 +52,12 @@ struct PersonSettingsView: View {
                 ) { zoneStore in
                     HeartRateZoneInfoView(store: zoneStore)
                 }
+                .fullScreenCover(
+                    item: $store.presentedWebsitePage.sending(\.view.presentedWebsitePageChanged)
+                ) { page in
+                    SafariView(url: page.url())
+                        .ignoresSafeArea()
+                }
         }
     }
     
@@ -74,7 +81,7 @@ struct PersonSettingsView: View {
             Section {
                 coreMetricsCell("Height", store.height.map { "\($0.value)" })
                 coreMetricsCell("Age", store.age.map { "\($0)" })
-                coreMetricsCell("Weight", store.weight.map { String(format: "%.1f", $0.value) })
+                coreMetricsCell("Weight", store.weight.map { $0.value.formatted(MetricFormatter.oneDecimal) })
                 coreMetricsCell("Sex", store.sex?.displayName)
             } header: {
                 Text("Personal Info")
@@ -96,12 +103,68 @@ struct PersonSettingsView: View {
             }
 
             Section {
+                websiteRow(privacyPolicyTitle, page: .privacy)
+                websiteRow(supportTitle, page: .support)
+                websiteRow(websiteTitle, page: .home)
+            } header: {
+                Text(aboutHeader)
+            }
+
+            // Last on purpose: it leads to erasing the cloud data, so it stays clear of everyday rows.
+            Section {
                 privacyRow
             } footer: {
                 Text(String(localized: "AI, diagnostics and your data in the cloud."))
             }
+
+            Section {
+                versionCaption
+            }
         }
     }
+
+    /// The app's version as a quiet caption under the whole list.
+    private var versionCaption: some View {
+        Text(verbatim: "\(versionTitle) \(store.appVersion)")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+    }
+
+    /// A row that opens one page of the website in the in-app browser.
+    private func websiteRow(_ title: String, page: WebsitePage) -> some View {
+        Button {
+            send(.websitePageTapped(page))
+        } label: {
+            HStack {
+                Text(title)
+                    .foregroundStyle(.primary)
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Header of the About section.
+    private var aboutHeader: String { String(localized: "About the app", bundle: .main) }
+
+    /// Title of the privacy policy row.
+    private var privacyPolicyTitle: String { String(localized: "Privacy policy", bundle: .main) }
+
+    /// Title of the support row.
+    private var supportTitle: String { String(localized: "Support", bundle: .main) }
+
+    /// Title of the website row.
+    private var websiteTitle: String { String(localized: "Website", bundle: .main) }
+
+    /// Label in front of the version number.
+    private var versionTitle: String { String(localized: "Version", bundle: .main) }
 
     private var privacyRow: some View {
         HStack {

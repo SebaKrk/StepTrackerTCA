@@ -140,3 +140,6 @@ AppDatabase/SQLiteData-Cheatsheet.md
 # Produkcyjna konfiguracja Firebase — weszła tu raz i została w historii.
 # Wariant -Dev jest śledzony świadomie, dlatego wzorzec celuje w sam plik bez sufiksu.
 GoogleService-Info.plist
+
+# Firebase deploy cache, rewritten on every deploy.
+website/.firebase/

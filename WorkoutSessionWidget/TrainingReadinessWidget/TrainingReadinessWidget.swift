@@ -254,7 +254,7 @@ struct TrainingReadinessWidgetEntryView : View {
                 componentRow(icon: "heart.fill", title: "RHR", value: String(format: "%.0f bpm", rhr.currentValue))
             }
             if let sleep = result.components.sleepQuality {
-                componentRow(icon: "bed.double.fill", title: "Sleep", value: String(format: "%.1f h", sleep.currentValue))
+                componentRow(icon: "bed.double.fill", title: "Sleep", value: "\(sleep.currentValue.formatted(.number.precision(.fractionLength(1)).grouping(.never))) h")
             }
             if let hrv = result.components.heartRateVariability {
                 componentRow(icon: "waveform.path.ecg", title: "HRV", value: String(format: "%.0f ms", hrv.currentValue))

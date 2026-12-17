@@ -34,8 +34,8 @@ extension TeamSubmitFeature {
             /// Called when the user picks Rx or Scaled.
             case divisionChanged(BoardDivision)
 
-            /// Called when the user switches kcal sharing.
-            case includeKcalChanged(Bool)
+            /// Called when the user switches sharing of kcal and effort points.
+            case shareHealthDataChanged(Bool)
         }
     }
 

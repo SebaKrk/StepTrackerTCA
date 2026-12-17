@@ -50,8 +50,8 @@ struct TeamSubmitFeature {
                 state.division = division
                 return .none
 
-            case let .view(.includeKcalChanged(include)):
-                state.$includeKcal.withLock { $0 = include }
+            case let .view(.shareHealthDataChanged(share)):
+                state.$shareHealthData.withLock { $0 = share }
                 return .none
 
             case let .loaded(context):

@@ -33,6 +33,18 @@ async function deleteAccountData(uid) {
     }
   }
 
+  // A member the owner removed has no membership left, so these are found by their uid instead.
+  const entries = await db.collectionGroup("entries").where("uid", "==", uid).get();
+  await deleteAll(db, entries.docs.map((doc) => doc.ref));
+
+  const invites = await db.collectionGroup("invites").where("createdByUid", "==", uid).get();
+  for (const invite of invites.docs) {
+    await db.recursiveDelete(invite.ref);
+  }
+
+  const authored = await db.collectionGroup("plans").where("authorUid", "==", uid).get();
+  await forgetAuthor(db, authored.docs);
+
   // Invites scanned for groups never joined have no membership leading to them.
   // Ordered the way the phone asks, so the index it already uses serves this too.
   const scans = await db.collectionGroup("recipients").where("uid", "==", uid).orderBy("scannedAt", "desc").get();
@@ -89,6 +101,19 @@ async function leaveGroup(db, group, uid) {
   batch.update(group, update);
   await batch.commit();
   return false;
+}
+
+/** A plan stays with its group; only the author's name leaves it and the group's summary. */
+async function forgetAuthor(db, plans) {
+  // The summary goes first: once authorUid is blank, a rerun can no longer find the plan.
+  for (const plan of plans) {
+    const group = plan.ref.parent.parent;
+    const snapshot = await group.get();
+    if (snapshot.exists && snapshot.get("lastPlan.day") === plan.id) {
+      await group.update({ "lastPlan.authorName": "" });
+    }
+  }
+  await updateAll(db, plans.map((plan) => plan.ref), { authorUid: "", authorName: "" });
 }
 
 async function deleteAll(db, refs) {

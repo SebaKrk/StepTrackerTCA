@@ -217,7 +217,10 @@ struct SummaryFeature {
                     // 1b. Post the block results and effort to the group leaderboard (queued, never blocks the save).
                     if let team = teamSubmission, let workout = workoutForSnapshot {
                         let maxHR: Double
-                        if let userMaxHeartRate {
+                        // Without consent the entry gets no heart rate, so max HR is never read.
+                        if !team.shareHealthData {
+                            maxHR = 0
+                        } else if let userMaxHeartRate {
                             maxHR = userMaxHeartRate
                         } else {
                             maxHR = await maxHeartRateClient.forWorkout(workout)
@@ -228,10 +231,10 @@ struct SummaryFeature {
                             plan: team.plan,
                             scores: team.scores,
                             division: team.division,
-                            hrBuffer: hrBuffer,
+                            hrBuffer: team.shareHealthData ? hrBuffer : [],
                             maxHR: maxHR,
                             windowStart: workout.startDate,
-                            kcal: team.includeKcal ? Self.activeKcal(of: workout) : nil,
+                            kcal: team.shareHealthData ? Self.activeKcal(of: workout) : nil,
                             existing: team.context.existingEntry,
                             today: today,
                             now: now
@@ -463,7 +466,7 @@ struct SummaryFeature {
             plan: plan,
             context: context,
             division: submit.division,
-            includeKcal: submit.includeKcal,
+            shareHealthData: submit.shareHealthData,
             scores: scores
         )
     }

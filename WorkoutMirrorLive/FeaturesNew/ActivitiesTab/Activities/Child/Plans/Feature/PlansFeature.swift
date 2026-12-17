@@ -17,6 +17,15 @@ struct PlansFeature {
 
     @Dependency(\.trainingSessionClient) var client
 
+    // MARK: - Cancellation
+
+    /// `nonisolated` so `cancellable(id:)` accepts it under the target's main-actor default.
+    nonisolated enum CancelID: Hashable, Sendable {
+
+        /// The list fetch; a newer one replaces a fetch still in flight.
+        case load
+    }
+
     // MARK: - Body
 
     var body: some Reducer<State, Action> {
@@ -24,24 +33,36 @@ struct PlansFeature {
             switch action {
                 // MARK: - View Action
 
-            case .view(.viewDidAppear):
-                state.viewState = .loading
+            case .view(.viewDidAppear), .load:
+                if state.phase != .loaded {
+                    state.phase = .loading
+                }
                 return .run { send in
                     do {
                         let sessions = try await client.fetchAll()
                         await send(.sessionsLoaded(sessions))
+                    } catch is CancellationError {
+                        // A newer load replaced this one; nothing to report.
                     } catch {
                         reportIssue(error)
-                        await send(.sessionsLoaded([]))
+                        await send(.loadFailed)
                     }
                 }
+                .cancellable(id: CancelID.load, cancelInFlight: true)
 
             case let .sessionsLoaded(sessions):
                 state.sessions = sessions
                 state.openSessionIDs = SubscriptionTier.basic.openIDs(
                     mostRecentOf: sessions.map { (id: $0.id, date: $0.date) }
                 )
-                state.viewState = .success
+                state.phase = .loaded
+                return .none
+
+            case .loadFailed:
+                // A failed refresh keeps the plans already on screen.
+                if state.phase != .loaded {
+                    state.phase = .failed
+                }
                 return .none
 
             case .view(.addPlanTapped):

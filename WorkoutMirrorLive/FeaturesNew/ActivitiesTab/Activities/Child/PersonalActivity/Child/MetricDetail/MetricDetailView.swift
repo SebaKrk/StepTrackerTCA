@@ -5,6 +5,7 @@
 //  Created by Sebastian Sciuba on 04/01/2026.
 //
 
+import Commons
 import ComposableArchitecture
 import SwiftUI
 import SharedModels
@@ -154,7 +155,7 @@ struct MetricDetailView: View {
         case let .hrTSS(value, _):
             return "\(Int(value))"
         case let .intensity(value, _):
-            return String(format: "%.2f", value)
+            return value.formatted(MetricFormatter.twoDecimals)
         case let .hrRecovery(value, _):
             return "\(value)"
         case let .recoveryDemand(_, level):

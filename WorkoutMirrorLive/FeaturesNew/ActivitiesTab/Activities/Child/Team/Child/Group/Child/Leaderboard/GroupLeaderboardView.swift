@@ -198,7 +198,7 @@ struct GroupLeaderboardView: View {
         if let kcal = entry.kcal {
             labels.append("\(Int(kcal.rounded())) kcal")
         }
-        if let planMinutes = store.planMinutes, entry.measuredMinutes * 10 < planMinutes * 9 {
+        if entry.effortPoints != nil, let planMinutes = store.planMinutes, entry.measuredMinutes * 10 < planMinutes * 9 {
             labels.append(String(localized: "measured \(entry.measuredMinutes)/\(planMinutes) min"))
         }
         if entry.startedAfterActivity {

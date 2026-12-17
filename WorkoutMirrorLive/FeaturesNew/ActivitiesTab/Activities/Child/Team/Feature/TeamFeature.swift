@@ -27,6 +27,7 @@ struct TeamFeature {
             case .view(.viewDidAppear):
                 guard !state.hasStarted else { return refreshGroups() }
                 state.hasStarted = true
+                state.phase = .loading
                 return startListening()
 
             case .view(.refreshPulled):
@@ -37,7 +38,7 @@ struct TeamFeature {
                 return .none
 
             case .view(.retryTapped):
-                state.viewState = .loading
+                state.phase = .loading
                 return startListening()
 
             case .view(.createGroupTapped):
@@ -110,7 +111,7 @@ struct TeamFeature {
 
             case let .groupsUpdated(groups):
                 state.groups = groups
-                state.viewState = .success
+                state.phase = .loaded
                 // The saved order is never pruned here: a snapshot can be short by a group whose read failed,
                 // and ids of groups that are gone cost nothing — `orderedGroups` skips them.
                 state.today = TeamDay.id(for: date.now, calendar: calendar)
@@ -121,7 +122,7 @@ struct TeamFeature {
                 return .none
 
             case .groupsFailed:
-                state.viewState = .failed
+                state.phase = .failed
                 return .none
 
             case let .invitationsUpdated(invitations, now):

@@ -11,10 +11,13 @@ import ComposableArchitecture
 extension ActivitiesFeature {
     
     @CasePathable
-    enum Action {
+    enum Action: ViewAction {
         
         // MARK: - Actions
         
+        /// Actions sent by the view.
+        case view(View)
+
         /// Updates the selected tab context (activity/plans/team).
         case selectedPickerChange(TrainingTabContext)
 
@@ -32,6 +35,13 @@ extension ActivitiesFeature {
 
         /// Forwards actions to the Team feature.
         case team(TeamFeature.Action)
+
+        @CasePathable
+        enum View {
+
+            /// Called when the tab appears.
+            case viewDidAppear
+        }
     }
     
 }

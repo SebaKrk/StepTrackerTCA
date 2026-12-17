@@ -16,8 +16,14 @@ extension PlansFeature {
 
         case view(View)
 
+        /// Loads the plans; the parent sends it so the list is ready before its segment opens.
+        case load
+
         /// Internal — delivered when SQLite fetch completes.
         case sessionsLoaded([TrainingSession])
+
+        /// Internal — delivered when the SQLite fetch fails.
+        case loadFailed
 
         /// Asks the list to scroll back to its top.
         case scrollToTop
