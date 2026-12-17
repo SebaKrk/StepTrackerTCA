@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Kaushan+Script&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 
@@ -97,18 +97,31 @@
     </div>
     <div class="vis rv"><div class="scanvis" aria-label="Zdjęcie tablicy z WOD-em zamienia się we wpis w aplikacji">
       <div class="board" aria-hidden="true">
-        <b>ADVANCE</b>
-        <div><span class="k">STRENGTH</span> — 5 rds</div>
-        <div>3 Thrusters @ 60 kg</div>
-        <div>3 C2B Pull-ups +15 kg</div>
-        <div style="margin-top:4%"><span class="g">WOD 1</span> — EMOM 6'</div>
-        <div>8–12 Toes to Bar</div>
-        <div>5 Power Snatch 50/30</div>
+        <b>WOD</b>
+        <div><span class="k">A)</span> 2 rounds</div>
+        <div>8× 20s Air Squats</div>
+        <div>AMRAP 2' T2B, 1' rest</div>
+        <div style="margin-top:4%"><span class="g">B)</span> AMRAP 12'</div>
+        <div>21 Hang Power Clean</div>
+        <div>15 Thrusters</div>
+        <div>5 Wall Walk</div>
         <div class="scan"><i></i><i></i><i></i><i></i><s></s></div>
       </div>
       <div class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>WOD odczytany</div>
-      <div class="phone"><img src="img/plan.jpg" alt="Odczytany plan: blok Strength z seriami Thrusters i Chest-to-Bar oraz blok EMOM" loading="lazy"></div>
+      <div class="phone"><video class="once" src="video/skan.mp4?v=2" poster="img/skan-wynik.jpg" muted playsinline preload="metadata" aria-label="Nagranie: zdjęcie tablicy, przycięcie, analiza i odczytany plan z blokami Air Squats, Toes to Bar i WOD 1"></video></div>
+      <button class="replay" type="button" aria-label="Odtwórz nagranie od nowa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
     </div></div>
+  </div>
+</section>
+
+<section id="plany">
+  <div class="wrap feat flip">
+    <div class="txt rv">
+      <span class="tag">Plany</span>
+      <h2>Każdy plan na wyciągnięcie ręki.</h2>
+      <p>Zeskanowane tablice czekają w zakładce Plany. Wracasz do nich, gdy ten sam trening pojawi się znowu.</p>
+    </div>
+    <div class="vis rv"><div class="phone"><img src="img/plany.jpg" alt="Zakładka Plany: lista zeskanowanych planów z datą, czasem trwania, typem i ćwiczeniami" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -175,6 +188,14 @@
       </div>
       <div class="vis rv"><div class="phone"><img src="img/treningi.jpg" alt="Lista treningów: spacer i treningi crossowe z czasem, kaloriami i tętnem" loading="lazy"></div></div>
     </div>
+    <div class="feat">
+      <div class="txt rv">
+        <span class="tag">Rekordy</span>
+        <h2>Twoje rekordy w jednym miejscu.</h2>
+        <p>Tablica PR pamięta każdy rekord: ciężar, czas i datę. Benchmark wraca, a ty nie zgadujesz.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="img/tablica-pr.jpg" alt="Tablica PR: 15 z 29 ruchów z rekordem, ostatni rekord Clean and Jerk 101 kg, kategorie od bojów olimpijskich po benchmarki" loading="lazy"></div></div>
+    </div>
     <div class="devices">
       <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>iPhone</b><span>iOS 26.5 lub nowszy</span></div>
       <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-4h4.8L15 6M9 18l.6 4h4.8l.6-4"/></svg><b>Apple Watch</b><span>watchOS 26.5 lub nowszy</span></div>
@@ -223,6 +244,7 @@
           <li>Poprawki planu w czacie</li>
           <li>Tętno na żywo i 3 ostatnie treningi</li>
           <li>Objętość i balans ruchów</li>
+          <li>Tablica rekordów</li>
         </ul>
       </div>
       <div class="plan pro rv">
@@ -288,6 +310,27 @@
   }, { threshold: 0.18 });
   for (const el of document.querySelectorAll('.rv')) io.observe(el);
 
+  // Runs the scan clip once in view and keeps the board line, the badge and the replay button in step with it.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of document.querySelectorAll('.scanvis')) {
+    const clip = box.querySelector('video'), again = box.querySelector('.replay');
+    if (!clip || !again) continue;
+    const finish = () => { box.classList.remove('playing'); box.classList.add('read', 'done'); };
+    const start = () => {
+      box.classList.remove('read', 'done'); box.classList.add('playing');
+      clip.currentTime = 0; clip.play().catch(finish);
+    };
+    box.classList.add('armed');
+    clip.addEventListener('timeupdate', () => { if (clip.currentTime >= 5.7) box.classList.add('read'); });
+    clip.addEventListener('ended', finish);
+    again.addEventListener('click', start);
+    if (still) { finish(); continue; }
+    const vo = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      start(); vo.disconnect();
+    }, { threshold: 0.6 });
+    vo.observe(clip);
+  }
 }
 </script>
 </body>
