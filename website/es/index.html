@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFitnessJournal — diario de entrenamiento para iPhone y Apple Watch</title>
+<meta name="claude:search" content="Web de MyFitnessJournal, una app de diario de entrenamiento para iPhone y Apple Watch. Muestra el escaneo que convierte la pizarra con el WOD en una entrada del diario, la disposición para entrenar, el volumen de entrenamiento, la frecuencia cardiaca en directo y la pantalla de sala para entrenadores. Fondo grafito, un anillo con los colores de las zonas de frecuencia cardiaca y la palabra Journal escrita a mano en rojo, como en el icono de la app. Landing page de una app de fitness.">
+<meta name="description" content="MyFitnessJournal es un diario de entrenamiento para iPhone y Apple Watch. Una foto de la pizarra del entrenamiento se convierte en una entrada con ejercicios, pesos y rondas.">
+<link rel="alternate" hreflang="pl" href="https://myfitnessjournal.app/">
+<link rel="alternate" hreflang="en" href="https://myfitnessjournal.app/en/">
+<link rel="alternate" hreflang="de" href="https://myfitnessjournal.app/de/">
+<link rel="alternate" hreflang="es" href="https://myfitnessjournal.app/es/">
+<link rel="alternate" hreflang="fr" href="https://myfitnessjournal.app/fr/">
+<link rel="alternate" hreflang="it" href="https://myfitnessjournal.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://myfitnessjournal.app/en/">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Kaushan+Script&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=6">
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="../img/icon.png" alt="" width="36" height="36"><span>MyFitness<span class="script">Journal</span></span></a>
+    <ul>
+      <li><a href="#skan">Escaneo</a></li>
+      <li><a href="#gotowosc">Disposición</a></li>
+      <li><a href="#objetosc">Volumen</a></li>
+      <li><a href="#kluby">Para clubes</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <details class="lang">
+      <summary aria-label="Idioma: Español">ES</summary>
+      <ul>
+        <li><a href="../index.html" lang="pl" hreflang="pl">Polski</a></li>
+        <li><a href="../en/index.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="../de/index.html" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="index.html" lang="es" hreflang="es" aria-current="true">Español</a></li>
+        <li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li>
+      </ul>
+    </details>
+    <a class="btn" href="#pobierz">Descargar</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Tu diario de fitness, <span class="script">siempre a mano.</span></h1>
+      <p class="lead">MyFitnessJournal es un diario de entrenamiento para iPhone y Apple Watch. Una foto de la pizarra del entrenamiento se convierte en una entrada con ejercicios, pesos y rondas. La frecuencia cardiaca, la disposición y el volumen se añaden solos.</p>
+      <div class="cta">
+        <a class="btn" href="#pobierz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.3.8c1.3 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.6-1-2.6-4.2zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>Muy pronto en el App Store</a>
+        <a class="btn ghost" href="#jak">Mira cómo funciona</a>
+      </div>
+      <div class="works"><span>iPhone</span><span>Apple Watch</span><span>Bandas de frecuencia cardiaca Bluetooth</span><span>6 idiomas</span></div>
+    </div>
+    <div class="stage" aria-label="Pantalla Hoy: la disposición para entrenar y las mediciones con las que se calcula">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="chip a" aria-hidden="true"><i></i><span>Sueño 7,5 h<small>aumenta</small></span></div>
+      <div class="chip b" aria-hidden="true"><i></i><span>Disposición 75<small>alta</small></span></div>
+      <div class="chip c" aria-hidden="true"><i></i><span>HRV 95 ms<small>aumenta mucho</small></span></div>
+      <div class="chip d" aria-hidden="true"><i></i><span>Pulso 56 lpm<small>en reposo</small></span></div>
+      <div class="chip e" aria-hidden="true"><i></i><span>Actividad 750 kcal<small>reduce</small></span></div>
+      <div class="phone"><img src="../img/gotowosc.jpg?v=2" alt="Pantalla Hoy: disposición para entrenar 75, alta, frecuencia cardiaca en reposo, HRV, sueño y actividad"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="jak">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>¿Te suena?</h2>
+      <p>Todo el que entrena lleva algún tipo de diario. Normalmente en tres sitios a la vez.</p>
+    </div>
+    <div class="pains">
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M4 4h16v11H4z"/><path d="M9 8l6 4M15 8l-6 4"/></svg></div>
+        <h3>El cuaderno se quedó en casa</h3>
+        <p>Tus resultados están en notas, en un cuaderno y en fotos. Luego no encuentras nada.</p>
+      </div>
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></div>
+        <h3>“¿Cuánto llevaba en la barra aquel día?”</h3>
+        <p>El benchmark vuelve a los tres meses y tú intentas adivinar el peso.</p>
+      </div>
+      <div class="pain rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>200 fotos de pizarras en tu galería</h3>
+        <p>Entre las fotos de las vacaciones. No te dicen nada.</p>
+      </div>
+    </div>
+    <div class="day rv">
+      <a href="#gotowosc"><small>Antes de entrenar</small><strong>Disposición</strong></a>
+      <a class="main" href="#skan"><small>Mientras entrenas</small><strong>Escaneo</strong></a>
+      <a href="#objetosc"><small>Tras entrenar</small><strong>Volumen</strong></a>
+    </div>
+  </div>
+</section>
+
+<section id="skan">
+  <div class="wrap feat">
+    <div class="txt rv">
+      <span class="tag">Mientras entrenas</span>
+      <h2>Una foto. Una entrada lista en tu diario.</h2>
+      <ol class="steps">
+        <li><div><b>Haz una foto de la pizarra</b><span>O elige una de tu galería.</span></div></li>
+        <li><div><b>La IA lee el entrenamiento</b><span>Ejercicios, pesos Rx y Scaled, rondas, EMOM y AMRAP.</span></div></li>
+        <li><div><b>¿Algo no cuadra? Corrígelo</b><span>En un chat breve o a mano.</span></div></li>
+        <li><div><b>La entrada se queda en tu diario</b><span>Junto con el calentamiento y la vuelta a la calma.</span></div></li>
+      </ol>
+      <div class="chips"><span>OLYMPIC WL</span><span>EMOM</span><span>AMRAP</span><span>FOR TIME</span><span>RX / SCALED</span></div>
+    </div>
+    <div class="vis rv"><div class="scanvis" aria-label="Una foto de la pizarra con el WOD se convierte en una entrada en la app">
+      <div class="board" aria-hidden="true">
+        <b>WOD</b>
+        <div><span class="k">A)</span> 2 rounds</div>
+        <div>8× 20s Air Squats</div>
+        <div>AMRAP 2' T2B, 1' rest</div>
+        <div style="margin-top:4%"><span class="g">B)</span> AMRAP 12'</div>
+        <div>21 Hang Power Clean</div>
+        <div>15 Thrusters</div>
+        <div>5 Wall Walk</div>
+        <div class="scan"><i></i><i></i><i></i><i></i><s></s></div>
+      </div>
+      <div class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>WOD leído</div>
+      <div class="phone"><video class="once" src="../video/skan.mp4?v=2" poster="../img/skan-wynik.jpg" muted playsinline preload="metadata" aria-label="Grabación: foto de la pizarra, recorte, análisis y el plan resultante con los bloques Air Squats, Toes to Bar y WOD 1"></video></div>
+      <button class="replay" type="button" aria-label="Reproducir la grabación de nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </div></div>
+  </div>
+</section>
+
+<section id="plany">
+  <div class="wrap feat flip">
+    <div class="txt rv">
+      <span class="tag">Planes</span>
+      <h2>Todos tus planes al alcance de la mano.</h2>
+      <p>Las pizarras escaneadas te esperan en la pestaña Planes. Vuelves a ellas cuando el mismo entrenamiento aparece otra vez.</p>
+    </div>
+    <div class="vis rv"><div class="phone"><img src="../img/plany.jpg" alt="Pestaña Planes: lista de planes escaneados con fecha, duración, tipo y ejercicios" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="band" id="gotowosc">
+  <div class="wrap feat flip">
+    <div class="txt rv">
+      <span class="tag">Antes de entrenar</span>
+      <h2>Por la mañana ya sabes si apretar o aflojar.</h2>
+      <p>La Disposición para entrenar es un solo número de 0 a 100. Se calcula con los datos de la app Salud y te muestra qué la aumenta hoy y qué la reduce.</p>
+      <div class="gauge" aria-label="Ejemplo: disposición 75 de 100, alta">
+        <div class="bar"><div class="dot">75</div></div>
+        <div class="scale"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:45%">45</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+      </div>
+      <div class="factors"><span>Frecuencia cardiaca en reposo</span><span>HRV</span><span>Sueño</span><span>Actividad</span></div>
+    </div>
+    <div class="vis rv"><div class="phone"><img src="../img/gotowosc.jpg?v=2" alt="Pantalla Hoy: disposición para entrenar 75, alta, frecuencia cardiaca en reposo, HRV, sueño y actividad" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section id="objetosc">
+  <div class="wrap feat">
+    <div class="txt rv">
+      <span class="tag">Tras entrenar</span>
+      <h2>Al cabo de un mes ves lo que haces de verdad.</h2>
+      <p>Cada entrada del diario suma. Ves tu equilibrio de movimientos, cada cuánto vuelve cada ejercicio y cuántas horas entrenas.</p>
+      <div class="mix" aria-label="Ejemplo de equilibrio de movimientos de un mes">
+        <div class="row"><span>Gimnasia</span><div><i data-w="28" style="background:var(--blu)"></i></div><em>28%</em></div>
+        <div class="row"><span>Fuerza</span><div><i data-w="25" style="background:var(--acc)"></i></div><em>25%</em></div>
+        <div class="row"><span>Halterofilia</span><div><i data-w="20" style="background:#c943e8"></i></div><em>20%</em></div>
+        <div class="row"><span>Cross</span><div><i data-w="20" style="background:var(--red)"></i></div><em>20%</em></div>
+        <div class="row"><span>Cardio</span><div><i data-w="5" style="background:var(--grn)"></i></div><em>5%</em></div>
+      </div>
+    </div>
+    <div class="vis two rv">
+      <div class="phone"><img src="../img/balans.jpg" alt="Equilibrio de movimientos en diciembre: fuerza, halterofilia, gimnasia, cardio y cross, lista de los ejercicios más frecuentes" loading="lazy"></div>
+      <div class="phone"><img src="../img/objetosc.jpg" alt="Volumen de entrenamiento de 28 días: 32 entrenamientos, 27 horas y 21 minutos, 51 minutos de media" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tetno">
+  <div class="wrap rows">
+    <div class="feat flip">
+      <div class="txt rv">
+        <span class="tag">Mientras entrenas</span>
+        <h2>Frecuencia cardiaca en directo.</h2>
+        <p>El color de la pantalla te dice lo duro que estás trabajando. El rojo es tu máximo, el azul es un esfuerzo ligero.</p>
+      </div>
+      <div class="vis glow rv"><div class="phone"><img src="../img/maksimum.jpg?v=2" alt="Entrenamiento en directo: 170 latidos por minuto, 90 por ciento de la frecuencia cardiaca máxima, zona 5, y debajo el plan de la pizarra" loading="lazy"></div></div>
+    </div>
+    <div class="feat">
+      <div class="txt rv">
+        <span class="tag">Tras entrenar</span>
+        <h2>Todo el entrenamiento en un solo gráfico.</h2>
+        <p>La frecuencia cardiaca minuto a minuto y el tiempo en cada zona. Ves cuánto fue trabajo duro y cuánto descanso.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="../img/strefy-czas.jpg" alt="Resumen del entrenamiento: gráfico de la frecuencia cardiaca minuto a minuto y tiempo en las zonas 1 a 5" loading="lazy"></div></div>
+    </div>
+    <div class="feat flip">
+      <div class="txt rv">
+        <span class="tag">En el diario</span>
+        <h2>Todos tus entrenamientos en un solo lugar.</h2>
+        <p>Cada entrada tiene el tiempo, las calorías, la frecuencia cardiaca y los ejercicios de la pizarra.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="../img/treningi.jpg" alt="Lista de entrenamientos: un paseo y entrenamientos de cross con tiempo, calorías y frecuencia cardiaca" loading="lazy"></div></div>
+    </div>
+    <div class="feat">
+      <div class="txt rv">
+        <span class="tag">Récords</span>
+        <h2>Tus récords en un solo lugar.</h2>
+        <p>La Pizarra de PR recuerda cada récord: peso, tiempo y fecha. El benchmark vuelve y tú no tienes que adivinar.</p>
+      </div>
+      <div class="vis rv"><div class="phone"><img src="../img/tablica-pr.jpg" alt="Pizarra de PR: 15 de 29 movimientos con récord, último récord Clean and Jerk 101 kg, categorías desde los levantamientos olímpicos hasta los benchmarks" loading="lazy"></div></div>
+    </div>
+    <div class="devices">
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>iPhone</b><span>iOS 26.5 o posterior</span></div>
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-4h4.8L15 6M9 18l.6 4h4.8l.6-4"/></svg><b>Apple Watch</b><span>watchOS 26.5 o posterior</span></div>
+      <div class="dev rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg><b>Sensor de frecuencia cardiaca</b><span>Bluetooth</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kluby">
+  <div class="wrap box">
+    <div class="rv">
+      <span class="tag">Para clubes y entrenadores · Muy pronto</span>
+      <h2>Toda la sala en una sola pantalla.</h2>
+      <p>Gym Room es una app para iPad. Muestra la frecuencia cardiaca y las zonas de todo el grupo en directo.</p>
+      <a class="btn ghost" href="gym-room.html">Mira cómo funciona</a>
+    </div>
+    <div class="rv"><img src="../img/gymroom.jpg" alt="Gym Room en el iPad: mosaicos con el porcentaje de la frecuencia cardiaca máxima de cada atleta y un código QR para unirse" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="dane">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Tus datos son tuyos.</h2>
+      <p>Sin letra pequeña. Así funciona la app.</p>
+    </div>
+    <div class="trust">
+      <div class="rv"><h3>La salud se queda en Salud</h3><p>Leemos la frecuencia cardiaca, el sueño y los entrenamientos, y guardamos los entrenamientos y la frecuencia cardiaca. Las calorías y los puntos de esfuerzo llegan a tu grupo solo con tu consentimiento.</p></div>
+      <div class="rv"><h3>Sin anuncios</h3><p>No vendemos datos y no te rastreamos entre apps.</p></div>
+      <div class="rv"><h3>Escaneo solo con consentimiento</h3><p>La foto de la pizarra llega al servicio de IA (Anthropic) solo después de que des tu consentimiento. No la guardamos.</p></div>
+      <div class="rv"><h3>Lo borras con un botón</h3><p>En los ajustes puedes borrar tu cuenta, tus resultados en los grupos y tu contador de escaneos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cena">
+  <div class="wrap">
+    <div class="head rv"><h2>Empieza gratis.</h2></div>
+    <div class="price">
+      <div class="plan rv">
+        <h3>Gratis</h3>
+        <div class="big">0 zł</div>
+        <p class="mute">Para siempre.</p>
+        <ul>
+          <li>2 escaneos al día</li>
+          <li>Correcciones del plan en el chat</li>
+          <li>Frecuencia cardiaca en directo y tus 3 últimos entrenamientos</li>
+          <li>Volumen y equilibrio de movimientos</li>
+          <li>Pizarra de récords</li>
+        </ul>
+      </div>
+      <div class="plan pro rv">
+        <h3>Pro</h3>
+        <div class="big acc">Muy pronto</div>
+        <p class="mute">Suscripción mensual o anual. El precio aparecerá en el App Store.</p>
+        <ul>
+          <li>Disposición para entrenar y tendencias</li>
+          <li>Todos los entrenamientos y planes</li>
+          <li>Progreso de los récords</li>
+          <li>Cancelas en los ajustes de Apple</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head rv"><h2>Preguntas</h2></div>
+    <details><summary>¿Leerá la pizarra de mi club?</summary><p>Lee pizarras escritas con rotulador: ejercicios, pesos, rondas, EMOM, AMRAP y For Time. Si lee algo mal, lo corriges en el chat o a mano.</p></details>
+    <details><summary>¿Necesito un Apple Watch?</summary><p>No. La frecuencia cardiaca puede venir de una banda Bluetooth o de unos AirPods con sensor de frecuencia cardiaca. El escaneo de la pizarra y el plan funcionan sin ningún sensor.</p></details>
+    <details><summary>¿Cómo sabe la app mi disposición?</summary><p>Por los datos de la app Salud: frecuencia cardiaca en reposo, HRV, sueño y actividad. El resultado se calcula en tu iPhone.</p></details>
+    <details><summary>¿Qué pasa con la foto de la pizarra?</summary><p>Cuando das tu consentimiento, la foto pasa por nuestro servidor de Varsovia al servicio de IA de Anthropic, que lee el entrenamiento. No guardamos la foto. Sin consentimiento puedes añadir el plan a mano.</p></details>
+    <details><summary>¿Cómo borro mis datos?</summary><p>Ve a Estadísticas → botón de perfil → Privacidad y datos → “Borrar mis datos de la nube”. Se eliminan tu cuenta, tus resultados en los grupos y tu contador de escaneos. Los datos de la app Salud siguen bajo tu control.</p></details>
+    <details><summary>¿En qué idiomas está la app?</summary><p>En español, inglés, polaco, alemán, francés e italiano.</p></details>
+  </div>
+</section>
+
+<section class="final" id="pobierz">
+  <div class="wrap rv">
+    <h2>Cada WOD en un solo <span class="script">diario.</span></h2>
+    <p>MyFitnessJournal está en pruebas. Muy pronto en el App Store.</p>
+    <a class="btn" href="#top">Volver arriba</a>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><img src="../img/icon.png" alt="" width="36" height="36"><span>MyFitness<span class="script">Journal</span></span></a>
+      <p style="margin-top:12px">© 2026 Sebastian Ściuba · <a href="mailto:support@myfitnessjournal.app">support@myfitnessjournal.app</a></p>
+    </div>
+    <ul>
+      <li><a href="support.html">Soporte y aviso de errores</a></li>
+      <li><a href="privacy.html">Política de privacidad</a></li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones (EULA)</a></li>
+      <li><a href="delete-data.html">Borrado de datos</a></li>
+      <li><a href="gym-room.html">Gym Room para clubes</a></li>
+    </ul>
+    <ul class="langs" aria-label="Idioma">
+      <li><a href="../index.html" lang="pl" hreflang="pl">Polski</a></li>
+      <li><a href="../en/index.html" lang="en" hreflang="en">English</a></li>
+      <li><a href="../de/index.html" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="index.html" lang="es" hreflang="es" aria-current="true">Español</a></li>
+      <li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      for (const bar of e.target.querySelectorAll('.mix i')) bar.style.width = bar.dataset.w * 3 + '%';
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.18 });
+  for (const el of document.querySelectorAll('.rv')) io.observe(el);
+
+  // Runs the scan clip once in view and keeps the board line, the badge and the replay button in step with it.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of document.querySelectorAll('.scanvis')) {
+    const clip = box.querySelector('video'), again = box.querySelector('.replay');
+    if (!clip || !again) continue;
+    const finish = () => { box.classList.remove('playing'); box.classList.add('read', 'done'); };
+    const start = () => {
+      box.classList.remove('read', 'done'); box.classList.add('playing');
+      clip.currentTime = 0; clip.play().catch(finish);
+    };
+    box.classList.add('armed');
+    clip.addEventListener('timeupdate', () => { if (clip.currentTime >= 5.7) box.classList.add('read'); });
+    clip.addEventListener('ended', finish);
+    again.addEventListener('click', start);
+    if (still) { finish(); continue; }
+    const vo = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      start(); vo.disconnect();
+    }, { threshold: 0.6 });
+    vo.observe(clip);
+  }
+}
+</script>
+</body>
+</html>
