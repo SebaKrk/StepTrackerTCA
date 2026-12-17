@@ -30,11 +30,14 @@ struct PersonalActivityFeature {
                 
                 // MARK: - Action
                 
-            case let .changeViewState(value):
-                state.viewState = value
+            case let .changePhase(value):
+                state.phase = value
                 return .none
                 
             case .fetchWorkouts:
+                if state.phase != .loaded {
+                    state.phase = .loading
+                }
                 let days = state.days
                 let descriptors = state.sortDescriptors
                 return .run { send in
@@ -55,12 +58,12 @@ struct PersonalActivityFeature {
                 state.openWorkoutIDs = SubscriptionTier.basic.openIDs(
                     mostRecentOf: workouts.map { (id: $0.uuid, date: $0.startDate) }
                 )
-                state.zoneInfo = [:]
-                state.maxHRByWorkout = [:]
+                // Zone badges stay until the new analysis replaces them; clearing them here blinked every row.
                 refreshActivityTypes(&state)
                 applyFilters(&state)
 
                 guard !workouts.isEmpty else {
+                    state.maxHRByWorkout = [:]
                     return .send(.allWorkoutZonesAnalyzed([:]))
                 }
 
@@ -119,11 +122,14 @@ struct PersonalActivityFeature {
                 
             case let .workoutsFetched(.failure(error)):
                 dump(error)
-                return .send(.changeViewState(.failed))
+                // A failed refresh keeps the workouts already on screen.
+                guard state.phase != .loaded else { return .none }
+                return .send(.changePhase(.failed))
                 
             case let .allWorkoutZonesAnalyzed(zoneInfo):
                 state.zoneInfo = zoneInfo
-                return .send(.changeViewState(.success))
+                state.phase = .loaded
+                return .none
 
             case .scrollToTop:
                 state.scrollToTopToken += 1
@@ -161,12 +167,12 @@ struct PersonalActivityFeature {
                 
             case let .view(.changeDays(value)):
                 state.days = value
-                state.viewState = .loading
+                state.phase = .loading
                 return .send(.fetchWorkouts)
                 
             case let .view(.changeSortOption(value)):
                 state.sortDescriptors = value
-                state.viewState = .loading
+                state.phase = .loading
                 return .send(.fetchWorkouts)
 
             case let .view(.changeActivityTypeFilter(type)):

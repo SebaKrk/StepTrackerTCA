@@ -9,6 +9,7 @@ import ComposableArchitecture
 import SwiftUI
 import SharedModels
 
+@ViewAction(for: ActivitiesFeature.self)
 struct ActivitiesView: View {
     
     // MARK: - Properties
@@ -19,14 +20,17 @@ struct ActivitiesView: View {
     
     var body: some View {
         NavigationStack {
-            Group {
+            ZStack {
                 switch store.context {
                 case .activity:
                     personalActivityView
+                        .transition(.opacity)
                 case .plans:
                     plansView
+                        .transition(.opacity)
                 case .team:
                     teamView
+                        .transition(.opacity)
                 }
             }
             .safeAreaBar(edge: .top) {
@@ -42,12 +46,15 @@ struct ActivitiesView: View {
             .navigationTitle("Activity")
             .navigationBarTitleDisplayMode(.inline)
         }
+        .onAppear {
+            send(.viewDidAppear)
+        }
     }
     
     // MARK: - SubView
     
     private var trainingTabPicker: some View {
-        Picker("trainingTabPicker", selection: $store.context.sending(\.selectedPickerChange)) {
+        Picker("trainingTabPicker", selection: $store.context.sending(\.selectedPickerChange).animation(.default)) {
             ForEach(ActivitiesFeature.TrainingTabContext.allCases, id: \.self) { item in
                 Text(item.title)
                     .tag(item)

@@ -46,8 +46,8 @@ extension PlansFeature {
             sessions.filter { isLocked($0) }
         }
 
-        /// Current view state.
-        var viewState: ViewState = .loading
+        /// Where loading the plans stands.
+        var phase: LoadPhase = .idle
 
         // MARK: - Destination
 

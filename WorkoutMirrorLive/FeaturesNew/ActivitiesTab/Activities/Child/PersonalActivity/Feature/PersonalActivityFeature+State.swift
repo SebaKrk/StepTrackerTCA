@@ -31,8 +31,8 @@ extension PersonalActivityFeature {
         /// Workouts Basic may open: the most recent few of those loaded.
         var openWorkoutIDs: Set<UUID> = []
 
-        /// Current view state (loading, success, or failed).
-        var viewState: ViewState = .loading
+        /// Where loading the workouts stands.
+        var phase: LoadPhase = .idle
         
         /// List of fetched workouts from HealthKit.
         var workouts: [HKWorkout] = []

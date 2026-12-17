@@ -64,11 +64,11 @@ struct TeamView: View {
 
     @ViewBuilder
     private var privateContent: some View {
-        switch store.viewState {
-        case .loading:
+        switch store.phase {
+        case .idle, .loading:
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-        case .success:
+        case .loaded:
             groupsListOrEmpty
         case .failed:
             failedView
