@@ -120,6 +120,14 @@ struct PersonSettingsFeature {
                 state.destination = .heartRateZoneInfo(HeartRateZoneInfoFeature.State())
                 return .none
 
+            case let .view(.websitePageTapped(page)):
+                state.presentedWebsitePage = page
+                return .none
+
+            case let .view(.presentedWebsitePageChanged(page)):
+                state.presentedWebsitePage = page
+                return .none
+
             case .destination(.presented(.editProfile(.delegate(.profileSaved)))):
                 state.destination = nil
                 return .merge(

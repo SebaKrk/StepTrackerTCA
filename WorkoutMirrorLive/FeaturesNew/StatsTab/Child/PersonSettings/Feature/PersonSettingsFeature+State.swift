@@ -53,6 +53,12 @@ extension PersonSettingsFeature {
         /// Max heart rate calculated from age and biological sex
         var maxHR: Int?
 
+        /// The app's version as shown in the About section.
+        let appVersion = AppVersion.display()
+
+        /// The website page open in the in-app browser.
+        var presentedWebsitePage: WebsitePage?
+
         // MARK: - Destination
 
         /// destination from PersonSettingsFeature

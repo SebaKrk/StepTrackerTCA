@@ -48,6 +48,7 @@ extension PersonSettingsFeature {
 
         case view(View)
 
+        @CasePathable
         enum View {
 
             /// Action triggered when the view appears on the screen.
@@ -68,6 +69,12 @@ extension PersonSettingsFeature {
             /// Action triggered when the HR zones row is tapped — opens the zone
             /// reference (descriptions + effort points scoring) as a sheet.
             case heartRateZonesTapped
+
+            /// Action triggered when a row of the About section is tapped — opens that website page.
+            case websitePageTapped(WebsitePage)
+
+            /// Reports the page shown by the in-app browser; `nil` once it closes.
+            case presentedWebsitePageChanged(WebsitePage?)
 
         }
 
