@@ -20,15 +20,17 @@ struct PlansView: View {
 
     var body: some View {
         Group {
-            switch store.viewState {
-            case .loading:
+            switch store.phase {
+            case .idle, .loading:
                 ProgressView()
-            case .success:
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            case .loaded:
                 plansListView
             case .failed:
                 failedView
             }
         }
+        .animation(.default, value: store.phase)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 importPlanButton

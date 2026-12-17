@@ -16,8 +16,8 @@ extension PersonalActivityFeature {
         
         // MARK: - Actions
         
-        /// Changes the current view state (loading/success/failed).
-        case changeViewState(ViewState)
+        /// Moves the list to another load phase.
+        case changePhase(LoadPhase)
         
         /// Triggers fetching workouts from HealthKit.
         case fetchWorkouts

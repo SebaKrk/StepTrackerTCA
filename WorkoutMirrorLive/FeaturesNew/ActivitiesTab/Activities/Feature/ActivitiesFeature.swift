@@ -7,6 +7,7 @@
 
 import ComposableArchitecture
 import Foundation
+import SharedModels
 import SwiftUI
 
 @Reducer
@@ -17,6 +18,13 @@ struct ActivitiesFeature {
     var body: some Reducer<State, Action> {
         Reduce<State, Action> { state, action in
             switch action {
+                // MARK: - View Action
+
+            case .view(.viewDidAppear):
+                // Plans load once with the tab, so their segment opens with the list ready.
+                guard state.plans.phase == .idle else { return .none }
+                return .send(.plans(.load))
+
                 // MARK: - Action
                 
             case let .selectedPickerChange(value):
