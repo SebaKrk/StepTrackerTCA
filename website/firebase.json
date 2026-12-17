@@ -2,6 +2,9 @@
   "hosting": {
     "public": ".",
     "ignore": ["firebase.json", "firebase.dev.json", "**/.*"],
-    "cleanUrls": true
+    "cleanUrls": true,
+    "redirects": [
+      { "regex": "^/(?P<lang>en|de|es|fr|it)$", "destination": "/:lang/", "type": 301 }
+    ]
   }
 }

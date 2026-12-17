@@ -3,6 +3,9 @@
     "public": ".",
     "ignore": ["firebase.json", "firebase.dev.json", "**/.*"],
     "cleanUrls": true,
+    "redirects": [
+      { "regex": "^/(?P<lang>en|de|es|fr|it)$", "destination": "/:lang/", "type": 301 }
+    ],
     "headers": [
       {
         "source": "**",
