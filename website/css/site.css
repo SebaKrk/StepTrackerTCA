@@ -215,5 +215,15 @@ footer a:hover{color:var(--ink)}
 .doc details p{color:var(--mute)}
 footer .langs{flex-basis:100%;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
 footer .langs [aria-current]{color:var(--ink);font-weight:700}
-:lang(es) .hero h1,:lang(fr) .hero h1,:lang(it) .hero h1{font-size:clamp(34px,4.4vw,56px)}
-@media(max-width:420px){html:not(:lang(pl)) nav .wrap{gap:12px}html:not(:lang(pl)) nav .btn{padding:0 14px;white-space:nowrap}}
+.lang{position:relative;border:0}
+.lang summary{display:flex;align-items:center;min-height:42px;padding:0 32px 0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:750;letter-spacing:.04em}
+.lang summary::after{content:"";right:14px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
+.lang[open] summary::after{transform:rotate(225deg);margin-top:-2px}
+nav .lang ul{position:absolute;right:0;top:calc(100% + 10px);display:grid;gap:0;margin:0;padding:8px;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.5);font-size:15px;animation:drop .18s ease}
+nav .lang li a{display:block;padding:9px 12px;border-radius:10px}
+nav .lang li a:hover{background:var(--bg2)}
+nav .lang [aria-current]{color:var(--ink);font-weight:700}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:900px){nav .lang{margin-left:auto}nav .lang+.btn{margin-left:0}}
+@media(max-width:520px){nav .lang+.btn{display:none}}
+@media(prefers-reduced-motion:reduce){nav .lang ul{animation:none}}
