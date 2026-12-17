@@ -5,6 +5,7 @@
 //  Created by Sebastian Sciuba on 24/04/2026.
 //
 
+import Commons
 import ComposableArchitecture
 import SharedModels
 import SwiftUI
@@ -336,7 +337,7 @@ struct ExerciseDetailView: View {
     private func historyRowWeightReps(_ log: ExerciseLog) -> some View {
         HStack(spacing: 4) {
             if let weight = log.actualWeight {
-                Text(String(format: "%.1f kg", weight))
+                Text(verbatim: "\(weight.formatted(MetricFormatter.oneDecimal)) kg")
                     .font(.caption)
                     .monospacedDigit()
             }

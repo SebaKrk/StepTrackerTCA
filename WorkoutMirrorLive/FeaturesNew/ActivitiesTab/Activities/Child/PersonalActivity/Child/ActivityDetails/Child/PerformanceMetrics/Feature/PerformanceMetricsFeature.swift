@@ -5,6 +5,7 @@
 //  Created by Sebastian Ściuba on 16/07/2026.
 //
 
+import Commons
 import ComposableArchitecture
 import Foundation
 import HealthHub
@@ -84,7 +85,7 @@ struct PerformanceMetricsFeature {
         /// METs formatted for display — consumed by the parent's energy section too.
         var formattedMETs: String {
             guard let mets else { return "—" }
-            return String(format: "%.1f", mets)
+            return mets.formatted(MetricFormatter.oneDecimal)
         }
 
         var formattedHRTSS: String {
@@ -99,7 +100,7 @@ struct PerformanceMetricsFeature {
 
         var formattedIntensityFactor: String {
             guard let intensityFactor else { return "—" }
-            return String(format: "%.2f", intensityFactor)
+            return intensityFactor.formatted(MetricFormatter.twoDecimals)
         }
     }
 

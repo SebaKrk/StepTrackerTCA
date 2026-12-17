@@ -5,6 +5,7 @@
 //  Created by Sebastian Sciuba on 24/04/2026.
 //
 
+import Commons
 import ComposableArchitecture
 import SharedModels
 import SwiftUI
@@ -294,7 +295,7 @@ struct ExerciseAnalyticsView: View {
     @ViewBuilder
     private func exerciseWeightLabel(_ summary: ExerciseSummary) -> some View {
         if let maxWeight = summary.maxWeight, maxWeight > 0 {
-            Text("\(maxWeight, specifier: "%.1f") kg")
+            Text(verbatim: "\(maxWeight.formatted(MetricFormatter.oneDecimal)) kg")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

@@ -6,6 +6,7 @@
 //
 
 import Charts
+import Commons
 import ComposableArchitecture
 import SharedModels
 import SwiftUI
@@ -61,7 +62,7 @@ extension ExerciseDetailView {
                     .foregroundStyle(.orange)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     .annotation(position: .top, alignment: .leading) {
-                        Text(String(format: "PR: %.1f kg", pr))
+                        Text(verbatim: "PR: \(pr.formatted(MetricFormatter.oneDecimal)) kg")
                             .font(.caption2.bold())
                             .foregroundStyle(.orange)
                     }
