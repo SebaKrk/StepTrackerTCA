@@ -5,6 +5,7 @@
 //  Created by Sebastian Sciuba on 17/10/2025.
 //
 
+import Commons
 import ComposableArchitecture
 import Charts
 import SharedModels
@@ -265,7 +266,7 @@ struct HealthMetricSummaryDetailsCardView: View {
     private var longTermSleepText: String {
         guard let value = store.initialData.longTermValue else { return "—" }
 
-        return "\(String(format: "%.1f", value)) \(store.initialData.unit)"
+        return "\(value.formatted(MetricFormatter.oneDecimal)) \(store.initialData.unit)"
     }
 
     private var descriptionView: some View {
@@ -316,7 +317,7 @@ struct HealthMetricSummaryDetailsCardView: View {
         if unit == "kcal" {
             return String(format: "%.0f", value)  // Calories: 652 (not 652.1)
         } else {
-            return String(format: "%.1f", value)   // Others: 66.1 ms, 7.3 hours
+            return value.formatted(MetricFormatter.oneDecimal)
         }
     }
     

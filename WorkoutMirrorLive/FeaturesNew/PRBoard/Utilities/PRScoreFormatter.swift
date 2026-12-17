@@ -5,6 +5,7 @@
 //  Created by Sebastian Ściuba on 01/09/2026.
 //
 
+import Commons
 import Foundation
 import SharedModels
 
@@ -35,8 +36,6 @@ enum PRScoreFormatter {
 
     /// Whole kilograms render without the decimal ("150", not "150.0").
     private static func weightString(_ kilograms: Double) -> String {
-        kilograms.truncatingRemainder(dividingBy: 1) == 0
-            ? String(format: "%.0f", kilograms)
-            : String(format: "%.1f", kilograms)
+        kilograms.formatted(MetricFormatter.upToOneDecimal)
     }
 }

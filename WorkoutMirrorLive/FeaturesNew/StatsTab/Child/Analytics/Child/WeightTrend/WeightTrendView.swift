@@ -6,6 +6,7 @@
 //
 
 import Charts
+import Commons
 import ComposableArchitecture
 import SharedModels
 import SwiftUI
@@ -121,7 +122,7 @@ struct WeightTrendView: View {
                     alignment: .leading,
                     overflowResolution: .init(x: .fit(to: .chart), y: .disabled)
                 ) {
-                    Text(String(format: "%.1f kg avg", avg))
+                    Text(verbatim: "\(avg.formatted(MetricFormatter.oneDecimal)) kg avg")
                         .font(.caption2.bold())
                         .foregroundStyle(.primary)
                         .padding(.horizontal, 6)
@@ -138,7 +139,7 @@ struct WeightTrendView: View {
                         spacing: 0,
                         overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))
                     ) {
-                        annotationPopup(value: String(format: "%.1f kg", selected.weight), date: selected.date)
+                        annotationPopup(value: "\(selected.weight.formatted(MetricFormatter.oneDecimal)) kg", date: selected.date)
                     }
             }
         }
@@ -200,14 +201,14 @@ struct WeightTrendView: View {
             if let current = data.last {
                 summaryMetric(
                     title: String(localized: "Current", bundle: .main),
-                    value: String(format: "%.1f kg", current.weight)
+                    value: "\(current.weight.formatted(MetricFormatter.oneDecimal)) kg"
                 )
             }
             Divider()
             if let change = store.weightChange {
                 summaryMetric(
                     title: String(localized: "Change", bundle: .main),
-                    value: String(format: "%+.1f kg", change),
+                    value: "\(change.formatted(MetricFormatter.oneDecimal.sign(strategy: .always()))) kg",
                     color: change < 0 ? .green : (change > 0 ? .orange : .primary)
                 )
             }
@@ -215,7 +216,7 @@ struct WeightTrendView: View {
             if let first = data.first {
                 summaryMetric(
                     title: String(localized: "Start", bundle: .main),
-                    value: String(format: "%.1f kg", first.weight)
+                    value: "\(first.weight.formatted(MetricFormatter.oneDecimal)) kg"
                 )
             }
         }

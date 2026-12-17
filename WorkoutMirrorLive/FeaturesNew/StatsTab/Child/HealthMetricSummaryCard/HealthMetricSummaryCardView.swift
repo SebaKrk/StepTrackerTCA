@@ -5,6 +5,7 @@
 //  Created by Sebastian Sciuba on 11/10/2025.
 //
 
+import Commons
 import ComposableArchitecture
 import SwiftUI
 import Charts
@@ -201,7 +202,7 @@ struct HealthMetricSummaryCardView: View {
         if unit == "kcal" {
             return String(format: "%.0f", value)  // Calories: 652 (not 652.1)
         } else {
-            return String(format: "%.1f", value)   // Others: 66.1 ms, 7.3 hours
+            return value.formatted(MetricFormatter.oneDecimal)
         }
     }
     

@@ -6,6 +6,7 @@
 //
 
 import AppDatabase
+import Commons
 import ComposableArchitecture
 import HealthHub
 import SharedModels
@@ -74,7 +75,7 @@ struct PersonSettingsView: View {
             Section {
                 coreMetricsCell("Height", store.height.map { "\($0.value)" })
                 coreMetricsCell("Age", store.age.map { "\($0)" })
-                coreMetricsCell("Weight", store.weight.map { String(format: "%.1f", $0.value) })
+                coreMetricsCell("Weight", store.weight.map { $0.value.formatted(MetricFormatter.oneDecimal) })
                 coreMetricsCell("Sex", store.sex?.displayName)
             } header: {
                 Text("Personal Info")

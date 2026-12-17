@@ -1123,7 +1123,7 @@ struct ClassHistoryDetailView: View {
     /// Footer kcal text (prawa strona) — value primary + " kcal" unit secondary
     /// (Apple Health pattern: number first, unit second).
     private func athleteKcalText(_ athlete: AthleteSummary) -> Text {
-        let kcal = String(format: "%.1f", athlete.analytics.totalCalories)
+        let kcal = athlete.analytics.totalCalories.formatted(.number.precision(.fractionLength(1)).grouping(.never))
         return Text(verbatim: kcal).foregroundStyle(.primary)
             + Text(verbatim: " kcal").foregroundStyle(.secondary)
     }
@@ -1148,7 +1148,7 @@ struct ClassHistoryDetailView: View {
 
     private var caloriesValue: String {
         let total = store.athletes.reduce(0.0) { $0 + $1.analytics.totalCalories }
-        return String(format: "%.1f", total)
+        return total.formatted(.number.precision(.fractionLength(1)).grouping(.never))
     }
 
     private var avgHRValue: String {

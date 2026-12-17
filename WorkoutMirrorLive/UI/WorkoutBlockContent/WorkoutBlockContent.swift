@@ -339,13 +339,13 @@ struct WorkoutBlockContent: View {
 
     private func targetParts(_ target: ExerciseTarget) -> (value: String, unit: String) {
         switch target {
-        case .reps(let n):     return ("\(n)", "reps")
+        case .reps(let n):     return ("\(n)", String(localized: "reps", bundle: .main))
         case .calories(let n): return ("\(n)", "cal")
         case .meters(let n):   return ("\(n)", "m")
         case .seconds(let n):  return ("\(n)", "sec")
         case .minutes(let n):  return ("\(n)", "min")
-        case .rounds(let n):   return ("\(n)", "rounds")
-        case .laps(let n):     return ("\(n)", "laps")
+        case .rounds(let n):   return ("\(n)", String(localized: "rounds", bundle: .main))
+        case .laps(let n):     return ("\(n)", String(localized: "laps", bundle: .main))
         }
     }
 
