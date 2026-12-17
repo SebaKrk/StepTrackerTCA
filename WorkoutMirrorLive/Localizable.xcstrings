@@ -442,6 +442,40 @@
         }
       }
     },
+    "Countdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Countdown"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte à rebours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conto alla rovescia"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odliczanie"
+          }
+        }
+      }
+    },
     "Counted from %@ kg" : {
       "localizations" : {
         "de" : {
@@ -608,6 +642,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak rekordu. Ustaw ciężar, który bierzesz za 100%."
+          }
+        }
+      }
+    },
+    "Pro Feature" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro-Funktion"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Función Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonction Pro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funzione Pro"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkcja Pro"
           }
         }
       }
@@ -812,6 +880,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cel"
+          }
+        }
+      }
+    },
+    "Workout Ended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrenamiento finalizado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entraînement terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allenamento terminato"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trening zakończony"
           }
         }
       }
@@ -6360,7 +6462,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Śr. tętno "
+            "value" : "Śr. tętno"
           }
         }
       }
@@ -13099,7 +13201,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effort Points"
+            "value" : "Effort-Punkte"
           }
         },
         "es" : {
@@ -13123,7 +13225,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effort Points"
+            "value" : "Punkty wysiłku"
           }
         }
       }
@@ -25345,40 +25447,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tablica PR"
-          }
-        }
-      }
-    },
-    "Premium Feature" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium-Funktion"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Función Premium"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonction Premium"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funzione Premium"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funkcja Premium"
           }
         }
       }

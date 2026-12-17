@@ -29,11 +29,11 @@ enum SessionState {
 
     var title: String {
         switch self {
-        case .waitingForWatch: return "Waiting for Apple Watch"
-        case .countdown: return "Countdown"
-        case .session: return "Workout Session"
-        case .summary: return "Workout Summary"
-        case .finishedOnWatch: return "Workout Ended"
+        case .waitingForWatch: return String(localized: "Waiting for Apple Watch", bundle: .main)
+        case .countdown: return String(localized: "Countdown", bundle: .main)
+        case .session: return String(localized: "Workout", bundle: .main)
+        case .summary: return String(localized: "Summary", bundle: .main)
+        case .finishedOnWatch: return String(localized: "Workout Ended", bundle: .main)
         }
     }
 

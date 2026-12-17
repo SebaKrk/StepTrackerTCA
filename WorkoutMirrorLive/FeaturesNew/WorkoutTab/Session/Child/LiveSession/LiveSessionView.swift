@@ -56,9 +56,9 @@ struct LiveSessionView: View {
     private var portraitBody: some View {
         ScrollView {
             HStack {
-                secondaryMetricCard("avg hr",
+                secondaryMetricCard(String(localized: "Avg HR", bundle: .main),
                                     data: store.sessionAverageHeartRate)
-                secondaryMetricCard("max hr",
+                secondaryMetricCard(String(localized: "Max HR", bundle: .main),
                                     data: store.sessionMaxHeartRate)
             }
             workoutMetricsCard
@@ -219,12 +219,9 @@ struct LiveSessionView: View {
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText(value: store.workoutMetrics.activeEnergy))
                 .animation(.snappy(duration: 0.3), value: store.workoutMetrics.activeEnergy)
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Active")
-                Text("Energy")
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            Text(String(localized: "Active\nEnergy", bundle: .main))
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
     
@@ -281,12 +278,12 @@ struct LiveSessionView: View {
         VStack(spacing: spacing) {
             if landscapeIntervalStore != nil {
                 landscapeIntensityCard
-                landscapeSecondaryCard("HR",
+                landscapeSecondaryCard(String(localized: "HR", bundle: .main),
                                        data: Int(store.workoutMetrics.heartRate))
             } else {
-                landscapeSecondaryCard("MAX HR",
+                landscapeSecondaryCard(String(localized: "Max HR", bundle: .main),
                                        data: store.sessionMaxHeartRate)
-                landscapeSecondaryCard("AVG HR",
+                landscapeSecondaryCard(String(localized: "Avg HR", bundle: .main),
                                        data: store.sessionAverageHeartRate)
             }
         }
@@ -355,12 +352,9 @@ struct LiveSessionView: View {
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText(value: store.workoutMetrics.activeEnergy))
                 .animation(.snappy(duration: 0.3), value: store.workoutMetrics.activeEnergy)
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Active")
-                Text("Energy")
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+            Text(String(localized: "Active\nEnergy", bundle: .main))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
         }
     }
 

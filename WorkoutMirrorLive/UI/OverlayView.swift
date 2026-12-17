@@ -59,7 +59,7 @@ extension OverlayView {
         OverlayView(
             icon: "lock.fill",
             iconColor: .yellow,
-            title: String(localized: "Premium Feature", bundle: .main),
+            title: String(localized: "Pro Feature", bundle: .main),
             buttonIcon: "crown.fill",
             buttonText: String(localized: "Unlock Pro", bundle: .main),
             buttonColor: .yellow,
