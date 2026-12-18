@@ -43,6 +43,13 @@ struct JoinLiveClassView: View {
         ) {
             scannerCover
         }
+        .sheet(
+            item: $store.scope(state: \.nicknamePrompt, action: \.nicknamePrompt),
+            onDismiss: { send(.nicknamePromptDismissed) }
+        ) { nicknameStore in
+            NicknamePromptView(store: nicknameStore)
+                .presentationDetents([.medium])
+        }
     }
 
     /// FullScreenCover content z QR scannerem. Po successful scan reducer
@@ -134,9 +141,13 @@ struct JoinLiveClassView: View {
             if let gymName = store.scannedQRPayload?.gymName {
                 detailLine(title: classLabel, value: gymName)
             }
-            detailLine(title: nickLabel, value: store.nick)
+            if store.hasNickname {
+                detailLine(title: nickLabel, value: store.nick)
+                    .transition(.opacity)
+            }
         }
         .font(.callout)
+        .animation(.default, value: store.hasNickname)
     }
 
     /// One label and its value side by side.

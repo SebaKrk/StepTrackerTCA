@@ -32,7 +32,7 @@ struct TeamSubmitFeature {
                     async let entry = teamClient.myEntry(groupId, day)
                     await send(.loaded(TeamSubmitContext(
                         uid: uid,
-                        displayName: TeamDisplayName.make(nickname: profile?.nickname, name: profile?.name, uid: uid),
+                        displayName: TeamDisplayName.make(nickname: profile?.nickname, uid: uid),
                         groupName: try await group?.name,
                         plan: try await plan,
                         existingEntry: try await entry

@@ -56,7 +56,7 @@ struct JoinLiveClassFeature {
                 // Subskrybujemy stream PRZED `joinTapped` — eager subscription
                 // zapobiega race condition z `startBrowsing` capturującym
                 // jeszcze niezainicjalizowaną continuation.
-                // Plus: fetch user profile żeby ustawić display name (nickname → name → fallback).
+                // Plus: the profile's nickname becomes the name on the host's tile.
                 return .merge(
                     .send(.startObservingPeerEvents),
                     .send(.startObservingSensorConnection),
@@ -67,10 +67,41 @@ struct JoinLiveClassFeature {
                 )
 
             case .view(.joinTapped):
+                // The coach's screen shows the nickname; the profile is read again in case it has not loaded yet.
+                guard state.hasNickname else {
+                    return .run { [userProfileClient] send in
+                        let profile = try? await userProfileClient.fetch()
+                        await send(.nicknameChecked(profile?.nickname.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""))
+                    }
+                }
                 // Tap Join = "chcę dołączyć" — otwieramy scanner, ale jeszcze NIE startujemy
                 // BLE handshake (potrzebny sessionToken z scannedQRPayload). Sheet pozostaje
                 // otwarty, scanner pojawia się jako fullScreenCover.
                 state.isShowingScanner = true
+                return .none
+
+            case .view(.nicknamePromptDismissed):
+                // The scanner can only cover the screen once the sheet has gone.
+                guard state.hasNickname, state.phase == .idle || state.phase == .connectionLost else { return .none }
+                state.isShowingScanner = true
+                return .none
+
+            case let .nicknameChecked(nickname):
+                guard !nickname.isEmpty else {
+                    state.nicknamePrompt = NicknamePromptFeature.State()
+                    return .none
+                }
+                state.$nick.withLock { $0 = nickname }
+                state.hasNickname = true
+                state.isShowingScanner = true
+                return .none
+
+            case let .nicknamePrompt(.presented(.delegate(.saved(nickname)))):
+                state.$nick.withLock { $0 = nickname }
+                state.hasNickname = true
+                return .none
+
+            case .nicknamePrompt:
                 return .none
 
             case .view(.leaveTapped):
@@ -116,6 +147,8 @@ struct JoinLiveClassFeature {
                 )
 
             case .view(.closeTapped):
+                // The sheet hides but its state lives on, so an open nickname sheet must not come back with it.
+                state.nicknamePrompt = nil
                 // Sheet schowany (X / swipe-down) — broadcast TRWA, state żyje, ikona toolbar
                 // pozostaje "connected". User otworzy sheet znowu klikając ikonę.
                 return .send(.delegate(.didDismiss))
@@ -153,24 +186,15 @@ struct JoinLiveClassFeature {
                 // MARK: - Internal
 
             case let .userProfileLoaded(profile):
-                // Fallback chain: nickname → name → keep current ("Athlete-XXX" z AppStorage).
-                // Nigdy nie nadpisujemy `state.nick` pustym stringiem.
-                if let profile {
-                    Logger.gymRoom.info("[Profile] loaded: name='\(profile.name)' surname='\(profile.surname)' nickname='\(profile.nickname)'")
-                } else {
-                    Logger.gymRoom.info("[Profile] NIL — no UserProfile in database")
+                // Only the nickname is shared; the first name stays on the device.
+                let nickname = profile?.nickname.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                state.hasNickname = !nickname.isEmpty
+                guard !nickname.isEmpty else {
+                    Logger.gymRoom.info("[Profile] no nickname — Join asks for it")
+                    return .none
                 }
-                guard let profile else { return .none }
-                if !profile.nickname.isEmpty {
-                    Logger.gymRoom.info("[Profile] using nickname: '\(profile.nickname)'")
-                    state.$nick.withLock { $0 = profile.nickname }
-                } else if !profile.name.isEmpty {
-                    Logger.gymRoom.info("[Profile] using name: '\(profile.name)'")
-                    state.$nick.withLock { $0 = profile.name }
-                } else {
-                    let currentNick = state.nick
-                    Logger.gymRoom.info("[Profile] both nickname and name empty — keeping default '\(currentNick)'")
-                }
+                Logger.gymRoom.info("[Profile] using nickname: '\(nickname)'")
+                state.$nick.withLock { $0 = nickname }
                 return .none
 
             case .startObservingPeerEvents:
@@ -415,6 +439,9 @@ struct JoinLiveClassFeature {
             case .delegate:
                 return .none
             }
+        }
+        .ifLet(\.$nicknamePrompt, action: \.nicknamePrompt) {
+            NicknamePromptFeature()
         }
     }
 

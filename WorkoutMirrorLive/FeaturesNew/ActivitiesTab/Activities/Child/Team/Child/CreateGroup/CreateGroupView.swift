@@ -104,7 +104,7 @@ struct CreateGroupView: View {
     private let namePrompt = String(localized: "Group name")
     private let nameHint = String(localized: "3–40 characters. The group is private — people join only with your QR code.")
     private let identityTitle = String(localized: "Others see you as")
-    private let identityHint = String(localized: "Taken from your profile: nickname, then first name.")
+    private let identityHint = String(localized: "Your nickname from the profile.")
     private let cancelTitle = String(localized: "Cancel")
     private let createTitle = String(localized: "Create")
 }

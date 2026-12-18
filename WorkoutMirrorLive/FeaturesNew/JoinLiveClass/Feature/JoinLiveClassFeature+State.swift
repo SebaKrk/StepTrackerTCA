@@ -14,10 +14,16 @@ extension JoinLiveClassFeature {
     @ObservableState
     struct State {
 
-        /// Nick athlety. Persystowany w AppStorage, default = "Athlete-XXX".
+        /// The nickname sent to the host, copied from the profile; empty until the profile has one.
         /// Klucz w camelCase (KVO nie pozwala na kropki) — TODO: przenieść do `AppStorageKeys`.
         @Shared(.appStorage("joinLiveClassNick"))
-        var nick: String = "Athlete-\(Int.random(in: 100...999))"
+        var nick: String = ""
+
+        /// Whether the profile has a nickname; without one, Join asks for it before the scanner opens.
+        var hasNickname: Bool = false
+
+        /// The sheet asking for the nickname, when it is open.
+        @Presents var nicknamePrompt: NicknamePromptFeature.State?
 
         /// Stabilny identyfikator urządzenia peer'a (per-install na iPhone).
         /// Generowany raz przy pierwszym uruchomieniu, persystowany w AppStorage.

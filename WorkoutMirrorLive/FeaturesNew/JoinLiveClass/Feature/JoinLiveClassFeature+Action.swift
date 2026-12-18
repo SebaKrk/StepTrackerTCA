@@ -36,9 +36,11 @@ extension JoinLiveClassFeature {
         /// Przejście do `.connectionLost` + stopBrowsing (anuluje pending connect).
         case searchTimeoutElapsed
 
-        /// Załadowano user profile — aktualizuje `state.nick` zgodnie z fallback chain:
-        /// `nickname` → `name` → fallback (Athlete-XXX z AppStorage).
+        /// The profile was read on appear; its nickname, when set, becomes `state.nick`.
         case userProfileLoaded(UserProfile?)
+
+        /// The profile was read again after Join; an empty nickname opens the nickname sheet, otherwise the scanner.
+        case nicknameChecked(String)
 
         /// Host (iPad) zakończył klasę — broadcast otrzymany via BLE notify.
         /// Reducer reset full state + delegate.didLeave (toolbar icon znika).
@@ -95,7 +97,15 @@ extension JoinLiveClassFeature {
             /// User zamknął scanner bez scanowania (swipe-down na fullScreenCover).
             /// Reducer resetuje `isShowingScanner` — wraca do idle z Join button.
             case scannerDismissed
+
+            /// Action triggered when the nickname sheet has finished closing, saved or not.
+            case nicknamePromptDismissed
         }
+
+        // MARK: - Nickname Prompt
+
+        /// Actions of the sheet asking for the nickname.
+        case nicknamePrompt(PresentationAction<NicknamePromptFeature.Action>)
 
         // MARK: - Delegate (dla parenta — SessionFeature)
 

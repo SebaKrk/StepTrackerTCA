@@ -54,6 +54,12 @@ extension TeamFeature {
         /// Name other members see, from the profile.
         var displayName: String = ""
 
+        /// Whether the profile had a nickname when it was last read; set again on every Create or Scan.
+        var hasNickname: Bool = false
+
+        /// What to open once the nickname being asked for is saved; `nil` when nothing waits.
+        var nicknameNext: TeamNicknameNext?
+
         /// Set after the first appearance so returning to the tab keeps the running listener.
         var hasStarted = false
 
