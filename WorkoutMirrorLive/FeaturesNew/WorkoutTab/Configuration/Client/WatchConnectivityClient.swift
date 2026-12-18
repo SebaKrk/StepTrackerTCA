@@ -93,11 +93,15 @@ public enum WatchConnectivityClientKey: DependencyKey {
                     $deviceID.withLock { $0 = generatedDeviceID }
                 }
 
-                // Same order the join screen resolves the nick in; its random default is never stored, so never sent.
-                let profile = try? await userProfileClient.fetch()
-                let nick = [profile?.nickname, profile?.name, appStorage.string(forKey: "joinLiveClassNick")]
-                    .compactMap { $0 }
-                    .first { !$0.isEmpty }
+                // Only the nickname is shared; an empty one clears an older name or "Athlete-XXX" kept on the Watch,
+                // but a failed read sends nothing, so a good nickname is never wiped by a database error.
+                let nick: String?
+                do {
+                    nick = try await userProfileClient.fetch()?.nickname.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                } catch {
+                    Logger.wc.error("publishAthlete: profile read failed — nickname left as is")
+                    nick = nil
+                }
 
                 // Without an age the iPhone only guesses, so the Watch keeps what it has.
                 var maxHeartRate: Int?

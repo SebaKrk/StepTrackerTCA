@@ -30,7 +30,7 @@ struct RoomStateBadge: View {
             case .connectionLost:
                 connectionLostBadge
                     .transition(badgeTransition)
-            case .idle, .rejected:
+            case .idle, .rejected, .needsNickname:
                 EmptyView()
             }
         }
