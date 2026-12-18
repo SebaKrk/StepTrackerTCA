@@ -10,6 +10,14 @@
       {
         "source": "**",
         "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      },
+      {
+        "source": "**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600" }]
+      },
+      {
+        "source": "**/*.@(css|jpg|jpeg|png|svg|webp|ico|mp4|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "max-age=3600" }]
       }
     ]
   }
