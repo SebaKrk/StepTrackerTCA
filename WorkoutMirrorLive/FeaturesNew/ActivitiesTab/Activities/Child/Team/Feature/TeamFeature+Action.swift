@@ -19,6 +19,9 @@ extension TeamFeature {
         /// Internal — signed in; carries the account id and the name shown to others.
         case signedIn(uid: String, displayName: String)
 
+        /// Internal — the profile was read after Create or Scan; an empty nickname means it must be asked for first.
+        case nicknameChecked(TeamNicknameNext, nickname: String)
+
         /// Internal — the live list of groups changed.
         case groupsUpdated([TeamGroup])
 
@@ -86,6 +89,9 @@ extension TeamFeature {
 
             /// Called when the user drags a group card to a new place; offsets refer to `orderedGroups`.
             case groupsMoved(from: IndexSet, to: Int)
+
+            /// Called when the nickname sheet has finished closing, saved or not.
+            case nicknamePromptDismissed
         }
 
         @CasePathable

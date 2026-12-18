@@ -42,8 +42,7 @@ struct TeamFeature {
                 return startListening()
 
             case .view(.createGroupTapped):
-                state.destination = .createGroup(CreateGroupFeature.State(displayName: state.displayName))
-                return .none
+                return checkNickname(then: .createGroup)
 
             case let .view(.invitationJoinTapped(invitation)):
                 return respond(&state, to: invitation, accept: true)
@@ -90,9 +89,31 @@ struct TeamFeature {
                 return .none
 
             case .view(.scanInviteTapped):
-                state.destination = .invitationPreview(
-                    InvitationPreviewFeature.State(displayName: state.displayName, color: state.color)
-                )
+                return checkNickname(then: .scanInvite)
+
+            case .view(.nicknamePromptDismissed):
+                // A second sheet can only appear once the first has gone, so the waiting screen opens here.
+                guard let next = state.nicknameNext else { return .none }
+                state.nicknameNext = nil
+                guard state.hasNickname else { return .none }
+                open(next, &state)
+                return .none
+
+            case let .nicknameChecked(next, nickname):
+                guard !nickname.isEmpty else {
+                    state.hasNickname = false
+                    state.nicknameNext = next
+                    state.destination = .nicknamePrompt(NicknamePromptFeature.State())
+                    return .none
+                }
+                state.displayName = nickname
+                state.hasNickname = true
+                open(next, &state)
+                return .none
+
+            case let .destination(.presented(.nicknamePrompt(.delegate(.saved(nickname))))):
+                state.displayName = nickname
+                state.hasNickname = true
                 return .none
 
             case let .view(.groupTapped(group)):
@@ -141,6 +162,28 @@ struct TeamFeature {
         }
         .ifLet(\.$alert, action: \.alert)
         .ifLet(\.$destination, action: \.destination)
+    }
+
+    /// Reads the nickname from the profile now, so a fresh one counts without waiting for sign-in.
+    private func checkNickname(then next: TeamNicknameNext) -> Effect<Action> {
+        .run { [userProfileClient] send in
+            let profile = try? await userProfileClient.fetch()
+            let nickname = profile?.nickname.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            await send(.nicknameChecked(next, nickname: nickname))
+        }
+    }
+
+    /// Opens the create sheet or the invite camera.
+    private func open(_ next: TeamNicknameNext, _ state: inout State) {
+        switch next {
+        case .createGroup:
+            state.destination = .createGroup(CreateGroupFeature.State(displayName: state.displayName))
+
+        case .scanInvite:
+            state.destination = .invitationPreview(
+                InvitationPreviewFeature.State(displayName: state.displayName, color: state.color)
+            )
+        }
     }
 
     // Only groups with a plan today have a result to show.
@@ -222,7 +265,8 @@ struct TeamFeature {
         .run { [teamClient, userProfileClient] send in
             let uid = try await teamClient.ensureSignedIn()
             let profile = try? await userProfileClient.fetch()
-            let displayName = TeamDisplayName.make(nickname: profile?.nickname, name: profile?.name, uid: uid)
+            let nickname = profile?.nickname.trimmingCharacters(in: .whitespacesAndNewlines)
+            let displayName = TeamDisplayName.make(nickname: nickname, uid: uid)
             await send(.signedIn(uid: uid, displayName: displayName))
             for try await groups in teamClient.observeMyGroups() {
                 await send(.groupsUpdated(groups))

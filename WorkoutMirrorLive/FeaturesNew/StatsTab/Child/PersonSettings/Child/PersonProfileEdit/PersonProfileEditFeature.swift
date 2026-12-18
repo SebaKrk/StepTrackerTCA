@@ -28,7 +28,7 @@ struct PersonProfileEditFeature {
                 return .none
 
             case .view(.saveButtonTapped):
-                let profile = UserProfile(
+                let edited = UserProfile(
                     id: state.id,
                     email: state.email,
                     name: state.name,
@@ -36,6 +36,13 @@ struct PersonProfileEditFeature {
                     nickname: state.nickname
                 )
                 return .run { send in
+                    // Saving replaces the whole row, so the fields this form does not show
+                    // (onboarding date, account) come from the stored profile.
+                    var profile = try await userProfileClient.fetch() ?? edited
+                    profile.email = edited.email
+                    profile.name = edited.name
+                    profile.surname = edited.surname
+                    profile.nickname = edited.nickname
                     try await userProfileClient.save(profile)
                     await send(.delegate(.profileSaved))
                 } catch: { error, _ in

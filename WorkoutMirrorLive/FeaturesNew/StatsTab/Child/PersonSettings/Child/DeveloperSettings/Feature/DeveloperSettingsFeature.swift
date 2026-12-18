@@ -21,6 +21,10 @@ struct DeveloperSettingsFeature {
 
     @Dependency(\.workoutLogClient) var workoutLogClient
 
+    @Dependency(\.userProfileClient) var userProfileClient
+
+    @Dependency(\.date.now) var now
+
     // MARK: - Reducer
 
     var body: some Reducer<State, Action> {
@@ -50,6 +54,10 @@ struct DeveloperSettingsFeature {
 
             case let .workoutLogCountLoaded(count):
                 state.workoutLogCount = count
+                return .none
+
+            case let .onboardingStatusLoaded(isCompleted):
+                state.isOnboardingCompleted = isCompleted
                 return .none
 
                 // MARK: - View Action
@@ -112,9 +120,11 @@ struct DeveloperSettingsFeature {
 
             case .view(.task):
                 // Off the main actor: the first read creates the scans folder.
-                return .run { [diagnosticsClient, workoutLogClient] send in
+                return .run { [diagnosticsClient, workoutLogClient, userProfileClient] send in
                     await send(.planScanCountLoaded(diagnosticsClient.scanRunCount()))
                     await send(.workoutLogCountLoaded(workoutLogClient.logFiles().count))
+                    let profile = try? await userProfileClient.fetch()
+                    await send(.onboardingStatusLoaded(profile?.onboardedAt != nil))
                 }
 
             case .view(.recordPlanScansToggled):
@@ -155,6 +165,23 @@ struct DeveloperSettingsFeature {
 
                 return .run { [diagnosticsClient] _ in
                     diagnosticsClient.discardBundles()
+                }
+
+            case .view(.onboardingCompletedToggled):
+                let isCompleted = !state.isOnboardingCompleted
+                state.isOnboardingCompleted = isCompleted
+
+                // The tab bar reads the date only at launch, so the change shows on the next start.
+                return .run { [userProfileClient, now] send in
+                    guard var profile = try await userProfileClient.fetch() else {
+                        await send(.onboardingStatusLoaded(false))
+                        return
+                    }
+                    profile.onboardedAt = isCompleted ? now : nil
+                    try await userProfileClient.save(profile)
+                } catch: { error, send in
+                    reportIssue(error)
+                    await send(.onboardingStatusLoaded(!isCompleted))
                 }
 
             }

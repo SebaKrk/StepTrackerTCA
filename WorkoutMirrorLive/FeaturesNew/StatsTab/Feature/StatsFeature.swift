@@ -110,10 +110,15 @@ struct StatsFeature {
                     .send(.initializeRingActivitiesSummary)
                 )
                 
+            case .healthRequestAllowed:
+                guard !state.isHealthRequestAllowed else { return .none }
+                state.isHealthRequestAllowed = true
+                return .send(.view(.viewDidAppear))
+
                 // MARK: - View Action
             case .view(.viewDidAppear):
-                // Already initialized - observation is running, nothing to do
-                guard state.trainingReadiness == nil else {
+                // Gate still closed, or already initialized and observing - nothing to do
+                guard state.isHealthRequestAllowed, state.trainingReadiness == nil else {
                     return .none
                 }
                 return .run { send in

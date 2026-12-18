@@ -159,6 +159,8 @@ struct RoomLinkFeature {
             // MARK: - View Actions
 
             case .view(.joinClassTapped), .view(.enterAgainTapped):
+                // Typing a code is pointless while the board would have no name to show.
+                guard watchAthleteClient.identity() != nil else { return askForNickname(&state) }
                 state.codeEntry = CodeEntryFeature.State()
                 return .none
 
@@ -229,9 +231,9 @@ extension RoomLinkFeature {
         .cancellable(id: RoomLinkCancelID.searchTimeout, cancelInFlight: true)
     }
 
-    /// Starts looking for the iPad with this code.
+    /// Starts looking for the iPad with this code, or asks for a nickname on the iPhone when none came yet.
     private func join(code: String, state: inout State) -> Effect<Action> {
-        let identity = watchAthleteClient.identity()
+        guard let identity = watchAthleteClient.identity() else { return askForNickname(&state) }
         state.joinCode = code
         state.identity = identity
         state.isManualJoinPending = true
@@ -254,6 +256,17 @@ extension RoomLinkFeature {
             startSearchTimeout,
             startSearchHint
         )
+    }
+
+    /// Shows the "set a nickname on iPhone" screen instead of joining; nothing is sent to the iPad.
+    private func askForNickname(_ state: inout State) -> Effect<Action> {
+        reset(&state)
+        state.phase = .needsNickname
+        Logger.gymRoom.info("[Watch peer] join refused — no nickname from the iPhone")
+        return .run { [watchDeviceClient] _ in
+            await watchDeviceClient.playWarningHaptic()
+            await WorkoutFileLogger.shared.log("[Join] no nickname on the Watch — asked to set one on the iPhone")
+        }
     }
 
     /// Says goodbye when a class is on, closes the link and returns to idle.

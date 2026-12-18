@@ -12,21 +12,34 @@ struct OverlayView: View {
     let icon: String
     let iconColor: Color
     let title: String
+
+    /// One short sentence under the title that says what to do next; nothing is shown when `nil`.
+    var message: String? = nil
     let buttonIcon: String
     let buttonText: String
     let buttonColor: Color
     let action: () -> Void
-    
+
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: message == nil ? 12 : 8) {
             Image(systemName: icon)
                 .font(.title2)
                 .foregroundStyle(iconColor)
-            
+
             Text(title)
                 .font(.subheadline)
                 .fontWeight(.semibold)
-            
+
+            if let message {
+                Text(message)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.9)
+                    .padding(.horizontal, 16)
+            }
+
             Button(action: action) {
                 HStack(spacing: 6) {
                     Image(systemName: buttonIcon)
@@ -96,6 +109,7 @@ extension OverlayView {
             icon: "chart.bar.xaxis",
             iconColor: .gray,
             title: String(localized: "No Data Available", bundle: .main),
+            message: String(localized: "If this looks wrong, check access in the Health app, under Sharing.", bundle: .main),
             buttonIcon: "arrow.clockwise",
             buttonText: String(localized: "Refresh", bundle: .main),
             buttonColor: .gray,

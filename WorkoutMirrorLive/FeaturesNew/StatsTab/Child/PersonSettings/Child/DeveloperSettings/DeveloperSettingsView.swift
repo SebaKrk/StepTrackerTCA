@@ -42,6 +42,9 @@ struct DeveloperSettingsView: View {
             sendDiagnosticsSection
             planScansSection
             sendPlanScansSection
+            #if DEBUG
+            testingSection
+            #endif
         }
     }
 
@@ -207,6 +210,25 @@ struct DeveloperSettingsView: View {
         .disabled(store.isBuildingDiagnostics || store.planScanCount == 0)
     }
 
+    /// Debug-only tools for testing first-launch flows on a real device.
+    private var testingSection: some View {
+        Section {
+            onboardingCompletedToggle
+        } header: {
+            Text(String(localized: "Testing"))
+        } footer: {
+            Text(String(localized: "The change takes effect the next time the app starts."))
+        }
+    }
+
+    /// Switch that clears or restores the onboarding date in the profile.
+    private var onboardingCompletedToggle: some View {
+        Toggle(isOn: completesOnboarding) {
+            Text(String(localized: "Onboarding completed"))
+        }
+        .tint(.green)
+    }
+
     // MARK: - Sheets
 
     @ViewBuilder
@@ -256,6 +278,14 @@ struct DeveloperSettingsView: View {
         Binding(
             get: { store.recordsPlanScans },
             set: { _ in send(.recordPlanScansToggled) }
+        )
+    }
+
+    /// On while the profile has an onboarding date.
+    private var completesOnboarding: Binding<Bool> {
+        Binding(
+            get: { store.isOnboardingCompleted },
+            set: { _ in send(.onboardingCompletedToggled) }
         )
     }
 

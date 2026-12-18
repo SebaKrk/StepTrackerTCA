@@ -44,6 +44,13 @@ struct TeamView: View {
             ) { previewStore in
                 InvitationPreviewView(store: previewStore)
             }
+            .sheet(
+                item: $store.scope(state: \.destination?.nicknamePrompt, action: \.destination.nicknamePrompt),
+                onDismiss: { send(.nicknamePromptDismissed) }
+            ) { nicknameStore in
+                NicknamePromptView(store: nicknameStore)
+                    .presentationDetents([.medium])
+            }
             .alert($store.scope(state: \.alert, action: \.alert))
             .onAppear {
                 send(.viewDidAppear)

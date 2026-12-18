@@ -13,7 +13,7 @@ import Testing
 @Suite("AppDatabase migrator")
 struct MigratorTests {
 
-    @Test("All migrations v1…v13 apply cleanly on an empty in-memory database")
+    @Test("Every migration applies cleanly on an empty in-memory database")
     func migratorAppliesCleanly() throws {
         let database = try DatabaseQueue()
         try AppDatabaseSchema.makeMigrator().migrate(database)

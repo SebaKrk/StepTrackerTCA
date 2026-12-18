@@ -23,11 +23,15 @@ nonisolated enum WatchAthleteStore {
     /// Storage key for the last maximum heart rate the Watch learned.
     private static let maxHeartRateKey = "watchAthleteMaxHeartRate"
 
-    /// Stores the athlete keys of an application context; absent keys leave the stored values alone.
+    /// Stores the athlete keys of an application context; absent keys leave the stored values alone, an empty nickname clears it.
     static func apply(context: [String: Any]) {
         let defaults = UserDefaults.standard
-        if let nick = context[WatchContextKey.athleteNick] as? String, !nick.isEmpty {
-            defaults.set(nick, forKey: nickKey)
+        if let nick = context[WatchContextKey.athleteNick] as? String {
+            if nick.isEmpty {
+                defaults.removeObject(forKey: nickKey)
+            } else {
+                defaults.set(nick, forKey: nickKey)
+            }
         }
         if let deviceID = context[WatchContextKey.athleteDeviceID] as? String, UUID(uuidString: deviceID) != nil {
             defaults.set(deviceID, forKey: deviceIDKey)
@@ -37,16 +41,10 @@ nonisolated enum WatchAthleteStore {
         }
     }
 
-    /// Returns the stored identity, generating and storing the missing parts once.
-    static func identity() -> AthleteIdentity {
+    /// Returns the stored identity, or `nil` until the iPhone has sent a nickname; a missing identifier is generated once.
+    static func identity() -> AthleteIdentity? {
         let defaults = UserDefaults.standard
-        let nick: String
-        if let storedNick = defaults.string(forKey: nickKey), !storedNick.isEmpty {
-            nick = storedNick
-        } else {
-            nick = "Athlete-\(Int.random(in: 100...999))"
-            defaults.set(nick, forKey: nickKey)
-        }
+        guard let nick = defaults.string(forKey: nickKey), !nick.isEmpty else { return nil }
         let deviceID: UUID
         if let storedDeviceID = defaults.string(forKey: deviceIDKey).flatMap(UUID.init(uuidString:)) {
             deviceID = storedDeviceID

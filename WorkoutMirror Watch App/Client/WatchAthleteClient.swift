@@ -10,8 +10,8 @@ import ComposableArchitecture
 /// TCA dependency for what the Watch remembers about its athlete.
 struct WatchAthleteClient: Sendable {
 
-    /// The athlete's name and identifier on the class board.
-    var identity: @Sendable () -> AthleteIdentity
+    /// The athlete's name and identifier on the class board; `nil` until the iPhone has sent a nickname.
+    var identity: @Sendable () -> AthleteIdentity?
 
     /// The last maximum heart rate the Watch learned, or the fallback.
     var maxHeartRate: @Sendable () -> Int
