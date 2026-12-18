@@ -109,28 +109,32 @@ struct AppTabNewFeature {
                 )
 
             case let .profileLoaded(stored):
-                // A stored nickname is what onboarding exists to produce, so its
-                // absence is the only thing that reopens the gate.
-                guard let profile = stored,
-                      !profile.nickname.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                // Only the onboarding date closes the gate; older profiles with a nickname got it in migration v21.
+                guard let profile = stored, profile.onboardedAt != nil else {
                     state.onboarding = OnboardingFeature.State(existing: stored)
                     return .none
                 }
 
-                guard profile.accountUid.isEmpty else { return .none }
+                // No onboarding runs, so Stats may ask for Health access right away.
+                let allowHealth: Effect<Action> = .send(.stats(.healthRequestAllowed))
+
+                guard profile.accountUid.isEmpty else { return allowHealth }
 
                 // Onboarding ran without a network, so the account was never
                 // created. Catching up here keeps the profile keyed by an
                 // account rather than by a device.
-                return .run { [userProfileClient, teamClient] _ in
-                    guard let uid = try? await teamClient.ensureSignedIn(), !uid.isEmpty else {
-                        return
-                    }
+                return .merge(
+                    allowHealth,
+                    .run { [userProfileClient, teamClient] _ in
+                        guard let uid = try? await teamClient.ensureSignedIn(), !uid.isEmpty else {
+                            return
+                        }
 
-                    var updated = profile
-                    updated.accountUid = uid
-                    try? await userProfileClient.save(updated)
-                }
+                        var updated = profile
+                        updated.accountUid = uid
+                        try? await userProfileClient.save(updated)
+                    }
+                )
 
             case let .workoutSavedEventReceived(workoutId):
                 // The list/badge refresh happens without our involvement: the list observes
@@ -246,9 +250,13 @@ struct AppTabNewFeature {
 
             case .onboarding(.presented(.saveFinished(true))):
                 // Onboarding has just stored the first nick, and the Watch joins a class under it.
-                return .run { [watchConnectivityClient] _ in
-                    await watchConnectivityClient.publishAthlete()
-                }
+                return .merge(
+                    // Its Health step is over too, so Stats may start.
+                    .send(.stats(.healthRequestAllowed)),
+                    .run { [watchConnectivityClient] _ in
+                        await watchConnectivityClient.publishAthlete()
+                    }
+                )
 
             case .destination:
                 return .none

@@ -238,142 +238,6 @@
         }
       }
     },
-    "About the app" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Über die App"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de la app"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À propos de l’app"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informazioni sull’app"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O aplikacji"
-          }
-        }
-      }
-    },
-    "Privacy policy" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datenschutzerklärung"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Política de privacidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politique de confidentialité"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informativa sulla privacy"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Polityka prywatności"
-          }
-        }
-      }
-    },
-    "Version" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versión"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versione"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wersja"
-          }
-        }
-      }
-    },
-    "Website" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Website"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sitio web"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Site web"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sito web"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Strona aplikacji"
-          }
-        }
-      }
-    },
     "–" : {
       "localizations" : {
         "pl" : {
@@ -3160,6 +3024,74 @@
         }
       }
     },
+    "A photo of the board. A finished entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Foto vom Whiteboard. Ein fertiger Eintrag."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una foto de la pizarra. Una entrada lista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une photo du tableau. Une entrée toute prête."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una foto della lavagna. Una voce pronta."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcie tablicy. Gotowy wpis."
+          }
+        }
+      }
+    },
+    "A photo of the workout board becomes an entry. Heart rate, readiness and volume fill themselves in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Foto vom Whiteboard mit dem Training wird zum Eintrag. Herzfrequenz, Bereitschaft und Volumen tragen sich von selbst ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una foto de la pizarra del entrenamiento se convierte en una entrada. La frecuencia cardiaca, la disposición y el volumen se añaden solos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une photo du tableau devient une entrée. Fréquence cardiaque, préparation et volume se remplissent tout seuls."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto della lavagna con l'allenamento diventa una voce. Frequenza cardiaca, prontezza e volume si compilano da soli."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcie tablicy z treningiem staje się wpisem. Tętno, gotowość i objętość dopisują się same."
+          }
+        }
+      }
+    },
     "A single number from 0 to 100 saying how much your body can take today. It compares you against yourself, not against anyone else." : {
       "localizations" : {
         "de" : {
@@ -3190,6 +3122,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jedna liczba od 0 do 100, która mówi, ile organizm udźwignie dzisiaj. Porównuje Cię do Ciebie samego, nie do innych."
+          }
+        }
+      }
+    },
+    "A single number from 0 to 100, calculated from your resting heart rate, HRV, sleep and activity. It shows whether to push or back off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine einzige Zahl von 0 bis 100, berechnet aus deinem Ruhepuls, deiner HRV, deinem Schlaf und deiner Aktivität. Sie zeigt, ob du Gas geben oder rausnehmen solltest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un único número del 0 al 100, calculado a partir de tu frecuencia cardiaca en reposo, tu HRV, tu sueño y tu actividad. Te dice si apretar o aflojar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul chiffre de 0 à 100, calculé à partir de votre fréquence cardiaque au repos, de votre HRV, de votre sommeil et de votre activité. Il vous dit s’il faut pousser ou lever le pied."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un solo numero da 0 a 100, calcolato in base a frequenza cardiaca a riposo, HRV, sonno e attività. Ti dice se spingere o rallentare."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedna liczba od 0 do 100, wyliczona z tętna spoczynkowego, HRV, snu i aktywności. Pokazuje, czy cisnąć, czy odpuścić."
+          }
+        }
+      }
+    },
+    "About the app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de la app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de l’app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni sull’app"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikacji"
           }
         }
       }
@@ -6020,6 +6020,40 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wstecz"
+          }
+        }
+      }
+    },
     "Back to plan" : {
       "localizations" : {
         "de" : {
@@ -8531,6 +8565,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Połącz z Apple Health"
+          }
+        }
+      }
+    },
+    "Connect to the Health app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit der Health-App verbinden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta con la app Salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter à l’app Santé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega l'app Salute"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz z aplikacją Zdrowie"
           }
         }
       }
@@ -12272,6 +12340,40 @@
         }
       }
     },
+    "During training" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Training"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras entrenas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant la séance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In allenamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na treningu"
+          }
+        }
+      }
+    },
     "e.g. 5 min light jog, dynamic stretching, mobility..." : {
       "localizations" : {
         "de" : {
@@ -13724,6 +13826,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nową nazwę zobaczą wszyscy członkowie."
+          }
+        }
+      }
+    },
+    "Every morning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden Morgen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada mañana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque matin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni mattina"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co rano"
           }
         }
       }
@@ -15478,6 +15614,40 @@
         }
       }
     },
+    "Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salute"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdrowie"
+          }
+        }
+      }
+    },
     "Health Access Required" : {
       "localizations" : {
         "de" : {
@@ -17143,6 +17313,40 @@
         }
       }
     },
+    "If this looks wrong, check access in the Health app, under Sharing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn das nicht stimmt, prüfe den Zugriff in der Health-App unter „Teilen“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si esto no es correcto, revisa el acceso en la app Salud, en la pestaña Compartir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cela semble incorrect, vérifiez l’accès dans l’app Santé, dans l’onglet Partage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se non ti torna, controlla l'accesso nell'app Salute, nella scheda Condivisione."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli to się nie zgadza, sprawdź dostęp w aplikacji Zdrowie, w sekcji Udostępnianie."
+          }
+        }
+      }
+    },
     "Import plan" : {
       "localizations" : {
         "de" : {
@@ -17694,6 +17898,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zniknie dla wszystkich razem z planami i wynikami. Kopie planów w Planach członków zostają."
+          }
+        }
+      }
+    },
+    "It takes less than a minute." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das dauert weniger als eine Minute."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lleva menos de un minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela prend moins d’une minute."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci vuole meno di un minuto."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To zajmie mniej niż minutę."
           }
         }
       }
@@ -23362,6 +23601,40 @@
         }
       }
     },
+    "Onboarding completed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einführung abgeschlossen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenida completada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accueil terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduzione completata"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onboarding zakończony"
+          }
+        }
+      }
+    },
     "Open" : {
       "localizations" : {
         "de" : {
@@ -25515,6 +25788,40 @@
         }
       }
     },
+    "Privacy policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informativa sulla privacy"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polityka prywatności"
+          }
+        }
+      }
+    },
     "Private" : {
       "localizations" : {
         "de" : {
@@ -26098,6 +26405,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gotowość w Pro"
+          }
+        }
+      }
+    },
+    "Recommended setup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfohlene Einstellung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste recomendado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglage recommandé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazione consigliata"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zalecane ustawienie"
           }
         }
       }
@@ -29685,6 +30026,40 @@
         }
       }
     },
+    "Select all" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle auswählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccionar todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout sélectionner"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona tutto"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaznacz wszystkie"
+          }
+        }
+      }
+    },
     "Select Photo" : {
       "localizations" : {
         "de" : {
@@ -30915,6 +31290,40 @@
         }
       }
     },
+    "Skip" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salta"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiń"
+          }
+        }
+      }
+    },
     "Sleep" : {
       "localizations" : {
         "de" : {
@@ -32014,6 +32423,40 @@
         }
       }
     },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %lld von %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %lld de %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %lld sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %lld di %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krok %lld z %lld"
+          }
+        }
+      }
+    },
     "Steps" : {
       "localizations" : {
         "de" : {
@@ -32501,6 +32944,40 @@
         }
       }
     },
+    "Take a photo of the workout board and AI reads the movements, weights and rounds. The photo is sent only after you agree." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach ein Foto vom Whiteboard mit dem Training, und die KI liest Übungen, Gewichte und Runden aus. Das Foto wird erst nach deiner Einwilligung gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz una foto de la pizarra del entrenamiento y la IA lee los ejercicios, los pesos y las rondas. La foto solo se envía después de que aceptes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenez le tableau en photo et l’IA lit les mouvements, les charges et les tours. La photo n’est envoyée qu’une fois votre accord donné."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scatta una foto della lavagna e l'IA legge esercizi, carichi e round. La foto viene inviata solo dopo il tuo consenso."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób zdjęcie tablicy z treningiem, a AI odczyta ćwiczenia, ciężary i rundy. Zdjęcie trafi do AI dopiero po Twojej zgodzie."
+          }
+        }
+      }
+    },
     "Take a photo of your workout notes" : {
       "localizations" : {
         "de" : {
@@ -32570,6 +33047,7 @@
       }
     },
     "Taken from your profile: nickname, then first name." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32900,6 +33378,40 @@
         }
       }
     },
+    "Testing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pruebas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tests"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testowanie"
+          }
+        }
+      }
+    },
     "That is separate from history: on first launch the app rebuilds 60 days of results from Apple Health, so the trend chart means something straight away." : {
       "localizations" : {
         "de" : {
@@ -32964,6 +33476,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "alternatywy"
+          }
+        }
+      }
+    },
+    "The app reads your heart rate, HRV, sleep and workouts from Health to work out your morning readiness, and saves your finished workouts back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App liest Herzfrequenz, HRV, Schlaf und Trainings aus Health, um deine Bereitschaft am Morgen zu berechnen, und speichert deine abgeschlossenen Trainings dort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app lee de Salud tu frecuencia cardiaca, tu HRV, tu sueño y tus entrenamientos para calcular tu disposición matutina, y guarda allí tus entrenamientos terminados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app lit dans Santé votre fréquence cardiaque, votre HRV, votre sommeil et vos entraînements pour calculer votre préparation du matin, et y enregistre vos entraînements terminés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'app legge da Salute frequenza cardiaca, HRV, sonno e allenamenti per calcolare la tua prontezza del mattino, e salva lì i tuoi allenamenti completati."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacja odczytuje tętno, HRV, sen i treningi z aplikacji Zdrowie, żeby wyliczyć Twoją poranną gotowość, i zapisuje tam Twoje ukończone treningi."
           }
         }
       }
@@ -33202,6 +33748,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit nie jest wielokrotnością interwału %lld s."
+          }
+        }
+      }
+    },
+    "The change takes effect the next time the app starts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Änderung wirkt beim nächsten Start der App."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El cambio se aplica la próxima vez que se abra la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modification prend effet au prochain lancement de l’app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modifica ha effetto al prossimo avvio dell’app."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmiana działa po ponownym uruchomieniu aplikacji."
           }
         }
       }
@@ -33530,6 +34110,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ciężary"
+          }
+        }
+      }
+    },
+    "The longer you wear your Watch, the more accurate it gets." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je länger du deine Watch trägst, desto genauer wird der Wert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuanto más tiempo lleves tu Watch, más preciso será el resultado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus vous portez votre Watch longtemps, plus le résultat est précis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più a lungo indossi l'Apple Watch, più il risultato è preciso."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im dłużej nosisz zegarek, tym dokładniejszy wynik."
           }
         }
       }
@@ -36840,6 +37454,40 @@
         }
       }
     },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja"
+          }
+        }
+      }
+    },
     "Vertical oscillation" : {
       "localizations" : {
         "de" : {
@@ -37221,6 +37869,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ostrzeżenie"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitio web"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site web"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sito web"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strona aplikacji"
           }
         }
       }
@@ -39745,6 +40427,74 @@
         }
       }
     },
+    "Your data stays in Health. No ads. You can change this at any time in the Health app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten bleiben in Health. Keine Werbung. Du kannst das jederzeit in der Health-App ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos se quedan en Salud. Sin anuncios. Puedes cambiarlo en cualquier momento en la app Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos données restent dans Santé. Sans publicité. Vous pouvez le modifier à tout moment dans l’app Santé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi dati restano in Salute. Niente pubblicità. Puoi cambiarlo in qualsiasi momento nell'app Salute."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane zostają w Zdrowiu. Bez reklam. Zmienisz to w każdej chwili w aplikacji Zdrowie."
+          }
+        }
+      }
+    },
+    "Your fitness journal, always at hand." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Fitness-Tagebuch, immer zur Hand."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu diario de fitness, siempre a mano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre journal fitness, toujours sous la main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo diario fitness, sempre con te."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój dziennik treningowy, zawsze pod ręką."
+          }
+        }
+      }
+    },
     "Your full heart-rate curve over the whole block. Green bands are the rounds, the gaps between them are the rests." : {
       "localizations" : {
         "de" : {
@@ -39915,6 +40665,40 @@
         }
       }
     },
+    "Your nickname from the profile." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Spitzname aus dem Profil."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu apodo del perfil."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre pseudo du profil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo soprannome dal profilo."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój pseudonim z profilu."
+          }
+        }
+      }
+    },
     "Your own average over the last 60 nights is %@ — below what recovery needs." : {
       "localizations" : {
         "de" : {
@@ -40069,6 +40853,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutaj pojawią się Twoje rekordy dla tego ruchu."
+          }
+        }
+      }
+    },
+    "Your readiness" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Bereitschaft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu disposición"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre préparation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua prontezza"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja gotowość"
           }
         }
       }
@@ -40375,6 +41193,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wynik pojawi się, gdy noc zostanie zapisana"
+          }
+        }
+      }
+    },
+    "Your score is measured against your own recent average, so selecting everything gives the best result." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Wert wird an deinem eigenen aktuellen Durchschnitt gemessen. Wenn du alles auswählst, bekommst du das beste Ergebnis."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu resultado se mide frente a tu propia media reciente, así que seleccionarlo todo da el mejor resultado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre score se mesure par rapport à votre propre moyenne récente ; tout sélectionner donne le meilleur résultat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo punteggio si misura rispetto alla tua media recente, quindi selezionare tutto dà il risultato migliore."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój wynik jest liczony względem Twojej własnej aktualnej średniej, więc zaznaczenie wszystkiego daje najlepszy efekt."
           }
         }
       }

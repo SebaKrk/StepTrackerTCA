@@ -7,16 +7,13 @@
 
 import Foundation
 
-/// Name other group members see — same order as GymRoom.
+/// Name other group members see.
 public enum TeamDisplayName {
 
-    /// Nickname, then first name, then a stable "Athlete-XXX" from the account id.
-    public static func make(nickname: String?, name: String?, uid: String) -> String {
+    /// The nickname, or a stable "Athlete-XXX" from the account id; the first name stays on the device.
+    public static func make(nickname: String?, uid: String) -> String {
         if let nickname, !nickname.isEmpty {
             return nickname
-        }
-        if let name, !name.isEmpty {
-            return name
         }
         return "Athlete-" + uid.prefix(3).uppercased()
     }

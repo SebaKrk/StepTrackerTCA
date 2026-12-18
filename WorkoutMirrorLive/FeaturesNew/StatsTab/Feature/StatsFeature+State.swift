@@ -42,6 +42,9 @@ extension StatsFeature {
         /// (iOS 26+ only)
         var isDataAnalyzerAvailable: Bool = false
 
+        /// Whether the screen may ask for Health access yet; `false` while an onboarding may still be running.
+        var isHealthRequestAllowed: Bool = false
+
         // MARK: - Pull-to-refresh coordination
 
         /// Number of child features that have signalled `.refreshDidComplete`

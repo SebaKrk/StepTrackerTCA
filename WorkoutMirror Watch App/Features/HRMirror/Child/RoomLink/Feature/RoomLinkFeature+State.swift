@@ -28,6 +28,9 @@ extension RoomLinkFeature {
 
         /// The iPad refused the code.
         case rejected
+
+        /// No nickname came from the iPhone yet, so the coach's board would have no name to show.
+        case needsNickname
     }
 
     /// One heart-rate reading as the workout knows it, ready to become a payload.
@@ -77,7 +80,7 @@ extension RoomLinkFeature {
         var isJoinRequested: Bool { phase == .searching || phase == .connected }
 
         /// `true` when a new join can be offered.
-        var canJoin: Bool { phase == .idle || phase == .connectionLost }
+        var canJoin: Bool { phase == .idle || phase == .connectionLost || phase == .needsNickname }
 
         /// `true` while the Watch should ask the athlete to move closer to the iPad.
         var showsMoveCloserHint: Bool { phase == .searching && isSearchRunningLong }

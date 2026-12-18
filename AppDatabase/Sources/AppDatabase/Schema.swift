@@ -530,6 +530,16 @@ public enum AppDatabaseSchema {
             .execute(db)
         }
 
+        migrator.registerMigration("v21_userProfile_onboardedAtFromNickname") { db in
+            // Only the date decides whether onboarding is done; a profile with a nickname from before the date existed was onboarded.
+            try #sql("""
+                UPDATE "userProfileRecords"
+                SET "onboardedAt" = "updatedAt"
+                WHERE "onboardedAt" IS NULL AND TRIM("nickname") <> ''
+                """)
+            .execute(db)
+        }
+
         return migrator
     }
 }

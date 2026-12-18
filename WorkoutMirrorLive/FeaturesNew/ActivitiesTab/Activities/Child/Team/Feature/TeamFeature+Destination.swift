@@ -21,6 +21,9 @@ extension TeamFeature {
 
         /// Camera and the card of a scanned invite.
         case invitationPreview(InvitationPreviewFeature)
+
+        /// Sheet asking for the nickname before the user first appears in a group.
+        case nicknamePrompt(NicknamePromptFeature)
     }
 
 }

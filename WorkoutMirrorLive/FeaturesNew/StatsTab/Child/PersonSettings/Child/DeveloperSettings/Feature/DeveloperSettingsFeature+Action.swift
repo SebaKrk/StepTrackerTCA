@@ -25,6 +25,9 @@ extension DeveloperSettingsFeature {
         /// Called when the workout logs on this iPhone were counted
         case workoutLogCountLoaded(Int)
 
+        /// Called when the profile was read or written by the onboarding switch — `true` when it has an onboarding date
+        case onboardingStatusLoaded(Bool)
+
         // MARK: - View Actions
 
         case view(View)
@@ -57,6 +60,9 @@ extension DeveloperSettingsFeature {
 
             /// Action triggered when the plan scans row is tapped — builds the scans bundle.
             case sendPlanScansTapped
+
+            /// Action triggered when the Debug-only "onboarding completed" switch is flipped.
+            case onboardingCompletedToggled
         }
     }
 }

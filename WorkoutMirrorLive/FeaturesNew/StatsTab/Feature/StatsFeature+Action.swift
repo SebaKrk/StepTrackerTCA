@@ -37,7 +37,10 @@ extension StatsFeature {
 
         /// Updates the availability state of Apple Intelligence.
         case updateDataAnalyzer(Bool)
-        
+
+        /// Tells the feature that no onboarding is running, so it may ask for Health access.
+        case healthRequestAllowed
+
         /// Initializes all child features after successful authorization.
         case initializeChildren
         

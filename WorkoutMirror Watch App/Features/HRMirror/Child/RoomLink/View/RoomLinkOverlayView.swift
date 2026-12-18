@@ -27,6 +27,9 @@ struct RoomLinkOverlayView: View {
             } else if store.phase == .rejected {
                 wrongCodeOverlay
                     .transition(.opacity)
+            } else if store.phase == .needsNickname {
+                nicknameMissingOverlay
+                    .transition(.opacity)
             } else if store.showsMoveCloserHint {
                 moveCloserHint
                     .transition(.opacity.combined(with: .scale(scale: 0.8, anchor: .top)))
@@ -64,6 +67,14 @@ struct RoomLinkOverlayView: View {
             )
         }
     }
+
+    /// The "set a nickname on iPhone" screen on a black backdrop.
+    private var nicknameMissingOverlay: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            NicknameMissingView(onTrainAlone: { send(.trainAloneTapped) })
+        }
+    }
 }
 
 // MARK: - Preview
@@ -73,6 +84,14 @@ struct RoomLinkOverlayView: View {
         var state = RoomLinkFeature.State()
         state.phase = .searching
         state.isSearchRunningLong = true
+        return state
+    }()) { RoomLinkFeature() })
+}
+
+#Preview("No nickname") {
+    RoomLinkOverlayView(store: Store(initialState: {
+        var state = RoomLinkFeature.State()
+        state.phase = .needsNickname
         return state
     }()) { RoomLinkFeature() })
 }

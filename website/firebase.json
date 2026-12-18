@@ -5,6 +5,16 @@
     "cleanUrls": true,
     "redirects": [
       { "regex": "^/(?P<lang>en|de|es|fr|it)$", "destination": "/:lang/", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, s-maxage=3600" }]
+      },
+      {
+        "source": "**/*.@(css|jpg|jpeg|png|svg|webp|ico|mp4|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "max-age=3600" }]
+      }
     ]
   }
 }
