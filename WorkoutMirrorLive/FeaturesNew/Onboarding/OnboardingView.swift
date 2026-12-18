@@ -13,112 +13,117 @@ struct OnboardingView: View {
 
     // MARK: - Properties
 
+    /// The store that drives the onboarding flow.
     @Bindable var store: StoreOf<OnboardingFeature>
 
     // MARK: - Body
 
     var body: some View {
-        NavigationStack {
-            Form {
-                identitySection
-                continueSection
-            }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
+        ZStack {
+            currentStepView
         }
+        .animation(.default, value: store.step)
         .interactiveDismissDisabled(true)
+        .preferredColorScheme(.dark)
+        .tint(OnboardingAccent.color)
     }
 
     // MARK: - SubView
 
-    private var identitySection: some View {
-        Section {
-            nameField
-            surnameField
-            nicknameField
-        } footer: {
-            Text(identityFooterText)
+    /// The screen that matches the current step.
+    @ViewBuilder
+    private var currentStepView: some View {
+        switch store.step {
+        case .welcome:
+            WelcomeStepView(onNext: { send(.nextTapped) })
+                .transition(.opacity)
+
+        case .readiness:
+            ReadinessStepView(
+                onBack: { send(.backTapped) },
+                onNext: { send(.nextTapped) }
+            )
+            .transition(.opacity)
+
+        case .scan:
+            ScanStepView(
+                onBack: { send(.backTapped) },
+                onNext: { send(.nextTapped) }
+            )
+            .transition(.opacity)
+
+        case .health:
+            HealthStepView(
+                isRequesting: store.isRequestingHealth,
+                onContinue: { send(.healthContinueTapped) }
+            )
+            .transition(.opacity)
+
+        case .profile:
+            ProfileStepView(
+                name: $store.name,
+                surname: $store.surname,
+                nickname: $store.nickname,
+                focus: $store.focus,
+                isSaving: store.isSaving,
+                canContinue: store.canContinue,
+                onContinue: { send(.continueTapped) },
+                onSkip: { send(.skipTapped) }
+            )
+            .transition(.opacity)
         }
-    }
-
-    private var continueSection: some View {
-        Section {
-            continueButton
-        }
-    }
-
-    private var nameField: some View {
-        TextField(namePlaceholder, text: $store.name)
-            .textContentType(.givenName)
-            .autocorrectionDisabled()
-    }
-
-    private var surnameField: some View {
-        TextField(surnamePlaceholder, text: $store.surname)
-            .textContentType(.familyName)
-            .autocorrectionDisabled()
-    }
-
-    private var nicknameField: some View {
-        TextField(nicknamePlaceholder, text: $store.nickname)
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-    }
-
-    private var continueButton: some View {
-        Button {
-            send(.continueTapped)
-        } label: {
-            HStack {
-                Spacer()
-                Text(continueTitle)
-                Spacer()
-            }
-            .overlay(alignment: .trailing) {
-                if store.isSaving {
-                    ProgressView()
-                }
-            }
-        }
-        .disabled(!store.canContinue)
-    }
-
-    // MARK: - Text
-
-    private var title: String {
-        String(localized: "How should others see you?")
-    }
-
-    /// Not the existing "Name" key — that one is already translated as the name
-    /// of a thing, which reads as nonsense next to a surname.
-    private var namePlaceholder: String {
-        String(localized: "First name")
-    }
-
-    private var surnamePlaceholder: String {
-        String(localized: "Surname (optional)")
-    }
-
-    private var nicknamePlaceholder: String {
-        String(localized: "Nickname")
-    }
-
-    private var continueTitle: String {
-        String(localized: "Let's start")
-    }
-
-    /// Says where each field ends up, because one of them is shown to strangers
-    /// and the other two never leave the phone.
-    private var identityFooterText: String {
-        String(localized: "People in your groups and the coach in the gym see your nickname. Your name and surname stay on this device.")
     }
 }
 
 // MARK: - Preview
 
-#Preview {
+#Preview("Welcome") {
     OnboardingView(
         store: Store(initialState: OnboardingFeature.State()) {
+            OnboardingFeature()
+        }
+    )
+}
+
+#Preview("Readiness") {
+    var state = OnboardingFeature.State()
+    state.step = .readiness
+
+    return OnboardingView(
+        store: Store(initialState: state) {
+            OnboardingFeature()
+        }
+    )
+}
+
+#Preview("Scan") {
+    var state = OnboardingFeature.State()
+    state.step = .scan
+
+    return OnboardingView(
+        store: Store(initialState: state) {
+            OnboardingFeature()
+        }
+    )
+}
+
+#Preview("Health") {
+    var state = OnboardingFeature.State()
+    state.step = .health
+
+    return OnboardingView(
+        store: Store(initialState: state) {
+            OnboardingFeature()
+        }
+    )
+}
+
+#Preview("Profile") {
+    var state = OnboardingFeature.State()
+    state.step = .profile
+
+    return OnboardingView(
+        store: Store(initialState: state) {
             OnboardingFeature()
         }
     )

@@ -81,5 +81,8 @@ extension DeveloperSettingsFeature {
         /// Archive waiting in the share sheet, used when the device has no mail
         /// account — the composer would refuse to open at all.
         var diagnosticsShareURL: URL?
+
+        /// Whether the stored profile has an onboarding date; switched off, onboarding opens on the next launch.
+        var isOnboardingCompleted = false
     }
 }

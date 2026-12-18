@@ -113,37 +113,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir lesen deine Herzfrequenz, Kalorien und Distanz aus der Health-App, um dir während des Trainings Live-Werte zu zeigen und deinen Verlauf zu berechnen."
+            "value" : "Wir lesen deine Herzfrequenz, HRV, Schlaf, Kalorien, Distanz, Trainings und Tagesaktivität sowie Alter, Geschlecht, Größe und Gewicht aus der Health-App. So zeigen wir dir Live-Werte während des Trainings, deinen Bereitschaftswert am Morgen und deinen Verlauf, und dein Profil füllt sich von selbst aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We read your heart rate, calories and distance from the Health app to show you live metrics during a workout and to build your history."
+            "value" : "We read your heart rate, HRV, sleep, calories, distance, workouts and daily activity, plus your age, sex, height and weight, from the Health app. This lets us show live metrics during a workout, your morning readiness score and your history, and fill in your profile for you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leemos tu frecuencia cardíaca, calorías y distancia de la app Salud para mostrarte métricas en directo durante el entrenamiento y calcular tu historial."
+            "value" : "Leemos tu frecuencia cardíaca, HRV, sueño, calorías, distancia, entrenamientos y actividad diaria, además de tu edad, sexo, altura y peso, de la app Salud. Así te mostramos métricas en directo durante el entrenamiento, tu disposición de cada mañana y tu historial, y tu perfil se completa solo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nous lisons votre fréquence cardiaque, vos calories et votre distance dans l’app Santé pour afficher vos mesures en direct pendant l’entraînement et établir votre historique."
+            "value" : "Nous lisons votre fréquence cardiaque, votre HRV, votre sommeil, vos calories, votre distance, vos entraînements et votre activité du jour, ainsi que votre âge, votre sexe, votre taille et votre poids, dans l’app Santé. Cela nous permet d’afficher vos mesures en direct pendant l’entraînement, votre préparation du matin et votre historique, et de remplir votre profil automatiquement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leggiamo frequenza cardiaca, calorie e distanza dall’app Salute per mostrarti le metriche in tempo reale durante l’allenamento e calcolare il tuo storico."
+            "value" : "Leggiamo frequenza cardiaca, HRV, sonno, calorie, distanza, allenamenti e attività giornaliera, oltre a età, sesso, altezza e peso, dall’app Salute. Così ti mostriamo le metriche in tempo reale durante l’allenamento, la prontezza del mattino e il tuo storico, e il profilo si compila da solo."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czytamy Twoje tętno, kalorie i dystans z aplikacji Zdrowie, żeby pokazać Ci żywe metryki podczas treningu i policzyć Twoją historię."
+            "value" : "Czytamy Twoje tętno, HRV, sen, kalorie, dystans, treningi i aktywność dnia oraz wiek, płeć, wzrost i wagę z aplikacji Zdrowie. Pokazujemy dzięki temu żywe metryki podczas treningu, poranny wynik gotowości i Twoją historię, a profil uzupełnia się sam."
           }
         }
       }
