@@ -102,23 +102,39 @@ extension PREntryEditorFeature {
 
         // MARK: - Init
 
-        /// Prefill parameters serve the Summary PR-suggestion flow: weight from
-        /// the heaviest set, workout day as the date, `.inWod` as the context.
+        /// Prefill parameters serve the Summary PR-suggestion flow: the suggested score
+        /// (heaviest set or benchmark result), workout day as the date, `.inWod` as the context.
         init(
             movement: PRMovement,
             now: Date,
-            prefilledKilograms: Double? = nil,
+            prefilledScore: PRScoreValue? = nil,
             prefilledDate: Date? = nil,
             prefilledContext: PRContext? = nil
         ) {
             self.movement = movement
             self.maxDate = now
             self.date = min(prefilledDate ?? now, now)
-            if let prefilledKilograms {
-                self.weightText = Self.weightText(from: prefilledKilograms)
+            if let prefilledScore {
+                prefill(prefilledScore)
             }
             if let prefilledContext {
                 self.context = prefilledContext
+            }
+        }
+
+        /// Fills the input that matches the score kind, in the shape `parsedScore` reads back.
+        private mutating func prefill(_ score: PRScoreValue) {
+            switch score {
+            case let .weight(kilograms):
+                weightText = Self.weightText(from: kilograms)
+            case let .time(seconds):
+                timeMinutes = seconds / 60
+                timeSeconds = seconds % 60
+            case let .reps(count):
+                repsText = String(count)
+            case let .amrap(rounds, extraReps):
+                amrapRounds = rounds
+                amrapExtraReps = extraReps
             }
         }
 

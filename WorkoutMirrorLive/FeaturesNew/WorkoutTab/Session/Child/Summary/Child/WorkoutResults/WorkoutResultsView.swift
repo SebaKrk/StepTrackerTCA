@@ -126,7 +126,7 @@ struct WorkoutResultsView: View {
 
     private func prSuggestionDetail(_ suggestion: PRSuggestion) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(verbatim: "\(suggestion.movement.name) — \(weightLabel(suggestion.kilograms))")
+            Text(verbatim: "\(suggestion.movement.name) — \(scoreLabel(suggestion.score))")
                 .font(.system(size: 12.5, weight: .semibold))
                 .foregroundStyle(theme.inkSecondary)
             prSuggestionComparison(suggestion)
@@ -136,7 +136,7 @@ struct WorkoutResultsView: View {
     @ViewBuilder
     private func prSuggestionComparison(_ suggestion: PRSuggestion) -> some View {
         if let previousBest = suggestion.previousBest {
-            Text(String(localized: "previously \(weightLabel(previousBest))"))
+            Text(String(localized: "previously \(scoreLabel(previousBest))"))
                 .font(.system(size: 11.5))
                 .foregroundStyle(theme.inkTertiary)
         } else {
@@ -152,8 +152,9 @@ struct WorkoutResultsView: View {
             .foregroundStyle(theme.inkTertiary)
     }
 
-    private func weightLabel(_ kilograms: Double) -> String {
-        PRScoreFormatter.string(for: .weight(kilograms: kilograms))
+    /// "105 kg" / "9:30" — the score as the PR Board prints it.
+    private func scoreLabel(_ score: PRScoreValue) -> String {
+        PRScoreFormatter.string(for: score)
     }
 }
 
@@ -166,13 +167,18 @@ struct WorkoutResultsView: View {
     state.prSuggestions = [
         PRSuggestion(
             movement: PRCatalog.movement(id: "back-squat") ?? PRCatalog.movements[0],
-            kilograms: 105,
-            previousBest: 100
+            score: .weight(kilograms: 105),
+            previousBest: .weight(kilograms: 100)
         ),
         PRSuggestion(
             movement: PRCatalog.movement(id: "strict-press") ?? PRCatalog.movements[0],
-            kilograms: 62.5,
+            score: .weight(kilograms: 62.5),
             previousBest: nil
+        ),
+        PRSuggestion(
+            movement: PRCatalog.movement(id: "grace") ?? PRCatalog.movements[0],
+            score: .time(seconds: 570),
+            previousBest: .time(seconds: 600)
         ),
     ]
     return ScrollView {
