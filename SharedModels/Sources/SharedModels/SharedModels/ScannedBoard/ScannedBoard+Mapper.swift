@@ -165,6 +165,8 @@ extension ScannedSection {
             let writesSets = movements.contains { movement in
                 movement.sets.contains { [.reps, .seconds, .meters, .calories].contains($0.unit) }
             }
+            // A benchmark scored on time is for time even when the board has no header.
+            if !writesSets, PRCatalog.benchmark(named: displayName)?.scoreType == .time { return .forTime }
             if kind == .conditioning, !writesSets { return .amrap }
             return firstExercise?.type.category == .olympicLifting ? .olympicWeightlifting : .strength
         }
@@ -183,10 +185,22 @@ extension ScannedSection {
     }
 
 
+    /// A benchmark the board labels a movement with names the block when the model kept the movement as the title.
     private var displayName: String {
+        if let benchmark = labeledBenchmark, PRCatalog.benchmark(named: name) == nil { return benchmark.name }
         if !name.isEmpty { return name }
         if !label.isEmpty { return label }
         return kind.rawValue.capitalized
+    }
+
+    /// The benchmark a movement line is labelled with ("Clean and Jerk - Grace"); nil when no line carries one.
+    private var labeledBenchmark: PRMovement? {
+        movements
+            .lazy
+            .flatMap { [$0.rawName, $0.name] }
+            .compactMap { ExerciseNameLabel.split($0)?.label }
+            .compactMap { PRCatalog.benchmark(named: $0) }
+            .first
     }
 
     // Doubts (`uncertain`) are not notes: the review card lists them as findings.
