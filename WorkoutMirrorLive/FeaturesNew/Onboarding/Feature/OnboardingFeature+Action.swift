@@ -34,10 +34,10 @@ extension OnboardingFeature {
 
         enum View {
 
-            /// Action triggered when the continue button on a Welcome, Readiness or Scan screen is tapped.
+            /// Action triggered when the continue button on a Welcome, Readiness, Scan or Records screen is tapped.
             case nextTapped
 
-            /// Action triggered when the back arrow on a Readiness or Scan screen is tapped.
+            /// Action triggered when the back arrow on a Readiness, Scan or Records screen is tapped.
             case backTapped
 
             /// Action triggered when the continue button on the Health screen is tapped.

@@ -13479,6 +13479,40 @@
         }
       }
     },
+    "Enter the records you already know. After a workout, the “New record?” card compares your result with your real record, not with the first entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trag die Rekorde ein, die du schon kennst. Nach dem Training vergleicht die Karte „Neuer Rekord?“ dein Ergebnis mit deinem echten Rekord, nicht mit dem ersten Eintrag."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota los récords que ya conoces. Tras el entrenamiento, la tarjeta «¿Nuevo récord?» compara tu resultado con tu récord real, no con la primera entrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez les records que vous connaissez déjà. Après l’entraînement, la carte « Nouveau record ? » compare votre résultat à votre vrai record, pas à la première entrée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci i record che già conosci. Dopo l’allenamento, la scheda “Nuovo record?” confronta il risultato con il tuo vero record, non con la prima voce."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz rekordy, które już znasz. Po treningu karta „Nowy rekord?” porówna wynik z prawdziwym rekordem, a nie z pierwszym wpisem."
+          }
+        }
+      }
+    },
     "Enter the WOD result in the Summary to get a place in the table." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -33012,6 +33046,40 @@
         }
       }
     },
+    "Take care of entering the first records (Stats → Exercises → trophy). We’ll handle the rest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trag die ersten Rekorde ein (Statistik → Übungen → Pokal). Um den Rest kümmern wir uns."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encárgate de anotar los primeros récords (Estadísticas → Ejercicios → trofeo). Del resto nos encargamos nosotros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Occupez-vous de saisir les premiers records (Stats → Exercices → trophée). Nous nous occupons du reste."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pensa tu a inserire i primi record (Statistiche → Esercizi → trofeo). Al resto pensiamo noi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadbaj o pierwsze uzupełnienie (Statystyki → Ćwiczenia → puchar). Resztą zajmiemy się my."
+          }
+        }
+      }
+    },
     "Take Photo" : {
       "localizations" : {
         "de" : {
@@ -39832,6 +39900,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ty"
+          }
+        }
+      }
+    },
+    "You know your records. Enter them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kennst deine Rekorde. Trag sie ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conoces tus récords. Anótalos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous connaissez vos records. Saisissez-les."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conosci i tuoi record. Inseriscili."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znasz swoje rekordy. Wpisz je."
           }
         }
       }

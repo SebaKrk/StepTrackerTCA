@@ -52,6 +52,13 @@ struct OnboardingView: View {
             )
             .transition(.opacity)
 
+        case .records:
+            RecordsStepView(
+                onBack: { send(.backTapped) },
+                onNext: { send(.nextTapped) }
+            )
+            .transition(.opacity)
+
         case .health:
             HealthStepView(
                 isRequesting: store.isRequestingHealth,
@@ -99,6 +106,17 @@ struct OnboardingView: View {
 #Preview("Scan") {
     var state = OnboardingFeature.State()
     state.step = .scan
+
+    return OnboardingView(
+        store: Store(initialState: state) {
+            OnboardingFeature()
+        }
+    )
+}
+
+#Preview("Records") {
+    var state = OnboardingFeature.State()
+    state.step = .records
 
     return OnboardingView(
         store: Store(initialState: state) {

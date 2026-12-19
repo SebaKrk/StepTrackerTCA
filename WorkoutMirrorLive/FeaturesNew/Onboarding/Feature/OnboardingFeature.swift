@@ -48,7 +48,7 @@ struct OnboardingFeature {
 
                 // MARK: - Action
             case let .healthStepResolved(isDue):
-                guard state.step == .scan else { return .none }
+                guard state.step == .records else { return .none }
                 state.step = isDue ? .health : .profile
                 return .none
 
@@ -81,6 +81,10 @@ struct OnboardingFeature {
                     return .none
 
                 case .scan:
+                    state.step = .records
+                    return .none
+
+                case .records:
                     // A failed or unavailable check reads as "not due", so the flow never hangs on it.
                     return .run { [authorizationManager] send in
                         await send(.healthStepResolved(await authorizationManager.needsAuthorizationRequest()))
@@ -97,6 +101,9 @@ struct OnboardingFeature {
 
                 case .scan:
                     state.step = .readiness
+
+                case .records:
+                    state.step = .scan
 
                 case .welcome, .health, .profile:
                     break
