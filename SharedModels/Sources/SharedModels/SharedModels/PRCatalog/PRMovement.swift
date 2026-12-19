@@ -62,7 +62,7 @@ public struct PRMovement: Identifiable, Codable, Sendable, Equatable {
     public let rxStandard: String?
     /// Dormant bridge to the exercise catalog — not consumed by any mechanism in MVP.
     public let exerciseType: ExerciseType?
-    /// Dormant bridge for future WOD-name auto-detection — not consumed in MVP.
+    /// Names the workout goes by on a board; `PRCatalog.benchmark(named:)` matches them as whole words.
     public let wodAliases: [String]
 
     public init(
