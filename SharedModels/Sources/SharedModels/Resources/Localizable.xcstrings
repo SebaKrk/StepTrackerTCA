@@ -341,40 +341,6 @@
         }
       }
     },
-    "Activity level measures the energy expended during the previous day. Too much activity can negatively affect today's readiness. Monitoring training load helps avoid overtraining." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Aktivitätsniveau misst die am Vortag verbrauchte Energie. Zu viel Aktivität kann die heutige Bereitschaft beeinträchtigen. Die Trainingsbelastung im Blick zu behalten hilft, Übertraining zu vermeiden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El nivel de actividad mide la energía gastada durante el día anterior. Demasiada actividad puede afectar negativamente a la disposición de hoy. Controlar la carga de entrenamiento ayuda a evitar el sobreentrenamiento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le niveau d'activité mesure l'énergie dépensée la veille. Une activité trop intense peut nuire à la préparation du jour. Surveiller la charge d'entraînement aide à éviter le surentraînement."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il livello di attività misura l'energia spesa nel giorno precedente. Troppa attività può influire negativamente sulla prontezza di oggi. Monitorare il carico di allenamento aiuta a evitare il sovrallenamento."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poziom aktywności mierzy energię wydatkowaną podczas poprzedniego dnia. Zbyt wysoka aktywność może wpływać negatywnie na dzisiejszą gotowość. Monitoring obciążenia treningowego pomaga uniknąć przetrenowania."
-          }
-        }
-      }
-    },
     "Aerobic" : {
       "localizations" : {
         "de" : {
@@ -1837,36 +1803,36 @@
         }
       }
     },
-    "Heart rate variability (HRV) measures the time variation between consecutive heartbeats. Higher HRV suggests better nervous-system balance and training readiness. It is one of the best recovery indicators." : {
+    "Heart rate variability (HRV) measures the time variation between consecutive heartbeats. Higher HRV suggests better nervous-system balance and training readiness. It is one of the best recovery indicators. The value shown is the average of the readings recorded during last night, compared with your own norm. Each point on the chart is the same average for one night, placed on the day you woke up. Only readings recorded by Apple Health (your watch) are used." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Herzfrequenzvariabilität (HRV) misst die zeitlichen Schwankungen zwischen aufeinanderfolgenden Herzschlägen. Eine höhere HRV deutet auf ein ausgeglicheneres Nervensystem und bessere Trainingsbereitschaft hin. Sie ist einer der besten Indikatoren für Erholung."
+            "value" : "Die Herzfrequenzvariabilität (HRV) misst die zeitlichen Schwankungen zwischen aufeinanderfolgenden Herzschlägen. Eine höhere HRV deutet auf ein ausgeglicheneres Nervensystem und bessere Trainingsbereitschaft hin. Sie ist einer der besten Indikatoren für Erholung. Der angezeigte Wert ist der Durchschnitt der Messwerte, die während der letzten Nacht aufgezeichnet wurden, verglichen mit deinem persönlichen Normalwert. Jeder Punkt im Diagramm ist derselbe Durchschnitt für eine Nacht, dem Tag zugeordnet, an dem du aufgewacht bist. Es werden nur Messwerte verwendet, die von Apple Health (deiner Uhr) aufgezeichnet wurden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La variabilidad de la frecuencia cardiaca (HRV) mide la variación de tiempo entre latidos consecutivos. Una HRV más alta sugiere un mejor equilibrio del sistema nervioso y más disposición para entrenar. Es uno de los mejores indicadores de recuperación."
+            "value" : "La variabilidad de la frecuencia cardiaca (HRV) mide la variación de tiempo entre latidos consecutivos. Una HRV más alta sugiere un mejor equilibrio del sistema nervioso y más disposición para entrenar. Es uno de los mejores indicadores de recuperación. El valor mostrado es la media de las lecturas registradas durante la noche pasada, comparada con tu valor habitual. Cada punto del gráfico es esa misma media para una noche, situada en el día en que te despertaste. Solo se usan las lecturas registradas por Apple Health (tu reloj)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La variabilité de la fréquence cardiaque (HRV) mesure la variation du temps entre deux battements consécutifs. Une HRV élevée suggère un meilleur équilibre du système nerveux et une meilleure préparation à l'entraînement. C'est l'un des meilleurs indicateurs de récupération."
+            "value" : "La variabilité de la fréquence cardiaque (HRV) mesure la variation du temps entre deux battements consécutifs. Une HRV élevée suggère un meilleur équilibre du système nerveux et une meilleure préparation à l'entraînement. C'est l'un des meilleurs indicateurs de récupération. La valeur affichée est la moyenne des mesures enregistrées pendant la nuit dernière, comparée à votre valeur habituelle. Chaque point du graphique est cette même moyenne pour une nuit, placée sur le jour de votre réveil. Seules les mesures enregistrées par Apple Health (votre montre) sont utilisées."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La variabilità della frequenza cardiaca (HRV) misura la variazione di tempo tra battiti consecutivi. Un'HRV più alta suggerisce un miglior equilibrio del sistema nervoso e una maggiore prontezza all'allenamento. È uno dei migliori indicatori di recupero."
+            "value" : "La variabilità della frequenza cardiaca (HRV) misura la variazione di tempo tra battiti consecutivi. Un'HRV più alta suggerisce un miglior equilibrio del sistema nervoso e una maggiore prontezza all'allenamento. È uno dei migliori indicatori di recupero. Il valore mostrato è la media delle misurazioni registrate durante l'ultima notte, confrontata con il tuo valore abituale. Ogni punto del grafico è la stessa media per una notte, collocata nel giorno del risveglio. Vengono usate solo le misurazioni registrate da Apple Health (il tuo orologio)."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zmienność rytmu serca (HRV) mierzy wariacje czasowe między kolejnymi uderzeniami serca. Wyższa HRV sugeruje lepszą równowagę układu nerwowego i gotowość do treningów. Jest to jeden z najlepszych wskaźników regeneracji."
+            "value" : "Zmienność rytmu serca (HRV) mierzy wariacje czasowe między kolejnymi uderzeniami serca. Wyższa HRV sugeruje lepszą równowagę układu nerwowego i gotowość do treningów. Jest to jeden z najlepszych wskaźników regeneracji. Pokazana wartość to średnia z odczytów zapisanych podczas ostatniej nocy, porównana z Twoją normą. Każdy punkt na wykresie to taka sama średnia z jednej nocy, przypisana do dnia przebudzenia. Brane są tylko pomiary zapisane przez Apple Health (z Twojego zegarka)."
           }
         }
       }
@@ -4285,36 +4251,36 @@
         }
       }
     },
-    "Resting heart rate (RHR) is the number of heartbeats per minute at rest. Lower values usually indicate better cardiovascular fitness and recovery. Apple Watch measures RHR automatically during sleep and rest." : {
+    "Resting heart rate (RHR) is the number of heartbeats per minute at rest. Lower values usually indicate better cardiovascular fitness and recovery. The value shown is the resting heart rate of the previous day, a daily figure your Apple Watch calculates, compared with your own norm. Each point on the chart is that figure for one day; a day without a reading has no point. Only readings recorded by Apple Health (your watch) are used." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Ruhepuls (RHR) ist die Anzahl der Herzschläge pro Minute in Ruhe. Niedrigere Werte sprechen meist für bessere kardiovaskuläre Fitness und Erholung. Die Apple Watch misst den RHR automatisch im Schlaf und in Ruhe."
+            "value" : "Der Ruhepuls (RHR) ist die Anzahl der Herzschläge pro Minute in Ruhe. Niedrigere Werte sprechen meist für bessere kardiovaskuläre Fitness und Erholung. Der angezeigte Wert ist der Ruhepuls des Vortags, ein Tageswert, den deine Apple Watch berechnet, verglichen mit deinem persönlichen Normalwert. Jeder Punkt im Diagramm ist dieser Wert für einen Tag; ein Tag ohne Messwert hat keinen Punkt. Es werden nur Messwerte verwendet, die von Apple Health (deiner Uhr) aufgezeichnet wurden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La frecuencia cardiaca en reposo (RHR) es el número de latidos por minuto en reposo. Los valores más bajos suelen indicar mejor forma cardiovascular y mejor recuperación. El Apple Watch mide la RHR automáticamente durante el sueño y el reposo."
+            "value" : "La frecuencia cardiaca en reposo (RHR) es el número de latidos por minuto en reposo. Los valores más bajos suelen indicar mejor forma cardiovascular y mejor recuperación. El valor mostrado es la frecuencia cardiaca en reposo del día anterior, un dato diario que calcula tu Apple Watch, comparado con tu valor habitual. Cada punto del gráfico es ese dato para un día; un día sin lectura no tiene punto. Solo se usan las lecturas registradas por Apple Health (tu reloj)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La fréquence cardiaque au repos (RHR) est le nombre de battements par minute au repos. Des valeurs basses indiquent généralement une meilleure forme cardiovasculaire et une meilleure récupération. L'Apple Watch mesure automatiquement la RHR pendant le sommeil et le repos."
+            "value" : "La fréquence cardiaque au repos (RHR) est le nombre de battements par minute au repos. Des valeurs basses indiquent généralement une meilleure forme cardiovasculaire et une meilleure récupération. La valeur affichée est la fréquence cardiaque au repos de la veille, une valeur quotidienne calculée par votre Apple Watch, comparée à votre valeur habituelle. Chaque point du graphique est cette valeur pour un jour ; un jour sans mesure n'a pas de point. Seules les mesures enregistrées par Apple Health (votre montre) sont utilisées."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La frequenza cardiaca a riposo (RHR) è il numero di battiti al minuto a riposo. Valori più bassi indicano di solito una migliore forma cardiovascolare e un miglior recupero. Apple Watch misura la RHR automaticamente durante il sonno e il riposo."
+            "value" : "La frequenza cardiaca a riposo (RHR) è il numero di battiti al minuto a riposo. Valori più bassi indicano di solito una migliore forma cardiovascolare e un miglior recupero. Il valore mostrato è la frequenza cardiaca a riposo del giorno precedente, un valore giornaliero calcolato dal tuo Apple Watch, confrontato con il tuo valore abituale. Ogni punto del grafico è quel valore per un giorno; un giorno senza misurazione non ha punto. Vengono usate solo le misurazioni registrate da Apple Health (il tuo orologio)."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tętno spoczynkowe (RHR) to liczba uderzeń serca na minutę podczas odpoczynku. Niższe wartości zazwyczaj wskazują na lepszą wydolność układu krążenia i regenerację. Apple Watch mierzy RHR automatycznie podczas snu i odpoczynku."
+            "value" : "Tętno spoczynkowe (RHR) to liczba uderzeń serca na minutę podczas odpoczynku. Niższe wartości zazwyczaj wskazują na lepszą wydolność układu krążenia i regenerację. Pokazana wartość to tętno spoczynkowe z poprzedniego dnia, dzienna wartość wyliczana przez Apple Watch, porównana z Twoją normą. Każdy punkt na wykresie to ta wartość dla jednego dnia; dzień bez pomiaru nie ma punktu. Brane są tylko pomiary zapisane przez Apple Health (z Twojego zegarka)."
           }
         }
       }
@@ -4659,6 +4625,40 @@
         }
       }
     },
+    "Sleep is shown as the time you were actually asleep last night, compared with your own norm. Each point on the chart is one night, placed on the day you woke up. Only sleep recorded by Apple Health (your watch) is used. More sleep than usual helps recovery and training readiness. 7–9 hours are recommended for adults." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlaf wird als die Zeit angezeigt, die du letzte Nacht tatsächlich geschlafen hast, verglichen mit deinem persönlichen Normalwert. Jeder Punkt im Diagramm ist eine Nacht, dem Tag zugeordnet, an dem du aufgewacht bist. Es wird nur Schlaf verwendet, der von Apple Health (deiner Uhr) aufgezeichnet wurde. Mehr Schlaf als üblich fördert Erholung und Trainingsbereitschaft. Für Erwachsene werden 7–9 Stunden empfohlen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El sueño se muestra como el tiempo que dormiste realmente anoche, comparado con tu valor habitual. Cada punto del gráfico es una noche, situada en el día en que te despertaste. Solo se usa el sueño registrado por Apple Health (tu reloj). Dormir más de lo habitual favorece la recuperación y la disposición para entrenar. Para adultos se recomiendan 7–9 horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le sommeil correspond au temps réellement dormi la nuit dernière, comparé à votre valeur habituelle. Chaque point du graphique est une nuit, placée sur le jour de votre réveil. Seul le sommeil enregistré par Apple Health (votre montre) est utilisé. Dormir plus que d'habitude favorise la récupération et la préparation à l'entraînement. 7 à 9 heures sont recommandées pour les adultes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il sonno è mostrato come il tempo in cui hai effettivamente dormito la notte scorsa, confrontato con il tuo valore abituale. Ogni punto del grafico è una notte, collocata nel giorno del risveglio. Viene usato solo il sonno registrato da Apple Health (il tuo orologio). Dormire più del solito favorisce il recupero e la prontezza all'allenamento. Per gli adulti si consigliano 7–9 ore."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sen to czas faktycznego snu z ostatniej nocy, porównany z Twoją normą. Każdy punkt na wykresie to jedna noc, przypisana do dnia przebudzenia. Brany jest tylko sen zapisany przez Apple Health (z Twojego zegarka). Więcej snu niż zwykle sprzyja regeneracji i gotowości do treningu. Dorosłym zaleca się 7–9 godzin."
+          }
+        }
+      }
+    },
     "Sleep Quality" : {
       "localizations" : {
         "de" : {
@@ -4689,40 +4689,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jakość snu"
-          }
-        }
-      }
-    },
-    "Sleep quality is scored from time spent in the sleep stages (deep, REM, light). Better sleep improves recovery and training readiness. 7–9 hours are recommended for adults." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Schlafqualität wird aus der Zeit in den Schlafphasen (Tief, REM, Leicht) berechnet. Besserer Schlaf verbessert Erholung und Trainingsbereitschaft. Für Erwachsene werden 7–9 Stunden empfohlen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La calidad del sueño se puntúa según el tiempo en cada fase del sueño (profundo, REM, ligero). Dormir mejor mejora la recuperación y la disposición para entrenar. Para adultos se recomiendan 7–9 horas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La qualité du sommeil est évaluée d'après le temps passé dans les phases de sommeil (profond, paradoxal, léger). Un meilleur sommeil améliore la récupération et la préparation à l'entraînement. 7 à 9 heures sont recommandées pour les adultes."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La qualità del sonno è valutata dal tempo trascorso nelle fasi del sonno (profondo, REM, leggero). Dormire meglio migliora recupero e prontezza all'allenamento. Per gli adulti si consigliano 7–9 ore."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jakość snu oceniana jest na podstawie czasu spędzonego w różnych fazach snu (głęboki, REM, lekki). Lepszy sen przyczynia się do lepszej regeneracji i gotowości treningowej. Zalecane 7-9 godzin dla dorosłych."
           }
         }
       }
@@ -5375,6 +5341,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strefa progowa to intensywność, przy której Twoje ciało balansuje między metabolizmem tlenowym a beztlenowym. W tym zakresie istnieje równowaga między produkcją a usuwaniem mleczanu. Trening progowy znacząco poprawia Twój próg mleczanowy, zwiększa moc krytyczną i rozwija zdolność utrzymywania wysokiej intensywności przez dłuższe okresy. To kluczowa strefa dla poprawy wydolności sportowej i zdolności w wysiłkach submaksymalnych."
+          }
+        }
+      }
+    },
+    "The value shown is the active energy you burned on the previous day, compared with your own average. Each point on the chart is one full day. A much heavier day than usual can lower today's readiness. Monitoring training load helps avoid overtraining." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der angezeigte Wert ist die aktive Energie, die du am Vortag verbrannt hast, verglichen mit deinem persönlichen Durchschnitt. Jeder Punkt im Diagramm ist ein voller Tag. Ein deutlich intensiverer Tag als üblich kann die heutige Bereitschaft senken. Die Trainingsbelastung im Blick zu behalten hilft, Übertraining zu vermeiden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El valor mostrado es la energía activa que quemaste el día anterior, comparada con tu media habitual. Cada punto del gráfico es un día completo. Un día mucho más intenso de lo habitual puede reducir la disposición de hoy. Controlar la carga de entrenamiento ayuda a evitar el sobreentrenamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La valeur affichée est l'énergie active que vous avez dépensée la veille, comparée à votre moyenne personnelle. Chaque point du graphique est un jour complet. Une journée bien plus intense que d'habitude peut réduire la préparation du jour. Surveiller la charge d'entraînement aide à éviter le surentraînement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il valore mostrato è l'energia attiva che hai bruciato il giorno precedente, confrontata con la tua media abituale. Ogni punto del grafico è un giorno intero. Una giornata molto più intensa del solito può ridurre la prontezza di oggi. Monitorare il carico di allenamento aiuta a evitare il sovrallenamento."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazana wartość to aktywna energia spalona poprzedniego dnia, porównana z Twoją średnią. Każdy punkt na wykresie to jeden pełny dzień. Dzień znacznie cięższy niż zwykle może obniżyć dzisiejszą gotowość. Monitorowanie obciążenia treningowego pomaga uniknąć przetrenowania."
           }
         }
       }
