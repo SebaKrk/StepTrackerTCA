@@ -45,6 +45,8 @@ struct HealthMetricsTrendFeature {
                 let days = state.dateRange.rawValue
                 return .run { [healthMetricHistoryClient, activityManager] send in
                     await send(.internal(.dataResponse(
+                        metric: metric,
+                        days: days,
                         Result {
                             if metric == .activity {
                                 // Single source of truth: this chart is "workout calories
@@ -64,8 +66,9 @@ struct HealthMetricsTrendFeature {
                     )))
                 }
 
-            case let .internal(.dataResponse(.success(result))):
-                state.cachedData[state.selectedMetric] = result.dataPoints
+            case let .internal(.dataResponse(metric, days, .success(result))):
+                guard metric == state.selectedMetric, days == state.dateRange.rawValue else { return .none }
+                state.cachedData[metric] = result.dataPoints
                 if let segments = result.activitySegments {
                     state.activitySegments = segments
                 }
@@ -76,7 +79,8 @@ struct HealthMetricsTrendFeature {
                     await send(.internal(.revealChart))
                 }
 
-            case .internal(.dataResponse(.failure)):
+            case let .internal(.dataResponse(metric, days, .failure)):
+                guard metric == state.selectedMetric, days == state.dateRange.rawValue else { return .none }
                 state.viewState = .failed
                 state.contentState = .noData
                 return .none
@@ -108,6 +112,8 @@ struct HealthMetricsTrendFeature {
                 state.selectedMetric = metric
                 state.selectedDataPoint = nil
                 guard state.cachedData[metric] == nil else {
+                    state.viewState = .success
+                    state.contentState = .ready(state.subscriptionTier)
                     return .none
                 }
                 return .send(.internal(.fetchData))
