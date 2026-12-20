@@ -68,5 +68,9 @@ public enum ReadinessAlgorithm {
     /// - 6: resting heart rate, HRV and sleep scored on a continuous ramp in the
     ///   user's own standard deviations instead of fixed steps in bpm, ms and
     ///   hours, and every baseline draws 28 days with data from the 49-day pool
-    public static let currentVersion = 6
+    /// - 7: resting heart rate, HRV and sleep read only from Apple Health sources,
+    ///   so a third-party app writing the same types no longer moves the score or
+    ///   its baselines, and a day's active energy splits a sample that crosses
+    ///   midnight between both days for every range
+    public static let currentVersion = 7
 }

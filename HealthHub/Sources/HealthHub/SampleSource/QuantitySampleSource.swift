@@ -16,7 +16,9 @@ import Foundation
 /// turns readings into numbers stays where it is.
 public protocol QuantitySampleSource: Sendable {
 
-    /// Reads every sample of a type across the span the windows cover.
+    /// Reads the samples of a type across the span the windows cover.
+    ///
+    /// An implementation may leave out the sources it does not trust.
     ///
     /// - Parameters:
     ///   - type: Quantity type to read
