@@ -19,8 +19,8 @@ extension HealthMetricsTrendFeature {
             /// Triggers fetching health metric data (and optionally workout segments for activity).
             case fetchData
 
-            /// Receives the bundled result of the metric data fetch.
-            case dataResponse(Result<MetricFetchResult, Error>)
+            /// Receives the bundled result of the fetch for one metric and one range.
+            case dataResponse(metric: HealthMetricType, days: Int, Result<MetricFetchResult, Error>)
 
             /// Triggers the chart drawing animation after a short delay.
             case revealChart
