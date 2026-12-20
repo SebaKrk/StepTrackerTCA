@@ -32,9 +32,7 @@ extension DefaultTrainingReadinessCalculator {
         for day: ReadinessDay,
         baselineWindows: [ClosedRange<Date>]
     ) async throws -> TrainingComponentScore? {
-        let window = TrainingReadinessTimeWindows.nightWindow(for: day)
-
-        guard let currentHRV = try await personalDataManager.getHRV(in: window) else {
+        guard let currentHRV = try await measurements.hrv(for: day) else {
             return nil
         }
 

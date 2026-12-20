@@ -46,11 +46,11 @@ public struct DefaultTrainingReadinessCalculator: TrainingReadinessCalculator {
         ReadinessDayResolver()
     }
 
-    /// Resolves what a night's recording says, before anything scores it.
+    /// Reads the measurements a day is scored from, shared with the history charts.
     ///
     /// Built per call for the same reason as `dayResolver`.
-    var nightMeasurementResolver: NightMeasurementResolver {
-        NightMeasurementResolver()
+    var measurements: ReadinessDayMeasurements {
+        ReadinessDayMeasurements()
     }
 
     /// How many nights the long-term sleep average covers.

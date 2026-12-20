@@ -41,25 +41,56 @@ struct NightMeasurementResolver {
     /// - Returns: The measurement, or why there is none
     /// - Throws: HealthKit errors if data access fails
     func resolve(for day: ReadinessDay) async throws -> NightMeasurement {
-        if let session = day.sleepSession, session.asleepHours > 0 {
-            if try await isTruncated(session: session, within: day) {
-                return .truncated
-            }
-
-            return .measured(hours: session.asleepHours)
+        guard let night = try await recordedNight(for: day) else {
+            return try await wasWornThroughout(day) ? .noSleep : .notWorn
         }
 
-        if let measured = try await sleepDataManager.getAverageSleepHours(
-            in: [day.nightWindow],
-            takingFirst: 1
-        ), measured.value > 0 {
-            return .measured(hours: measured.value)
+        if let session = night.session, try await isTruncated(session: session, within: day) {
+            return .truncated
         }
 
-        return try await wasWornThroughout(day) ? .noSleep : .notWorn
+        return .measured(hours: night.hours)
+    }
+
+    /// Resolves the hours slept when the night was measured, without saying why it was not.
+    ///
+    /// Skips the worn check: no sleep, not worn and truncated all mean "no value" to a
+    /// caller that only wants hours, so that heart-rate query would change nothing.
+    ///
+    /// - Parameter day: The readiness day being calculated
+    /// - Returns: The hours, or `nil` when the night has no usable measurement
+    /// - Throws: HealthKit errors if data access fails
+    func measuredHours(for day: ReadinessDay) async throws -> Double? {
+        guard let night = try await recordedNight(for: day) else {
+            return nil
+        }
+
+        if let session = night.session, try await isTruncated(session: session, within: day) {
+            return nil
+        }
+
+        return night.hours
     }
 
     // MARK: - Private Methods
+
+    /// The sleep recorded for the night, with the session it came from when there is one.
+    private func recordedNight(
+        for day: ReadinessDay
+    ) async throws -> (hours: Double, session: SleepSession?)? {
+        if let session = day.sleepSession, session.asleepHours > 0 {
+            return (session.asleepHours, session)
+        }
+
+        guard let measured = try await sleepDataManager.getAverageSleepHours(
+            in: [day.nightWindow],
+            takingFirst: 1
+        ), measured.value > 0 else {
+            return nil
+        }
+
+        return (measured.value, nil)
+    }
 
     /// Whether heart rate covers enough of the night to prove the Watch was worn.
     private func wasWornThroughout(_ day: ReadinessDay) async throws -> Bool {

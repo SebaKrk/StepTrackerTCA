@@ -12,7 +12,8 @@ import SharedModels
 /// Reads samples straight from HealthKit.
 ///
 /// The default source behind the personal and sleep managers, and the one a
-/// prefetch primes itself from.
+/// prefetch primes itself from. Resting heart rate, heart rate variability and
+/// sleep come back from Apple Health sources only.
 public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, @unchecked Sendable {
 
     // MARK: - Dependency
@@ -45,7 +46,13 @@ public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, 
             sortDescriptors: [SortDescriptor(\HKQuantitySample.startDate, order: .forward)]
         )
 
-        return try await descriptor.result(for: manager.healthStore)
+        let samples = try await descriptor.result(for: manager.healthStore)
+
+        guard AppleHealthSources.restrictedQuantityTypes.contains(type) else {
+            return samples
+        }
+
+        return samples.filter(AppleHealthSources.accepts)
     }
 
     public func dailyActiveEnergyTotals(
@@ -59,8 +66,10 @@ public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, 
         let healthStore = manager.healthStore
         let calendar = Calendar.current
         let anchor = calendar.startOfDay(for: start)
+        // One day early, so a sample crossing midnight is split the same way for any range.
+        let queryStart = calendar.date(byAdding: .day, value: -1, to: anchor) ?? anchor
         let predicate = HKQuery.predicateForSamples(
-            withStart: start,
+            withStart: queryStart,
             end: end,
             options: .strictStartDate
         )
@@ -71,7 +80,7 @@ public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, 
                 quantityType: HKQuantityType(.activeEnergyBurned),
                 quantitySamplePredicate: predicate,
                 options: .cumulativeSum,
-                anchorDate: anchor,
+                anchorDate: queryStart,
                 intervalComponents: DateComponents(day: 1)
             )
 
@@ -124,6 +133,7 @@ public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, 
         let samples = try await descriptor.result(for: manager.healthStore)
 
         return samples
+            .filter(AppleHealthSources.accepts)
             .filter(isAsleep)
             .map { SleepSessionBuilder.Interval(start: $0.startDate, end: $0.endDate) }
     }

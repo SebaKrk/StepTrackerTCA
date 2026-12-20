@@ -9,15 +9,18 @@ import ComposableArchitecture
 import Foundation
 import SharedModels
 
-/// Client do pobierania danych historycznych dla konkretnej metryki zdrowotnej
+/// Supplies a health metric's chart history, read the same way as the card's value.
 @DependencyClient
 public struct HealthMetricHistoryClient: Sendable {
-    
-    /// Pobiera surowe dane historyczne dla konkretnej metryki
+
+    /// Reads one chart point per day that has a measurement, oldest first.
+    ///
+    /// A day without a measurement is left out rather than filled with an older value.
+    ///
     /// - Parameters:
-    ///   - metricType: Typ metryki (RHR, HRV, Sleep, Activity)
-    ///   - days: Liczba dni wstecz
-    /// - Returns: Tablica punktów danych historycznych (bez nil)
+    ///   - metricType: Which metric to read (resting heart rate, HRV, sleep, activity)
+    ///   - days: How many days the chart spans
+    /// - Returns: The points, without gaps filled in
     public var fetchHistory: @Sendable (_ metricType: HealthMetricType, _ days: Int) async throws -> [HistoricalDataPoint]
 }
 
@@ -33,47 +36,24 @@ public extension DependencyValues {
 // MARK: - Dependency Key
 
 public enum HealthMetricHistoryClientKey: DependencyKey {
-    public static let liveValue: HealthMetricHistoryClient = {
-        
-        @Dependency(\.personalDataManager) var personalDataManager
-        
-        @Dependency(\.sleepDataManager) var sleepDataManager
-        
-        return HealthMetricHistoryClient(
-            fetchHistory: { metricType, days in
-                
-                let healthKitDataArray: [HealthKitData?]
-                switch metricType {
-                case .rhr:
-                    healthKitDataArray = try await personalDataManager.getRestingHeartRateHistory(days: days)
-                    
-                case .hrv:
-                    healthKitDataArray = try await personalDataManager.getHeartRateVariabilityHistory(nights: days)
-                    
-                case .sleep:
-                    healthKitDataArray = try await sleepDataManager.getSleepHistory(nights: days)
-                    
-                case .activity:
-                    healthKitDataArray = try await personalDataManager.getActiveEnergyBurnedHistory(days: days)
-                }
-                
-                return healthKitDataArray.compactMap { data in
-                    guard let data = data else { return nil }
-                    return HistoricalDataPoint(date: data.date, value: data.value)
-                }
-            }
-        )
-    }()
-    
+
+    /// Reads the history from HealthKit through the same measurements the cards use.
+    public static let liveValue = HealthMetricHistoryClient(
+        fetchHistory: { metricType, days in
+            try await MetricHistoryReader().fetch(metricType, days: days)
+        }
+    )
+
+    /// Fails a test that reads history without overriding it.
     public static let testValue = HealthMetricHistoryClient()
 }
 
 public extension HealthMetricHistoryClient {
+
+    /// Random sample points for previews.
     static let mock = HealthMetricHistoryClient(
         fetchHistory: { metricType, days in
-            // Mock data dla testów - przykładowe wartości dla każdego typu.
-            // 1...days zamiast 0..<days — pomijamy dzisiaj, spójnie z live managerem
-            // (getActiveEnergyBurnedHistory wyklucza today jako incomplete data).
+            // Sample values per metric, one point per past day; today is skipped.
             let calendar = Calendar.current
 
             return (1...days).compactMap { daysAgo in
@@ -84,13 +64,13 @@ public extension HealthMetricHistoryClient {
                 let mockValue: Double
                 switch metricType {
                 case .rhr:
-                    mockValue = Double.random(in: 50...70) // RHR w bpm
+                    mockValue = Double.random(in: 50...70) // bpm
                 case .hrv:
-                    mockValue = Double.random(in: 30...80) // HRV w ms
+                    mockValue = Double.random(in: 30...80) // ms
                 case .sleep:
-                    mockValue = Double.random(in: 6.0...9.0) // Sleep w godzinach
+                    mockValue = Double.random(in: 6.0...9.0) // hours
                 case .activity:
-                    mockValue = Double.random(in: 200...600) // Active Energy w kcal
+                    mockValue = Double.random(in: 200...600) // kcal
                 }
                 
                 return HistoricalDataPoint(date: date, value: mockValue)

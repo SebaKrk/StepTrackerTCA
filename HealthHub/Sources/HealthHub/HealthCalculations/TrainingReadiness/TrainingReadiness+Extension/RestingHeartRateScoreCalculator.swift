@@ -37,12 +37,7 @@ extension DefaultTrainingReadinessCalculator {
     /// From 0 points inside the neutral band to ±15 at the full band, with a
     /// lower heart rate counting as the better direction.
     func calculateRestingHeartRateScore(for day: ReadinessDay) async throws -> TrainingComponentScore? {
-        let window = TrainingReadinessTimeWindows.restingHeartRateWindow(
-            for: day,
-            calendar: calendar
-        )
-
-        guard let currentRHR = try await personalDataManager.getRestingHeartRate(in: window) else {
+        guard let currentRHR = try await measurements.restingHeartRate(for: day) else {
             return nil
         }
 
