@@ -80,11 +80,13 @@ extension OverlayView {
         )
     }
 
-    static func unauthorized(action: @escaping () -> Void) -> OverlayView {
+    /// Asks for Health access; the optional message says what the access is for.
+    static func unauthorized(message: String? = nil, action: @escaping () -> Void) -> OverlayView {
         OverlayView(
             icon: "heart.text.square.fill",
             iconColor: .red,
             title: String(localized: "Health Access Required", bundle: .main),
+            message: message,
             buttonIcon: "heart.fill",
             buttonText: String(localized: "Grant Access", bundle: .main),
             buttonColor: .red,

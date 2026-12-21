@@ -12,8 +12,8 @@ import SharedModels
 /// Reads samples straight from HealthKit.
 ///
 /// The default source behind the personal and sleep managers, and the one a
-/// prefetch primes itself from. Resting heart rate, heart rate variability and
-/// sleep come back from Apple Health sources only.
+/// prefetch primes itself from. Resting heart rate, heart rate variability, sleep
+/// and the night vitals come back from Apple Health sources only.
 public struct HealthStoreSampleSource: QuantitySampleSource, SleepSampleSource, @unchecked Sendable {
 
     // MARK: - Dependency

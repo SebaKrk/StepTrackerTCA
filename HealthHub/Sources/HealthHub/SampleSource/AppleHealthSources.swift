@@ -7,7 +7,7 @@
 
 @preconcurrency import HealthKit
 
-/// Decides which HealthKit sources the readiness measurements trust.
+/// Decides which HealthKit sources the readiness and night vitals measurements trust.
 ///
 /// A third-party app can write the same types the watch does, with other values for
 /// the same day. Measurements that must mean one thing read only what Apple Health
@@ -22,7 +22,10 @@ enum AppleHealthSources {
     /// Quantity types read only from Apple's own sources.
     static let restrictedQuantityTypes: Set<HKQuantityType> = [
         HKQuantityType(.restingHeartRate),
-        HKQuantityType(.heartRateVariabilitySDNN)
+        HKQuantityType(.heartRateVariabilitySDNN),
+        HKQuantityType(.respiratoryRate),
+        HKQuantityType(.oxygenSaturation),
+        HKQuantityType(.appleSleepingWristTemperature)
     ]
 
     // MARK: - API

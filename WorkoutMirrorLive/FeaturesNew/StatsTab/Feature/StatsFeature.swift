@@ -95,6 +95,11 @@ struct StatsFeature {
                 state.ringActivitiesSummary = .init()
                 return .none
 
+            case .initializeNightVitals:
+                state.nightVitals = .init()
+                // The card takes no room until it has data, so it cannot start its own read from onAppear.
+                return .send(.nightVitals(.view(.refresh)))
+
             case .initializeAnalytics:
                 state.analytics = AnalyticsFeature.State()
                 return .none
@@ -107,7 +112,8 @@ struct StatsFeature {
                 return .merge(
                     .send(.initializeTrainingReadiness),
                     .send(.initializeSummaryCard),
-                    .send(.initializeRingActivitiesSummary)
+                    .send(.initializeRingActivitiesSummary),
+                    .send(.initializeNightVitals)
                 )
                 
             case .healthRequestAllowed:
@@ -169,6 +175,7 @@ struct StatsFeature {
                     .send(.trainingReadiness(.view(.refresh))),
                     .send(.summaryCard(.view(.refresh))),
                     .send(.ringActivitiesSummary(.view(.refresh))),
+                    .send(.nightVitals(.view(.refresh))),
                     .send(.changeViewState(.success))
                 ]
                 if state.analytics != nil {
@@ -223,6 +230,7 @@ struct StatsFeature {
                 
             case .trainingReadiness(.delegate(.unlockRequested)),
                  .summaryCard(.delegate(.unlockRequested)),
+                 .nightVitals(.delegate(.unlockRequested)),
                  .analytics(.readinessTrend(.delegate(.unlockRequested))),
                  .analytics(.healthMetricsTrend(.delegate(.unlockRequested))):
                 state.destination = .subscriptionOffer(SubscriptionOfferFeature.State())
@@ -247,6 +255,9 @@ struct StatsFeature {
             case .ringActivitiesSummary(_):
                 return .none
 
+            case .nightVitals(_):
+                return .none
+
             case .analytics(_):
                 return .none
 
@@ -263,6 +274,9 @@ struct StatsFeature {
         }
         .ifLet(\.ringActivitiesSummary, action: \.ringActivitiesSummary) {
             RingActivitiesSummaryFeature()
+        }
+        .ifLet(\.nightVitals, action: \.nightVitals) {
+            NightVitalsCardFeature()
         }
         .ifLet(\.analytics, action: \.analytics) {
             AnalyticsFeature()

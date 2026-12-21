@@ -2685,3 +2685,19 @@
     - seen: the footer under the scored blocks said "Effort points rank everyone either way", but since IOS-00247 a member without the health data consent sends no effort points and has no place in the effort ranking
     - the footer says effort points rank everyone who shares them, in de, es, fr, it and pl
     - not done: not built or run
+
+### IOS-00258 Stats — a Night vitals card with breathing, blood oxygen and wrist temperature
+    - branch: `dev/IOS-00258/IOS-00258` (from develop)
+    - seen: Today shows resting heart rate, HRV, sleep and activity, but not the other measurements the watch takes during sleep
+    - a display-only card below the four tiles shows last night's respiratory rate, blood oxygen and wrist temperature, each against the owner's own typical range: mean ± 1 SD of up to 28 earlier nights from a pool of 49, at least 7 nights needed
+    - status colours: green within the range, mint above, orange below, grey when there is nothing to judge; it is statistics of the owner's nights, not a medical assessment, and it has no effect on the readiness score
+    - blood oxygen's typical zone runs up to 100 %, so a higher value is never flagged
+    - the title opens a detail screen per vital sign: value, range bar with a numeric axis, the last 14 nights on a chart that can be dragged to pick a night; the background is washed in today's readiness colour
+    - the card takes no room until it has data; before Health has been asked it shows the shared "Health access required" overlay; it is locked behind Pro like the tiles above it, and hidden from VoiceOver while locked
+    - readings come only from Apple Health sources (`AppleHealthSources`); `NightVitalsReader` and `NightVitalSampleIndex` in HealthHub, the models in SharedModels
+    - a read stays fresh for 30 minutes on the same day, so health updates do not reread 50 days; an open detail screen keeps the card until it is closed
+    - a failed query shows that vital as not recorded; only when all three fail does the card keep what it shows
+    - `OverlayView.unauthorized(message:)` takes an optional message
+    - new strings in de, es, fr, it and pl
+    - decided: the typical range is mean ± 1 SD inferred from another app, not a published formula
+    - not done: `NSHealthShareUsageDescription` does not mention breathing, oxygen and temperature; labels in the detail chart are not translated

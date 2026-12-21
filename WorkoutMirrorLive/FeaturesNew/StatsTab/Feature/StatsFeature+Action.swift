@@ -53,6 +53,9 @@ extension StatsFeature {
         /// Initializes Activity ring summary
         case initializeRingActivitiesSummary
 
+        /// Initializes the night vitals card
+        case initializeNightVitals
+
         /// Initializes the Analytics child feature (lazy, on first picker switch)
         case initializeAnalytics
 
@@ -122,6 +125,10 @@ extension StatsFeature {
         /// Forwards actions to the RingActivitiesSummaryFeature.
         /// Manages ring-based activity data and interactions within the stats screen.
         case ringActivitiesSummary(RingActivitiesSummaryFeature.Action)
+
+        /// Forwards actions to the NightVitalsCardFeature.
+        /// Handles the display-only card of last night's vitals.
+        case nightVitals(NightVitalsCardFeature.Action)
 
         /// Forwards actions to the AnalyticsFeature.
         /// Handles historical trends and performance analysis within the analytics tab.
