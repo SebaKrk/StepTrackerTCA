@@ -77,16 +77,16 @@ public enum HealthMetricType: String, CaseIterable, Identifiable, Sendable {
     public var description: String {
         switch self {
         case .rhr:
-            return String(localized: "Resting heart rate (RHR) is the number of heartbeats per minute at rest. Lower values usually indicate better cardiovascular fitness and recovery. Apple Watch measures RHR automatically during sleep and rest.", bundle: .module)
+            return String(localized: "Resting heart rate (RHR) is the number of heartbeats per minute at rest. Lower values usually indicate better cardiovascular fitness and recovery. The value shown is the resting heart rate of the previous day, a daily figure your Apple Watch calculates, compared with your own norm. Each point on the chart is that figure for one day; a day without a reading has no point. Only readings recorded by Apple Health (your watch) are used.", bundle: .module)
             
         case .hrv:
-            return String(localized: "Heart rate variability (HRV) measures the time variation between consecutive heartbeats. Higher HRV suggests better nervous-system balance and training readiness. It is one of the best recovery indicators.", bundle: .module)
+            return String(localized: "Heart rate variability (HRV) measures the time variation between consecutive heartbeats. Higher HRV suggests better nervous-system balance and training readiness. It is one of the best recovery indicators. The value shown is the average of the readings recorded during last night, compared with your own norm. Each point on the chart is the same average for one night, placed on the day you woke up. Only readings recorded by Apple Health (your watch) are used.", bundle: .module)
             
         case .sleep:
-            return String(localized: "Sleep quality is scored from time spent in the sleep stages (deep, REM, light). Better sleep improves recovery and training readiness. 7–9 hours are recommended for adults.", bundle: .module)
+            return String(localized: "Sleep is shown as the time you were actually asleep last night, compared with your own norm. Each point on the chart is one night, placed on the day you woke up. Only sleep recorded by Apple Health (your watch) is used. More sleep than usual helps recovery and training readiness. 7–9 hours are recommended for adults.", bundle: .module)
             
         case .activity:
-            return String(localized: "Activity level measures the energy expended during the previous day. Too much activity can negatively affect today's readiness. Monitoring training load helps avoid overtraining.", bundle: .module)
+            return String(localized: "The value shown is the active energy you burned on the previous day, compared with your own average. Each point on the chart is one full day. A much heavier day than usual can lower today's readiness. Monitoring training load helps avoid overtraining.", bundle: .module)
         }
     }
     

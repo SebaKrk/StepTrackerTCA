@@ -24,8 +24,8 @@ extension DefaultTrainingReadinessCalculator {
     /// Calculates training readiness score from how the night compares with the
     /// user's own baseline.
     ///
-    /// What the night actually was — measured, nothing recorded, no sleep at all,
-    /// or a recording that stopped early — is decided by `NightMeasurementResolver`.
+    /// The hours come from `ReadinessDayMeasurements`, which gives none for a night
+    /// with no recording, no sleep or a recording that stopped early.
     /// This function only turns hours into points.
     ///
     /// - Parameter day: The readiness day being calculated
@@ -44,17 +44,7 @@ extension DefaultTrainingReadinessCalculator {
         baselineWindows: [ClosedRange<Date>],
         includesLongTermTrends: Bool = true
     ) async throws -> TrainingComponentScore? {
-        let measurement = try await nightMeasurementResolver.resolve(for: day)
-
-        let currentHours: Double
-
-        switch measurement {
-        case let .measured(hours):
-            currentHours = hours
-
-        case .noSleep, .notWorn, .truncated:
-            // No sleep in Health is not proof of no sleep: the Watch may not track it,
-            // or the night may not have synced. Better missing than a made-up zero.
+        guard let currentHours = try await measurements.sleepHours(for: day) else {
             return nil
         }
 

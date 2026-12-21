@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Fourth screen of the onboarding: why the app asks for Health access, shown right before the system sheet.
+/// Fifth screen of the onboarding: why the app asks for Health access, shown right before the system sheet.
 struct HealthStepView: View {
 
     // MARK: - Properties

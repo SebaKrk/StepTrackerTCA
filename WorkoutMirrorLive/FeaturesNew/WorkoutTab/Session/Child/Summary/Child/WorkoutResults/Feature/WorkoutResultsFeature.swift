@@ -101,7 +101,7 @@ struct WorkoutResultsFeature {
                 state.prEditor = PREntryEditorFeature.State(
                     movement: suggestion.movement,
                     now: now,
-                    prefilledKilograms: suggestion.kilograms,
+                    prefilledScore: suggestion.score,
                     prefilledDate: state.workoutDate,
                     prefilledContext: .inWod
                 )

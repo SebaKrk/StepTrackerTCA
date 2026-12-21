@@ -91,33 +91,6 @@ public final class DefaultSleepDataManager: SleepDataManager, @unchecked Sendabl
         }
     }
 
-    // MARK: - Historical Data Per-Night Implementation
-
-    public func getSleepHistory(nights: Int) async throws -> [HealthKitData?] {
-        let calendar = Calendar.current
-        var results: [HealthKitData?] = []
-
-        for nightsAgo in 0..<nights {
-            guard let targetDate = calendar.date(byAdding: .day, value: -nightsAgo, to: Date()),
-                  let window = TrainingReadinessTimeWindows.fallbackNightWindow(
-                      endingOn: calendar.startOfDay(for: targetDate),
-                      calendar: calendar
-                  ) else {
-                results.append(nil)
-                continue
-            }
-
-            let intervals = try await asleepIntervals(in: window)
-            let hours = totalAsleepHours(in: intervals)
-
-            results.append(
-                hours > 0 ? HealthKitData(date: window.lowerBound, value: hours) : nil
-            )
-        }
-
-        return results.reversed()
-    }
-
     // MARK: - Private Methods
 
     /// Reads asleep intervals, dropping awake and in-bed periods.

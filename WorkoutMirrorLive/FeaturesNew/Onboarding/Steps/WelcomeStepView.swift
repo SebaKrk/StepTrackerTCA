@@ -61,8 +61,7 @@ struct WelcomeStepView: View {
                 .foregroundStyle(OnboardingAccent.color)
 
             Text(messageText)
-                .font(.body)
-                .foregroundStyle(.secondary)
+                .onboardingSubtitle()
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)

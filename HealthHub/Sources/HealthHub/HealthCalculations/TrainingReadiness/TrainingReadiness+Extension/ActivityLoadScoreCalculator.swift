@@ -30,11 +30,7 @@ extension DefaultTrainingReadinessCalculator {
     /// - Heavy training (130-180%): -3 points (moderate fatigue)
     /// - Very heavy training (180%+): -5 points (significant fatigue, recovery needed)
     func calculateActivityLoadScore(for day: ReadinessDay) async throws -> TrainingComponentScore? {
-        guard let window = TrainingReadinessTimeWindows.previousDay(
-                  for: day,
-                  calendar: calendar
-              ),
-              let previousLoad = try await personalDataManager.getActiveEnergy(in: window) else {
+        guard let previousLoad = try await measurements.activeEnergy(for: day) else {
             return nil
         }
 

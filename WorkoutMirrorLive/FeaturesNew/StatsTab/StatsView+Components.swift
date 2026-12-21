@@ -39,6 +39,14 @@ extension StatsView {
     }
     
     @ViewBuilder
+    func nightVitalsView() -> some View {
+        if let store = store.scope(state: \.nightVitals,
+                                   action: \.nightVitals) {
+            NightVitalsCardView(store: store)
+        }
+    }
+
+    @ViewBuilder
     func ringActivitiesSummaryView() -> some View {
         IfLetStore(store.scope(state: \.ringActivitiesSummary,
                                action: \.ringActivitiesSummary)) { store in

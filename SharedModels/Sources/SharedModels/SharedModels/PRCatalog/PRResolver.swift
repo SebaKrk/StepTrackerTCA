@@ -62,6 +62,11 @@ public enum PRResolver {
         }
     }
 
+    /// Whether `lhs` beats `rhs` in the direction of its score type; a tie or mismatched types never do.
+    public static func isBetter(_ lhs: PRScoreValue, than rhs: PRScoreValue) -> Bool {
+        compareScores(lhs, rhs) == .orderedDescending
+    }
+
     /// Movements that have at least one entry (category completion counters).
     public static func completedMovementIds(entries: [PREntry]) -> Set<String> {
         Set(entries.map(\.movementId))

@@ -1871,6 +1871,40 @@
         }
       }
     },
+    "%lld of %lld outside your typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld außerhalb deines typischen Bereichs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld fuera de tu rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sur %lld hors de votre plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld su %lld fuori dal tuo intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z %lld poza Twoim typowym zakresem"
+          }
+        }
+      }
+    },
     "%lld of %lld stations" : {
       "localizations" : {
         "de" : {
@@ -3224,6 +3258,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O gotowości treningowej"
+          }
+        }
+      }
+    },
+    "Above" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darüber"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por encima"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au-dessus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sopra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powyżej"
+          }
+        }
+      }
+    },
+    "Above your typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über deinem typischen Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por encima de tu rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au-dessus de votre plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sopra il tuo intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powyżej Twojego typowego zakresu"
           }
         }
       }
@@ -4723,6 +4825,40 @@
         }
       }
     },
+    "All within your typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles in deinem typischen Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo dentro de tu rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout dans votre plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto nel tuo intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystko w Twoim typowym zakresie"
+          }
+        }
+      }
+    },
     "Allow" : {
       "localizations" : {
         "de" : {
@@ -6190,6 +6326,74 @@
         }
       }
     },
+    "Below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darunter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por debajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En dessous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sotto"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poniżej"
+          }
+        }
+      }
+    },
+    "Below your typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter deinem typischen Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por debajo de tu rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En dessous de votre plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sotto il tuo intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poniżej Twojego typowego zakresu"
+          }
+        }
+      }
+    },
     "best load" : {
       "localizations" : {
         "de" : {
@@ -6368,6 +6572,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blok"
+          }
+        }
+      }
+    },
+    "Blood oxygen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blutsauerstoff"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oxígeno en sangre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oxygène sanguin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ossigeno nel sangue"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tlen we krwi"
           }
         }
       }
@@ -6790,6 +7028,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak danych"
+          }
+        }
+      }
+    },
+    "Breathing, blood oxygen and wrist temperature from sleep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atmung, Blutsauerstoff und Handgelenktemperatur aus dem Schlaf."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respiración, oxígeno en sangre y temperatura de la muñeca durante el sueño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respiration, oxygène sanguin et température du poignet pendant le sommeil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respirazione, ossigeno nel sangue e temperatura del polso durante il sonno."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oddech, tlen we krwi i temperatura nadgarstka ze snu."
           }
         }
       }
@@ -8293,6 +8565,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Porównaj"
+          }
+        }
+      }
+    },
+    "Compared with your own nights, not a medical assessment. Not part of your readiness score." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleich mit deinen eigenen Nächten, keine medizinische Bewertung. Kein Teil deines Bereitschaftswerts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparación con tus propias noches, no una evaluación médica. No forma parte de tu puntuación de disposición."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparaison avec vos propres nuits, pas une évaluation médicale. Ne fait pas partie de votre score de préparation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confronto con le tue notti, non una valutazione medica. Non fa parte del tuo punteggio di prontezza."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porównanie z Twoimi własnymi nocami, nie ocena medyczna. Nie wchodzi do wyniku gotowości."
           }
         }
       }
@@ -13479,6 +13785,40 @@
         }
       }
     },
+    "Enter the records you already know. After a workout, the “New record?” card compares your result with your real record, not with the first entry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trag die Rekorde ein, die du schon kennst. Nach dem Training vergleicht die Karte „Neuer Rekord?“ dein Ergebnis mit deinem echten Rekord, nicht mit dem ersten Eintrag."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota los récords que ya conoces. Tras el entrenamiento, la tarjeta «¿Nuevo récord?» compara tu resultado con tu récord real, no con la primera entrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez les records que vous connaissez déjà. Après l’entraînement, la carte « Nouveau record ? » compare votre résultat à votre vrai record, pas à la première entrée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci i record che già conosci. Dopo l’allenamento, la scheda “Nuovo record?” confronta il risultato con il tuo vero record, non con la prima voce."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz rekordy, które już znasz. Po treningu karta „Nowy rekord?” porówna wynik z prawdziwym rekordem, a nie z pierwszym wpisem."
+          }
+        }
+      }
+    },
     "Enter the WOD result in the Summary to get a place in the table." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -14691,6 +15031,9 @@
           }
         }
       }
+    },
+    "From" : {
+
     },
     "from %@" : {
       "localizations" : {
@@ -16394,6 +16737,9 @@
         }
       }
     },
+    "High" : {
+
+    },
     "History" : {
       "localizations" : {
         "de" : {
@@ -17411,6 +17757,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ważna wiadomość"
+          }
+        }
+      }
+    },
+    "In range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En rango"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans la plage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In intervallo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W normie"
           }
         }
       }
@@ -19397,6 +19777,9 @@
         }
       }
     },
+    "Low" : {
+
+    },
     "Make sure you have a stable internet connection and try again." : {
       "localizations" : {
         "de" : {
@@ -21015,6 +21398,43 @@
         }
       }
     },
+    "Night" : {
+
+    },
+    "Night vitals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht-Vitalwerte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Constantes nocturnas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Constantes nocturnes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parametri notturni"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parametry nocne"
+          }
+        }
+      }
+    },
     "no" : {
       "localizations" : {
         "de" : {
@@ -22303,6 +22723,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brak planów"
+          }
+        }
+      }
+    },
+    "No reading last night" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Messung in der letzten Nacht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin medición anoche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune mesure la nuit dernière"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna misurazione la scorsa notte"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak pomiaru z ostatniej nocy"
           }
         }
       }
@@ -26409,6 +26863,40 @@
         }
       }
     },
+    "Recent nights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Nächte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas noches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernières nuits"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultime notti"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie noce"
+          }
+        }
+      }
+    },
     "Recommended setup" : {
       "localizations" : {
         "de" : {
@@ -27492,6 +27980,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resetuj"
+          }
+        }
+      }
+    },
+    "Respiratory rate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atemfrequenz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia respiratoria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fréquence respiratoire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frequenza respiratoria"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Częstość oddechów"
           }
         }
       }
@@ -33012,6 +33534,40 @@
         }
       }
     },
+    "Take care of entering the first records (Stats → Exercises → trophy). We’ll handle the rest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trag die ersten Rekorde ein (Statistik → Übungen → Pokal). Um den Rest kümmern wir uns."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encárgate de anotar los primeros récords (Estadísticas → Ejercicios → trofeo). Del resto nos encargamos nosotros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Occupez-vous de saisir les premiers records (Stats → Exercices → trophée). Nous nous occupons du reste."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pensa tu a inserire i primi record (Statistiche → Esercizi → trofeo). Al resto pensiamo noi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadbaj o pierwsze uzupełnienie (Statystyki → Ćwiczenia → puchar). Resztą zajmiemy się my."
+          }
+        }
+      }
+    },
     "Take Photo" : {
       "localizations" : {
         "de" : {
@@ -35693,6 +36249,9 @@
         }
       }
     },
+    "To" : {
+
+    },
     "To check" : {
       "localizations" : {
         "de" : {
@@ -36767,6 +37326,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Typ"
+          }
+        }
+      }
+    },
+    "Typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typischer Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typowy zakres"
+          }
+        }
+      }
+    },
+    "Typical range after 7 nights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typischer Bereich nach 7 Nächten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango habitual tras 7 noches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plage habituelle après 7 nuits"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallo abituale dopo 7 notti"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typowy zakres po 7 nocach"
           }
         }
       }
@@ -38667,6 +39294,40 @@
         }
       }
     },
+    "Within your typical range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deinem typischen Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dentro de tu rango habitual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans votre plage habituelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel tuo intervallo abituale"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W Twoim typowym zakresie"
+          }
+        }
+      }
+    },
     "WOD" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -39553,6 +40214,40 @@
         }
       }
     },
+    "Wrist temperature" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handgelenktemperatur"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura de la muñeca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Température du poignet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura del polso"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura nadgarstka"
+          }
+        }
+      }
+    },
     "Write what to correct, e.g. “WOD 2 is a descending ladder 15-12-9”. I will ask before I change anything." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -40150,6 +40845,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie zaplanowano jeszcze żadnych treningów."
+          }
+        }
+      }
+    },
+    "You know your records. Enter them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kennst deine Rekorde. Trag sie ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conoces tus récords. Anótalos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous connaissez vos records. Saisissez-les."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conosci i tuoi record. Inseriscili."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znasz swoje rekordy. Wpisz je."
           }
         }
       }

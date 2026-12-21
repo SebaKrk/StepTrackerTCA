@@ -85,6 +85,9 @@ extension OnboardingFeature {
             /// The board photo that becomes a journal entry.
             case scan
 
+            /// The reminder to enter the records the person already knows.
+            case records
+
             /// Why the app asks for Health access, shown right before the system sheet.
             case health
 

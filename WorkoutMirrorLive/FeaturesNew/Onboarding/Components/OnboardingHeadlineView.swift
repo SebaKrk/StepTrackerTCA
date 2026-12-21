@@ -21,7 +21,7 @@ struct OnboardingHeadlineView: View {
     /// One paragraph that explains the title, already localized.
     let message: String
 
-    /// A smaller extra line under the paragraph, already localized; `nil` shows nothing.
+    /// An optional extra line under the paragraph, already localized; `nil` shows nothing.
     let tip: String?
 
     // MARK: - Body
@@ -61,12 +61,11 @@ struct OnboardingHeadlineView: View {
     /// The paragraph under the title.
     private var messageView: some View {
         Text(message)
-            .font(.body)
-            .foregroundStyle(.secondary)
+            .onboardingSubtitle()
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// The smaller line under the paragraph.
+    /// The extra line under the paragraph.
     @ViewBuilder
     private var tipView: some View {
         if let tip {

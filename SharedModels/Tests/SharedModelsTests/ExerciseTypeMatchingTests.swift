@@ -266,6 +266,18 @@ struct ExerciseTypeMatchingTests {
         #expect(ExerciseType.catalogVersion >= 10)
     }
 
+    @Test("A board label after the movement does not hide the movement")
+    func boardLabelAfterMovement() {
+        #expect(ExerciseType.resolve(rawName: "clean and jerk - grace").type == .cleanAndJerk)
+        #expect(ExerciseType.resolve(rawName: "Clean and Jerk - Grace").type == .cleanAndJerk)
+        #expect(ExerciseType.resolve(rawName: "clean and jerk (grace)").type == .cleanAndJerk)
+        #expect(ExerciseType.resolve(rawName: "thrusters – fran").type == .thrusters)
+        #expect(ExerciseType.resolve(rawName: "clean and jerk").type == .cleanAndJerk)
+        #expect(ExerciseType.resolve(rawName: "grace").type == .unknown)
+        // Only a benchmark label is dropped: "front" is a different movement, not a label.
+        #expect(ExerciseType.resolve(rawName: "squat - front").type == .unknown)
+    }
+
     @Test("The burpee family resolves each variant to its own movement")
     func burpeeFamily() {
         #expect(ExerciseType.resolve(rawName: "burpees").type == .burpees)

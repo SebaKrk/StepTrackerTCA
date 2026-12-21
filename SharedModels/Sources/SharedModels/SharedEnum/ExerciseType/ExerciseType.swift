@@ -727,7 +727,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     /// re-runs when its stored version is lower — same contract as the
     /// effort-points weights version: results frozen in the database are only
     /// recomputed through an explicit, versioned pass.
-    public static let catalogVersion = 13
+    public static let catalogVersion = 14
 
     // MARK: Name normalisation
 
@@ -860,6 +860,7 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
     /// Order is part of the contract. A whole-name match is tried first, so names that
     /// carry the implement in their identity ("kettlebell swing" → `.kettlebellSwing`)
     /// keep resolving exactly as before; only on a miss is an implement token stripped.
+    /// A benchmark label after the movement ("clean and jerk - grace") is dropped last of all.
     /// Returns `.unknown` when nothing matches — callers preserve the raw name so a
     /// later re-match can retry against an extended catalog.
     public static func resolve(rawName: String) -> (type: ExerciseType, equipment: Equipment?) {
@@ -878,6 +879,11 @@ public enum ExerciseType: String, CaseIterable, Codable, Sendable {
 
         if let exerciseType = distanceHeuristic(target) {
             return (exerciseType, nil)
+        }
+
+        if let parts = ExerciseNameLabel.split(rawName), PRCatalog.benchmark(named: parts.label) != nil {
+            let resolved = resolve(rawName: parts.head)
+            if resolved.type != .unknown { return resolved }
         }
 
         return (.unknown, nil)
