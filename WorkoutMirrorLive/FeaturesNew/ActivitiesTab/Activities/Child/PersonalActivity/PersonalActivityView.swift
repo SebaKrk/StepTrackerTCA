@@ -31,7 +31,8 @@ struct PersonalActivityView: View {
                 failedView
             }
         }
-        .animation(.default, value: store.phase)
+        // Idle folded into loading so the first-layout idle → loading does not slide the spinner in from the corner.
+        .animation(.default, value: store.phase == .idle ? .loading : store.phase)
         .searchToolbar(
             title: navigationTitle,
             phrase: $store.exerciseSearchText.sending(\.view.changeExerciseSearchText),
