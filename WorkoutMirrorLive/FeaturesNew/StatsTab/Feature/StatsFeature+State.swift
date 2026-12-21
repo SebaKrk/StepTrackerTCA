@@ -82,6 +82,9 @@ extension StatsFeature {
         /// Child feature responsible for aggregating and presenting ring‑based activity data.
         var ringActivitiesSummary: RingActivitiesSummaryFeature.State?
 
+        /// Child feature showing last night's respiratory rate, blood oxygen and wrist temperature.
+        var nightVitals: NightVitalsCardFeature.State?
+
         /// Child feature for the Analytics tab — historical trends and performance analysis.
         var analytics: AnalyticsFeature.State?
 

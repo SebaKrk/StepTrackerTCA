@@ -208,6 +208,7 @@ struct StatsView: View {
                     ringActivitiesSummaryView()
                     trainingReadinessView()
                     summaryCards()
+                    nightVitalsView()
                 }
             }
             // The offset at rest is the negated top inset, so the sum is zero
