@@ -46,7 +46,8 @@ struct StatsView: View {
                 Logger.stats.info("[PullToRefresh] closure START")
                 // Wait for the blocking effect (cancelled by all children signalling
                 // .delegate(.refreshDidComplete) — see StatsFeature.pullToRefresh handler).
-                await send(.pullToRefresh).finish()
+                // Its own task: SwiftUI may cancel this closure mid-read, which would leave the cards shimmering.
+                await Task { await send(.pullToRefresh).finish() }.value
                 Logger.stats.info("[PullToRefresh] closure END (all children completed)")
             }
             .toolbar {

@@ -27,20 +27,28 @@ extension NightVitalsCardFeature {
         /// When the readings on the card were read; `nil` while it shows none or they are out of date.
         var loadedAt: Date?
 
+        /// Whether the readings on the card are being read again because the user asked.
+        var isRefreshing = false
+
         /// The detail screen, while it is pushed.
         @Presents var destination: Destination.State?
 
         /// Whether the card is still waiting for its first answer.
-        var isLoading: Bool {
+        var isAwaitingFirstAnswer: Bool {
             if case .loading = content { return true }
             return false
         }
 
-        /// Whether the card has something to show; until it does it takes no room.
+        /// Whether the card shimmers: before its first answer and while the user's refresh runs.
+        var isLoading: Bool {
+            isAwaitingFirstAnswer || isRefreshing
+        }
+
+        /// Whether the card takes room: while it loads and when it has something to show.
         var isVisible: Bool {
             switch content {
-            case .ready, .needsAccess: return true
-            case .loading, .awaitingSleepData, .noData: return false
+            case .loading, .ready, .needsAccess: return true
+            case .awaitingSleepData, .noData: return false
             }
         }
 

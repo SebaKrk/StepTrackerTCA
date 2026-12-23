@@ -97,7 +97,7 @@ struct StatsFeature {
 
             case .initializeNightVitals:
                 state.nightVitals = .init()
-                // The card takes no room until it has data, so it cannot start its own read from onAppear.
+                // The card hides itself when Health has nothing, so the parent starts its reads, not onAppear.
                 return .send(.nightVitals(.view(.refresh)))
 
             case .initializeAnalytics:
@@ -157,7 +157,7 @@ struct StatsFeature {
                 
             case let .healthDataUpdated(update):
                 // Trigger refresh for all sensitive components
-                return .send(.view(.pullToRefresh))
+                return refreshChildren(state: state, nightVitals: .refreshIfStale)
                 
             case .view(.checkDataAnalyzerAvailability):
                 return .run { send in
@@ -171,30 +171,7 @@ struct StatsFeature {
                 
             case .view(.pullToRefresh):
                 Logger.stats.info("[PullToRefresh] handler — dispatching child refresh actions")
-                var effects: [Effect<Action>] = [
-                    .send(.trainingReadiness(.view(.refresh))),
-                    .send(.summaryCard(.view(.refresh))),
-                    .send(.ringActivitiesSummary(.view(.refresh))),
-                    .send(.nightVitals(.view(.refresh))),
-                    .send(.changeViewState(.success))
-                ]
-                if state.analytics != nil {
-                    effects.append(.send(.analytics(.view(.refresh))))
-                }
-                // Hold the blocking effect for ~2s so `await store.send(...).finish()` in view
-                // keeps the progress indicator on-screen while children do their refresh work.
-                // Pragmatic compromise over delegate-counter coordination (which had re-entry
-                // issues with HK observer cascades).
-                effects.append(
-                    .run { _ in try? await Task.sleep(for: .seconds(2)) }
-                        .cancellable(id: StatsFeatureCancelID.refresh, cancelInFlight: true)
-                )
-                // Dropped before the children ask, not after: they share one
-                // calculation, and the one from before the pull would answer both.
-                return .concatenate(
-                    .run { _ in await trainingReadinessClient.invalidate() },
-                    .merge(effects)
-                )
+                return refreshChildren(state: state, nightVitals: .view(.refresh))
                 
             case .view(.personButtonTapped):
                 state.destination = .personSettings(PersonSettingsFeature.State())
@@ -284,6 +261,39 @@ struct StatsFeature {
         .ifLet(\.exerciseAnalytics, action: \.exerciseAnalytics) {
             ExerciseAnalyticsFeature()
         }
+    }
+
+    // MARK: - Private Methods
+
+    /// Refreshes every card; night vitals gets its own action, since its 50-day read must not follow every Health update.
+    private func refreshChildren(
+        state: State,
+        nightVitals: NightVitalsCardFeature.Action
+    ) -> Effect<Action> {
+        var effects: [Effect<Action>] = [
+            .send(.trainingReadiness(.view(.refresh))),
+            .send(.summaryCard(.view(.refresh))),
+            .send(.ringActivitiesSummary(.view(.refresh))),
+            .send(.nightVitals(nightVitals)),
+            .send(.changeViewState(.success))
+        ]
+        if state.analytics != nil {
+            effects.append(.send(.analytics(.view(.refresh))))
+        }
+        // Hold the blocking effect for ~2s so `await store.send(...).finish()` in view
+        // keeps the progress indicator on-screen while children do their refresh work.
+        // Pragmatic compromise over delegate-counter coordination (which had re-entry
+        // issues with HK observer cascades).
+        effects.append(
+            .run { _ in try? await Task.sleep(for: .seconds(2)) }
+                .cancellable(id: StatsFeatureCancelID.refresh, cancelInFlight: true)
+        )
+        // Dropped before the children ask, not after: they share one
+        // calculation, and the one from before the pull would answer both.
+        return .concatenate(
+            .run { _ in await trainingReadinessClient.invalidate() },
+            .merge(effects)
+        )
     }
       
 }
