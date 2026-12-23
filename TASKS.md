@@ -2737,3 +2737,15 @@
     - decided: unlinking is allowed after the edit window too; the workout, the plan, PR board entries and the Team leaderboard entry stay
     - checked in the simulator: linking, cancelling, unlinking and linking the same plan again, with the database rows counted after each step
     - not done: the greyed-out icon was type-checked but not run; the error alert and a workout saved from a real watch were not checked
+
+### IOS-00262 Plan chat — the conversation is kept until the plan is saved
+    - branch: `dev/IOS-00262/IOS-00262` (from develop)
+    - seen: closing the AI chat to look at the plan dropped the conversation, so the next correction started from nothing
+    - the plan preview keeps the chat when its sheet closes with the button, by swiping or with "Apply"; opening it again brings back the messages, the typed text and a correction not applied yet
+    - after "Apply" the chat goes on from the corrected plan
+    - closing while the AI is writing drops the reply and puts the message back in the field
+    - "New chat" in the chat's toolbar starts over from the current plan; before, closing the chat was what reset the limit of six messages
+    - the chat's "Cancel" is now "Close", as nothing is lost, and the limit text mentions a new chat
+    - new and changed strings in de, es, fr, it and pl
+    - decided: the chat lives in memory only and goes away with the plan preview
+    - not done: type-checked, not built or run

@@ -21229,6 +21229,40 @@
         }
       }
     },
+    "New chat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Chat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle conversation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuova chat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowa rozmowa"
+          }
+        }
+      }
+    },
     "New Group" : {
       "localizations" : {
         "de" : {
@@ -35876,36 +35910,36 @@
         }
       }
     },
-    "This chat has used up its messages. Correct the rest of the plan in the editor." : {
+    "This chat has used up its messages. Start a new chat or correct the rest of the plan in the editor." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieser Chat hat alle Nachrichten aufgebraucht. Korrigiere den Rest des Plans im Editor."
+            "value" : "Dieser Chat hat alle Nachrichten aufgebraucht. Starte einen neuen Chat oder korrigiere den Rest des Plans im Editor."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este chat ha agotado sus mensajes. Corrige el resto del plan en el editor."
+            "value" : "Este chat ha agotado sus mensajes. Empieza un chat nuevo o corrige el resto del plan en el editor."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette conversation a épuisé ses messages. Corrigez le reste du plan dans l'éditeur."
+            "value" : "Cette conversation a épuisé ses messages. Commencez une nouvelle conversation ou corrigez le reste du plan dans l'éditeur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa chat ha esaurito i suoi messaggi. Correggi il resto del piano nell'editor."
+            "value" : "Questa chat ha esaurito i suoi messaggi. Inizia una nuova chat o correggi il resto del piano nell'editor."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta rozmowa wykorzystała wszystkie wiadomości. Resztę planu popraw w edytorze."
+            "value" : "Ta rozmowa wykorzystała wszystkie wiadomości. Zacznij nową rozmowę albo popraw resztę planu w edytorze."
           }
         }
       }

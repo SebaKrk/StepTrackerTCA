@@ -95,6 +95,15 @@ struct PlanChatFeature {
                 Self.endDictation(&state)
                 return .merge(.cancel(id: CancelID.dictation), .cancel(id: CancelID.dictationTimer), .send(.delegate(.closed)))
 
+            case .view(.newChatTapped):
+                // A reply still on its way would land in the new chat.
+                guard !state.isSending else { return .none }
+                state.messages = []
+                state.proposal = nil
+                state.latestBoard = nil
+                state.failure = nil
+                return stopDictation(&state)
+
             case .view(.micTapped):
                 // A finishing session still holds the audio session; a new one would lose the microphone.
                 guard state.dictationPhase == .idle, !state.isMessageLimitReached else { return .none }
