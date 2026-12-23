@@ -25,8 +25,9 @@ struct ActivityDetailsView: View {
             .padding([.leading, .trailing], 8)
             .navigationTitle(navigationTitleText)
             .background(backgroundGradient.ignoresSafeArea())
-            .toolbar { linkTemplateToolbarItem }
+            .toolbar { planToolbarItem }
             .onAppear { send(.viewDidAppear) }
+            .alert($store.scope(state: \.planScore.alert, action: \.planScore.alert))
             .navigationDestination(
                 item: $store.scope(
                     state: \.destination?.metricDetail,
@@ -182,21 +183,20 @@ struct ActivityDetailsView: View {
 
     // MARK: - Toolbar
 
-    /// Toolbar button — tylko "Dodaj plan" gdy workout nie ma podpiętego planu
-    /// (`loadState == .notFound`), jako escape hatch dla nieudanego
-    /// `.saving → .summary` flow.
-    /// Gdy plan jest podpięty (`.loaded`) edycja odbywa się w treści ekranu:
-    /// puste wyniki → klikalny kontener "Wyniki" (`ActivityPlanScoreView.pendingResultsHint`),
-    /// wypełnione → przyciski "Edytuj" pod każdym WOD-em. Brak przycisku w toolbarze.
-    /// Loading/failed → button schowany.
+    /// "Add plan" for a workout without a plan, greyed out while the link is loading;
+    /// a menu with "Unlink plan" for a linked one; nothing when loading failed.
     @ToolbarContentBuilder
-    private var linkTemplateToolbarItem: some ToolbarContent {
+    private var planToolbarItem: some ToolbarContent {
         switch store.planScore.loadState {
-        case .notFound:
+        case .notFound, .loading:
             ToolbarItem(placement: .topBarTrailing) {
                 linkTemplateButton
             }
-        case .loaded, .loading, .failed:
+        case .loaded:
+            ToolbarItem(placement: .topBarTrailing) {
+                planMenu
+            }
+        case .failed:
             ToolbarItem(placement: .topBarTrailing) { EmptyView() }
         }
     }
@@ -207,6 +207,13 @@ struct ActivityDetailsView: View {
         } label: {
             Label(linkTemplateButtonTitle, systemImage: linkTemplateButtonIcon)
         }
+        .disabled(isPlanLinkLoading)
+        .animation(.default, value: isPlanLinkLoading)
+    }
+
+    /// Whether it is still unknown if the workout has a plan.
+    private var isPlanLinkLoading: Bool {
+        store.planScore.loadState == .loading
     }
 
     private var linkTemplateButtonTitle: String {
@@ -214,7 +221,35 @@ struct ActivityDetailsView: View {
     }
 
     private var linkTemplateButtonIcon: String {
-        "link.badge.plus"
+        "text.badge.plus"
+    }
+
+    /// Actions on the linked plan.
+    private var planMenu: some View {
+        Menu {
+            unlinkPlanButton
+        } label: {
+            Label(planMenuTitle, systemImage: "ellipsis")
+        }
+    }
+
+    /// Asks to remove the plan from this workout.
+    private var unlinkPlanButton: some View {
+        Button(role: .destructive) {
+            send(.unlinkPlanTapped)
+        } label: {
+            Label(unlinkPlanTitle, systemImage: "text.badge.minus")
+        }
+    }
+
+    /// Accessibility title of the plan menu.
+    private var planMenuTitle: String {
+        String(localized: "More")
+    }
+
+    /// Title of the unlink action.
+    private var unlinkPlanTitle: String {
+        String(localized: "Unlink plan")
     }
 
     // MARK: - Implementation

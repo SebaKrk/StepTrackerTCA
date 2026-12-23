@@ -6,6 +6,7 @@
 import ComposableArchitecture
 import Foundation
 import SharedModels
+import SwiftUI
 
 /// Minimal child feature that loads a single `WorkoutPlanScore` for a specific HKWorkout.
 ///
@@ -19,6 +20,15 @@ struct ActivityPlanScoreFeature {
     @Dependency(\.workoutPlanScoreClient) var client
     @Dependency(\.exerciseLogClient) var exerciseLogClient
     @Dependency(\.date.now) var now
+
+    // MARK: - Cancellation
+
+    /// `nonisolated` so `cancellable(id:)` accepts it under the target's main-actor default.
+    nonisolated enum CancelID: Hashable, Sendable {
+
+        /// The score fetch and the exercise-log fetch that follows it.
+        case load
+    }
 
     // MARK: - State
 
@@ -38,6 +48,9 @@ struct ActivityPlanScoreFeature {
 
         /// Read-only result cards (shared WorkoutResultsFeature — same cards as Summary).
         var resultCards: WorkoutResultsFeature.State = .init()
+
+        /// Unlink confirmation, or the error shown when unlinking failed.
+        @Presents var alert: AlertState<Action.Alert>?
     }
 
     // MARK: - Action
@@ -64,11 +77,30 @@ struct ActivityPlanScoreFeature {
         /// fill-in flow (the parent owns the manual-entry navigation).
         case fillResultsTapped
 
+        /// User asked to unlink the plan from this workout.
+        case unlinkTapped
+
+        /// The plan link, its results and exercise logs were removed.
+        case unlinked
+
+        /// Unlinking failed — `reportIssue` was called with the underlying error.
+        case unlinkFailed
+
+        /// Buttons of the unlink alerts.
+        case alert(PresentationAction<Alert>)
+
         /// Forwarded actions of the read-only result cards.
         case resultCards(WorkoutResultsFeature.Action)
 
         /// Actions the parent (`ActivityDetailsFeature`) observes.
         case delegate(Delegate)
+
+        @CasePathable
+        enum Alert {
+
+            /// User confirmed unlinking the plan.
+            case confirmUnlink
+        }
 
         @CasePathable
         enum Delegate {
@@ -88,16 +120,22 @@ struct ActivityPlanScoreFeature {
             switch action {
 
             case .fetchScore:
-                state.loadState = .loading
+                // A refetch keeps the results already on screen.
+                if !state.loadState.is(\.loaded) {
+                    state.loadState = .loading
+                }
                 return .run { [id = state.hkWorkoutId] send in
                     do {
                         let score = try await client.fetchByHKWorkoutId(id)
                         await send(.scoreFetched(score))
+                    } catch is CancellationError {
+                        // Replaced by a newer fetch or by unlinking; nothing to report.
                     } catch {
                         reportIssue(error)
                         await send(.scoreFetchFailed)
                     }
                 }
+                .cancellable(id: CancelID.load, cancelInFlight: true)
 
             case let .scoreFetched(score):
                 state.loadState = score.map { .loaded($0) } ?? .notFound
@@ -107,13 +145,19 @@ struct ActivityPlanScoreFeature {
                     do {
                         let logs = try await exerciseLogClient.fetchByWorkoutPlanScoreId(score.id)
                         await send(.exerciseLogsLoaded(logs))
+                    } catch is CancellationError {
+                        // Replaced by a newer fetch or by unlinking; nothing to report.
                     } catch {
                         reportIssue(error)
                     }
                 }
+                .cancellable(id: CancelID.load)
 
             case .scoreFetchFailed:
-                state.loadState = .failed
+                // A failed refetch keeps the results already on screen.
+                if !state.loadState.is(\.loaded) {
+                    state.loadState = .failed
+                }
                 return .none
 
             case let .exerciseLogsLoaded(logs):
@@ -131,10 +175,41 @@ struct ActivityPlanScoreFeature {
                 // manual-entry flow, same as the fill-in path.
                 return .send(.delegate(.fillResultsTapped))
 
+            case .unlinkTapped:
+                state.alert = .confirmUnlink
+                return .none
+
+            case .alert(.presented(.confirmUnlink)):
+                // A fetch still in flight must not bring the removed plan back.
+                return .merge(
+                    .cancel(id: CancelID.load),
+                    .run { [client, id = state.hkWorkoutId] send in
+                        try await client.unlink(id)
+                        await send(.unlinked, animation: .default)
+                    } catch: { error, send in
+                        reportIssue(error)
+                        await send(.unlinkFailed)
+                    }
+                )
+
+            case .alert:
+                return .none
+
+            case .unlinked:
+                state.exerciseLogs = []
+                state.resultCards = .init()
+                state.loadState = .notFound
+                return .none
+
+            case .unlinkFailed:
+                state.alert = .unlinkFailed
+                return .none
+
             case .resultCards:
                 return .none
             }
         }
+        .ifLet(\.$alert, action: \.alert)
     }
 
 }
@@ -144,6 +219,7 @@ struct ActivityPlanScoreFeature {
 extension ActivityPlanScoreFeature {
 
     /// Represents the possible states of the WOD results fetch.
+    @CasePathable
     enum LoadState: Equatable {
 
         /// Fetch is in progress.

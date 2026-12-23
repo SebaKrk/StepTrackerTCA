@@ -2725,3 +2725,15 @@
     - a pull that SwiftUI cancels no longer cancels the reads, which could leave a card shimmering
     - decided: the card still hides when Health has nothing for the night
     - not done: without readings on the card the 30-minute limit does not apply, so every health update reads again
+
+### IOS-00261 Activity details — unlink a plan from a workout
+    - branch: `dev/IOS-00261/IOS-00261` (from develop)
+    - seen: a plan linked to an activity could not be removed or swapped; "Add plan" disappeared after linking and nothing took its place
+    - a toolbar menu shows "Unlink plan" while a plan is linked; it asks first, then removes the link, the results and the exercise logs of that workout in one database write (`WorkoutPlanScoreClient.unlink`)
+    - the "Add plan" icon is there from the start, greyed out until the database answers; a refetch keeps the results on screen
+    - "Add plan" comes back right after, so swapping a plan is unlink, then add
+    - the plan icons are a pair: `text.badge.plus` to link, `text.badge.minus` to unlink
+    - new strings in de, es, fr, it and pl
+    - decided: unlinking is allowed after the edit window too; the workout, the plan, PR board entries and the Team leaderboard entry stay
+    - checked in the simulator: linking, cancelling, unlinking and linking the same plan again, with the database rows counted after each step
+    - not done: the greyed-out icon was type-checked but not run; the error alert and a workout saved from a real watch were not checked
