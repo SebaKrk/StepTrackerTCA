@@ -52,7 +52,7 @@ struct ConfigurationView: View {
                 )
         }
         .presentationDetents(
-            [ConfigurationFeature.State.compactDetent, .large],
+            [store.compactDetent, .large],
             selection: $store.sheetDetent.sending(\.view.sheetDetentChanged)
         )
         .presentationDragIndicator(.visible)
@@ -63,13 +63,19 @@ struct ConfigurationView: View {
     /// The whole setup on one scrolling screen, with Start pinned below it.
     private var setupContent: some View {
         GeometryReader { proxy in
+            let barsHeight = proxy.safeAreaInsets.top + startBarHeight
             ScrollView {
                 setupSections
+                    .onGeometryChange(for: CGFloat.self) { sections in
+                        (sections.size.height + barsHeight).rounded(.up)
+                    } action: { height in
+                        send(.setupHeightChanged(height))
+                    }
                     .frame(minHeight: store.isSheetExpanded ? proxy.size.height : nil)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .safeAreaBar(edge: .bottom) {
+        .safeAreaBar(edge: .bottom, spacing: 0) {
             startButton
         }
         .animation(.snappy, value: store.selectedDevice)
@@ -167,7 +173,7 @@ struct ConfigurationView: View {
             onStart: { send(.startButtonTapped) }
         )
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, startBarPadding)
     }
 
     /// Closes the sheet without remembering the choice.
@@ -184,6 +190,14 @@ struct ConfigurationView: View {
 
     /// Gap between the name of the activity and the sources.
     private let sourcesGap: CGFloat = 24
+
+    /// Space above and below the start button.
+    private let startBarPadding: CGFloat = 8
+
+    /// Height of the bar with the start button.
+    private var startBarHeight: CGFloat {
+        StartWorkoutButton.diameter + 2 * startBarPadding
+    }
 
     /// State to mark on a source; only the picked one is marked.
     private func status(of device: DeviceOption) -> HeartRateSourceStatus? {
@@ -229,7 +243,7 @@ struct ConfigurationView: View {
         }
     }
 
-    /// What the user should know about the picked source before starting; `nil` when it is ready.
+    /// What the user should know about the picked source before starting; `nil` when there is nothing to add.
     private var heartRateHint: String? {
         switch store.selectedDevice {
         case .airPods:
@@ -237,18 +251,20 @@ struct ConfigurationView: View {
         case .iphone:
             String(localized: "Turn on heart rate broadcasting on the device", bundle: .main)
         case .watch, .hrBelt, .mirror, nil:
-            store.selectedDeviceStatus.flatMap(warningHint)
+            store.selectedDeviceStatus.flatMap(statusHint)
         }
     }
 
-    /// Words for the exclamation mark; `nil` when the source is ready.
-    private func warningHint(_ status: HeartRateSourceStatus) -> String? {
+    /// Words for the state of the watch or the belt; `nil` when the belt is connected.
+    private func statusHint(_ status: HeartRateSourceStatus) -> String? {
         switch status {
         case .disconnected:
             String(localized: "HR belt is not connected", bundle: .main)
         case .notPaired:
             String(localized: "Apple Watch is not paired", bundle: .main)
-        case .connected, .paired:
+        case .paired:
+            String(localized: "Watch paired. Put it on before you start", bundle: .main)
+        case .connected:
             nil
         }
     }

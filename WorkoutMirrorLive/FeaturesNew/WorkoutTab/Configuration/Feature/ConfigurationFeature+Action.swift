@@ -69,6 +69,9 @@ extension ConfigurationFeature {
             /// The sheet was dragged to another height.
             case sheetDetentChanged(PresentationDetent)
 
+            /// The height the whole setup needs was measured.
+            case setupHeightChanged(CGFloat)
+
         }
         
         // MARK: - Delegate Actions
