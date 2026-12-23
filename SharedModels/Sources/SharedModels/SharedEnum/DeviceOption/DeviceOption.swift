@@ -15,7 +15,7 @@ import Foundation
 /// `.iphone` and `.airPods` differ only in the guidance shown to the user (a
 /// dedicated chest strap, AirPods, or any other broadcasting HR device).
 ///
-/// Presentation (icons, localized titles) lives in `DeviceView` — this enum
+/// Presentation (localized titles, hints) lives in `ConfigurationView` — this enum
 /// stays a pure domain value shared across targets.
 public enum DeviceOption: CaseIterable, Equatable {
 

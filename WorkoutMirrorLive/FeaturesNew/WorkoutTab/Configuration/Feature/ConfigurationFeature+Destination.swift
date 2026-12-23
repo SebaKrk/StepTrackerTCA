@@ -14,5 +14,8 @@ extension ConfigurationFeature {
     enum Destination {
         /// BluetoothFeature destination dla skanowania i łączenia urządzeń
         case bluetoothFeature(BluetoothFeature)
+
+        /// Reminder to turn on broadcasting before another sensor is picked.
+        case broadcastAlert(AlertState<BroadcastAlertAction>)
     }
 }

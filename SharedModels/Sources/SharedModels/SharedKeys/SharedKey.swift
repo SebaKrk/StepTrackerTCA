@@ -19,11 +19,6 @@ extension String {
         AppStorageKeys.readinessLevelColor
     }
 
-    /// Quick picker workouts (user-configurable visible subset of WorkoutType)
-    public static var quickPickerWorkouts: String {
-        AppStorageKeys.quickPickerWorkouts
-    }
-
     /// Manual order of Team groups, top to bottom
     public static var teamGroupOrder: String {
         AppStorageKeys.teamGroupOrder
@@ -47,6 +42,16 @@ extension String {
     /// Choice to keep plan scans in release builds
     public static var planScanRecording: String {
         AppStorageKeys.planScanRecording
+    }
+
+    /// Last picked workout type
+    public static var lastWorkoutType: String {
+        AppStorageKeys.lastWorkoutType
+    }
+
+    /// Last picked heart-rate source
+    public static var lastHeartRateDevice: String {
+        AppStorageKeys.lastHeartRateDevice
     }
 
 }
