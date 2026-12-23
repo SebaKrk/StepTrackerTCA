@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A round glass icon with its name underneath, the same shape the iPhone's activity picker uses.
+/// A round glass icon with its name underneath.
 struct GlassIconButton: View {
 
     // MARK: - Properties

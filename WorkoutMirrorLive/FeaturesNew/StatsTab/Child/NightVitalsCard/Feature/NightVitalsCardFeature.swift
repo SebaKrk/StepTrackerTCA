@@ -26,10 +26,16 @@ struct NightVitalsCardFeature {
     /// Resolves whether two times fall on the same day.
     @Dependency(\.calendar) var calendar
 
+    /// Times the shortest shimmer.
+    @Dependency(\.continuousClock) var clock
+
     // MARK: - Properties
 
     /// How long readings read from Health stay fresh, so a stream of health updates does not reread 50 days.
     private static let freshnessInterval: TimeInterval = 30 * 60
+
+    /// Shortest time the shimmer stays on screen, so a quick read does not make it flash.
+    private static let minimumShimmerDuration: Duration = .milliseconds(500)
 
     // MARK: - Cancel ID
 
@@ -46,8 +52,20 @@ struct NightVitalsCardFeature {
         Reduce { state, action in
             switch action {
 
+                // MARK: - Action
+            case .refreshIfStale:
+                if let loadedAt = state.loadedAt,
+                   now.timeIntervalSince(loadedAt) < Self.freshnessInterval,
+                   calendar.isDate(loadedAt, inSameDayAs: now) {
+                    return .none
+                }
+
+                return .send(.internal(.load))
+
                 // MARK: - Internal Action
             case let .internal(.contentLoaded(content)):
+                state.isRefreshing = false
+
                 // An open detail screen lives on the card, so an empty answer waits until it is closed.
                 if state.destination != nil, !content.hasReadings {
                     state.loadedAt = nil
@@ -60,8 +78,12 @@ struct NightVitalsCardFeature {
 
             case .internal(.load):
                 return .run { send in
+                    // Runs alongside the read, so a longer read is not made any longer.
+                    async let minimumShimmer: Void = clock.sleep(for: Self.minimumShimmerDuration)
+
                     do {
                         guard try await !nightVitalsClient.needsAccessRequest() else {
+                            try await minimumShimmer
                             await send(.internal(.contentLoaded(.needsAccess)), animation: .default)
                             return
                         }
@@ -77,12 +99,14 @@ struct NightVitalsCardFeature {
                             content = .ready(snapshot)
                         }
 
+                        try await minimumShimmer
                         await send(.internal(.contentLoaded(content)), animation: .default)
                     } catch {
                         // A newer read replaced this one; nothing failed.
                         guard !Task.isCancelled else { return }
 
                         Logger.stats.error("Night vitals failed: \(error.localizedDescription, privacy: .public)")
+                        try? await minimumShimmer
                         await send(.internal(.loadFailed), animation: .default)
                     }
                 }
@@ -90,18 +114,14 @@ struct NightVitalsCardFeature {
 
             case .internal(.loadFailed):
                 // A failed read keeps what is already shown; only a card with nothing yet falls back.
-                guard state.isLoading else { return .none }
+                state.isRefreshing = false
+                guard state.isAwaitingFirstAnswer else { return .none }
                 state.content = .noData
                 return .none
 
                 // MARK: - View Action
             case .view(.refresh):
-                if let loadedAt = state.loadedAt,
-                   now.timeIntervalSince(loadedAt) < Self.freshnessInterval,
-                   calendar.isDate(loadedAt, inSameDayAs: now) {
-                    return .none
-                }
-
+                state.isRefreshing = state.content.hasReadings
                 return .send(.internal(.load))
 
             case .view(.showDetailsButtonTapped):
@@ -121,7 +141,7 @@ struct NightVitalsCardFeature {
                 // MARK: - Destination
             case .destination(.dismiss):
                 // Catches up with an answer that was held back while the details were open.
-                return .send(.view(.refresh))
+                return .send(.refreshIfStale)
 
             case .destination(_):
                 return .none

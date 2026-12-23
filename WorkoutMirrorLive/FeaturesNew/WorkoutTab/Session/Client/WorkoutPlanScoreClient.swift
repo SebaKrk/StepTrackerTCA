@@ -32,6 +32,9 @@ struct WorkoutPlanScoreClient: Sendable {
     /// Returns exercise names joined with " · " for each given HKWorkout linked to a plan.
     /// Workouts without a linked plan or without exercises are absent from the result.
     var fetchExerciseNames: @Sendable ([UUID]) async throws -> [UUID: String]
+
+    /// Removes the plan link of the given HKWorkout together with its results and exercise logs.
+    var unlink: @Sendable (_ hkWorkoutId: UUID) async throws -> Void
 }
 
 // MARK: - DependencyValues
@@ -118,6 +121,23 @@ private enum WorkoutPlanScoreClientKey: DependencyKey {
                             )
                         }
                 }
+            },
+            unlink: { hkWorkoutId in
+                try await database.write { db in
+                    let scores = try WorkoutPlanScoreRecord
+                        .where { $0.hkWorkoutId.eq(hkWorkoutId) }
+                        .fetchAll(db)
+                    for score in scores {
+                        try ExerciseLogRecord
+                            .where { $0.workoutPlanScoreId.eq(score.id) }
+                            .delete()
+                            .execute(db)
+                        try WorkoutPlanScoreRecord
+                            .find(score.id)
+                            .delete()
+                            .execute(db)
+                    }
+                }
             }
         )
     }()
@@ -128,7 +148,8 @@ private enum WorkoutPlanScoreClientKey: DependencyKey {
             fetchByTrainingSessionId: unimplemented("WorkoutPlanScoreClient.fetchByTrainingSessionId"),
             fetchByHKWorkoutId: unimplemented("WorkoutPlanScoreClient.fetchByHKWorkoutId"),
             fetchById: unimplemented("WorkoutPlanScoreClient.fetchById"),
-            fetchExerciseNames: unimplemented("WorkoutPlanScoreClient.fetchExerciseNames", placeholder: [:])
+            fetchExerciseNames: unimplemented("WorkoutPlanScoreClient.fetchExerciseNames", placeholder: [:]),
+            unlink: unimplemented("WorkoutPlanScoreClient.unlink")
         )
     }
 

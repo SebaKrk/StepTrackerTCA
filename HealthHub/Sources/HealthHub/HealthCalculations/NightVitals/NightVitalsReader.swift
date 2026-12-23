@@ -106,7 +106,7 @@ struct NightVitalsReader {
 
     // MARK: - Private Methods
 
-    /// One reading per vital sign in order; a sign whose read failed counts as not recorded, unless every read failed.
+    /// One reading per vital sign in order; a failed read counts as not recorded, unless no other read has a value.
     private static func readings(
         from outcomes: [(NightVitalType, Result<NightVitalReading, any Error>)]
     ) throws -> [NightVitalReading] {
@@ -127,8 +127,8 @@ struct NightVitalsReader {
             }
         }
 
-        // Every read failed: let the card keep what it shows instead of hiding it.
-        if failures.count == readings.count, let firstFailure = failures.first {
+        // Nothing to show and a read failed: let the card keep what it has instead of hiding it.
+        if readings.allSatisfy({ $0.value == nil }), let firstFailure = failures.first {
             throw firstFailure
         }
 

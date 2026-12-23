@@ -21,26 +21,23 @@ extension ConfigurationFeature {
         case core(Internal)
         
         enum Internal {
-            /// Zmiana stanu widoku (device/activity/ready)
-            case changeViewState(SetupPhase)
-            
             /// Aktualizacja statusu Bluetooth w ConfigurationFeature
             case bluetoothStatusChanged(BluetoothStatus)
             
-            ///
+            /// The paired Apple Watch's status was read.
             case watchConnectivityStatusChange(WatchConnectivityStatus)
             
-            /// Otwórz BluetoothFeature sheet
+            /// Pushes the Bluetooth devices screen inside the setup sheet.
             case openBluetoothFeature(BluetoothStatus)
             
-            ///
+            /// Subscribes to the live Bluetooth status stream.
             case startBluetoothStatusMonitoring
 
             /// Subscribes to the live HR-sensor presence stream so the picker's
             /// "connected" status updates without leaving and re-entering the screen.
             case startHRConnectionMonitoring
 
-            ///
+            /// A heart-rate sensor connected or disconnected.
             case heartRateConnectionChanged(Bool)
              
         }
@@ -49,6 +46,7 @@ extension ConfigurationFeature {
         
         case view(View)
         
+        @CasePathable
         enum View {
             /// Widok się pojawił - sprawdź status Bluetooth
             case viewDidAppear
@@ -56,24 +54,20 @@ extension ConfigurationFeature {
             /// User nacisnął przycisk zamknięcia
             case closeButtonTapped
             
-            /// User nacisnął przycisk powrotu do wyboru urządzenia
-            case backToDeviceButtonTapped
-            
-            /// User nacisnął przycisk powrotu do wyboru aktywności
-            case backToActivityButtonTapped
-            
             /// User nacisnął przycisk START
             case startButtonTapped
             
-            /// User nacisnął przycisk skanowania Bluetooth
+            /// Opens the Bluetooth screen, whatever the radio's state is.
             case scanningBluetoothButtonTapped
-            
-            case checkWatch
 
-            /// User toggled visibility of a workout type in the activity picker
-            /// management menu (toolbar). Forwarded to the `ActivityPickerFeature`
-            /// child so it can update its `@Shared(.appStorage)` visible-workouts list.
-            case toggleWorkoutVisibility(WorkoutType)
+            /// An activity reached the centre of the wheel; `nil` when the wheel reports none.
+            case workoutSelected(WorkoutType?)
+
+            /// A heart-rate source tile was tapped; another sensor is picked only after its reminder is confirmed.
+            case deviceSelected(DeviceOption)
+
+            /// The sheet was dragged to another height.
+            case sheetDetentChanged(PresentationDetent)
 
         }
         
@@ -93,13 +87,5 @@ extension ConfigurationFeature {
         
         /// Navigation destination actions
         case destination(PresentationAction<Destination.Action>)
-        
-        // MARK: - Child
-        
-        /// DeviceFeature child actions
-        case device(DeviceFeature.Action)
-        
-        /// ActivityPickerFeature child actions
-        case activity(ActivityPickerFeature.Action)
     }
 }

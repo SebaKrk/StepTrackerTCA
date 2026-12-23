@@ -2701,3 +2701,51 @@
     - new strings in de, es, fr, it and pl
     - decided: the typical range is mean ± 1 SD inferred from another app, not a published formula
     - not done: `NSHealthShareUsageDescription` does not mention breathing, oxygen and temperature; labels in the detail chart are not translated
+
+### IOS-00259 Workout setup — one screen instead of the three-step wizard
+    - branch: `dev/IOS-00259/IOS-00259` (from develop)
+    - seen: starting a workout took three steps (heart-rate source, activity, start) and asked for the same choices every time
+    - storage keys: the last picked activity and heart-rate source are stored as `lastWorkoutType` and `lastHeartRateDevice`; `DeviceOption` gains a `storageKey`, and `mirror` is never restored
+    - the Bluetooth devices screen is pushed inside the setup sheet instead of opening a second sheet; leaving it stops the scan; status monitoring starts once per presentation
+    - `ConfigurationView` is one sheet in the app's glass style: `ActivityWheel` keeps the picked activity centred, `HeartRateSourceTile` shows each heart-rate source, the round pink `StartWorkoutButton` stays pinned at the bottom; the full-height sheet enlarges the wheel and spreads the content; it opens with the last choice, or with Cross the first time
+    - tapping the watch or the belt checks it again and marks its tile with a checkmark or an exclamation mark (`HeartRateStatusBadge`); a source that is not ready, AirPods and other sensors also show a one-line hint; the broadcasting alert stays for other sensors, the AirPods one is gone; the sensor search is a toolbar button shown only for the belt and other devices
+    - a plan start shows its activity as fixed and does not replace the remembered one
+    - cleanup: `DeviceFeature`, `ActivityPickerFeature`, `SetupPhase`, the unused `CancelID`, the `quickPickerWorkouts` key and four strings are removed
+    - new strings in de, es, fr, it and pl
+    - decided: a source is checked when it is tapped, and Start stays available when the watch or the belt is not ready
+    - checked in the simulator: the wheel, the sensor button, both sheet heights, dark mode, the largest text, the exclamation mark, the one-line hints, the broadcasting alert (Cancel and OK) and a start from a personal plan
+    - not done: not checked with a real belt, a paired watch or a start from a team plan
+
+### IOS-00260 Stats — the Night vitals card shimmers while it loads
+    - branch: `dev/IOS-00260/IOS-00260` (from develop)
+    - seen: the card took no room until its first answer and then popped in, and a pull to refresh never made it shimmer like the other cards
+    - the card shows a skeleton until its first answer, and over its readings while a pull to refresh runs; the shimmer lasts at least 0.5 s, alongside the read
+    - a pull to refresh always reads again; health updates in the background keep the 30-minute limit and do not shimmer (`refreshIfStale`)
+    - when a query fails and no other has a value, the card keeps what it shows instead of hiding
+    - a pull that SwiftUI cancels no longer cancels the reads, which could leave a card shimmering
+    - decided: the card still hides when Health has nothing for the night
+    - not done: without readings on the card the 30-minute limit does not apply, so every health update reads again
+
+### IOS-00261 Activity details — unlink a plan from a workout
+    - branch: `dev/IOS-00261/IOS-00261` (from develop)
+    - seen: a plan linked to an activity could not be removed or swapped; "Add plan" disappeared after linking and nothing took its place
+    - a toolbar menu shows "Unlink plan" while a plan is linked; it asks first, then removes the link, the results and the exercise logs of that workout in one database write (`WorkoutPlanScoreClient.unlink`)
+    - the "Add plan" icon is there from the start, greyed out until the database answers; a refetch keeps the results on screen
+    - "Add plan" comes back right after, so swapping a plan is unlink, then add
+    - the plan icons are a pair: `text.badge.plus` to link, `text.badge.minus` to unlink
+    - new strings in de, es, fr, it and pl
+    - decided: unlinking is allowed after the edit window too; the workout, the plan, PR board entries and the Team leaderboard entry stay
+    - checked in the simulator: linking, cancelling, unlinking and linking the same plan again, with the database rows counted after each step
+    - not done: the greyed-out icon was type-checked but not run; the error alert and a workout saved from a real watch were not checked
+
+### IOS-00262 Plan chat — the conversation is kept until the plan is saved
+    - branch: `dev/IOS-00262/IOS-00262` (from develop)
+    - seen: closing the AI chat to look at the plan dropped the conversation, so the next correction started from nothing
+    - the plan preview keeps the chat when its sheet closes with the button, by swiping or with "Apply"; opening it again brings back the messages, the typed text and a correction not applied yet
+    - after "Apply" the chat goes on from the corrected plan
+    - closing while the AI is writing drops the reply and puts the message back in the field
+    - "New chat" in the chat's toolbar starts over from the current plan; before, closing the chat was what reset the limit of six messages
+    - the chat's "Cancel" is now "Close", as nothing is lost, and the limit text mentions a new chat
+    - new and changed strings in de, es, fr, it and pl
+    - decided: the chat lives in memory only and goes away with the plan preview
+    - not done: type-checked, not built or run

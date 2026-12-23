@@ -39,6 +39,9 @@ struct WorkoutPreviewFeature {
         /// The board the plan was built from; the AI chat corrects this, not the plan.
         var scannedBoard: ScannedBoard?
 
+        /// The AI chat put aside when its sheet closed; it lives as long as this preview.
+        var savedChat: PlanChatFeature.State?
+
         /// True once the user saved the editor; an AI correction would overwrite their changes.
         var isEditedByHand = false
 
@@ -252,7 +255,13 @@ struct WorkoutPreviewFeature {
                 return .none
 
             case .destination(.presented(.planChat(.delegate(.closed)))):
+                saveChat(&state)
                 state.destination = nil
+                return .none
+
+            // Swiping the sheet away; the destination is still there and TCA clears it right after.
+            case .destination(.dismiss):
+                saveChat(&state)
                 return .none
 
             case let .destination(.presented(.planChat(.delegate(.applied(board))))):
@@ -302,7 +311,15 @@ struct WorkoutPreviewFeature {
     private func openChat(_ state: inout State) {
         guard let board = state.scannedBoard else { return }
         let doubts = state.findings.filter(\.isOpen).map { "\($0.title): \($0.message)" }
-        state.destination = .planChat(PlanChatFeature.State(board: board, findings: doubts))
+        var chat = PlanChatFeature.State(board: board, findings: doubts)
+        if let savedChat = state.savedChat { chat.resume(from: savedChat) }
+        state.destination = .planChat(chat)
+    }
+
+    /// Puts the open chat aside, so opening it again continues the conversation.
+    private func saveChat(_ state: inout State) {
+        guard case let .planChat(chat) = state.destination else { return }
+        state.savedChat = chat
     }
 
     /// Rebuilds the plan from a board the AI corrected, through the same normalising, mapping and review as a scan.
@@ -342,6 +359,10 @@ struct WorkoutPreviewFeature {
             uniqueElements: ScanReviewValidator.planFindings(plan)
                 .map { Self.settledAfterChat($0, previous: previous) }
         )
+        saveChat(&state)
+        // The correction is in the plan now, so the chat goes on from the plan's board.
+        state.savedChat?.proposal = nil
+        state.savedChat?.latestBoard = nil
         state.destination = nil
     }
 

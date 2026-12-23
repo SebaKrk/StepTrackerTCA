@@ -7,377 +7,261 @@
 
 import ComposableArchitecture
 import SwiftUI
-import HealthHub
 import SharedModels
 
 @ViewAction(for: ConfigurationFeature.self)
 struct ConfigurationView: View {
-    
+
     // MARK: - Properties
-    
+
+    /// Store of the workout setup screen.
     @Bindable var store: StoreOf<ConfigurationFeature>
-    
+
     // MARK: - Body
-    
+
     var body: some View {
         NavigationStack {
-            rootView
-                .navigationBarTitle(store.viewState.navTitle)
+            setupContent
+                .navigationTitle(navigationTitle)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    toolbarButtons
+                    ToolbarItem(placement: .cancellationAction) {
+                        closeButton
+                    }
+                    if store.canFindSensor {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            findSensorButton
+                        }
+                    }
                 }
+                .animation(.snappy, value: store.canFindSensor)
                 .onAppear {
                     send(.viewDidAppear)
                 }
-                .sheet(
+                .navigationDestination(
                     item: $store.scope(
                         state: \.destination?.bluetoothFeature,
                         action: \.destination.bluetoothFeature)
-                ) { store in
-                    BluetoothView(store: store)
-                        .presentationDetents([.medium, .large])
+                ) { bluetoothStore in
+                    BluetoothView(store: bluetoothStore)
                 }
-            
-        }
-    }
-    
-    // MARK: - SubView
-    
-    @ViewBuilder
-    var rootView: some View {
-        switch store.viewState {
-        case .device:
-            deviceView
-        case .activity:
-            activityView
-        case .ready:
-            readyView
-        }
-    }
-    
-    @ToolbarContentBuilder
-    var toolbarButtons: some ToolbarContent {
-        switch store.viewState {
-        case .device:
-            deviceToolBar
-        case .activity:
-            activityToolBar
-        case .ready:
-            readyToolBar
-        }
-    }
-    
-    private var deviceToolBar: some ToolbarContent {
-        Group {
-            ToolbarItem(placement: .topBarLeading) {
-                Button {
-                    send(.closeButtonTapped)
-                } label: {
-                    xMarkImage
-                }
-            }
-            
-            if store.bluetoothStatus == .ready  {
-                ToolbarItem(placement: .topBarTrailing) {
-                    if store.connectionBadge == 0 {
-                        toolBarbBlueToothMenuButton
-                    } else {
-                        toolBarbBlueToothMenuButton
-                            .badge(store.connectionBadge)
-                    }
-                }
-            } else {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        bluetoothButtonStatus
-                    } label: {
-                        noConnectionImage
-                    }
-                }
-            }
-        }
-    }
-    
-    @ViewBuilder
-    private var toolBarbBlueToothMenuButton: some View {
-        Menu {
-            availableDeviceNavButton
-            Divider()
-            heartRateSensorConnectStatus
-            appleWatchConnectStatus
-        } label: {
-            connectionImage
-        }
-    }
-    
-    private var availableDeviceNavButton: some View {
-        Button {
-            send(.scanningBluetoothButtonTapped)
-        } label: {
-            Text("Bluetooth Devices")
-        }
-    }
-    
-    private var heartRateSensorConnectStatus: some View {
-        Label {
-            Text(store.isHeartRateConnected ? "connected" : "disconnected")
-                .foregroundStyle(.white)
-        } icon: {
-            Image(systemName: "heart")
-        }
-    }
-    
-    private var appleWatchConnectStatus: some View {
-        Label {
-            Text(store.watchConnectivityStatus.rawValue)
-        } icon: {
-            Image(systemName: "applewatch.side.right")
-        }
-    }
-    
-    private var bluetoothButtonStatus: some View {
-        Button {
-            send(.scanningBluetoothButtonTapped)
-        } label: {
-            tabLabel("Bluetooth", store.bluetoothStatus, "bluetooth")
-        }
-    }
-    
-    private func tabLabel(_ title: String,
-                          _ status: BluetoothStatus,
-                          _ icon: String) -> some View {
-        Label {
-            Text("\(title) \(status.emoji) \(status.labelText)")
-        } icon: {
-            Image("bluetooth")
-                .renderingMode(.template)
-                .foregroundColor(.white)
-        }
-    }
-    
-    @ToolbarContentBuilder
-    private var activityToolBar: some ToolbarContent {
-        Group {
-            ToolbarItem(placement: .topBarLeading) {
-                backToDeviceButton
-            }
-
-            ToolbarItem(placement: .topBarTrailing) {
-                manageWorkoutsMenu
-            }
-        }
-    }
-
-    private var backToDeviceButton: some View {
-        Button {
-            send(.backToDeviceButtonTapped)
-        } label: {
-            backwardImage
-        }
-    }
-
-    /// Toolbar menu for managing the activity picker's visible 3 workouts.
-    /// Visible (above divider) are read-only — tap a hidden one (below) to FIFO-swap.
-    private var manageWorkoutsMenu: some View {
-        Menu {
-            visibleWorkoutsSection
-
-            if !store.activity.visibleWorkouts.isEmpty && !store.activity.hiddenWorkouts.isEmpty {
-                Divider()
-            }
-
-            hiddenWorkoutsSection
-        } label: {
-            menuInfoImage
-        }
-        // .fixed keeps items in declared order — without this, system priority
-        // ordering may flip visible/hidden groups depending on menu placement.
-        .menuOrder(.fixed)
-    }
-
-    /// Currently visible workouts — primary color, read-only (reducer blocks toggle off).
-    @ViewBuilder
-    private var visibleWorkoutsSection: some View {
-        ForEach(store.activity.visibleWorkouts, id: \.self) { workout in
-            Button {} label: {
-                Text(workout.title)
-            }
-        }
-    }
-
-    /// Hidden workouts — dimmed via .opacity() (Menu overrides .tint / .foregroundStyle
-    /// on items, opacity is the only reliable visual differentiation). Tappable — tap
-    /// swaps with the oldest visible (FIFO) via `toggleWorkoutVisibility`.
-    @ViewBuilder
-    private var hiddenWorkoutsSection: some View {
-        ForEach(store.activity.hiddenWorkouts, id: \.self) { workout in
-            Button {
-                send(.toggleWorkoutVisibility(workout))
-            } label: {
-                Text(workout.title)
-            }
-            .opacity(0.5)
-        }
-    }
-    
-    private var readyToolBar: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            Button {
-                if store.selectedDevice == .mirror {
-                    send(.backToDeviceButtonTapped)
-                } else {
-                    send(.backToActivityButtonTapped)
-                }
-            } label: {
-                backwardImage
-            }
-        }
-    }
-    
-    private var xMarkImage: some View {
-        Image(systemName: "xmark")
-    }
-    
-    private var backwardImage: some View {
-        Image(systemName: "chevron.backward")
-    }
-    
-    private var menuInfoImage: some View {
-        Image(systemName: "ellipsis")
-    }
-    
-    private var noConnectionImage: some View {
-        Image(systemName: "antenna.radiowaves.left.and.right.slash")
-    }
-    
-    private var connectionImage: some View {
-        Image(systemName: "antenna.radiowaves.left.and.right")
-    }
-    
-    private var gearShapeImage: some View {
-        ZStack(alignment: .bottomTrailing) {
-            Image(systemName: "gearshape")
-                .imageScale(.large)
-            Circle()
-                .fill(Color.red)
-                .frame(width: 10, height: 10)
-                .overlay(
-                    Text("2") // <--- aktualizowac liczbe dostepnych sensorow
-                        .font(.system(size: 7, weight: .bold))
-                        .foregroundColor(.white)
+                .alert(
+                    $store.scope(
+                        state: \.destination?.broadcastAlert,
+                        action: \.destination.broadcastAlert)
                 )
         }
-    }
-    
-    private var deviceView: some View {
-        DeviceView(store: store.scope(
-            state: \.device,
-            action: \.device)
+        .presentationDetents(
+            [ConfigurationFeature.State.compactDetent, .large],
+            selection: $store.sheetDetent.sending(\.view.sheetDetentChanged)
         )
-    }
-    private var activityView: some View {
-        ActivityPickerView(store: store.scope(
-            state: \.activity,
-            action: \.activity)
-        )
-    }
-    
-    private var readyView: some View {
-        VStack(spacing: 20) {
-            if let workout = store.selectedWorkout {
-                selectedWorkoutBadge(workout)
-            }
-            if let device = store.selectedDevice {
-                selectedDeviceStatus(device)
-            }
-            startButton
-        }
-        .padding(.horizontal, 16)
-        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+        .presentationDragIndicator(.visible)
     }
 
-    private var startButton: some View {
-        Button {
-            send(.startButtonTapped)
-        } label: {
-            startButtonLabel
+    // MARK: - Sections
+
+    /// The whole setup on one scrolling screen, with Start pinned below it.
+    private var setupContent: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                setupSections
+                    .frame(minHeight: store.isSheetExpanded ? proxy.size.height : nil)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .buttonStyle(.glassProminent)
-        .controlSize(.large)
-        .tint(.green)
+        .safeAreaBar(edge: .bottom) {
+            startButton
+        }
+        .animation(.snappy, value: store.selectedDevice)
+        .animation(.snappy, value: store.isSheetExpanded)
+    }
+
+    /// Both choices; the spacers share out the free height of the full sheet.
+    private var setupSections: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            activitySection
+            Spacer(minLength: sourcesGap)
+            heartRateSection
+            Spacer(minLength: 8)
+        }
+    }
+
+    /// The wheel of activities; a plan leaves a single tile.
+    private var activitySection: some View {
+        ActivityWheel(
+            selection: $store.selectedWorkout.sending(\.view.workoutSelected),
+            workouts: store.workoutOptions,
+            isLarge: store.isSheetExpanded
+        )
+    }
+
+    /// The heart-rate sources, then a hint about the picked one.
+    private var heartRateSection: some View {
+        VStack(spacing: 12) {
+            heartRateSources
+            heartRateHintRow
+        }
+    }
+
+    /// Sources in a row that scrolls sideways once large text makes it too wide.
+    private var heartRateSources: some View {
+        ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: 8) {
+                ForEach(store.deviceOptions, id: \.self) { device in
+                    heartRateTile(device)
+                }
+            }
+            .padding(.horizontal)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .scrollClipDisabled()
+        .defaultScrollAnchor(.center, for: .alignment)
+    }
+
+    /// One line kept free for the hint, so picking a source moves nothing.
+    private var heartRateHintRow: some View {
+        ZStack(alignment: .top) {
+            hintText(emptyHint)
+                .hidden()
+            if let heartRateHint {
+                hintText(heartRateHint)
+                    .id(heartRateHint)
+                    .transition(.opacity)
+            }
+        }
+        .padding(.horizontal)
+        .animation(.snappy, value: heartRateHint)
+    }
+
+    // MARK: - Buttons
+
+    /// One heart-rate source to pick.
+    private func heartRateTile(_ device: DeviceOption) -> some View {
+        HeartRateSourceTile(
+            device: device,
+            title: deviceTitle(device),
+            isSelected: store.selectedDevice == device,
+            status: status(of: device),
+            statusTitle: status(of: device).map(statusTitle) ?? "",
+            isLarge: store.isSheetExpanded,
+            onSelect: { send(.deviceSelected(device)) }
+        )
+    }
+
+    /// Opens the Bluetooth screen inside the sheet.
+    private var findSensorButton: some View {
+        Button {
+            send(.scanningBluetoothButtonTapped)
+        } label: {
+            Image(systemName: "antenna.radiowaves.left.and.right")
+        }
+        .accessibilityLabel(findSensorTitle)
+    }
+
+    /// The only prominent action of the screen.
+    private var startButton: some View {
+        StartWorkoutButton(
+            isEnabled: store.canStart,
+            onStart: { send(.startButtonTapped) }
+        )
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+    }
+
+    /// Closes the sheet without remembering the choice.
+    private var closeButton: some View {
+        Button {
+            send(.closeButtonTapped)
+        } label: {
+            Image(systemName: "xmark")
+        }
+        .accessibilityLabel(closeTitle)
     }
 
     // MARK: - Implementation
 
-    /// Same icon tile as the activity picker step, so the choice is recognised at a glance.
-    private func selectedWorkoutBadge(_ workout: WorkoutType) -> some View {
-        VStack(spacing: 6) {
-            Image(systemName: workout.iconName)
-                .frame(width: 55, height: 55)
-                .glassEffect(.regular, in: .capsule)
-            Text(workout.title)
-                .font(.footnote)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+    /// Gap between the name of the activity and the sources.
+    private let sourcesGap: CGFloat = 24
+
+    /// State to mark on a source; only the picked one is marked.
+    private func status(of device: DeviceOption) -> HeartRateSourceStatus? {
+        store.selectedDevice == device ? store.selectedDeviceStatus : nil
+    }
+
+    /// Explanation under the sources.
+    private func hintText(_ hint: String) -> some View {
+        Text(hint)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    // MARK: - Text
+
+    /// Localized name of the source's state.
+    private func statusTitle(_ status: HeartRateSourceStatus) -> String {
+        switch status {
+        case .connected:
+            String(localized: "connected", bundle: .main)
+        case .disconnected:
+            String(localized: "disconnected", bundle: .main)
+        case .paired:
+            String(localized: "paired", bundle: .main)
+        case .notPaired:
+            String(localized: "not paired", bundle: .main)
         }
-        .foregroundStyle(.primary)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(workout.title)
     }
 
-    /// Device name with its connection state on one line; only a problem gets a colour.
-    private func selectedDeviceStatus(_ device: DeviceOption) -> some View {
-        Text(selectedDeviceText(device))
-            .font(.subheadline)
-            .foregroundStyle(selectedDeviceTint)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .animation(.snappy, value: store.isSelectedDeviceReady)
-    }
-
-    private var startButtonLabel: some View {
-        Label(String(localized: "Start"), systemImage: "play.fill")
-            .font(.headline)
-            .padding(.horizontal, 12)
-    }
-
-    private func selectedDeviceText(_ device: DeviceOption) -> String {
-        guard let status = selectedDeviceStatusText else { return selectedDeviceName(device) }
-        return "\(selectedDeviceName(device)) · \(status)"
-    }
-
-    private func selectedDeviceName(_ device: DeviceOption) -> String {
+    /// Localized name of a heart-rate source.
+    private func deviceTitle(_ device: DeviceOption) -> String {
         switch device {
         case .watch:
-            String(localized: "Apple Watch")
+            String(localized: "Apple Watch", bundle: .main)
         case .hrBelt:
-            String(localized: "HR belt")
+            String(localized: "HR belt", bundle: .main)
         case .airPods:
-            String(localized: "AirPods")
+            String(localized: "AirPods", bundle: .main)
         case .iphone, .mirror:
-            String(localized: "Other HR device")
+            String(localized: "Other sensor", bundle: .main)
         }
     }
 
-    private var selectedDeviceStatusText: String? {
-        switch store.isSelectedDeviceReady {
-        case true?:
-            String(localized: "connected")
-        case false?:
-            String(localized: "disconnected")
-        case nil:
+    /// What the user should know about the picked source before starting; `nil` when it is ready.
+    private var heartRateHint: String? {
+        switch store.selectedDevice {
+        case .airPods:
+            String(localized: "Works only with AirPods Pro 3", bundle: .main)
+        case .iphone:
+            String(localized: "Turn on heart rate broadcasting on the device", bundle: .main)
+        case .watch, .hrBelt, .mirror, nil:
+            store.selectedDeviceStatus.flatMap(warningHint)
+        }
+    }
+
+    /// Words for the exclamation mark; `nil` when the source is ready.
+    private func warningHint(_ status: HeartRateSourceStatus) -> String? {
+        switch status {
+        case .disconnected:
+            String(localized: "HR belt is not connected", bundle: .main)
+        case .notPaired:
+            String(localized: "Apple Watch is not paired", bundle: .main)
+        case .connected, .paired:
             nil
         }
     }
 
-    private var selectedDeviceTint: Color {
-        switch store.isSelectedDeviceReady {
-        case false?:
-            .orange
-        case true?, nil:
-            .secondary
-        }
-    }
+    /// Holds the height of the hint line while there is no hint.
+    private let emptyHint = " "
 
+    /// Title of the sheet.
+    private let navigationTitle = String(localized: "New workout", bundle: .main)
+
+    /// VoiceOver label of the button that opens the Bluetooth screen.
+    private let findSensorTitle = String(localized: "Find a heart rate sensor", bundle: .main)
+
+    /// VoiceOver label of the close button.
+    private let closeTitle = String(localized: "Close", bundle: .main)
 }

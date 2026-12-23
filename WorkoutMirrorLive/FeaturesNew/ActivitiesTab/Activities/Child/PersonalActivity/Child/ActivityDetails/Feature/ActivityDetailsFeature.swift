@@ -72,6 +72,9 @@ struct ActivityDetailsFeature {
                 state.destination = .linkTemplate(TemplatePickerFeature.State())
                 return .none
 
+            case .view(.unlinkPlanTapped):
+                return .send(.planScore(.unlinkTapped))
+
             case .view(.roundsCardTapped):
                 state.destination = .roundsDetail(RoundsDetailFeature.State(
                     workout: state.workout,

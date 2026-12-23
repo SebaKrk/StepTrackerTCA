@@ -16,7 +16,6 @@ struct ConfigurationFeature {
     // MARK: - Dependency
     
     @Dependency(\.dismiss) var dismiss
-    @Dependency(\.continuousClock) var clock
     @Dependency(\.bluetoothClient) var bluetoothClient
     @Dependency(\.watchConnectivityClient) var watchConnectivityClient
     
@@ -27,10 +26,6 @@ struct ConfigurationFeature {
             switch action {
                 
                 // MARK: - Core Action
-            case let .core(.changeViewState(viewState)):
-                state.viewState = viewState
-                return .none
-                
             case let .core(.bluetoothStatusChanged(status)):
                 state.bluetoothStatus = status
                 
@@ -49,6 +44,11 @@ struct ConfigurationFeature {
                     let statusStream = await bluetoothClient.statusUpdates()
                     
                     for await status in statusStream {
+                        // Presence read before power-on is always empty, so it is read again ahead of `.ready`.
+                        if status == .ready {
+                            let devices = await bluetoothClient.checkConnectedDevicesFirst()
+                            await send(.core(.heartRateConnectionChanged(!devices.isEmpty)))
+                        }
                         await send(.core(.bluetoothStatusChanged(status)))
                     }
                 }
@@ -69,28 +69,20 @@ struct ConfigurationFeature {
                 
                 // MARK: - View Action
             case .view(.viewDidAppear):
+                guard !state.hasStartedMonitoring else { return .none }
+                state.hasStartedMonitoring = true
                 return .concatenate(
                     .run { _ in
                         await bluetoothClient.initializeBluetooth()
                         await watchConnectivityClient.initializeWatchConnectivity()
                     },
-                    .run { send in
-                        let finalStatus = await bluetoothClient.getCurrentStatus()
-                        await send(.core(.bluetoothStatusChanged(finalStatus)))
-                    },
+                    checkBelt(),
                     .send(.core(.startBluetoothStatusMonitoring)),
-                    .run {send in
-                        let devices = await bluetoothClient.checkConnectedDevicesFirst()
-                        await send(.core(.heartRateConnectionChanged(devices.count > 0)))
-                    },
                     // Live HR-connection updates — the one-shot check above only sets
                     // the initial value; this keeps the picker's "connected" status
                     // fresh when a sensor links while the screen is open.
                     .send(.core(.startHRConnectionMonitoring)),
-                    .run { send in
-                        let status = await watchConnectivityClient.checkWatchStatus()
-                        await send(.core(.watchConnectivityStatusChange(status)))
-                    }
+                    checkWatch()
                 )
                 
             case .view(.closeButtonTapped):
@@ -98,129 +90,90 @@ struct ConfigurationFeature {
                     await self.dismiss()
                 }
                 
-            case .view(.backToDeviceButtonTapped):
-                return .send(.core(.changeViewState(.device)))
-                
-            case .view(.backToActivityButtonTapped):
-                return .send(.core(.changeViewState(.activity)))
-                
+            case let .view(.workoutSelected(workout)):
+                guard let workout else { return .none }
+                state.selectedWorkout = workout
+                return .none
+
+            case .view(.deviceSelected(.iphone)):
+                state.destination = .broadcastAlert(.broadcastReminder)
+                return .none
+
+            case let .view(.deviceSelected(device)):
+                state.selectedDevice = device
+                return checkSource(device, isWatchKnown: state.watchConnectivityStatus != .unknown)
+
+            case let .view(.sheetDetentChanged(detent)):
+                state.isSheetExpanded = detent == .large
+                return .none
+
             case .view(.startButtonTapped):
-                if state.selectedDevice == .mirror {
-                    // Tu będzie odpalenie lustra po sprawdzeniu np czy na pewno mamy trwającą sesję na zegarku
-                    return .none
-                } else {
-                    guard let workout = state.selectedWorkout else {
-                        print("Błąd: Nie wybrano ćwiczenia")
-                        return .none
-                    }
-                    // `nil` = auto-detekcja w Session (pasek BLE > zegarek). Flow wymaga
-                    // wyboru urządzenia przed Startem, więc nil to tylko defensywa.
-                    let device = state.selectedDevice
-                    return .run { send in
-                        /// Ta akcja jest przekazywana do AppTabNewFeature gdzie następnie wywoływany jest .fullScreenCover
-                        await send(.delegate(.start(workout, device)))
-                        await self.dismiss()
-                    }
+                guard state.canStart, let workout = state.selectedWorkout, let device = state.selectedDevice
+                else { return .none }
+                state.isStarting = true
+                state.$lastDeviceKey.withLock { $0 = device.storageKey }
+                // A plan start must not replace the activity picked day to day.
+                if state.lockedWorkout == nil {
+                    state.$lastWorkoutKey.withLock { $0 = workout.storageKey }
                 }
-                
-            case .view(.scanningBluetoothButtonTapped):
-                return .run { [bluetoothStatus = state.bluetoothStatus] send in
-                    switch bluetoothStatus {
-                    case .ready:
-                        await send(.core(.openBluetoothFeature(bluetoothStatus)))
-                        
-                    case .unauthorized, .disabled:
-                        if let settingsUrl = URL(string: UIApplication.openSettingsURLString) {
-                            await MainActor.run {
-                                if UIApplication.shared.canOpenURL(settingsUrl) {
-                                    UIApplication.shared.open(settingsUrl)
-                                }
-                            }
-                        }
-                        
-                    case .unknown:
-                        break
-                        
-                    default:
-                        break
-                    }
-                }
-                
-            case .view(.checkWatch):
                 return .run { send in
-                    let status = await watchConnectivityClient.checkWatchStatus()
-                    await send(.core(.watchConnectivityStatusChange(status)))
+                    await send(.delegate(.start(workout, device)))
+                    await self.dismiss()
                 }
 
-            case let .view(.toggleWorkoutVisibility(workout)):
-                // Forward to the ActivityPicker child so the view doesn't need to
-                // dispatch into a child store directly (@ViewAction convention).
-                return .send(.activity(.view(.toggleVisibility(workout))))
+            case .view(.scanningBluetoothButtonTapped):
+                return .send(.core(.openBluetoothFeature(state.bluetoothStatus)))
 
             case let .core(.openBluetoothFeature(bluetoothStatus)):
                 state.destination = .bluetoothFeature(BluetoothFeature.State(bluetoothStatus: bluetoothStatus))
                 return .none
                 
-                // MARK: - Child Action
-            case let .device(.select(option)):
-                // Selection truth flows ONLY through the child's `.select` —
-                // a tap on "Other HR device" first passes the broadcast-reminder
-                // alert inside `DeviceFeature`, so a cancelled alert leaves
-                // nothing selected here either.
-                state.selectedDevice = option
-                // A plan start knows the activity already, so the pick is the last thing we need.
-                if let workout = state.lockedWorkout, option != .mirror {
-                    return .run { send in
-                        try await clock.sleep(for: .milliseconds(1250))
-                        await send(.delegate(.start(workout, option)))
-                        await self.dismiss()
-                    }
-                }
-                switch option {
-                case .watch, .hrBelt, .iphone, .airPods:
-                    return .run { send in
-                        try await clock.sleep(for: .milliseconds(1250))
-                        await send(.core(.changeViewState(.activity)), animation: .bouncy)
-                    }
-                case .mirror:
-                    return .run { send in
-                        try await clock.sleep(for: .milliseconds(1250))
-                        await send(.core(.changeViewState(.ready)),
-                                   animation: .bouncy)
-                    }
-                }
-                
-            case let .activity(.select(value)):
-                state.selectedWorkout = value
-                return .run { send in
-                    try await clock.sleep(for: .milliseconds(1250))
-                    await send(.core(.changeViewState(.ready)),
-                               animation: .bouncy)
-                }
-                
                 // MARK: - Delegate Action
             case .delegate(_):
                 return .none
                 
-                // MARK: - Childs Action
-            case .device(_):
-                return .none
-                
-            case .activity(_):
-                return .none
-                
                 // MARK: - Destination Action
+            case .destination(.presented(.broadcastAlert(.confirmTapped))):
+                state.selectedDevice = .iphone
+                return .none
+
             case .destination(_):
                 return .none
             }
         }
         .ifLet(\.$destination, action: \.destination)
-        Scope(state: \.device, action: \.device) {
-            DeviceFeature()
+    }
+
+    // MARK: - Source Checks
+
+    /// Reads the state of the source that was just picked; the other sources cannot be checked before the start.
+    private func checkSource(_ device: DeviceOption, isWatchKnown: Bool) -> Effect<Action> {
+        switch device {
+        case .watch:
+            // Pairing reads as missing until the check made on opening is done, and that one reports by itself.
+            isWatchKnown ? checkWatch() : .none
+        case .hrBelt:
+            checkBelt()
+        case .airPods, .iphone, .mirror:
+            .none
         }
-        Scope(state: \.activity, action: \.activity) {
-            ActivityPickerFeature()
+    }
+
+    /// Reads whether an Apple Watch is paired.
+    private func checkWatch() -> Effect<Action> {
+        .run { send in
+            let status = await watchConnectivityClient.checkWatchStatus()
+            await send(.core(.watchConnectivityStatusChange(status)))
+        }
+    }
+
+    /// Reads Bluetooth and the belt; status is read first and sent last, so `.ready` always follows a presence read taken after power-on.
+    private func checkBelt() -> Effect<Action> {
+        .run { send in
+            let status = await bluetoothClient.getCurrentStatus()
+            let devices = await bluetoothClient.checkConnectedDevicesFirst()
+            await send(.core(.heartRateConnectionChanged(!devices.isEmpty)))
+            await send(.core(.bluetoothStatusChanged(status)))
         }
     }
 }
-

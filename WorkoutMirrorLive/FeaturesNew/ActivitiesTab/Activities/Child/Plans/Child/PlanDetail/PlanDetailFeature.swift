@@ -80,7 +80,7 @@ struct PlanDetailFeature {
             /// Toggles the cool-down section visibility.
             case cooldownToggleTapped
 
-            /// Opens the device picker; the session starts once a device is chosen.
+            /// Opens the workout setup sheet; the session starts when Start is tapped there.
             case startWorkoutTapped
 
             /// Opens the workout history list for this plan.

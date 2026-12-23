@@ -45,6 +45,7 @@ struct NightVitalsCardView: View {
             header
         }
         .styledGroupBox()
+        .skeleton(isLoading: store.isLoading)
         .disabled(store.isLocked)
         .accessibilityHidden(store.isLocked)
         .subscriptionOverlay(
@@ -56,18 +57,26 @@ struct NightVitalsCardView: View {
             })
     }
 
-    /// The readings, or the offer of Health access.
+    /// The readings, their skeleton, or the offer of Health access.
     @ViewBuilder
     private var cardContent: some View {
         switch store.content {
+        case .loading:
+            loadingContent
         case let .ready(snapshot):
             readingsContent(snapshot)
         case .needsAccess:
             needsAccessContent
-        case .loading, .awaitingSleepData, .noData:
-            // Never drawn: `isVisible` keeps the card out until it has one of the two above.
+        case .awaitingSleepData, .noData:
+            // Never drawn: `isVisible` keeps the card out in these two.
             EmptyView()
         }
+    }
+
+    /// The shape of a loaded card, which the skeleton draws until Health answers.
+    private var loadingContent: some View {
+        readingsContent(placeholderSnapshot)
+            .accessibilityHidden(true)
     }
 
     /// The title, which opens the details when there are readings.
@@ -147,6 +156,15 @@ struct NightVitalsCardView: View {
 
     // MARK: - Helpers
 
+    /// Stand-in readings; the skeleton hides the numbers and keeps only their size.
+    private var placeholderSnapshot: NightVitalsSnapshot {
+        NightVitalsSnapshot(
+            readings: NightVitalType.allCases.map {
+                NightVitalReading(type: $0, value: 35.5, typicalRange: nil)
+            }
+        )
+    }
+
     /// The summary in words.
     private func summaryText(for summary: NightVitalsSummary) -> String {
         switch summary {
@@ -164,6 +182,15 @@ struct NightVitalsCardView: View {
 }
 
 // MARK: - Preview
+
+#Preview("Loading") {
+    NightVitalsCardView(
+        store: Store(initialState: .preview(.loading)) {
+            NightVitalsCardFeature()
+        }
+    )
+    .padding()
+}
 
 #Preview("All within range") {
     NightVitalsCardView(

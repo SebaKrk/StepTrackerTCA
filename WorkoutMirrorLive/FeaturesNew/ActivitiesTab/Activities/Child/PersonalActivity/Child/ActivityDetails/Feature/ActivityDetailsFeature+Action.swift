@@ -43,6 +43,9 @@ extension ActivityDetailsFeature {
             /// Dostępne tylko gdy `planScore.loadState == .notFound` (workout bez podpiętego planu).
             case linkTemplateTapped
 
+            /// "Unlink plan" tapped in the toolbar menu — available only while a plan is linked.
+            case unlinkPlanTapped
+
             /// Rounds card tapped — pushes the rounds analysis screen.
             case roundsCardTapped
         }
