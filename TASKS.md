@@ -2715,3 +2715,13 @@
     - decided: a source is checked when it is tapped, and Start stays available when the watch or the belt is not ready
     - checked in the simulator: the wheel, the sensor button, both sheet heights, dark mode, the largest text, the exclamation mark, the one-line hints, the broadcasting alert (Cancel and OK) and a start from a personal plan
     - not done: not checked with a real belt, a paired watch or a start from a team plan
+
+### IOS-00260 Stats — the Night vitals card shimmers while it loads
+    - branch: `dev/IOS-00260/IOS-00260` (from develop)
+    - seen: the card took no room until its first answer and then popped in, and a pull to refresh never made it shimmer like the other cards
+    - the card shows a skeleton until its first answer, and over its readings while a pull to refresh runs; the shimmer lasts at least 0.5 s, alongside the read
+    - a pull to refresh always reads again; health updates in the background keep the 30-minute limit and do not shimmer (`refreshIfStale`)
+    - when a query fails and no other has a value, the card keeps what it shows instead of hiding
+    - a pull that SwiftUI cancels no longer cancels the reads, which could leave a card shimmering
+    - decided: the card still hides when Health has nothing for the night
+    - not done: without readings on the card the 30-minute limit does not apply, so every health update reads again

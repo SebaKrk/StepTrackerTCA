@@ -13,6 +13,11 @@ extension NightVitalsCardFeature {
     @CasePathable
     enum Action: ViewAction {
 
+        // MARK: - Actions
+
+        /// Reads again only when the readings are out of date; sent when Health data changes in the background.
+        case refreshIfStale
+
         // MARK: - Internal Actions
 
         /// Actions the feature sends to itself.
