@@ -31,7 +31,11 @@ struct PlanChatView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { closeButton }
+                    if !store.messages.isEmpty {
+                        ToolbarItem(placement: .primaryAction) { newChatButton }
+                    }
                 }
+                .animation(.default, value: store.messages.isEmpty)
         }
         .presentationDetents([.medium, .large], selection: detent)
         .onChange(of: isInputFocused) { _, isFocused in
@@ -266,6 +270,15 @@ struct PlanChatView: View {
         }
     }
 
+    private var newChatButton: some View {
+        Button {
+            send(.newChatTapped)
+        } label: {
+            Label(newChatTitle, systemImage: "square.and.pencil")
+        }
+        .disabled(store.isSending)
+    }
+
     /// Id of the invisible row after the last item; scrolling to it shows the newest content.
     private static let bottomID = "planChat.bottom"
 
@@ -299,10 +312,11 @@ struct PlanChatView: View {
     private var typingText: String { String(localized: "AI is writing…") }
     private var changesTitle: String { String(localized: "Changes") }
     private var applyTitle: String { String(localized: "Apply") }
-    private var limitText: String { String(localized: "This chat has used up its messages. Correct the rest of the plan in the editor.") }
+    private var limitText: String { String(localized: "This chat has used up its messages. Start a new chat or correct the rest of the plan in the editor.") }
     private var placeholder: String { String(localized: "What should change?") }
     private var sendLabel: String { String(localized: "Send") }
-    private var closeTitle: String { String(localized: "Cancel") }
+    private var closeTitle: String { String(localized: "Close") }
+    private var newChatTitle: String { String(localized: "New chat") }
     private var micLabel: String { String(localized: "Dictate") }
     private var dictationStatusText: String {
         store.dictationPhase == .preparing ? String(localized: "Preparing…") : String(localized: "Listening…")

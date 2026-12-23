@@ -55,7 +55,7 @@ extension ScanProxyError {
         case .conversationLimitReached:
             return ScanFailure(
                 title: String(localized: "Chat limit reached"),
-                message: String(localized: "This chat has used up its messages. Correct the rest of the plan in the editor."),
+                message: String(localized: "This chat has used up its messages. Start a new chat or correct the rest of the plan in the editor."),
                 canRetry: false
             )
 

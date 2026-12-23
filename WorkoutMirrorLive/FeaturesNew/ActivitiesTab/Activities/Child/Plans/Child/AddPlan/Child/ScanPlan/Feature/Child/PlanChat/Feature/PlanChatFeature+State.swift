@@ -106,5 +106,21 @@ extension PlanChatFeature {
         var canSend: Bool {
             !inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isSending && !isMessageLimitReached
         }
+
+        // MARK: - Resuming
+
+        /// Takes over a chat put aside earlier; dictation and a reply still on its way ended with its sheet.
+        mutating func resume(from saved: State) {
+            messages = saved.messages
+            inputText = saved.inputText
+            proposal = saved.proposal
+            latestBoard = saved.latestBoard
+            failure = saved.failure
+            // An unanswered message goes back to the field, so a retry costs no extra turn of the six.
+            if messages.last?.role == .user, let unanswered = messages.popLast() {
+                let texts = [unanswered.text, inputText].filter { !$0.isEmpty }
+                inputText = String(texts.joined(separator: "\n").prefix(PlanChatFeature.maxMessageLength))
+            }
+        }
     }
 }

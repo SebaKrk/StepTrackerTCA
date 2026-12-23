@@ -31,6 +31,9 @@ extension PlanChatFeature {
             /// The user closed the chat without applying anything.
             case closeTapped
 
+            /// The user dropped the conversation and its pending correction to start over from the plan.
+            case newChatTapped
+
             /// The message field got the keyboard.
             case inputFocused
 
