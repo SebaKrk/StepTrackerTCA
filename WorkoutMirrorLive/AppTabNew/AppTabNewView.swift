@@ -31,8 +31,6 @@ struct AppTabNewView: View {
                     action: \.destination.workoutConfiguration)
             ) { store in
                 ConfigurationView(store: store)
-                    .interactiveDismissDisabled(true)
-                    .presentationDetents([.medium])
             }
             .fullScreenCover(
                 item: $store.scope(

@@ -76,10 +76,6 @@ extension BluetoothFeature {
            /// Główny widok się pojawił - punkt inicjalizacji aplikacji
            case viewDidAppear
            
-           /// Użytkownik zamyka ekran Bluetooth
-           /// Zatrzymuje skanowanie i zamyka widok
-           case closeButtonTapped
-           
            /// Przełącza stan skanowania (start/stop)
            /// Sprawdza stan i wywołuje odpowiednie akcje skanowania
            case scanningButtonTapped
@@ -92,8 +88,7 @@ extension BluetoothFeature {
            /// Wywołuje client.disconnect(peripheral) i odświeża listę
            case disconnectButtonTapped(CBPeripheral)
            
-           /// Przejście do ustawień Bluetooth (brak uprawnień)
-           /// Otwiera App-Prefs:root=Bluetooth
+           /// Opens the app's own page in Settings, where the Bluetooth permission can be granted.
            case unauthorizedButtonTapped
            
            /// Przejście do ustawień aplikacji (Bluetooth wyłączony)

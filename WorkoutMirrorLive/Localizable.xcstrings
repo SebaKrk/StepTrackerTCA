@@ -611,6 +611,7 @@
       }
     },
     "%@ %@ %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2631,6 +2632,7 @@
       }
     },
     "2" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pl" : {
           "stringUnit" : {
@@ -4689,40 +4691,6 @@
     "AirPods" : {
       "shouldTranslate" : false
     },
-    "AirPods Pro 3 required" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AirPods Pro 3 erforderlich"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se necesitan AirPods Pro 3"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AirPods Pro 3 requis"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Servono AirPods Pro 3"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wymagane AirPods Pro 3"
-          }
-        }
-      }
-    },
     "Aktualna wartość: %lld" : {
       "localizations" : {
         "de" : {
@@ -5324,6 +5292,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple Watch"
+          }
+        }
+      }
+    },
+    "Apple Watch is not paired" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch ist nicht gekoppelt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Apple Watch no está enlazado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’Apple Watch n’est pas jumelée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch non è abbinato"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch nie jest sparowany"
           }
         }
       }
@@ -8920,19 +8922,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "conectado"
+            "value" : "conectada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "connecté"
+            "value" : "connectée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "connesso"
+            "value" : "connessa"
           }
         },
         "pl" : {
@@ -12146,19 +12148,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "desconectado"
+            "value" : "desconectada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "déconnecté"
+            "value" : "déconnectée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "disconnesso"
+            "value" : "disconnessa"
           }
         },
         "pl" : {
@@ -13496,7 +13498,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Włącz nadawanie tętna"
+            "value" : "Włącz rozgłaszanie tętna"
           }
         }
       }
@@ -14790,6 +14792,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Znajdź Klub"
+          }
+        }
+      }
+    },
+    "Find a heart rate sensor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herzfrequenzsensor suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar sensor de FC"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un capteur FC"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca un sensore FC"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szukaj czujnika tętna"
           }
         }
       }
@@ -16296,40 +16332,6 @@
         }
       }
     },
-    "Heart rate is measured only by AirPods Pro 3. Put both AirPods in your ears and keep them connected to this iPhone — readings appear once the workout starts." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Herzfrequenz messen nur die AirPods Pro 3. Setze beide AirPods ein und lass sie mit diesem iPhone verbunden — Messwerte erscheinen, sobald das Training startet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo los AirPods Pro 3 miden la frecuencia cardiaca. Ponte los dos AirPods y mantenlos conectados a este iPhone — las lecturas aparecen al empezar el entrenamiento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seuls les AirPods Pro 3 mesurent la fréquence cardiaque. Placez les deux AirPods dans vos oreilles et gardez-les connectés à cet iPhone — les mesures apparaissent dès le début de l'entraînement."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La frequenza cardiaca viene misurata solo da AirPods Pro 3. Indossa entrambi gli AirPods e tienili connessi a questo iPhone — le letture appaiono all'avvio dell'allenamento."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tętno mierzą tylko AirPods Pro 3. Włóż obie słuchawki do uszu i utrzymuj połączenie z tym iPhonem — odczyt pojawi się po rozpoczęciu treningu."
-          }
-        }
-      }
-    },
     "Heart rate minute by minute" : {
       "localizations" : {
         "de" : {
@@ -17281,6 +17283,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas HR"
+          }
+        }
+      }
+    },
+    "HR belt is not connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HR-Gurt ist nicht verbunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banda de FC no está conectada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ceinture FC n’est pas connectée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fascia cardio non è connessa"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas HR nie jest połączony"
           }
         }
       }
@@ -21261,6 +21297,40 @@
         }
       }
     },
+    "New workout" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Training"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo entrenamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvel entraînement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo allenamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowy trening"
+          }
+        }
+      }
+    },
     "Next Day" : {
       "localizations" : {
         "de" : {
@@ -23680,6 +23750,40 @@
         }
       }
     },
+    "not paired" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht gekoppelt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no enlazado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non jumelée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non abbinato"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "niesparowany"
+          }
+        }
+      }
+    },
     "Note" : {
       "localizations" : {
         "de" : {
@@ -24397,36 +24501,36 @@
         }
       }
     },
-    "Other HR device" : {
+    "Other sensor" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anderes HR-Gerät"
+            "value" : "Anderer Sensor"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otro dispositivo de FC"
+            "value" : "Otro sensor"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autre capteur FC"
+            "value" : "Autre capteur"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Altro dispositivo FC"
+            "value" : "Altro sensore"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inny czujnik HR"
+            "value" : "Inny czujnik"
           }
         }
       }
@@ -24597,6 +24701,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tempo ostatni km"
+          }
+        }
+      }
+    },
+    "paired" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gekoppelt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "enlazado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jumelée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abbinato"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sparowany"
           }
         }
       }
@@ -37262,6 +37400,40 @@
         }
       }
     },
+    "Turn on heart rate broadcasting on the device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herzfrequenz-Übertragung am Gerät aktivieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa la emisión de FC en el dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez la diffusion de la FC sur l’appareil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva la trasmissione FC sul dispositivo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz w urządzeniu rozgłaszanie tętna"
+          }
+        }
+      }
+    },
     "Two blocks shared a name — a number was added." : {
       "localizations" : {
         "de" : {
@@ -40210,6 +40382,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jednostka treningu"
+          }
+        }
+      }
+    },
+    "Works only with AirPods Pro 3" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert nur mit AirPods Pro 3"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo funciona con AirPods Pro 3"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne uniquement avec les AirPods Pro 3"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funziona solo con AirPods Pro 3"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Działa tylko z AirPods Pro 3"
           }
         }
       }

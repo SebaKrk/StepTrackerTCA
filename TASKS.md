@@ -2701,3 +2701,17 @@
     - new strings in de, es, fr, it and pl
     - decided: the typical range is mean ± 1 SD inferred from another app, not a published formula
     - not done: `NSHealthShareUsageDescription` does not mention breathing, oxygen and temperature; labels in the detail chart are not translated
+
+### IOS-00259 Workout setup — one screen instead of the three-step wizard
+    - branch: `dev/IOS-00259/IOS-00259` (from develop)
+    - seen: starting a workout took three steps (heart-rate source, activity, start) and asked for the same choices every time
+    - storage keys: the last picked activity and heart-rate source are stored as `lastWorkoutType` and `lastHeartRateDevice`; `DeviceOption` gains a `storageKey`, and `mirror` is never restored
+    - the Bluetooth devices screen is pushed inside the setup sheet instead of opening a second sheet; leaving it stops the scan; status monitoring starts once per presentation
+    - `ConfigurationView` is one sheet in the app's glass style: `ActivityWheel` keeps the picked activity centred, `HeartRateSourceTile` shows each heart-rate source, the round pink `StartWorkoutButton` stays pinned at the bottom; the full-height sheet enlarges the wheel and spreads the content; it opens with the last choice, or with Cross the first time
+    - tapping the watch or the belt checks it again and marks its tile with a checkmark or an exclamation mark (`HeartRateStatusBadge`); a source that is not ready, AirPods and other sensors also show a one-line hint; the broadcasting alert stays for other sensors, the AirPods one is gone; the sensor search is a toolbar button shown only for the belt and other devices
+    - a plan start shows its activity as fixed and does not replace the remembered one
+    - cleanup: `DeviceFeature`, `ActivityPickerFeature`, `SetupPhase`, the unused `CancelID`, the `quickPickerWorkouts` key and four strings are removed
+    - new strings in de, es, fr, it and pl
+    - decided: a source is checked when it is tapped, and Start stays available when the watch or the belt is not ready
+    - checked in the simulator: the wheel, the sensor button, both sheet heights, dark mode, the largest text, the exclamation mark, the one-line hints, the broadcasting alert (Cancel and OK) and a start from a personal plan
+    - not done: not checked with a real belt, a paired watch or a start from a team plan

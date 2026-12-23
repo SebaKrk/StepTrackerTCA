@@ -17,7 +17,6 @@ struct BluetoothFeature {
    
    // MARK: - Dependency
    
-   @Dependency(\.dismiss) var dismiss
    @Dependency(\.bluetoothClient) var client
    @Dependency(\.continuousClock) var clock
 
@@ -106,6 +105,8 @@ struct BluetoothFeature {
                    for await device in devicesStream {
                        await send(.deviceDiscovered(device))
                    }
+                   // Leaving the screen cancels this effect; a scan that ended on its own is stopped already.
+                   if Task.isCancelled { await client.stopScanning() }
                    print("🔴 Scanning stream ENDED")
                    // A scan that ends on its own (a connect stops it) must clear the indicator too.
                    await send(.scanningStatusChanged(false))
@@ -146,7 +147,7 @@ struct BluetoothFeature {
                )
 
            case .view(.unauthorizedButtonTapped):
-               if let settingsUrl = URL(string: "App-Prefs:root=Bluetooth") {
+               if let settingsUrl = URL(string: UIApplication.openSettingsURLString) {
                    UIApplication.shared.open(settingsUrl)
                }
                return .none
@@ -156,15 +157,6 @@ struct BluetoothFeature {
                    UIApplication.shared.open(settingsUrl)
                }
                return .none
-
-           case .view(.closeButtonTapped):
-               return .merge(
-                   .cancel(id: "connectionMonitoring"),
-                   .run { send in
-                       await send(.scanningStopped)
-                       await self.dismiss()
-                   }
-               )
 
            case let .view(.deviceTapped(peripheral)):
                // A device that is listed by the system and linked here has nothing left to connect.

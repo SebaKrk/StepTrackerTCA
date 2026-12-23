@@ -21,30 +21,18 @@ struct BluetoothView: View {
     // MARK: - Body
     
     var body: some View {
-        NavigationStack {
-            rootView
-                .toolbar {
-                    toolbarButtons
-                    bluetoothScanToolBar
-                }
-                .onAppear {
-                    send(.viewDidAppear)
-                }
-        }
+        rootView
+            .navigationTitle(String(localized: "Bluetooth Devices", bundle: .main))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                bluetoothScanToolBar
+            }
+            .onAppear {
+                send(.viewDidAppear)
+            }
     }
     
     // MARK: - ToolBar
-    
-    @ToolbarContentBuilder
-    var toolbarButtons: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            Button {
-                send(.closeButtonTapped)
-            } label: {
-                xMarkImage
-            }
-        }
-    }
     
     @ToolbarContentBuilder
     private var bluetoothScanToolBar: some ToolbarContent {
@@ -210,10 +198,6 @@ struct BluetoothView: View {
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-    
-    private var xMarkImage: some View {
-        Image(systemName: "xmark")
     }
     
 }

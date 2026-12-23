@@ -18,72 +18,103 @@ extension ConfigurationFeature {
         
         // MARK: - Properties
         
-        /// Aktualny stan widoku konfiguracji (device/activity/ready)
-        var viewState: SetupPhase = .device
-        
-        /// Aktualny status Bluetooth (ready/disabled/unknown etc.)
-        var bluetoothStatus: BluetoothStatus = .unknown
-        
-        ///
-        var watchConnectivityStatus: WatchConnectivityStatus = .unknown
-        
-        /// Wybrane urządzenie do treningu (iPhone/Watch/Mirror)
-        var selectedDevice: DeviceOption? = nil
-        
-        /// Wybrany typ treningu
+        /// Activity of the last regular start, as a `WorkoutType.storageKey` value.
+        @Shared(.appStorage(.lastWorkoutType))
+        var lastWorkoutKey: String?
+
+        /// Heart-rate source of the last start, as a `DeviceOption.storageKey` value.
+        @Shared(.appStorage(.lastHeartRateDevice))
+        var lastDeviceKey: String?
+
+        /// Activity set by a plan; the user cannot change it.
+        let lockedWorkout: WorkoutType?
+
+        /// Activity picked for this workout.
         var selectedWorkout: WorkoutType? = nil
 
-        /// Aktywność narzucona przez plan — wtedy krok wyboru aktywności nie istnieje,
-        /// a wybór urządzenia od razu startuje trening.
-        let lockedWorkout: WorkoutType?
-        
-        ///
+        /// Heart-rate source picked for this workout.
+        var selectedDevice: DeviceOption? = nil
+
+        /// Whether Start was already tapped, so a second tap cannot start another workout.
+        var isStarting = false
+
+        /// Aktualny status Bluetooth (ready/disabled/unknown etc.)
+        var bluetoothStatus: BluetoothStatus = .unknown
+
+        /// Whether an Apple Watch is paired; `.unknown` until it is checked.
+        var watchConnectivityStatus: WatchConnectivityStatus = .unknown
+
+        /// Whether a heart-rate sensor is connected to this iPhone.
         var isHeartRateConnected: Bool = false
-        
-        /// Liczba połączonych urządzeń (0, 1, 2)
-        var connectionBadge: Int {
-            var count = 0
-            if isHeartRateConnected {
-                count += 1
-            }
-            if watchConnectivityStatus == .ready {
-                count += 1
-            }
-            return count
+
+        /// Whether this presentation already started Bluetooth monitoring; returning from a pushed screen re-fires `onAppear`.
+        var hasStartedMonitoring = false
+
+        /// Whether the sheet is pulled up to its full height.
+        var isSheetExpanded = false
+
+        // MARK: - Computed Properties
+
+        /// Current height of the setup sheet.
+        var sheetDetent: PresentationDetent {
+            isSheetExpanded ? .large : Self.compactDetent
         }
 
-        /// Whether the picked device is ready to measure; `nil` when this screen cannot tell.
-        var isSelectedDeviceReady: Bool? {
+        /// Height the sheet opens at.
+        static let compactDetent: PresentationDetent = .fraction(0.53)
+
+        /// Whether both choices are made and the start is not under way yet.
+        var canStart: Bool {
+            selectedWorkout != nil && selectedDevice != nil && !isStarting
+        }
+
+        /// Activities on the wheel; a plan leaves only its own.
+        var workoutOptions: [WorkoutType] {
+            lockedWorkout.map { [$0] } ?? WorkoutType.allCases
+        }
+
+        /// Sources in display order; joining a running Watch session is not implemented, so `.mirror` stays hidden.
+        var deviceOptions: [DeviceOption] {
+            [.watch, .hrBelt, .airPods, .iphone]
+        }
+
+        /// Whether the picked source is a sensor this app can look for over Bluetooth.
+        var canFindSensor: Bool {
+            selectedDevice == .hrBelt || selectedDevice == .iphone
+        }
+
+        /// State of the picked source; `nil` when this screen cannot tell.
+        var selectedDeviceStatus: HeartRateSourceStatus? {
             switch selectedDevice {
-            case .watch:
-                // The status is checked once on appear; until it lands the screen cannot tell.
-                watchConnectivityStatus == .unknown ? nil : watchConnectivityStatus == .ready
             case .hrBelt:
-                isHeartRateConnected
+                guard bluetoothStatus != .unknown, bluetoothStatus != .unauthorized else { return nil }
+                return bluetoothStatus == .ready && isHeartRateConnected ? .connected : .disconnected
+            case .watch:
+                switch watchConnectivityStatus {
+                case .ready:
+                    return .paired
+                case .notPaired, .notSupported, .appNotInstalled:
+                    return .notPaired
+                case .unknown, .unreachable:
+                    return nil
+                }
             case .airPods, .iphone, .mirror, nil:
-                nil
+                return nil
             }
         }
-        
+
         // MARK: - Destination
-        
+
         /// Navigation destination state
         @Presents var destination: Destination.State?
-        
-        // MARK: - Child
-        
-        /// DeviceFeature child state
-        var device: DeviceFeature.State = .init()
 
         // MARK: - Init
 
         /// `lockedWorkout` set means the caller already knows the activity (a plan start).
         init(lockedWorkout: WorkoutType? = nil) {
             self.lockedWorkout = lockedWorkout
-            self.selectedWorkout = lockedWorkout
+            self.selectedWorkout = lockedWorkout ?? lastWorkoutKey.flatMap(WorkoutType.init(storageKey:)) ?? .cross
+            self.selectedDevice = lastDeviceKey.flatMap(DeviceOption.init(storageKey:))
         }
-        
-        /// ActivityPickerFeature child state
-        var activity: ActivityPickerFeature.State = .init()
     }
 }
