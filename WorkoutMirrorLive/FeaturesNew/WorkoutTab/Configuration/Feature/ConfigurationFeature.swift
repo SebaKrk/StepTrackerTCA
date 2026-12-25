@@ -107,6 +107,12 @@ struct ConfigurationFeature {
                 state.isSheetExpanded = detent == .large
                 return .none
 
+            case let .view(.setupHeightChanged(height)):
+                // The full-height sheet stretches its content, so only the compact one is measured.
+                guard !state.isSheetExpanded, state.compactHeight != height else { return .none }
+                state.compactHeight = height
+                return .none
+
             case .view(.startButtonTapped):
                 guard state.canStart, let workout = state.selectedWorkout, let device = state.selectedDevice
                 else { return .none }

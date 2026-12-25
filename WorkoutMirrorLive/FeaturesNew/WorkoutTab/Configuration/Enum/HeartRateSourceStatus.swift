@@ -29,4 +29,14 @@ enum HeartRateSourceStatus: Equatable {
             false
         }
     }
+
+    /// Whether the state gets a mark; pairing alone does not prove the watch is in reach.
+    var hasBadge: Bool {
+        switch self {
+        case .connected, .disconnected, .notPaired:
+            true
+        case .paired:
+            false
+        }
+    }
 }

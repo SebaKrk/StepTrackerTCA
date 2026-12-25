@@ -53,15 +53,20 @@ extension ConfigurationFeature {
         /// Whether the sheet is pulled up to its full height.
         var isSheetExpanded = false
 
+        /// Measured height that shows the whole setup without scrolling; `nil` until the first layout.
+        var compactHeight: CGFloat? = nil
+
         // MARK: - Computed Properties
 
         /// Current height of the setup sheet.
         var sheetDetent: PresentationDetent {
-            isSheetExpanded ? .large : Self.compactDetent
+            isSheetExpanded ? .large : compactDetent
         }
 
-        /// Height the sheet opens at.
-        static let compactDetent: PresentationDetent = .fraction(0.53)
+        /// Height the sheet opens at: as tall as its content, or an estimate until that is measured.
+        var compactDetent: PresentationDetent {
+            compactHeight.map { .height($0) } ?? .fraction(0.53)
+        }
 
         /// Whether both choices are made and the start is not under way yet.
         var canStart: Bool {

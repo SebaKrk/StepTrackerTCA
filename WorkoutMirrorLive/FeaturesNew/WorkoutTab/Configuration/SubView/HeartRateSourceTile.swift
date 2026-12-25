@@ -25,7 +25,7 @@ struct HeartRateSourceTile: View {
     /// Whether this source is the picked one.
     let isSelected: Bool
 
-    /// State to mark on the circle; `nil` shows no mark.
+    /// State of the source; `nil` when it is not known.
     let status: HeartRateSourceStatus?
 
     /// Localized name of the state, read by VoiceOver.
@@ -73,10 +73,10 @@ struct HeartRateSourceTile: View {
             }
     }
 
-    /// Mark on the edge of the circle, popping in once the state is known.
+    /// Mark on the edge of the circle, popping in once there is a state worth marking.
     @ViewBuilder
     private var statusBadge: some View {
-        if let status {
+        if let status, status.hasBadge {
             HeartRateStatusBadge(status: status)
                 .offset(x: 4, y: -4)
                 .transition(.scale.combined(with: .opacity))

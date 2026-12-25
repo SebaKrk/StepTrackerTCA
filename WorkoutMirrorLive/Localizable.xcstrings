@@ -38910,6 +38910,40 @@
         }
       }
     },
+    "Watch paired. Put it on before you start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch gekoppelt. Leg sie vor dem Start an"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch enlazado. Póntelo antes de empezar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch jumelée. Mettez-la avant de commencer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch abbinato. Indossalo prima di iniziare"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek sparowany. Załóż go przed startem"
+          }
+        }
+      }
+    },
     "Website" : {
       "localizations" : {
         "de" : {

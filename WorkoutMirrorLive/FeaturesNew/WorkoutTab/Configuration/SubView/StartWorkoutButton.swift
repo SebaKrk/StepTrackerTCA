@@ -39,7 +39,7 @@ struct StartWorkoutButton: View {
         Image(systemName: "play.fill")
             .font(.system(size: 32))
             .foregroundStyle(isEnabled ? Color.white : Color.secondary)
-            .frame(width: diameter, height: diameter)
+            .frame(width: Self.diameter, height: Self.diameter)
             .glassEffect(glass, in: .circle)
             .contentShape(.circle)
     }
@@ -53,7 +53,7 @@ struct StartWorkoutButton: View {
     private let title = String(localized: "Start", bundle: .main)
 
     /// Diameter of the circle.
-    private let diameter: CGFloat = 80
+    static let diameter: CGFloat = 80
 }
 
 // MARK: - Preview
